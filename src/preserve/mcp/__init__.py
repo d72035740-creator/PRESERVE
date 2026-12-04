@@ -1,0 +1,1 @@
+"""PRESERVE mcp module boundary."""
