@@ -1,6 +1,7 @@
 """Counterexample-guided repair with exact, independently verified proposals."""
 
 from dataclasses import dataclass
+from enum import StrEnum
 from math import isfinite
 from time import monotonic
 from uuid import uuid4
@@ -41,12 +42,23 @@ class Iteration:
     added_cuts: tuple[CutExplanation, ...] = ()
 
 
+class PhysicalOptimality(StrEnum):
+    NOT_ESTABLISHED = "NOT_ESTABLISHED"
+    VERIFIED_FEASIBLE = "VERIFIED_FEASIBLE"
+    PROVEN_OPTIMAL_UNDER_MODEL = "PROVEN_OPTIMAL_UNDER_MODEL"
+
+
 @dataclass(frozen=True)
 class RepairRun:
     outcome: RepairOutcome
     iterations: tuple[Iteration, ...]
     elapsed_s: float
     requires_human_approval: bool = True
+    physical_optimality: PhysicalOptimality = PhysicalOptimality.NOT_ESTABLISHED
+
+    @property
+    def solver_elapsed_s(self) -> float:
+        return sum(step.solve_s for step in self.iterations)
 
 
 class CpSatScheduleOptimizer:
@@ -121,16 +133,26 @@ class CpSatScheduleOptimizer:
                 )
             ):
                 raise ValueError("blocking rule is not scoped to this assessment and problem")
+            model.validate_rule(rule)
         trace: list[Iteration] = []
+        physical_models: dict[str, str] | None = None
         run_id = uuid4().hex
 
         def finish(
             status: RepairStatus, detail: str, plan: ScheduleRepairPlan | None = None
         ) -> RepairRun:
+            optimality = PhysicalOptimality.NOT_ESTABLISHED
+            if plan is not None:
+                optimality = (
+                    PhysicalOptimality.PROVEN_OPTIMAL_UNDER_MODEL
+                    if trace[-1].solver_status == "OPTIMAL"
+                    else PhysicalOptimality.VERIFIED_FEASIBLE
+                )
             return RepairRun(
                 RepairOutcome(status=status, detail=detail, plan=plan),
                 tuple(trace),
                 monotonic() - started,
+                physical_optimality=optimality,
             )
 
         for index in range(self.settings.max_iterations):
@@ -189,10 +211,24 @@ class CpSatScheduleOptimizer:
                 return finish(
                     RepairStatus.UNRESOLVED, "Verifier returned mismatched schedule or scope."
                 )
+            current_models = {key: result.context.model_id for key, result in results.items()}
+            if physical_models is not None and physical_models != current_models:
+                return finish(RepairStatus.UNRESOLVED, "Physical model changed during repair.")
+            physical_models = current_models
             if all(
                 result.verdict is ReachabilityVerdict.FEASIBLE_UNDER_MODEL
                 for result in results.values()
             ):
+                if any(
+                    model.rule_violated(rule, candidate)
+                    and results[rule.cut.obstruction.context.operation_id].context.model_id
+                    == rule.cut.obstruction.context.model_id
+                    for rule in self.rules
+                ):
+                    return finish(
+                        RepairStatus.UNRESOLVED,
+                        "Feasible replay conflicts with a declared blocking assumption.",
+                    )
                 plan = ScheduleRepairPlan(
                     original=baseline,
                     candidate=candidate,
@@ -202,8 +238,12 @@ class CpSatScheduleOptimizer:
                 )
                 return finish(
                     RepairStatus.VERIFIED_REPAIR,
-                    f"Physically revalidated under the model. CP-SAT status: {label}. "
-                    "Human approval required before external changes.",
+                    (
+                        "Independently verified and optimal under the declared model. "
+                        if status == cp_model.OPTIMAL
+                        else "Independently verified with physical optimality unproven. "
+                    )
+                    + "Human approval required before external changes.",
                     plan,
                 )
 

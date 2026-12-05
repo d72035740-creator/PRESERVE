@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from itertools import combinations, product
+from random import Random
 
 import pytest
 from shapely.geometry import box
@@ -15,9 +16,11 @@ from preserve.optimization import (  # noqa: E402
     Blocker,
     BlockingRule,
     CpSatScheduleOptimizer,
+    PhysicalOptimality,
     ReplayScheduleVerifier,
     Resource,
     Settings,
+    TemporaryOpening,
 )
 from preserve.schemas import (  # noqa: E402
     BlockingCutSet,
@@ -341,6 +344,7 @@ def test_disjunction_matches_exhaustive_search(order: int) -> None:
     )
     assert run.outcome.status is RepairStatus.VERIFIED_REPAIR
     assert run.requires_human_approval
+    assert run.physical_optimality is PhysicalOptimality.PROVEN_OPTIMAL_UNDER_MODEL
     assert run.iterations[-1].solver_status == "OPTIMAL"
     assert run.iterations[-1].objective is not None
     assert run.iterations[-1].objective.weighted_total == exhaustive
@@ -351,8 +355,12 @@ def test_disjunction_matches_exhaustive_search(order: int) -> None:
     assert all(starts[f"wall-{i}"] == 0 for i in range(2, order + 1))
 
 
-@pytest.mark.parametrize("declared_route", [False, True])
-def test_cheaper_opening_and_two_required_deliveries(declared_route: bool) -> None:
+@pytest.mark.parametrize(
+    ("declared_route", "restoration_deadline"), [(False, None), (True, None), (False, 6)]
+)
+def test_cheaper_opening_and_two_required_deliveries(
+    declared_route: bool, restoration_deadline: int | None
+) -> None:
     case = scenario(2, deliveries=2)
     option = MitigationOption(
         mitigation_id="opening",
@@ -381,7 +389,8 @@ def test_cheaper_opening_and_two_required_deliveries(declared_route: bool) -> No
             activity_id="restore",
             name="Restore wall",
             duration_s=1,
-            predecessor_ids=("open", "delivery-1"),
+            predecessor_ids=("open",),
+            latest_finish_s=restoration_deadline,
             completion_effects=case.schedule.activities[0].activity.completion_effects,
         ),
     )
@@ -419,9 +428,21 @@ def test_cheaper_opening_and_two_required_deliveries(declared_route: bool) -> No
         dependencies += ("route",)
     settings = Settings(
         horizon_s=9,
-        fixed_activity_ids=("delivery-0", "delivery-1"),
+        fixed_activity_ids=(
+            ("wall-1", "wall-2", "delivery-0", "delivery-1")
+            if restoration_deadline is not None
+            else ("delivery-0", "delivery-1")
+        ),
         mitigation_costs=costs,
         mitigation_dependencies={"opening": dependencies},
+        temporary_openings=(
+            TemporaryOpening(
+                opening_mitigation_id="opening",
+                restoration_mitigation_id="restore",
+                obstacle_id="wall-1",
+                operation_ids=("delivery-0", "delivery-1"),
+            ),
+        ),
     )
     verifier = ReplayScheduleVerifier(
         case.replay,
@@ -438,9 +459,15 @@ def test_cheaper_opening_and_two_required_deliveries(declared_route: bool) -> No
         options,
         timeout_s=2,
     )
+    if restoration_deadline is not None:
+        assert run.outcome.status is RepairStatus.SOLVER_INFEASIBLE
+        return
     plan = run.outcome.plan
     assert plan is not None
     assert plan.mitigations == options
+    placed = {entry.activity.activity_id: entry for entry in plan.candidate.activities}
+    assert placed["open"].finish_s <= placed["delivery-0"].start_s
+    assert placed["restore"].finish_s == placed["delivery-1"].finish_s
     if declared_route:
         assert plan.revalidation.results[0].trajectory == routes[0].trajectory
     assert plan.candidate == plan.revalidation.schedule
@@ -452,15 +479,12 @@ def test_cheaper_opening_and_two_required_deliveries(declared_route: bool) -> No
     assert len(case.sweep.calls) == 2
     assert run.iterations[-1].objective is not None
     exhaustive = min(
-        2 * a
-        + 3 * b
-        + (opening is not None) * 2
-        + max(0, max(a + 1, b + 1, 8 if opening is not None else 7) - 7)
+        2 * a + 3 * b + (opening is not None) * 2 + max(0, max(a + 1, b + 1, 7) - 7)
         for a, b, opening in product(range(9), range(9), (None, 1, 2))
         if (opening is not None and a + 1 <= opening and (not declared_route or opening <= 1))
         or (opening is None and max(a, b) >= 7)
     )
-    assert run.iterations[-1].objective.weighted_total == exhaustive == 3
+    assert run.iterations[-1].objective.weighted_total == exhaustive == 2
 
 
 @pytest.mark.parametrize("failure", ["unknown", "independent-rejection", "timeout", "fixed"])
@@ -692,3 +716,262 @@ def test_cp_sat_search_timeout_is_reported(monkeypatch: pytest.MonkeyPatch) -> N
     assert run.outcome.status is RepairStatus.TIMEOUT
     assert run.iterations[0].solver_status == "UNKNOWN"
     assert run.iterations[0].candidate is None
+
+
+@pytest.mark.parametrize(
+    ("effect", "event_time", "verdict"),
+    [
+        (GeometryEffect.ADD, 3, ReachabilityVerdict.CERTIFIED_INFEASIBLE_UNDER_MODEL),
+        (GeometryEffect.ADD, 4, ReachabilityVerdict.UNKNOWN),
+        (GeometryEffect.ADD, 5, ReachabilityVerdict.FEASIBLE_UNDER_MODEL),
+        (GeometryEffect.REMOVE, 3, ReachabilityVerdict.FEASIBLE_UNDER_MODEL),
+        (GeometryEffect.REMOVE, 4, ReachabilityVerdict.UNKNOWN),
+        (GeometryEffect.REMOVE, 5, ReachabilityVerdict.CERTIFIED_INFEASIBLE_UNDER_MODEL),
+    ],
+)
+def test_geometry_completion_at_transport_boundaries(
+    effect: GeometryEffect, event_time: int, verdict: ReachabilityVerdict
+) -> None:
+    case = scenario(1)
+    wall, delivery = case.schedule.activities
+    if effect is GeometryEffect.ADD:
+        event = ScheduledActivity(activity=wall.activity, start_s=event_time - 1)
+        entries = (event, delivery)
+    else:
+        removal = ConstructionActivity(
+            activity_id="remove",
+            name="Remove wall",
+            duration_s=1,
+            completion_effects=(
+                GeometryTransformation(
+                    effect=effect,
+                    frame_id="floor",
+                    obstacle_id="wall-1",
+                ),
+            ),
+        )
+        entries = (wall, ScheduledActivity(activity=removal, start_s=event_time - 1), delivery)
+    candidate = Schedule(schedule_id="boundary", activities=entries)
+    report = case.verifier().revalidate(case.initial, candidate, case.operations)
+    assert report.results[0].verdict is verdict
+    if verdict is ReachabilityVerdict.UNKNOWN:
+        assert report.results[0].reason is PlanningTerminationReason.UNSUPPORTED_GEOMETRY
+
+
+def test_simultaneous_removal_and_addition_of_same_obstacle_is_unknown() -> None:
+    case = scenario(1)
+    wall, delivery = case.schedule.activities
+    removal = ConstructionActivity(
+        activity_id="remove",
+        name="Remove wall",
+        duration_s=1,
+        completion_effects=(
+            GeometryTransformation(
+                effect=GeometryEffect.REMOVE,
+                frame_id="floor",
+                obstacle_id="wall-1",
+            ),
+        ),
+    )
+    candidate = Schedule(
+        schedule_id="noncommuting",
+        activities=(
+            ScheduledActivity(activity=wall.activity, start_s=2),
+            ScheduledActivity(activity=removal, start_s=2),
+            delivery,
+        ),
+    )
+    report = case.verifier().revalidate(case.initial, candidate, case.operations)
+    assert report.results[0].verdict is ReachabilityVerdict.UNKNOWN
+    assert not case.sweep.calls
+
+
+def test_permanent_rule_rejects_undeclared_removal() -> None:
+    case = scenario(1)
+    removal = ConstructionActivity(
+        activity_id="remove",
+        name="Remove wall",
+        duration_s=1,
+        completion_effects=(
+            GeometryTransformation(
+                effect=GeometryEffect.REMOVE,
+                frame_id="floor",
+                obstacle_id="wall-1",
+            ),
+        ),
+    )
+    baseline = Schedule(
+        schedule_id="reopened",
+        activities=(
+            *case.schedule.activities,
+            ScheduledActivity(activity=removal, start_s=6),
+        ),
+    )
+    optimizer = CpSatScheduleOptimizer(
+        case.verifier(),
+        Settings(horizon_s=9),
+        (case.rule,),
+    )
+    with pytest.raises(ValueError, match="undeclared original geometry transition"):
+        optimizer.repair(case.initial, baseline, case.operations, case.access, (), timeout_s=2)
+
+
+def test_declared_start_of_work_is_stricter_than_completion_only_replay() -> None:
+    case = scenario(1)
+    wall, delivery = case.schedule.activities
+    # A two-second construction activity starts with transport and ends with it.
+    wall = ScheduledActivity(activity=wall.activity.model_copy(update={"duration_s": 2}), start_s=3)
+    baseline = Schedule(schedule_id="work-zone", activities=(wall, delivery))
+    run = CpSatScheduleOptimizer(
+        case.verifier(),
+        Settings(horizon_s=9, fixed_activity_ids=("wall-1", "delivery-0")),
+        (case.rule,),
+    ).repair_with_trace(case.initial, baseline, case.operations, case.access, (), timeout_s=2)
+    assert run.outcome.status is RepairStatus.UNRESOLVED
+    assert run.physical_optimality is PhysicalOptimality.NOT_ESTABLISHED
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_seeded_disjunction_against_exhaustive_enumeration(seed: int) -> None:
+    from ortools.sat.python import cp_model
+
+    from preserve.optimization.model import SchedulingModel
+
+    rng = Random(seed)
+    order = rng.randint(1, 3)
+    case = scenario(order)
+    horizon = 7
+    blockers = tuple(
+        Blocker(
+            activity_id=f"wall-{i}",
+            active_from_start=rng.choice((True, False)),
+            removal_activity_id="remove" if seed % 2 and i == 1 else None,
+        )
+        for i in range(1, order + 1)
+    )
+    entries = tuple(
+        ScheduledActivity(
+            activity=wall.activity.model_copy(
+                update={
+                    "duration_s": rng.randint(1, 2),
+                    "reschedule_penalty_per_s": rng.randint(1, 7),
+                    "latest_finish_s": rng.randint(4, horizon),
+                }
+            ),
+            start_s=0,
+        )
+        for wall in case.schedule.activities[:-1]
+    )
+    delivery = case.schedule.activities[-1]
+    entries += (
+        ScheduledActivity(
+            activity=delivery.activity.model_copy(
+                update={
+                    "duration_s": rng.randint(1, 3),
+                    "earliest_start_s": 1,
+                    "reschedule_penalty_per_s": 5,
+                }
+            ),
+            start_s=3,
+        ),
+    )
+    if seed % 2:
+        entries += (
+            ScheduledActivity(
+                activity=ConstructionActivity(
+                    activity_id="remove",
+                    name="Remove first wall",
+                    duration_s=1,
+                    predecessor_ids=("wall-1",),
+                    reschedule_penalty_per_s=3,
+                    completion_effects=(
+                        GeometryTransformation(
+                            effect=GeometryEffect.REMOVE,
+                            frame_id="floor",
+                            obstacle_id="wall-1",
+                        ),
+                    ),
+                ),
+                start_s=6,
+            ),
+        )
+    baseline = Schedule(schedule_id="seeded", activities=entries)
+    rule = BlockingRule(initial_world_version=1, cut=case.rule.cut, blockers=blockers)
+    model = SchedulingModel(baseline, case.operations, (), Settings(horizon_s=horizon))
+    model.validate_rule(rule)
+    assert model.add_rule(rule, baseline)
+    solver = cp_model.CpSolver()
+    solver.parameters.num_search_workers = 1
+    assert solver.solve(model.model) == cp_model.OPTIMAL
+    _, _, objective = model.result(solver, "seeded-result")
+
+    baseline_end = max(entry.finish_s for entry in entries)
+    scores = []
+    for starts in product(
+        *(
+            range(
+                entry.activity.earliest_start_s,
+                min(horizon, entry.activity.latest_finish_s or horizon)
+                - entry.activity.duration_s
+                + 1,
+            )
+            for entry in entries
+        )
+    ):
+        ends = tuple(
+            start + entry.activity.duration_s for start, entry in zip(starts, entries, strict=True)
+        )
+        if seed % 2 and starts[-1] < ends[0]:
+            continue
+        simultaneous = any(
+            all(
+                (starts[i] if blocker.active_from_start else ends[i]) <= tick
+                and (not blocker.removal_activity_id or tick < ends[-1])
+                for i, blocker in enumerate(blockers)
+            )
+            for tick in range(starts[order], ends[order])
+        )
+        if simultaneous:
+            continue
+        movement = sum(
+            abs(start - entry.start_s) * entry.activity.reschedule_penalty_per_s
+            for start, entry in zip(starts, entries, strict=True)
+        )
+        scores.append(movement + max(0, max(ends) - baseline_end))
+    assert objective.weighted_total == min(scores)
+
+
+def test_solver_optimal_before_iteration_limit_does_not_prove_physical_optimality() -> None:
+    case = scenario(2)
+    run = CpSatScheduleOptimizer(
+        case.verifier(),
+        Settings(horizon_s=9, max_iterations=1),
+        (case.rule,),
+    ).repair_with_trace(case.initial, case.schedule, case.operations, case.access, (), timeout_s=2)
+    assert run.iterations[0].solver_status == "OPTIMAL"
+    assert run.outcome.status is RepairStatus.UNRESOLVED
+    assert run.physical_optimality is PhysicalOptimality.NOT_ESTABLISHED
+
+
+def test_verified_feasible_solver_incumbent_does_not_prove_optimality(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from ortools.sat.python import cp_model
+
+    solve = cp_model.CpSolver.solve
+
+    def feasible_status(
+        solver: cp_model.CpSolver, model: cp_model.CpModel
+    ) -> cp_model.CpSolverStatus:
+        assert solve(solver, model) == cp_model.OPTIMAL
+        return cp_model.FEASIBLE
+
+    monkeypatch.setattr(cp_model.CpSolver, "solve", feasible_status)
+    case = scenario(1)
+    run = CpSatScheduleOptimizer(
+        case.verifier(),
+        Settings(horizon_s=9, fixed_activity_ids=("delivery-0",)),
+        (case.rule,),
+    ).repair_with_trace(case.initial, case.schedule, case.operations, case.access, (), timeout_s=2)
+    assert run.outcome.status is RepairStatus.VERIFIED_REPAIR
+    assert run.physical_optimality is PhysicalOptimality.VERIFIED_FEASIBLE

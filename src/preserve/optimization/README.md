@@ -53,8 +53,13 @@ blocker activated at construction start yields the ordering
 `start_A >= delivery_end OR start_B >= delivery_end`, and the same disjunction extends
 to more blockers. Completion-based effects activate at finish by default. A removal
 ends the blocker interval at the removal activity's finish. A temporary cut requires
-the common intersection of the blockage and transport intervals to be empty, which
-can be achieved by removing a blocker early or by separating the relevant intervals.
+the common intersection of the blockage and transport intervals to be empty. For
+half-open intervals this is equivalent to the latest start being at or after the
+earliest end. Touching intervals preserve the boundary ordering. Permanent rules
+reject undeclared original edits to blocker obstacle IDs, and temporary rules require
+the declared removal to remove all obstacle IDs added by the blocker. The scoped
+proof must establish that **any positive-length common overlap** prevents the full
+transport, including alternate motion timing and waiting allowed by the model.
 
 A rule is added only after revalidation confirms an obstruction for the operation and
 model and the candidate violates the disjunction. A supplied cut set alone cannot
@@ -66,8 +71,15 @@ complete independent physical revalidation.
 
 Mitigation options use canonical activities with duration, windows, predecessors and
 typed add/remove effects. Specify explicit costs, including zero-cost options.
-Use `mitigation_dependencies` to require companion options, such as restoring a
-temporary opening after delivery. A relocation can remove the old obstacle and add
+Declare a `TemporaryOpening` in `Settings.temporary_openings` with its opening and
+restoration mitigation IDs, obstacle ID, and every affected operation ID. The two
+options are selected together. Removal must finish by each transport start, and
+restoration may finish at or after the last affected transport's end. Other additions
+of that obstacle must finish before the opening or after the protected interval.
+These constraints use completion effects. If restoration work occupies the opening
+from its start, declare the affected transport activities as restoration predecessors.
+Use `mitigation_dependencies` for other companion options. A relocation can remove
+the old obstacle and add
 its new footprint with a distinct obstacle ID. A route option uses an optional setup
 activity and an `AlternateRoute` bound to that activity and a required operation.
 Setup must finish before delivery and the declared trajectory must pass the independent
@@ -80,15 +92,33 @@ each required transport against its replayed world revision. For a successful re
 the report includes the exact candidate and all required operation IDs, and it attaches
 a digest of the serialized revision. The built-in adapter returns UNKNOWN for geometry
 completion strictly inside transport because canonical replay supplies only a
-start-of-operation snapshot. A custom verifier can support a richer model through the
-existing protocol. Non-modeled physical constraints such as structural loads, lifting,
+start-of-operation snapshot and the trajectory contains untimed poses. Completion
+at transport start belongs to the start snapshot. Completion at transport end is
+outside the half-open transport interval. A start-driven work exclusion requires a
+declared physical assumption that covers the work phase. Replay evidence that
+contradicts a matching scoped rule leaves the outcome unresolved.
+
+Interval verification needs versioned post-event world states over a requested
+schedule interval, with event ordering explicit, and a timed continuous trajectory
+on the schedule clock. A verifier would split the trajectory at each interior event,
+check each continuous sweep against its corresponding state, and check the shared
+boundary pose against the applicable pre- and post-event geometry. Interval results
+must bind the exact schedule, operation, geometry revisions and time ranges. A
+custom `ScheduleVerifier` can do this through the existing optimizer entry point
+once its replay and motion inputs carry that information. Structural loads, lifting
 and overhead clearances require separate verification.
 
 ## Outcome and budget
 
 The canonical outcome distinguishes verified repair, encoded solver infeasibility,
 timeout and unresolved. The trace records CP-SAT's `OPTIMAL` and `FEASIBLE` statuses
-separately. `OPTIMAL` applies to the encoded objective and the supplied sound cuts.
+separately. `RepairRun.physical_optimality` reports `PROVEN_OPTIMAL_UNDER_MODEL` only
+when the final solver optimum is independently verified and all cuts preserve
+physical solutions under the declared scope. The encoded optimum lower-bounds the
+physical optimum, and verified feasibility supplies a matching upper bound.
+A verified `FEASIBLE` incumbent has unproven optimality. A solver optimum on an
+iteration that ends with a conflict, unknown reachability or a budget limit does
+not establish physical optimality.
 Verification failures with unknown reachability leave the repair unresolved unless
 another required operation independently certifies a conflict with the candidate.
 Iteration exhaustion is unresolved. The wall-clock deadline is shared with CP-SAT
@@ -108,18 +138,26 @@ axis-aligned rectangle sweeps verify the proposal. With a delivery from second 3
 wall penalties 2 and 3 points per second, the optimizer postpones wall 1 to second 5
 for a score of 11. With two deliveries and a temporary opening priced at 2 points,
 the optimizer keeps the walls at their assigned starts, opens the modeled corridor,
-and restores the wall after both deliveries. The extra second of makespan gives a
-score of 3. Both results are compared with exhaustive enumeration.
+and completes restoration exactly when the second delivery ends, for a score of 2.
+Both results are compared with exhaustive enumeration, as are 12 seeded small
+scheduling models with varied durations, windows, penalties and blocker intervals.
+
+To integrate Sprint 1B and 1C, inject the concrete `MotionPlanner`,
+`TrajectoryVerifier`, and `TemporalSimulator` into `ReplayScheduleVerifier` as above.
+Keep the planner and sweep verifier's model IDs aligned with the replayed operation.
+The Sprint 1D.1 run used synthetic protocol implementations. No Sprint 1B or 1C refs
+were visible in the GitHub remote listing during the test run.
 
 Measured on x86-64 Cloud, Python 3.12.14, OR-Tools 9.15.6755, one solver worker.
-Thirty warm runs per synthetic case, excluding scenario setup and exhaustive
-enumeration. Times are milliseconds. End-to-end includes model building, solve,
-cut generation and independent verification.
+Thirty warm runs per synthetic case, excluding fixture setup and exhaustive
+enumeration. Full repair includes model building, solve, cut generation, and
+independent verification. Solver-only time sums CP-SAT wall times across all
+iterations (`run.solver_elapsed_s`). Times are milliseconds.
 
-| Scenario | Median | p95 | Median CP-SAT | Median verification | Iterations |
+| Scenario | Full median | Full p95 | Solver median | Solver p95 | Iterations |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Single wall | 2.664 | 2.969 | 1.022 | 0.703 | 2 |
-| Two corridors | 3.293 | 4.697 | 1.567 | 0.835 | 2 |
-| Three corridors | 4.199 | 5.083 | 1.980 | 1.181 | 2 |
-| Temporary opening | 8.321 | 14.188 | 5.567 | 1.638 | 2 |
-| Opening with declared route | 7.295 | 8.407 | 4.633 | 1.408 | 2 |
+| Single wall | 2.838 | 3.887 | 1.059 | 1.401 | 2 |
+| Two corridors | 3.372 | 4.574 | 1.675 | 2.315 | 2 |
+| Three corridors | 4.400 | 8.786 | 2.003 | 2.736 | 2 |
+| Temporary opening | 10.225 | 16.074 | 6.825 | 9.754 | 2 |
+| Opening with declared route | 8.767 | 13.172 | 5.785 | 9.142 | 2 |
