@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install '.[dev,cv,planning,optimization]'
+      - run: python -m pip install '.[dev,cv,planning,optimization,ai,mcp,ui]'
       - run: python -m pytest
       - run: python -m ruff check .
       - run: python -m ruff format --check .
