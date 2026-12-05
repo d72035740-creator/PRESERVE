@@ -18,6 +18,9 @@ from .calibration import XY, CalibrationResult, FloatArray, Image, project
 class CellEvidence(StrEnum):
     FLOOR_AUTOMATED = "floor-automated"
     FLOOR_MANUAL = "floor-manual"
+    FLOOR_UNREVIEWED = "floor-unreviewed"
+    FOOTPRINT_REVIEWED = "reviewed-footprint"
+    CONFLICT = "conflict"
     OBSTACLE_CONTACT = "obstacle-contact"
     FOOTPRINT_INFERRED = "inferred-footprint"
     OCCLUDED = "occluded"
@@ -34,6 +37,8 @@ class FloorAnnotations:
     contact_segments: tuple[tuple[XY, ...], ...] = ()
     occluder_polygons: tuple[tuple[XY, ...], ...] = ()
     inferred_footprints: tuple[Polygon2D, ...] = ()
+    reviewed_footprints: tuple[Polygon2D, ...] = ()
+    annotations_reviewed: bool = False
 
 
 @dataclass(frozen=True)
@@ -55,7 +60,8 @@ class SegmentationConfig:
 @dataclass(frozen=True)
 class FloorResult:
     labels: tuple[tuple[CellEvidence, ...], ...]
-    floor_mask: Image
+    proposal_mask: Image
+    reviewed_floor_mask: Image
     occluder_mask: Image
     floor_boundaries_m: tuple[tuple[XY, ...], ...]
     contact_boundaries_m: tuple[tuple[XY, ...], ...]
@@ -63,11 +69,16 @@ class FloorResult:
     automated_accepted: bool
 
     @property
+    def floor_mask(self) -> Image:
+        """Visible reviewed floor before cell-level conflict resolution."""
+        return self.reviewed_floor_mask
+
+    @property
     def observed_cells(self) -> int:
         observed = {
-            CellEvidence.FLOOR_AUTOMATED,
             CellEvidence.FLOOR_MANUAL,
             CellEvidence.OBSTACLE_CONTACT,
+            CellEvidence.FOOTPRINT_REVIEWED,
         }
         return sum(label in observed for row in self.labels for label in row)
 
@@ -292,15 +303,21 @@ def floor_evidence(
     )
     automatic = np.asarray(eroded, dtype=np.uint8)
     combined = np.bitwise_or(manual, automatic)
+    reviewed_mask = manual if annotations.annotations_reviewed else np.zeros_like(manual)
     contact_boundaries = _contact_geometry(annotations, calibration, image.shape)
     contacts = tuple(LineString(line) for line in contact_boundaries)
-    footprints = tuple(
-        Polygon(
-            [(p.x_m, p.y_m) for p in footprint.exterior],
-            [[(p.x_m, p.y_m) for p in hole] for hole in footprint.holes],
+
+    def polygons(items: tuple[Polygon2D, ...]) -> tuple[Polygon, ...]:
+        return tuple(
+            Polygon(
+                [(p.x_m, p.y_m) for p in item.exterior],
+                [[(p.x_m, p.y_m) for p in hole] for hole in item.holes],
+            )
+            for item in items
         )
-        for footprint in annotations.inferred_footprints
-    )
+
+    footprints = polygons(annotations.inferred_footprints)
+    reviewed_footprints = polygons(annotations.reviewed_footprints)
     manual_i, auto_i, occluder_i, valid_i = (
         cv2.integral((mask == 255).astype(np.uint8), sdepth=cv2.CV_64F)
         for mask in (manual, automatic, occluders, valid)
@@ -318,29 +335,39 @@ def floor_evidence(
                 if bounds is not None
                 else CellEvidence.OUT_OF_VIEW
             )
-            if contacts or footprints:
+            if label is CellEvidence.FLOOR_MANUAL and not annotations.annotations_reviewed:
+                label = CellEvidence.FLOOR_UNREVIEWED
+            if contacts or footprints or reviewed_footprints:
                 cell = box(*grid.bounds(row, col))
-                if any(line.intersects(cell) for line in contacts):
+                contact = any(line.intersects(cell) for line in contacts)
+                approved = any(shape.intersects(cell) for shape in reviewed_footprints)
+                inferred = any(shape.intersects(cell) for shape in footprints)
+                if label is CellEvidence.FLOOR_MANUAL and (approved or contact or inferred):
+                    label = CellEvidence.CONFLICT
+                elif approved:
+                    label = CellEvidence.FOOTPRINT_REVIEWED
+                elif contact and annotations.annotations_reviewed:
                     label = CellEvidence.OBSTACLE_CONTACT
-                elif any(footprint.intersects(cell) for footprint in footprints):
+                elif inferred or contact:
                     label = CellEvidence.FOOTPRINT_INFERRED
             labels.append(label)
         rows.append(tuple(labels))
     return FloorResult(
         tuple(rows),
-        combined,
+        combined if not annotations.annotations_reviewed else automatic,
+        reviewed_mask,
         occluders,
-        _floor_boundaries(combined, calibration),
-        contact_boundaries,
+        _floor_boundaries(reviewed_mask, calibration),
+        contact_boundaries if annotations.annotations_reviewed else (),
         fraction,
         accepted,
     )
 
 
 def occupancy(label: CellEvidence) -> OccupancyState:
-    if label in (CellEvidence.FLOOR_MANUAL, CellEvidence.FLOOR_AUTOMATED):
+    if label is CellEvidence.FLOOR_MANUAL:
         return OccupancyState.FREE
-    if label is CellEvidence.OBSTACLE_CONTACT:
+    if label in (CellEvidence.OBSTACLE_CONTACT, CellEvidence.FOOTPRINT_REVIEWED):
         return OccupancyState.OCCUPIED
     return OccupancyState.UNKNOWN
 

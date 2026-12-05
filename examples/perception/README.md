@@ -228,3 +228,10 @@ and revision when binding a plan or verifier report to a world. The regression t
 this handoff through the shared `MotionQuery` contract. This checkout contains only the
 planning protocol and module boundary, so executing an independent planner requires its
 implementation branch.
+
+### Evidence gate and review export
+
+Material seeds generate proposals. To submit reviewed floor or obstacle evidence, use
+the annotation tool's review fields and bind the review to the original photo's SHA-256.
+The CLI exports separate proposal and reviewed-floor masks and structured evidence
+requests. See the [Sprint 2G workflow and validation](../../benchmarks/evidence_gating/README.md).

@@ -11,13 +11,23 @@ import cv2  # type: ignore[import-not-found, unused-ignore]
 import numpy as np  # type: ignore[import-not-found, unused-ignore]
 from numpy.typing import NDArray  # type: ignore[import-not-found, unused-ignore]
 
+from preserve.active_perception import EvidenceRequest
 from preserve.schemas import CalibrationEvidence, EvidenceReference
 
-from .backend import CaptureConfig, ObservationResult, OpenCVBackend, read_local_image
+from .backend import (
+    CalibrationRequired,
+    CaptureConfig,
+    ObservationResult,
+    OpenCVBackend,
+    read_local_image,
+)
 from .floor import CellEvidence, rectify
 
 COLORS = {
     CellEvidence.FLOOR_AUTOMATED: (64, 159, 54),
+    CellEvidence.FLOOR_UNREVIEWED: (103, 179, 232),
+    CellEvidence.FOOTPRINT_REVIEWED: (20, 25, 175),
+    CellEvidence.CONFLICT: (164, 49, 206),
     CellEvidence.FLOOR_MANUAL: (173, 168, 21),
     CellEvidence.OBSTACLE_CONTACT: (47, 54, 224),
     CellEvidence.FOOTPRINT_INFERRED: (26, 146, 239),
@@ -31,6 +41,13 @@ COLORS = {
 def _write_image(path: Path, image: NDArray[np.integer[Any] | np.floating[Any]]) -> None:
     if not cv2.imwrite(str(path), image):
         raise OSError(f"OpenCV could not write {path}")
+
+
+def _write_requests(directory: Path, requests: tuple[EvidenceRequest, ...]) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "evidence-requests.json").write_text(
+        json.dumps([request.model_dump(mode="json") for request in requests], indent=2) + "\n"
+    )
 
 
 def site_diagnostics(result: ObservationResult, config: CaptureConfig, output: Path) -> None:
@@ -49,7 +66,9 @@ def site_diagnostics(result: ObservationResult, config: CaptureConfig, output: P
     _write_image(
         output / "rectified.png", cv2.resize(rectified, size, interpolation=cv2.INTER_NEAREST)
     )
-    _write_image(output / "floor-mask.png", floor.floor_mask)
+    _write_image(output / "floor-mask.png", floor.reviewed_floor_mask)
+    _write_image(output / "floor-proposals.png", floor.proposal_mask)
+    _write_requests(output, result.evidence_requests)
     _write_image(output / "occluder-mask.png", floor.occluder_mask)
     # Copy the exact stored pixel orientation so annotation coordinates are reproducible.
     _write_image(output / "annotation-reference.png", result.image)
@@ -65,7 +84,7 @@ def site_diagnostics(result: ObservationResult, config: CaptureConfig, output: P
         "verified_uncertainty_bound_m": None,
         "observed_cells": floor.observed_cells,
         "automatic_floor_fraction": floor.automated_fraction,
-        "automatic_floor_accepted": floor.automated_accepted,
+        "automatic_floor_proposal_generated": floor.automated_accepted,
         "cell_counts": Counter(label.value for row in floor.labels for label in row),
         "occupancy_legend_bgr": COLORS,
         "cell_evidence_rows_y_up": floor.labels,
@@ -88,7 +107,11 @@ def process_photo(
         description="Capture metadata, surveyed references and user-supplied annotations.",
         sha256=digest,
     )
-    result = OpenCVBackend(config, config_source).analyze(_image_reference(image), external)
+    try:
+        result = OpenCVBackend(config, config_source).analyze(_image_reference(image), external)
+    except CalibrationRequired as error:
+        _write_requests(output, (error.request,))
+        raise
     site_diagnostics(result, config, output)
     return result
 
@@ -137,7 +160,7 @@ def main() -> None:
     except (ValueError, OSError, cv2.error) as error:
         parser.error(str(error))
     print(f"{result.observation.observation_id}: {args.output_directory}")
-    if not result.floor.floor_mask.any():
+    if not result.floor.reviewed_floor_mask.any():
         print("No visible floor coverage. Review the diagnostics and add verified floor polygons.")
 
 

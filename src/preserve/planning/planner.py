@@ -26,6 +26,7 @@ from preserve.schemas import (
 from preserve.schemas import (
     ReachabilityVerdict as Verdict,
 )
+from preserve.world_model.evidence import UNGATED_DETAIL, legacy_visual_evidence
 
 from .geometry import PlanarModel, Scene, context, pose, yaw_delta
 from .obstruction import certify
@@ -401,6 +402,8 @@ class LatticeMotionPlanner:
                 raise _Deadline
             if not model.supports(query):
                 return unresolved(Reason.UNSUPPORTED_GEOMETRY, "Unsupported transport model.")
+            if legacy_visual_evidence(world.uncertainty):
+                return unresolved(Reason.MISSING_EVIDENCE, UNGATED_DETAIL)
             scene = Scene(query)
             if monotonic() >= deadline:
                 raise _Deadline

@@ -1,0 +1,12 @@
+{
+  "scene_id": "freiburg1_xyz",
+  "split": "fresh-validation-recording",
+  "source_url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz",
+  "license": "CC-BY-4.0 unless specified by the publisher",
+  "attribution": "Sturm et al., TUM RGB-D benchmark, IROS 2012",
+  "license_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+  "calibration_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats",
+  "archive_root": "rgbd_dataset_freiburg1_xyz",
+  "archive_sha256": "a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98",
+  "max_bytes": 650000000
+}

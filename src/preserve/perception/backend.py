@@ -8,11 +8,13 @@ from urllib.parse import unquote, urlsplit
 
 import cv2  # type: ignore[import-not-found, unused-ignore]
 import numpy as np  # type: ignore[import-not-found, unused-ignore]
-from pydantic import AwareDatetime, Field, FiniteFloat, model_validator
+from pydantic import AwareDatetime, Field, FiniteFloat, StringConstraints, model_validator
 
+from preserve.active_perception.requests import EvidenceRequest, region_requests
 from preserve.schemas import (
     CalibrationEvidence,
     EvidenceReference,
+    MetricPoint,
     OccupancyState,
     Polygon2D,
     SpatialObservation,
@@ -20,6 +22,7 @@ from preserve.schemas import (
 )
 from preserve.schemas.base import Contract, Identifier, Positive, Text
 from preserve.schemas.spatial import Matrix3
+from preserve.world_model.evidence import GATE_ASSUMPTION
 from preserve.world_model.grid import GridSpec, runs
 from preserve.world_model.scene import scene_assumption
 
@@ -56,6 +59,17 @@ class MarkerLocation(Contract):
     floor_corners_m: Quad
 
 
+class CaptureReview(Contract):
+    reviewer_id: Identifier
+    image_sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+
+
+class CalibrationRequired(ValueError):
+    def __init__(self, message: str, request: EvidenceRequest) -> None:
+        super().__init__(message)
+        self.request = request
+
+
 class CaptureConfig(Contract):
     grid: GridSpec
     floor_plane_id: Identifier
@@ -79,6 +93,9 @@ class CaptureConfig(Contract):
     contact_segments: tuple[tuple[Pixel, ...], ...] = ()
     occluder_polygons: tuple[tuple[Pixel, ...], ...] = ()
     inferred_footprints: tuple[Polygon2D, ...] = ()
+    reviewed_footprint_pixels: tuple[tuple[Pixel, ...], ...] = ()
+    reviewed_footprints: tuple[Polygon2D, ...] = ()
+    review: CaptureReview | None = None
     synthetic: bool = False
 
     assistance_mode: Literal["automatic", "human-assisted", "ground-truth-assisted"] = (
@@ -96,10 +113,19 @@ class CaptureConfig(Contract):
             or self.contact_segments
             or self.occluder_polygons
             or self.inferred_footprints
+            or self.reviewed_footprint_pixels
+            or self.reviewed_footprints
+            or self.review is not None
         ):
             raise ValueError("automatic mode requires a marker plan and no manual geometry")
         if self.assistance_mode == "ground-truth-assisted" and not self.synthetic:
             raise ValueError("ground-truth-assisted configuration requires synthetic inputs")
+        if (
+            (self.reviewed_footprint_pixels or self.reviewed_footprints)
+            and self.review is None
+            and self.assistance_mode != "ground-truth-assisted"
+        ):
+            raise ValueError("confirmed obstacle footprints require a capture review")
         return self
 
 
@@ -109,6 +135,7 @@ class ObservationResult:
     calibration: CalibrationResult
     floor: FloorResult
     image: Image
+    evidence_requests: tuple[EvidenceRequest, ...]
 
 
 def read_local_image(source: EvidenceReference) -> tuple[Image, str]:
@@ -264,7 +291,30 @@ class OpenCVBackend:
             raise ValueError("marker layout IDs must be unique")
         detected = detect_markers(image, config.dictionary) if marker_ids else {}
         matched = {marker: points for marker, points in detected.items() if marker in marker_ids}
-        calibrated = self._calibration(image, source, calibration, matched)
+        if config.review is not None and config.review.image_sha256 != digest:
+            raise ValueError("capture review does not match the image SHA-256")
+        try:
+            calibrated = self._calibration(image, source, calibration, matched)
+        except (ValueError, cv2.error) as error:
+            raise CalibrationRequired(
+                str(error),
+                EvidenceRequest(
+                    frame_id=config.grid.frame_id,
+                    subject_id=source.evidence_id,
+                    reason="metric-calibration-unavailable",
+                    action="calibrate",
+                ),
+            ) from error
+        reviewed = config.review is not None or config.assistance_mode == "ground-truth-assisted"
+        footprints = list(config.reviewed_footprints)
+        for vertices in config.reviewed_footprint_pixels:
+            _validate_capture_points(image, vertices)
+            metric = calibrated.floor_points(vertices)
+            footprints.append(
+                Polygon2D(
+                    exterior=tuple(MetricPoint(x_m=float(x), y_m=float(y)) for x, y in metric)
+                )
+            )
         seeds = (
             _marker_floor_seeds(image, matched)
             if config.assistance_mode == "automatic"
@@ -279,6 +329,8 @@ class OpenCVBackend:
                 config.contact_segments,
                 config.occluder_polygons,
                 config.inferred_footprints,
+                tuple(footprints),
+                reviewed,
             ),
             SegmentationConfig(
                 seeds,
@@ -297,7 +349,8 @@ class OpenCVBackend:
         )
         identity = sha256(
             (
-                digest
+                GATE_ASSUMPTION
+                + digest
                 + config.model_dump_json()
                 + self.config_source.model_dump_json()
                 + calibrated.calibration.model_dump_json()
@@ -307,6 +360,14 @@ class OpenCVBackend:
             dict.fromkeys((source, self.config_source, *calibrated.calibration.evidence))
         )
         report = calibrated.calibration.uncertainty
+        regions = tuple(run.region_id for run in runs(reasons))
+        review_label = (
+            f"Capture reviewed by {config.review.reviewer_id}."
+            if config.review
+            else "Synthetic ground-truth annotations."
+            if reviewed
+            else "Capture geometry is unreviewed."
+        )
         observation = SpatialObservation(
             observation_id=f"obs:{identity}",
             captured_at=config.captured_at,
@@ -318,17 +379,25 @@ class OpenCVBackend:
                 empirical_error_m=report.empirical_error_m,
                 sample_count=report.sample_count,
                 evidence=evidence,
-                unknown_region_ids=tuple(run.region_id for run in runs(reasons)),
+                unknown_region_ids=regions,
                 assumptions=(
                     scene_assumption(config.scene_version),
                     f"Perception assistance mode: {config.assistance_mode}.",
                     *report.assumptions,
-                    "Free cells require full projected pixel coverage under the floor model.",
-                    "Seeded material is assumed to identify visible floor.",
-                    "Manual contacts lie on the floor plane. Inferred footprints remain unknown.",
+                    GATE_ASSUMPTION,
+                    review_label,
+                    "FREE requires complete reviewed floor coverage under the calibrated model.",
+                    "Material segmentation is a proposal and cannot support FREE.",
+                    "Reviewed contacts and footprints lie on the floor plane.",
                     "Opaque foreground annotations explain occlusion under the pinhole model.",
                     f"Automatic segmentation accepted: {floor.automated_accepted}.",
                 ),
             ),
         )
-        return ObservationResult(observation, calibrated, floor, image)
+        return ObservationResult(
+            observation,
+            calibrated,
+            floor,
+            image,
+            region_requests(config.grid, observation.observation_id, regions),
+        )

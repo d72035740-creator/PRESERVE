@@ -39,6 +39,7 @@
         <option value="fit">Measured floor point</option>
         <option value="floor_polygons">Visible floor polygon</option>
         <option value="contact_segments">Obstacle ground-contact line</option>
+        <option value="reviewed_footprint_pixels">Observed obstacle ground footprint</option>
         <option value="distances">Independent validation distance</option>
         <option value="occluder_polygons">Opaque foreground polygon</option>
         <option value="floor_seeds">Floor segmentation seeds</option>
@@ -56,6 +57,9 @@
     <button id="undo" type="button" disabled>Undo click</button>
     <button id="remove" type="button" disabled>Remove last in this category</button>
     <p id="count"></p>
+    <label>Reviewer ID <input id="reviewer" autocomplete="off"></label>
+    <label>Original photo SHA-256 <input id="review-sha" maxlength="64" autocomplete="off"></label>
+    <label><input id="review-agree" type="checkbox"> I verified visible clear floor and on-plane obstacle contacts against the original photo.</label>
     <button id="download" type="button" disabled>Download capture.json</button>
     <p id="status" role="status"></p>
     <details>
@@ -86,6 +90,8 @@
           hint: 'Click one surveyed floor landmark, then enter its measured site coordinates.'},
     floor_polygons: {min: 3, color: '#39d164', action: 'Add polygon', closed: true,
                      hint: 'Trace only visible, clear floor. Add separate polygons around obstacles.'},
+    reviewed_footprint_pixels: {min: 3, color: '#ff896b', action: 'Add footprint', closed: true,
+                    hint: 'Mark only observed ground footprint corners. Use separate occluders for hidden edges.'},
     contact_segments: {min: 2, color: '#ff6858', action: 'Add contact line',
                        hint: 'Trace the visible edge where the obstacle physically touches the floor.'},
     distances: {min: 2, max: 2, color: '#ffcc5b', action: 'Add distance',
@@ -106,6 +112,7 @@
   }
 
   function render() {
+    byId('review-agree').checked = false;
     const key = kind.value, tool = tools[key];
     byId('coordinates').hidden = key !== 'fit';
     byId('measurement').hidden = key !== 'distances';
@@ -114,8 +121,7 @@
     byId('save').disabled = !photo || draft.length < tool.min;
     byId('undo').disabled = !draft.length;
     byId('remove').disabled = !geometry[key].length;
-    byId('download').disabled = !config || !photo || !!draft.length ||
-      (geometry.fit.length < 4 && !(config.markers?.length));
+    byId('download').disabled = !config || !photo || !!draft.length;
     byId('count').textContent = `${geometry.fit.length} fit points · ${geometry.distances.length} validation distances`;
     byId('annotations').value = JSON.stringify(geometry, null, 2);
     if (!photo) return;
@@ -256,6 +262,19 @@
   byId('remove').addEventListener('click', () => { geometry[kind.value].pop(); render(); });
   byId('download').addEventListener('click', () => {
     const contents = {...config, ...geometry, assistance_mode: 'human-assisted'};
+    delete contents.review;
+    if (byId('review-agree').checked) {
+      const reviewer = byId('reviewer').value.trim();
+      const hash = byId('review-sha').value.trim().toLowerCase();
+      if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(reviewer) || !/^[a-f0-9]{64}$/.test(hash)) {
+        status.textContent = 'Enter a reviewer ID and the SHA-256 of the original photo.';
+        return;
+      }
+      contents.review = {reviewer_id: reviewer, image_sha256: hash};
+    } else if (geometry.reviewed_footprint_pixels.length || contents.reviewed_footprints?.length) {
+      status.textContent = 'Review the capture before exporting confirmed obstacle footprints.';
+      return;
+    }
     const url = URL.createObjectURL(new Blob([JSON.stringify(contents, null, 2) + '\n'],
                                              {type: 'application/json'}));
     const link = document.createElement('a');

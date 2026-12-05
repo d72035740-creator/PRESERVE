@@ -148,6 +148,7 @@ def test_fallback_does_not_fill_rays_or_project_elevated_surfaces():
         contact_segments=(((39, 65), (61, 65)),),
         occluder_polygons=(((35, 35), (64, 35), (64, 64), (35, 64)),),
         inferred_footprints=(footprint,),
+        annotations_reviewed=True,
     )
     floor = floor_evidence(
         image,
@@ -230,10 +231,11 @@ def test_fractional_floor_edge_and_corner_contact_do_not_create_free_cells():
         FloorAnnotations(
             floor_polygons=(((1, 1), (79, 1), (79, 39.8), (1, 39.8)),),
             contact_segments=(((19.8, 19.9), (20.2, 20.1)),),
+            annotations_reviewed=True,
         ),
     )
     assert floor.labels[3][4] is CellEvidence.PARTIAL_COVERAGE
-    assert floor.labels[2][2] is CellEvidence.OBSTACLE_CONTACT
+    assert floor.labels[2][2] is CellEvidence.CONFLICT
     assert floor.labels[2][4] is CellEvidence.FLOOR_MANUAL
 
 
@@ -258,6 +260,7 @@ def test_marker_free_photo_pipeline_with_independent_tape_measurement(tmp_path):
     first, second = project_fixture(((0.5, 0.5), (3.0, 2.0)))
     config.update(
         synthetic=True,
+        assistance_mode="ground-truth-assisted",
         fit=[
             {"pixel": pixel.tolist(), "floor_m": point.tolist()}
             for pixel, point in zip(pixels, site, strict=True)

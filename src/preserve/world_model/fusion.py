@@ -15,6 +15,7 @@ from preserve.schemas import (
 )
 from preserve.schemas.base import Contract, Identifier
 
+from .evidence import UNGATED_DETAIL, legacy_visual_evidence
 from .grid import GridSpec, runs
 from .scene import StaticScene, scene_assumption
 
@@ -170,10 +171,14 @@ class ConservativeFusion:
             raise ValueError(
                 "prior must belong to this world, grid, calibration plane and static scene window"
             )
+        if prior is not None and legacy_visual_evidence(prior.uncertainty):
+            raise ValueError(UNGATED_DETAIL)
         previous = {} if prior is None else {ref.evidence_id: ref.sha256 for ref in prior.evidence}
         previous_ids = set(prior.observation_ids) if prior else set()
         unique: dict[str, SpatialObservation] = {}
         for observation in observations:
+            if legacy_visual_evidence(observation.uncertainty):
+                raise ValueError(UNGATED_DETAIL)
             calibration = observation.calibration
             if observation.frame_id != spec.frame_id or (
                 calibration is not None and calibration.floor_plane_id != config.floor_plane_id

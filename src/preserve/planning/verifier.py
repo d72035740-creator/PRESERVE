@@ -9,6 +9,7 @@ from shapely.errors import GEOSException
 
 from preserve.interfaces import MotionQuery
 from preserve.schemas import EvidenceReference, Trajectory, TrajectoryVerificationReport
+from preserve.world_model.evidence import UNGATED_DETAIL, legacy_visual_evidence
 
 from .geometry import PlanarModel, Scene, context, evidence, footprint_at, pose, yaw_delta
 
@@ -43,6 +44,8 @@ class SweptMotionVerifier:
     ) -> tuple[float | None, str]:
         if not self.model.supports(query):
             return None, "Unsupported transport model."
+        if legacy_visual_evidence(query.world.uncertainty):
+            return None, UNGATED_DETAIL
         poses = trajectory.poses
         if (
             trajectory.frame_id != query.operation.frame_id
