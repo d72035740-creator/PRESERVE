@@ -10,3 +10,6 @@ build/
 dist/
 .env
 .env.*
+
+# Private contextual decision traces
+contextual-traces/

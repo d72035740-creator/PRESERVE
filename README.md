@@ -29,3 +29,8 @@ The core uses Pydantic and Shapely and runs on CPU. Install only the optional ex
 - [Mathematical invariants](docs/MATHEMATICAL_INVARIANTS.md)
 - [Roadmap and acceptance criteria](docs/ROADMAP.md)
 - [Engineering and branch conventions](AGENTS.md)
+
+## Contextual construction intelligence
+
+Run the switchgear demonstration or connect the read-only engineering MCP tool.
+[Contextual service setup and input contracts](src/preserve/ai/README.md)
