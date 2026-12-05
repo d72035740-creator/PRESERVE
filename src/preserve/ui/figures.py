@@ -9,7 +9,7 @@ from typing import Any
 import plotly.graph_objects as go  # type: ignore[import-untyped]
 from shapely.geometry import Polygon
 
-from preserve.interfaces import RepairOutcome
+from preserve.interfaces import CameraViewCandidate, RepairOutcome
 from preserve.planning.geometry import footprint_at, polygon
 from preserve.schemas import (
     BlockingCutSet,
@@ -585,6 +585,178 @@ def build_benchmark_summary_figure(
         barmode="group",
         xaxis_title="Benchmark Scene / Suite",
         yaxis_title="Count / Seconds",
+        legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0.0},
+        margin={"l": 60, "r": 30, "t": 80, "b": 60},
+    )
+    return fig
+
+
+def build_3d_world_figure(
+    world: SpatialWorldState,
+    *,
+    obstacle_height_m: float = 2.0,
+    title: str | None = None,
+) -> go.Figure:
+    """Build an interactive 3D orbit/zoom visualization of floor cells and obstacle volumes."""
+    fig = go.Figure()
+    grid = world.occupancy
+    free_x: list[float] = []
+    free_y: list[float] = []
+    unk_x: list[float] = []
+    unk_y: list[float] = []
+    occ_x: list[float] = []
+    occ_y: list[float] = []
+    for r, row in enumerate(grid.cells):
+        cy = grid.origin.y_m + (r + 0.5) * grid.resolution_m
+        for c, cell in enumerate(row):
+            cx = grid.origin.x_m + (c + 0.5) * grid.resolution_m
+            if cell is OccupancyState.FREE:
+                free_x.append(cx)
+                free_y.append(cy)
+            elif cell is OccupancyState.UNKNOWN:
+                unk_x.append(cx)
+                unk_y.append(cy)
+            else:
+                occ_x.append(cx)
+                occ_y.append(cy)
+
+    if free_x:
+        fig.add_trace(
+            go.Scatter3d(
+                x=free_x,
+                y=free_y,
+                z=[0.0] * len(free_x),
+                mode="markers",
+                name="FREE floor",
+                marker={"size": 4, "color": "#2e7d32", "opacity": 0.75},
+            )
+        )
+    if unk_x:
+        fig.add_trace(
+            go.Scatter3d(
+                x=unk_x,
+                y=unk_y,
+                z=[0.02] * len(unk_x),
+                mode="markers",
+                name="UNKNOWN",
+                marker={"size": 4, "color": "#f9a825", "opacity": 0.8},
+            )
+        )
+    if occ_x:
+        fig.add_trace(
+            go.Scatter3d(
+                x=occ_x,
+                y=occ_y,
+                z=[0.5] * len(occ_x),
+                mode="markers",
+                name="OCCUPIED cells",
+                marker={"size": 5, "color": "#c62828", "opacity": 0.9},
+            )
+        )
+
+    for obs in world.obstacles:
+        xs = [p.x_m for p in obs.footprint.exterior] + [obs.footprint.exterior[0].x_m]
+        ys = [p.y_m for p in obs.footprint.exterior] + [obs.footprint.exterior[0].y_m]
+        for z_level in (0.0, obstacle_height_m):
+            fig.add_trace(
+                go.Scatter3d(
+                    x=xs,
+                    y=ys,
+                    z=[z_level] * len(xs),
+                    mode="lines",
+                    name=f"Obstacle {obs.obstacle_id}",
+                    line={"color": "#b71c1c", "width": 4},
+                    showlegend=(z_level == 0.0),
+                )
+            )
+
+    fig.update_layout(
+        title=title or f"3D Metric Floor & Obstacles — {world.world_id} (rev {world.version})",
+        scene={
+            "xaxis_title": "X [m]",
+            "yaxis_title": "Y [m]",
+            "zaxis_title": "Z [m]",
+            "aspectmode": "data",
+        },
+        margin={"l": 10, "r": 10, "t": 50, "b": 10},
+    )
+    return fig
+
+
+def build_active_perception_figure(
+    world: SpatialWorldState,
+    operation: EquipmentOperation,
+    candidates: tuple[CameraViewCandidate, ...],
+    *,
+    title: str | None = None,
+) -> go.Figure:
+    """Plot occupancy map overlaid with DV-NBV ranked camera viewpoints and aim vectors."""
+    fig = build_occupancy_map_figure(
+        world,
+        operation=operation,
+        title=title or "Decision-Value Next-Best-View (DV-NBV) Viewpoint Guidance",
+    )
+    for idx, cand in enumerate(candidates, start=1):
+        vx, vy = cand.floor_position.x_m, cand.floor_position.y_m
+        tx, ty = cand.target_on_floor.x_m, cand.target_on_floor.y_m
+        fig.add_trace(
+            go.Scatter(
+                x=[vx, tx],
+                y=[vy, ty],
+                mode="lines+markers+text",
+                name=f"View #{idx} ({cand.information_gain_bits:.2f} bits)",
+                text=[f"Cam #{idx}", "Target"],
+                textposition="top center",
+                marker={"size": [11, 7], "symbol": ["diamond", "x"], "color": "#6a1b9a"},
+                line={"color": "#6a1b9a", "width": 2, "dash": "dot"},
+                hovertext=cand.rationale,
+            )
+        )
+    return fig
+
+
+def build_preservebench30_figure(
+    pb30_data: dict[str, Any] | None,
+    *,
+    title: str | None = None,
+) -> go.Figure:
+    """Plot PreserveBench-30 method comparison from actual results.json."""
+    fig = go.Figure()
+    if pb30_data is not None and isinstance(pb30_data.get("summary"), dict):
+        summary = pb30_data["summary"]
+        methods = list(summary.keys())
+        verdict_acc = [(summary[m].get("verdict_accuracy") or 0.0) * 100.0 for m in methods]
+        false_feas = [(summary[m].get("false_feasibility_rate") or 0.0) * 100.0 for m in methods]
+        fig.add_trace(
+            go.Bar(
+                name="Verdict Accuracy (%)",
+                x=methods,
+                y=verdict_acc,
+                marker_color="#2e7d32",
+            )
+        )
+        fig.add_trace(
+            go.Bar(
+                name="False-Feasibility Rate (%)",
+                x=methods,
+                y=false_feas,
+                marker_color="#c62828",
+            )
+        )
+    if not fig.data:
+        fig.add_annotation(
+            x=0.5,
+            y=0.5,
+            xref="paper",
+            yref="paper",
+            text="PreserveBench-30 results not found.",
+            showarrow=False,
+        )
+    fig.update_layout(
+        title=title or "PreserveBench-30: Production vs. Baselines (%)",
+        barmode="group",
+        xaxis_title="Method",
+        yaxis_title="Percentage (%)",
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0.0},
         margin={"l": 60, "r": 30, "t": 80, "b": 60},
     )

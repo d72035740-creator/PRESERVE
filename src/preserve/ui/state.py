@@ -10,11 +10,18 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any, Literal
 
+from preserve.active_perception import DecisionValueNBV
 from preserve.ai.contracts import Attachment, Job, Report, Request
 from preserve.ai.providers import CompatibleProvider
 from preserve.ai.service import ContextualService
-from preserve.interfaces import MotionQuery, RepairOutcome, RepairStatus
+from preserve.interfaces import (
+    CameraViewCandidate,
+    MotionQuery,
+    RepairOutcome,
+    RepairStatus,
+)
 from preserve.optimization import CpSatScheduleOptimizer, ReplayScheduleVerifier, Resource, Settings
+from preserve.perception import Geo3DCapabilities, geo3d_capabilities
 from preserve.planning import LatticeMotionPlanner, SweptMotionVerifier
 from preserve.schemas import (
     BlockingCutSet,
@@ -30,6 +37,7 @@ from preserve.schemas import (
     Polygon2D,
     PoseSE2,
     ReachabilityResult,
+    ReachabilityVerdict,
     Schedule,
     ScheduledActivity,
     SpatialWorldState,
@@ -434,3 +442,230 @@ def build_switchgear_scenario(trace_dir: Path | None = None) -> ScenarioBundle:
         repair_outcome=report.repair,
         report=report,
     )
+
+
+def load_preservebench30_benchmark(repo_root: Path | None = None) -> BenchmarkLoadResult:
+    """Load `benchmarks/preservebench30/artifacts/results.json` if present."""
+    root = repo_root if repo_root is not None else Path(__file__).resolve().parents[3]
+    return load_benchmark_json(
+        root / "benchmarks" / "preservebench30" / "artifacts" / "results.json"
+    )
+
+
+def run_live_planner(
+    world: SpatialWorldState,
+    operation: EquipmentOperation,
+    *,
+    width_m: float,
+    length_m: float,
+    start_x: float,
+    start_y: float,
+    start_yaw: float,
+    goal_x: float,
+    goal_y: float,
+    goal_yaw: float,
+) -> tuple[EquipmentOperation, ReachabilityResult]:
+    """Re-run LatticeMotionPlanner + SweptMotionVerifier with updated equipment/pose params."""
+    half_l = 0.5 * length_m
+    half_w = 0.5 * width_m
+    new_fp = Polygon2D(
+        exterior=(
+            MetricPoint(x_m=-half_l, y_m=-half_w),
+            MetricPoint(x_m=half_l, y_m=-half_w),
+            MetricPoint(x_m=half_l, y_m=half_w),
+            MetricPoint(x_m=-half_l, y_m=half_w),
+        )
+    )
+    updated_op = operation.model_copy(
+        update={
+            "equipment": operation.equipment.model_copy(update={"footprint": new_fp}),
+            "start": PoseSE2(position=MetricPoint(x_m=start_x, y_m=start_y), yaw_rad=start_yaw),
+            "goal": PoseSE2(position=MetricPoint(x_m=goal_x, y_m=goal_y), yaw_rad=goal_yaw),
+        }
+    )
+    planner = LatticeMotionPlanner(verifier=SweptMotionVerifier())
+    result = planner.assess(
+        MotionQuery(world=world, operation=updated_op, model_id="holonomic-se2-v1"),
+        timeout_s=5.0,
+    )
+    return updated_op, result
+
+
+def simulate_world_at_time(
+    initial: SpatialWorldState,
+    schedule: Schedule,
+    t_s: int,
+) -> tuple[SpatialWorldState, tuple[str, ...]]:
+    """Apply all schedule completion effects finished at or before t_s."""
+    obstacles = {obs.obstacle_id: obs for obs in initial.obstacles}
+    applied: list[str] = []
+    ordered = sorted(schedule.activities, key=lambda e: (e.finish_s, e.activity.activity_id))
+    for entry in ordered:
+        if entry.finish_s > t_s or not entry.activity.completion_effects:
+            continue
+        applied.append(f"{entry.activity.activity_id} (t={entry.finish_s}s)")
+        for eff in entry.activity.completion_effects:
+            if eff.effect is GeometryEffect.ADD and eff.footprint is not None:
+                obstacles[eff.obstacle_id] = WorldObstacle(
+                    obstacle_id=eff.obstacle_id,
+                    footprint=eff.footprint,
+                )
+            elif eff.effect is GeometryEffect.REMOVE:
+                obstacles.pop(eff.obstacle_id, None)
+    evolved = initial.model_copy(
+        update={
+            "version": initial.version + len(applied),
+            "obstacles": tuple(obstacles.values()),
+        }
+    )
+    return evolved, tuple(applied)
+
+
+def compute_signature_comparison(
+    world: SpatialWorldState,
+    schedule: Schedule,
+    operation: EquipmentOperation,
+    repair_outcome: RepairOutcome | None,
+) -> tuple[dict[str, str], ...]:
+    """Evaluate Baseline, each single-wall subset, both walls, and Repaired schedule."""
+    planner = LatticeMotionPlanner(verifier=SweptMotionVerifier())
+    sim = TemporalSimulator()
+    added_ids = {
+        eff.obstacle_id
+        for e in schedule.activities
+        for eff in e.activity.completion_effects
+        if eff.effect is GeometryEffect.ADD
+    }
+    base_world = world.model_copy(
+        update={
+            "obstacles": tuple(obs for obs in world.obstacles if obs.obstacle_id not in added_ids)
+        }
+    )
+    rows: list[dict[str, str]] = []
+
+    base_res = planner.assess(
+        MotionQuery(world=base_world, operation=operation, model_id="holonomic-se2-v1"),
+        timeout_s=3.0,
+    )
+    rows.append(
+        {
+            "Case": "Baseline (initial world)",
+            "Verdict": base_res.verdict.value,
+            "Reason": base_res.reason.value,
+        }
+    )
+
+    effect_entries = [e for e in schedule.activities if e.activity.completion_effects]
+    for entry in effect_entries:
+        single_sched = schedule.model_copy(
+            update={
+                "schedule_id": f"single-{entry.activity.activity_id}",
+                "activities": tuple(
+                    e
+                    for e in schedule.activities
+                    if e.activity.activity_id in {entry.activity.activity_id, operation.activity_id}
+                ),
+            }
+        )
+        w_single = sim.before_operation(base_world, single_sched, operation)
+        r_single = planner.assess(
+            MotionQuery(world=w_single, operation=operation, model_id="holonomic-se2-v1"),
+            timeout_s=3.0,
+        )
+        rows.append(
+            {
+                "Case": f"Single activity: {entry.activity.activity_id}",
+                "Verdict": r_single.verdict.value,
+                "Reason": r_single.reason.value,
+            }
+        )
+
+    w_both = sim.before_operation(base_world, schedule, operation)
+    r_both = planner.assess(
+        MotionQuery(world=w_both, operation=operation, model_id="holonomic-se2-v1"),
+        timeout_s=3.0,
+    )
+    rows.append(
+        {
+            "Case": "Scheduled together (collective)",
+            "Verdict": r_both.verdict.value,
+            "Reason": r_both.reason.value,
+        }
+    )
+
+    if repair_outcome is not None and repair_outcome.plan is not None:
+        rep_res = repair_outcome.plan.revalidation.results[0]
+        rows.append(
+            {
+                "Case": "Independently verified repair",
+                "Verdict": rep_res.verdict.value,
+                "Reason": rep_res.reason.value,
+            }
+        )
+    return tuple(rows)
+
+
+def compute_active_perception_views(
+    world: SpatialWorldState,
+    operation: EquipmentOperation,
+    *,
+    reveal_corridor: bool = False,
+) -> tuple[SpatialWorldState, ReachabilityResult, tuple[CameraViewCandidate, ...]]:
+    """Run DecisionValueNBV; create an UNKNOWN corridor slice if world is already resolved."""
+    planner = LatticeMotionPlanner(verifier=SweptMotionVerifier())
+    query = MotionQuery(world=world, operation=operation, model_id="holonomic-se2-v1")
+    result = planner.assess(query, timeout_s=3.0)
+    if result.verdict is ReachabilityVerdict.UNKNOWN and not reveal_corridor:
+        return world, result, DecisionValueNBV().rank_views(query, result)
+
+    # Demonstrate DV-NBV on a clean UNKNOWN-corridor slice (or reveal it when requested).
+    mid_col = world.occupancy.width_cells // 2
+    target_cells = (
+        tuple(tuple(OccupancyState.FREE for _ in row) for row in world.occupancy.cells)
+        if reveal_corridor
+        else tuple(
+            tuple(
+                OccupancyState.UNKNOWN if c == mid_col else OccupancyState.FREE
+                for c, _ in enumerate(row)
+            )
+            for row in world.occupancy.cells
+        )
+    )
+    target_world = world.model_copy(
+        update={
+            "world_id": f"{world.world_id}-nbv",
+            "version": world.version + 1,
+            "obstacles": (),
+            "occupancy": world.occupancy.model_copy(update={"cells": target_cells}),
+        }
+    )
+    nbv_query = MotionQuery(world=target_world, operation=operation, model_id="holonomic-se2-v1")
+    nbv_result = planner.assess(nbv_query, timeout_s=3.0)
+    return target_world, nbv_result, DecisionValueNBV().rank_views(nbv_query, nbv_result)
+
+
+def run_contextual_query(goal_text: str, bundle: ScenarioBundle) -> Report:
+    """Execute ContextualService.evaluate on a custom user natural-language query."""
+    ev = EvidenceReference(
+        evidence_id="ui-query-context",
+        source_uri="urn:preserve:ui:context",
+        description="Command center interactive scenario context",
+    )
+    job = Job(
+        world=bundle.world,
+        schedule=bundle.baseline,
+        operations=(bundle.operation,),
+    )
+    payload = job.model_dump_json()
+    request = Request(
+        goal=goal_text,
+        attachments=(Attachment(source=ev, media_type="application/json", data=payload),),
+    )
+    with TemporaryDirectory(prefix="preserve-ui-query-") as tmp:
+        service = ContextualService(Path(tmp), provider=CompatibleProvider.from_env())
+        return service.evaluate(request)
+
+
+def probe_geo3d_status() -> Geo3DCapabilities:
+    """Expose A1 Geo3D capability status to the UI."""
+    return geo3d_capabilities(prefer_gpu=True)
