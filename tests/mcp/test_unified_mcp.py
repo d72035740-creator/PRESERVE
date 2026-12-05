@@ -116,6 +116,7 @@ def test_all_five_tools_registered_on_fastmcp() -> None:
         "repair_schedule",
         "evaluate_construction",
         "rank_next_best_views",
+        "rank_counterfactual_views",
     }
 
 
