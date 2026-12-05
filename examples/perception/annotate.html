@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRESERVE floor annotation</title>
+<style>
+  body { font: 1rem system-ui, sans-serif; margin: 2rem auto; max-width: 76rem; padding: 0 1rem;
+         background: #171d22; color: #eef2f4; }
+  h1 { font-size: 1.6rem; }
+  label, button, select, output { margin: .25rem .5rem .25rem 0; }
+  canvas { display: block; max-width: 100%; height: auto; margin: 1rem 0; cursor: crosshair; }
+  canvas[hidden] { display: none; }
+  textarea { width: 100%; box-sizing: border-box; background: #222b33; color: inherit; }
+  code { color: #b5dfce; }
+</style>
+<h1>Floor annotation</h1>
+<p>Open a PNG exported with <code>--prepare</code>. Click the image to trace visible floor,
+  confirmed ground contacts, or opaque objects. For calibration points, read the stored
+  pixel coordinates shown beside the controls.</p>
+<label>Reference PNG <input id="image" type="file" accept="image/png"></label>
+<label>Geometry
+  <select id="kind">
+    <option value="floor_polygons">Visible floor polygon</option>
+    <option value="contact_segments">Ground contact line</option>
+    <option value="occluder_polygons">Opaque foreground polygon</option>
+    <option value="floor_seeds">Floor segmentation seeds</option>
+  </select>
+</label>
+<button id="save" type="button">Add geometry</button>
+<button id="undo" type="button">Undo point</button>
+<button id="remove" type="button">Remove last geometry</button>
+<output id="pixel" aria-live="off"></output>
+<canvas id="canvas" hidden aria-label="Click to add an annotation vertex"></canvas>
+<p id="status" role="status"></p>
+<label for="annotations">Annotation fields to merge into your capture JSON</label>
+<textarea id="annotations" rows="9" readonly></textarea>
+<script>
+  const canvas = document.querySelector('#canvas');
+  const drawing = canvas.getContext('2d');
+  const status = document.querySelector('#status');
+  const kind = document.querySelector('#kind');
+  const output = document.querySelector('#annotations');
+  const empty = () => ({floor_polygons: [], contact_segments: [], occluder_polygons: [],
+                        floor_seeds: []});
+  const colors = {floor_polygons: '#39d164', contact_segments: '#ff6858',
+                  occluder_polygons: '#c979ff', floor_seeds: '#ffe074'};
+  let photo, geometry = empty(), draft = [], history = [];
+
+  function render() {
+    output.value = JSON.stringify(geometry, null, 2);
+    if (!photo) return;
+    drawing.drawImage(photo, 0, 0);
+    const scale = Math.max(1, canvas.width / Math.min(canvas.clientWidth, canvas.width));
+    function stroke(points, key, closed) {
+      if (!points.length) return;
+      drawing.strokeStyle = colors[key];
+      drawing.fillStyle = colors[key];
+      drawing.lineWidth = 2 * scale;
+      if (key !== 'floor_seeds') {
+        drawing.beginPath();
+        points.forEach(([x, y], i) => i ? drawing.lineTo(x, y) : drawing.moveTo(x, y));
+        if (closed && key !== 'contact_segments') drawing.closePath();
+        drawing.stroke();
+      }
+      for (const [x, y] of points) {
+        drawing.beginPath();
+        drawing.arc(x, y, 3 * scale, 0, 2 * Math.PI);
+        drawing.fill();
+      }
+    }
+    for (const {key, points} of history) stroke(points, key, true);
+    stroke(draft, kind.value, false);
+  }
+
+  function position(event) {
+    const rect = canvas.getBoundingClientRect();
+    return [Math.min(canvas.width - 1, Math.floor((event.clientX - rect.left)
+                                                  * canvas.width / rect.width)),
+            Math.min(canvas.height - 1, Math.floor((event.clientY - rect.top)
+                                                   * canvas.height / rect.height))];
+  }
+
+  document.querySelector('#image').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const bitmap = await createImageBitmap(file);
+      if (photo) photo.close();
+      photo = bitmap;
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      canvas.hidden = false;
+      geometry = empty();
+      draft = [];
+      history = [];
+      status.textContent = `${canvas.width} × ${canvas.height} stored pixels`;
+      render();
+    } catch {
+      status.textContent = 'Unable to open that PNG.';
+    }
+  });
+  canvas.addEventListener('pointermove', event => {
+    document.querySelector('#pixel').textContent = position(event).join(', ');
+  });
+  canvas.addEventListener('click', event => { draft.push(position(event)); render(); });
+  kind.addEventListener('change', render);
+  document.querySelector('#undo').addEventListener('click', () => { draft.pop(); render(); });
+  document.querySelector('#save').addEventListener('click', () => {
+    const key = kind.value;
+    const minimum = key === 'floor_seeds' ? 1 : key === 'contact_segments' ? 2 : 3;
+    if (new Set(draft.map(point => point.join(','))).size < minimum) {
+      status.textContent = `Add at least ${minimum} distinct points for this geometry.`;
+      return;
+    }
+    history.push({key, points: draft});
+    if (key === 'floor_seeds') geometry[key].push(...draft);
+    else geometry[key].push(draft);
+    draft = [];
+    status.textContent = 'Geometry added.';
+    render();
+  });
+  document.querySelector('#remove').addEventListener('click', () => {
+    const last = history.pop();
+    if (!last) return;
+    if (last.key === 'floor_seeds') geometry[last.key].splice(-last.points.length);
+    else geometry[last.key].pop();
+    render();
+  });
+  render();
+</script>
+</html>
