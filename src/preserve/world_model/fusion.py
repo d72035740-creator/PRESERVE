@@ -1,6 +1,7 @@
 """Fuse spatial observations with conservative metric coverage and conflict handling."""
 
 from dataclasses import dataclass
+from fractions import Fraction
 from hashlib import sha256
 from math import ceil, floor
 
@@ -15,12 +16,14 @@ from preserve.schemas import (
 from preserve.schemas.base import Contract, Identifier
 
 from .grid import GridSpec, runs
+from .scene import StaticScene, scene_assumption
 
 
 class FusionConfig(Contract):
     world_id: Identifier
     floor_plane_id: Identifier
     grid: GridSpec
+    scene: StaticScene
 
 
 @dataclass(frozen=True)
@@ -39,45 +42,92 @@ class FusionResult:
     conflict_cells: int
 
 
-def _index(value: float, origin: float, resolution: float) -> float:
-    index = (value - origin) / resolution
-    integer = round(index)
-    return float(integer) if abs(index - integer) < 1e-9 else index
+def _overlap_axis(
+    target_origin: float,
+    target_step: float,
+    target_count: int,
+    source_origin: float,
+    source_step: float,
+) -> tuple[tuple[int, int], ...]:
+    # Treat stored decimal grid parameters exactly. An epsilon-based snap can erase
+    # a real occupied sliver or a gap just outside the observed area.
+    start = (Fraction(str(target_origin)) - Fraction(str(source_origin))) / Fraction(
+        str(source_step)
+    )
+    step = Fraction(str(target_step)) / Fraction(str(source_step))
+    return tuple(
+        (floor(start + i * step), ceil(start + (i + 1) * step)) for i in range(target_count)
+    )
 
 
-def _overlay(grid: MetricGrid, bounds: tuple[float, ...]) -> tuple[bool, bool]:
-    """A target cell is free only with full free coverage; any occupied overlap blocks it."""
-    x0, y0, x1, y1 = bounds
-    left = floor(_index(x0, grid.origin.x_m, grid.resolution_m))
-    right = ceil(_index(x1, grid.origin.x_m, grid.resolution_m))
-    bottom = floor(_index(y0, grid.origin.y_m, grid.resolution_m))
-    top = ceil(_index(y1, grid.origin.y_m, grid.resolution_m))
-    free = 0 <= left < right <= grid.width_cells and 0 <= bottom < top <= grid.height_cells
-    occupied = False
-    for row in range(max(0, bottom), min(top, grid.height_cells)):
-        for col in range(max(0, left), min(right, grid.width_cells)):
-            state = grid.cells[row][col]
-            free &= state is OccupancyState.FREE
-            occupied |= state is OccupancyState.OCCUPIED
-    return free, occupied
+def _unknown_spans(
+    grid: MetricGrid,
+    regions: tuple[str, ...],
+) -> dict[tuple[int, int], str]:
+    labels = {}
+    for region in regions:
+        reason, _, span = region.partition(":")
+        if reason not in ("conflict", "inferred-footprint"):
+            continue
+        try:
+            row, start, stop = map(int, span.split(":"))
+        except ValueError as error:
+            raise ValueError(f"invalid blocking unknown span: {region}") from error
+        if (
+            not 0 <= row < grid.height_cells
+            or not 0 <= start < stop <= grid.width_cells
+            or any(grid.cells[row][col] is not OccupancyState.UNKNOWN for col in range(start, stop))
+        ):
+            raise ValueError("blocking unknown spans must identify unknown cells in the grid")
+        for col in range(start, stop):
+            if reason == "conflict" or (row, col) not in labels:
+                labels[row, col] = reason
+    return labels
 
 
-def _previous_conflicts(prior: SpatialWorldState) -> set[tuple[int, int]]:
-    conflicts: set[tuple[int, int]] = set()
-    for region in prior.uncertainty.unknown_region_ids:
-        if region.startswith("conflict:"):
-            row, start, stop = map(int, region.split(":")[1:])
-            if (
-                not 0 <= row < prior.occupancy.height_cells
-                or not 0 <= start < stop <= prior.occupancy.width_cells
-                or any(
-                    prior.occupancy.cells[row][col] is not OccupancyState.UNKNOWN
-                    for col in range(start, stop)
-                )
-            ):
-                raise ValueError("prior conflict spans must identify unknown cells in the grid")
-            conflicts.update((row, col) for col in range(start, stop))
-    return conflicts
+@dataclass(frozen=True)
+class _Overlay:
+    grid: MetricGrid
+    columns: tuple[tuple[int, int], ...]
+    rows: tuple[tuple[int, int], ...]
+    blocking_unknown: dict[tuple[int, int], str]
+
+    @classmethod
+    def prepare(cls, target: GridSpec, grid: MetricGrid, regions: tuple[str, ...]) -> "_Overlay":
+        return cls(
+            grid,
+            _overlap_axis(
+                target.origin.x_m,
+                target.resolution_m,
+                target.width_cells,
+                grid.origin.x_m,
+                grid.resolution_m,
+            ),
+            _overlap_axis(
+                target.origin.y_m,
+                target.resolution_m,
+                target.height_cells,
+                grid.origin.y_m,
+                grid.resolution_m,
+            ),
+            _unknown_spans(grid, regions),
+        )
+
+    def support(self, row: int, col: int) -> tuple[bool, bool, bool, bool]:
+        left, right = self.columns[col]
+        bottom, top = self.rows[row]
+        grid = self.grid
+        free = 0 <= left < right <= grid.width_cells and 0 <= bottom < top <= grid.height_cells
+        occupied = inferred = conflict = False
+        for y in range(max(0, bottom), min(top, grid.height_cells)):
+            for x in range(max(0, left), min(right, grid.width_cells)):
+                state = grid.cells[y][x]
+                free &= state is OccupancyState.FREE
+                occupied |= state is OccupancyState.OCCUPIED
+                unknown = self.blocking_unknown.get((y, x))
+                inferred |= unknown == "inferred-footprint"
+                conflict |= unknown == "conflict"
+        return free, occupied, inferred, conflict
 
 
 def _observation_reference_id(observation_id: str) -> str:
@@ -111,11 +161,15 @@ class ConservativeFusion:
         spec = config.grid
         plane_token = f"Floor plane: {config.floor_plane_id}."
         if prior is not None and (
-            prior.world_id != config.world_id
+            prior.world_id != config.scene.qualify_world_id(config.world_id)
             or GridSpec.from_grid(prior.occupancy) != spec
             or plane_token not in prior.assumptions
+            or scene_assumption(config.scene.scene_version) not in prior.assumptions
+            or config.scene.window_assumption not in prior.assumptions
         ):
-            raise ValueError("prior must belong to this world, grid and calibration plane")
+            raise ValueError(
+                "prior must belong to this world, grid, calibration plane and static scene window"
+            )
         previous = {} if prior is None else {ref.evidence_id: ref.sha256 for ref in prior.evidence}
         previous_ids = set(prior.observation_ids) if prior else set()
         unique: dict[str, SpatialObservation] = {}
@@ -125,6 +179,7 @@ class ConservativeFusion:
                 calibration is not None and calibration.floor_plane_id != config.floor_plane_id
             ):
                 raise ValueError("observations must use the same metric frame and floor plane")
+            config.scene.validate_observation(observation)
             digest = sha256(observation.model_dump_json().encode()).hexdigest()
             if observation.observation_id in previous_ids:
                 if previous.get(_observation_reference_id(observation.observation_id)) != digest:
@@ -136,7 +191,18 @@ class ConservativeFusion:
         new = tuple(unique[key] for key in sorted(unique))
         if not new and prior is None:
             raise ValueError("fusion requires observations or a previous fused state")
-        prior_conflicts = _previous_conflicts(prior) if prior else set()
+        previous_unknown = (
+            _unknown_spans(prior.occupancy, prior.uncertainty.unknown_region_ids) if prior else {}
+        )
+        overlays = tuple(
+            (
+                obs.observation_id,
+                _Overlay.prepare(spec, obs.floor_occupancy, obs.uncertainty.unknown_region_ids)
+                if obs.floor_occupancy
+                else None,
+            )
+            for obs in new
+        )
         sources = []
         cells = []
         reasons = []
@@ -146,31 +212,31 @@ class ConservativeFusion:
             cell_row = []
             reason_row = []
             for col in range(spec.width_cells):
-                bounds = spec.bounds(row, col)
                 free = []
                 occupied = []
-                for obs in new:
-                    support = (
-                        _overlay(obs.floor_occupancy, bounds)
-                        if obs.floor_occupancy
-                        else (False, False)
-                    )
+                earlier_unknown = previous_unknown.get((row, col))
+                inferred = earlier_unknown == "inferred-footprint"
+                conflict = earlier_unknown == "conflict"
+                for obs_id, overlay in overlays:
+                    support = overlay.support(row, col) if overlay else (False, False, False, False)
                     if support[0]:
-                        free.append(obs.observation_id)
+                        free.append(obs_id)
                     if support[1]:
-                        occupied.append(obs.observation_id)
-                    if not any(support):
-                        unknown_counts[obs.observation_id] += 1
+                        occupied.append(obs_id)
+                    inferred |= support[2]
+                    conflict |= support[3]
+                    if not (support[0] or support[1]):
+                        unknown_counts[obs_id] += 1
                 inherited = prior.occupancy.cells[row][col] if prior else OccupancyState.UNKNOWN
                 seen_free = bool(free) or inherited is OccupancyState.FREE
                 seen_occupied = bool(occupied) or inherited is OccupancyState.OCCUPIED
-                conflict = (row, col) in prior_conflicts or (seen_free and seen_occupied)
-                label, reason = _resolve(seen_free, seen_occupied, conflict)
+                conflict |= seen_free and (seen_occupied or inferred)
+                label, reason = _resolve(seen_free, seen_occupied, inferred, conflict)
                 source_row.append(
                     CellSources(
                         tuple(free),
                         tuple(occupied),
-                        inherited is not OccupancyState.UNKNOWN or (row, col) in prior_conflicts,
+                        inherited is not OccupancyState.UNKNOWN or earlier_unknown is not None,
                     )
                 )
                 cell_row.append(label)
@@ -205,6 +271,8 @@ class ConservativeFusion:
     ) -> SpatialWorldState:
         assumptions = (
             plane_token,
+            scene_assumption(self.config.scene.scene_version),
+            self.config.scene.window_assumption,
             "Inputs share a static scene and registered metric floor coordinates.",
             "Conflicting free and occupied evidence stays unknown across revisions.",
             "Metric error is the worst supplied empirical result and has no verified bound.",
@@ -232,7 +300,7 @@ class ConservativeFusion:
             default=None,
         )
         return SpatialWorldState(
-            world_id=self.config.world_id,
+            world_id=self.config.scene.qualify_world_id(self.config.world_id),
             version=prior.version + 1 if prior else 1,
             occupancy=self.config.grid.grid(cells),
             obstacles=prior.obstacles if prior else (),
@@ -254,11 +322,16 @@ class ConservativeFusion:
         )
 
 
-def _resolve(free: bool, occupied: bool, conflict: bool) -> tuple[OccupancyState, str]:
+def _resolve(
+    free: bool,
+    occupied: bool,
+    inferred: bool,
+    conflict: bool,
+) -> tuple[OccupancyState, str]:
     if conflict:
         return OccupancyState.UNKNOWN, "conflict"
     if occupied:
         return OccupancyState.OCCUPIED, ""
     if free:
         return OccupancyState.FREE, ""
-    return OccupancyState.UNKNOWN, "no-decisive-evidence"
+    return OccupancyState.UNKNOWN, "inferred-footprint" if inferred else "no-decisive-evidence"

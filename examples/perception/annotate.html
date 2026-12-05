@@ -2,85 +2,162 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRESERVE floor annotation</title>
+<title>PRESERVE capture annotation</title>
 <style>
-  body { font: 1rem system-ui, sans-serif; margin: 2rem auto; max-width: 76rem; padding: 0 1rem;
-         background: #171d22; color: #eef2f4; }
-  h1 { font-size: 1.6rem; }
-  label, button, select, output { margin: .25rem .5rem .25rem 0; }
-  canvas { display: block; max-width: 100%; height: auto; margin: 1rem 0; cursor: crosshair; }
-  canvas[hidden] { display: none; }
-  textarea { width: 100%; box-sizing: border-box; background: #222b33; color: inherit; }
-  code { color: #b5dfce; }
+  :root { color-scheme: dark; font: 1rem system-ui, sans-serif; color: #edf2f4; background: #171d22; }
+  body { margin: 1.5rem auto; max-width: 94rem; padding: 0 1rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .6rem; }
+  header p { margin: 0 0 1.2rem; }
+  main { display: grid; grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr); gap: 1rem; }
+  section, aside { background: #222b33; padding: .9rem; border-radius: .4rem; min-width: 0; }
+  label { display: block; margin-bottom: .65rem; }
+  label > input, label > select { display: block; margin-top: .2rem; width: 100%; }
+  .values { display: flex; gap: .75rem; }
+  .values > label { min-width: 0; flex: 1; }
+  input, button, select, textarea { box-sizing: border-box; font: inherit; }
+  button { cursor: pointer; padding: .3rem .55rem; margin: .15rem .1rem .15rem 0; }
+  button:disabled { cursor: default; }
+  canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+  [hidden] { display: none !important; }
+  textarea { width: 100%; background: #171d22; color: inherit; }
+  #status { min-height: 2.5em; }
+  #pixel, #count { font-variant-numeric: tabular-nums; }
+  #image-wrap { overflow: auto; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
 </style>
-<h1>Floor annotation</h1>
-<p>Open a PNG exported with <code>--prepare</code>. Click the image to trace visible floor,
-  confirmed ground contacts, or opaque objects. For calibration points, read the stored
-  pixel coordinates shown beside the controls.</p>
-<label>Reference PNG <input id="image" type="file" accept="image/png"></label>
-<label>Geometry
-  <select id="kind">
-    <option value="floor_polygons">Visible floor polygon</option>
-    <option value="contact_segments">Ground contact line</option>
-    <option value="occluder_polygons">Opaque foreground polygon</option>
-    <option value="floor_seeds">Floor segmentation seeds</option>
-  </select>
-</label>
-<button id="save" type="button">Add geometry</button>
-<button id="undo" type="button">Undo point</button>
-<button id="remove" type="button">Remove last geometry</button>
-<output id="pixel" aria-live="off"></output>
-<canvas id="canvas" hidden aria-label="Click to add an annotation vertex"></canvas>
-<p id="status" role="status"></p>
-<label for="annotations">Annotation fields to merge into your capture JSON</label>
-<textarea id="annotations" rows="9" readonly></textarea>
+<header>
+  <h1>Capture annotation</h1>
+  <p>Load the capture JSON and the stored-pixel PNG exported with <code>--prepare</code>.
+    All editing and export happen locally.</p>
+</header>
+<main>
+  <aside>
+    <label>Reference PNG <input id="image" type="file" accept="image/png"></label>
+    <label>Capture JSON <input id="config" type="file" accept="application/json,.json"></label>
+    <label>Annotation
+      <select id="kind">
+        <option value="fit">Measured floor point</option>
+        <option value="floor_polygons">Visible floor polygon</option>
+        <option value="contact_segments">Obstacle ground-contact line</option>
+        <option value="distances">Independent validation distance</option>
+        <option value="occluder_polygons">Opaque foreground polygon</option>
+        <option value="floor_seeds">Floor segmentation seeds</option>
+      </select>
+    </label>
+    <p id="hint"></p>
+    <div class="values" id="coordinates">
+      <label>Site x (m) <input id="site-x" type="number" step="any"></label>
+      <label>Site y (m) <input id="site-y" type="number" step="any"></label>
+    </div>
+    <div class="values" id="measurement" hidden>
+      <label>Tape measurement (m) <input id="metres" type="number" min="0" step="any"></label>
+    </div>
+    <button id="save" type="button" disabled>Add point</button>
+    <button id="undo" type="button" disabled>Undo click</button>
+    <button id="remove" type="button" disabled>Remove last in this category</button>
+    <p id="count"></p>
+    <button id="download" type="button" disabled>Download capture.json</button>
+    <p id="status" role="status"></p>
+    <details>
+      <summary>Annotation JSON</summary>
+      <textarea id="annotations" rows="8" readonly aria-label="Annotation JSON"></textarea>
+    </details>
+  </aside>
+  <section>
+    <label>Zoom <select id="zoom">
+      <option value="1">Fit image</option>
+      <option value="2">2×</option>
+      <option value="4">4×</option>
+    </select></label>
+    <output id="pixel" aria-live="off">Stored pixels</output>
+    <div id="image-wrap">
+      <canvas id="canvas" hidden aria-label="Photo for selecting stored image coordinates"></canvas>
+    </div>
+  </section>
+</main>
 <script>
-  const canvas = document.querySelector('#canvas');
+  const byId = id => document.getElementById(id);
+  const canvas = byId('canvas');
   const drawing = canvas.getContext('2d');
-  const status = document.querySelector('#status');
-  const kind = document.querySelector('#kind');
-  const output = document.querySelector('#annotations');
-  const empty = () => ({floor_polygons: [], contact_segments: [], occluder_polygons: [],
-                        floor_seeds: []});
-  const colors = {floor_polygons: '#39d164', contact_segments: '#ff6858',
-                  occluder_polygons: '#c979ff', floor_seeds: '#ffe074'};
-  let photo, geometry = empty(), draft = [], history = [];
+  const kind = byId('kind');
+  const status = byId('status');
+  const tools = {
+    fit: {min: 1, max: 1, color: '#65dfff', action: 'Add point',
+          hint: 'Click one surveyed floor landmark, then enter its measured site coordinates.'},
+    floor_polygons: {min: 3, color: '#39d164', action: 'Add polygon', closed: true,
+                     hint: 'Trace only visible, clear floor. Add separate polygons around obstacles.'},
+    contact_segments: {min: 2, color: '#ff6858', action: 'Add contact line',
+                       hint: 'Trace the visible edge where the obstacle physically touches the floor.'},
+    distances: {min: 2, max: 2, color: '#ffcc5b', action: 'Add distance',
+                hint: 'Click two floor points unused in calibration and enter the taped distance.'},
+    occluder_polygons: {min: 3, color: '#c979ff', action: 'Add occluder', closed: true,
+                        hint: 'Trace opaque foreground so hidden floor can be identified.'},
+    floor_seeds: {min: 1, color: '#ffe074', action: 'Add seeds',
+                  hint: 'Click patches of visible floor with a distinct appearance.'}
+  };
+  const empty = () => Object.fromEntries(Object.keys(tools).map(key => [key, []]));
+  let config, photo, geometry = empty(), draft = [];
+
+  function pointsFor(key, entry) {
+    if (key === 'fit') return [entry.pixel];
+    if (key === 'distances') return [entry.first_pixel, entry.second_pixel];
+    if (key === 'floor_seeds') return [entry];
+    return entry;
+  }
 
   function render() {
-    output.value = JSON.stringify(geometry, null, 2);
+    const key = kind.value, tool = tools[key];
+    byId('coordinates').hidden = key !== 'fit';
+    byId('measurement').hidden = key !== 'distances';
+    byId('hint').textContent = tool.hint;
+    byId('save').textContent = tool.action;
+    byId('save').disabled = !photo || draft.length < tool.min;
+    byId('undo').disabled = !draft.length;
+    byId('remove').disabled = !geometry[key].length;
+    byId('download').disabled = !config || !photo || !!draft.length ||
+      (geometry.fit.length < 4 && !(config.markers?.length));
+    byId('count').textContent = `${geometry.fit.length} fit points · ${geometry.distances.length} validation distances`;
+    byId('annotations').value = JSON.stringify(geometry, null, 2);
     if (!photo) return;
+    canvas.style.width = `${Number(byId('zoom').value) * 100}%`;
     drawing.drawImage(photo, 0, 0);
-    const scale = Math.max(1, canvas.width / Math.min(canvas.clientWidth, canvas.width));
-    function stroke(points, key, closed) {
+    const scale = canvas.width / canvas.clientWidth;
+    function stroke(points, category, complete, label) {
       if (!points.length) return;
-      drawing.strokeStyle = colors[key];
-      drawing.fillStyle = colors[key];
+      const style = tools[category];
+      drawing.strokeStyle = drawing.fillStyle = style.color;
       drawing.lineWidth = 2 * scale;
-      if (key !== 'floor_seeds') {
-        drawing.beginPath();
-        points.forEach(([x, y], i) => i ? drawing.lineTo(x, y) : drawing.moveTo(x, y));
-        if (closed && key !== 'contact_segments') drawing.closePath();
-        drawing.stroke();
-      }
+      drawing.beginPath();
+      points.forEach(([x, y], i) => i ? drawing.lineTo(x, y) : drawing.moveTo(x, y));
+      if (complete && style.closed) drawing.closePath();
+      drawing.stroke();
       for (const [x, y] of points) {
         drawing.beginPath();
-        drawing.arc(x, y, 3 * scale, 0, 2 * Math.PI);
+        drawing.arc(x, y, 3.5 * scale, 0, 2 * Math.PI);
         drawing.fill();
       }
+      if (label) {
+        drawing.font = `${14 * scale}px system-ui`;
+        drawing.fillText(label, points[0][0] + 7 * scale, points[0][1] - 7 * scale);
+      }
     }
-    for (const {key, points} of history) stroke(points, key, true);
-    stroke(draft, kind.value, false);
+    for (const [category, entries] of Object.entries(geometry)) {
+      entries.forEach((entry, i) => {
+        const label = category === 'fit' ? `P${i + 1}` : category === 'distances' ? `D${i + 1}` : '';
+        stroke(pointsFor(category, entry), category, true, label);
+      });
+    }
+    stroke(draft, key, false, '');
   }
 
   function position(event) {
     const rect = canvas.getBoundingClientRect();
-    return [Math.min(canvas.width - 1, Math.floor((event.clientX - rect.left)
-                                                  * canvas.width / rect.width)),
-            Math.min(canvas.height - 1, Math.floor((event.clientY - rect.top)
-                                                   * canvas.height / rect.height))];
+    const pixel = (value, size) => Math.max(0, Math.min(size - 1, Math.floor(value * size)));
+    return [pixel((event.clientX - rect.left) / rect.width, canvas.width),
+            pixel((event.clientY - rect.top) / rect.height, canvas.height)];
   }
 
-  document.querySelector('#image').addEventListener('change', async event => {
+  byId('image').addEventListener('change', async event => {
     const file = event.target.files[0];
     if (!file) return;
     try {
@@ -90,41 +167,102 @@
       canvas.width = bitmap.width;
       canvas.height = bitmap.height;
       canvas.hidden = false;
-      geometry = empty();
       draft = [];
-      history = [];
       status.textContent = `${canvas.width} × ${canvas.height} stored pixels`;
       render();
     } catch {
       status.textContent = 'Unable to open that PNG.';
     }
   });
-  canvas.addEventListener('pointermove', event => {
-    document.querySelector('#pixel').textContent = position(event).join(', ');
+  byId('config').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const next = JSON.parse(await file.text());
+      if (!next || typeof next !== 'object' || !next.grid || !next.scene_version ||
+          !next.captured_at || Object.keys(tools).some(key => key in next && !Array.isArray(next[key]))) {
+        throw new Error('Missing capture fields');
+      }
+      config = next;
+      geometry = empty();
+      for (const key of Object.keys(tools)) geometry[key] = next[key] ?? [];
+      draft = [];
+      status.textContent = `Loaded ${file.name}. Check that its annotations belong to this photo.`;
+      render();
+    } catch {
+      status.textContent = 'Could not load capture JSON. Start with capture.template.json.';
+    }
   });
-  canvas.addEventListener('click', event => { draft.push(position(event)); render(); });
-  kind.addEventListener('change', render);
-  document.querySelector('#undo').addEventListener('click', () => { draft.pop(); render(); });
-  document.querySelector('#save').addEventListener('click', () => {
-    const key = kind.value;
-    const minimum = key === 'floor_seeds' ? 1 : key === 'contact_segments' ? 2 : 3;
-    if (new Set(draft.map(point => point.join(','))).size < minimum) {
-      status.textContent = `Add at least ${minimum} distinct points for this geometry.`;
+  canvas.addEventListener('pointermove', event => {
+    byId('pixel').textContent = `Stored pixel ${position(event).join(', ')}`;
+  });
+  canvas.addEventListener('click', event => {
+    if (draft.length >= (tools[kind.value].max ?? Infinity)) {
+      status.textContent = 'Add this annotation or undo the last click.';
       return;
     }
-    history.push({key, points: draft});
-    if (key === 'floor_seeds') geometry[key].push(...draft);
-    else geometry[key].push(draft);
-    draft = [];
-    status.textContent = 'Geometry added.';
+    draft.push(position(event));
     render();
   });
-  document.querySelector('#remove').addEventListener('click', () => {
-    const last = history.pop();
-    if (!last) return;
-    if (last.key === 'floor_seeds') geometry[last.key].splice(-last.points.length);
-    else geometry[last.key].pop();
+  kind.addEventListener('change', () => {
+    if (draft.length) status.textContent = 'Unfinished clicks cleared when changing annotation type.';
+    draft = [];
     render();
+  });
+  byId('zoom').addEventListener('change', render);
+  window.addEventListener('resize', render);
+  byId('undo').addEventListener('click', () => { draft.pop(); render(); });
+  byId('save').addEventListener('click', () => {
+    const key = kind.value;
+    let item = draft;
+    if (new Set(draft.map(point => point.join(','))).size !== draft.length) {
+      status.textContent = 'Select distinct pixels for each point.';
+      return;
+    }
+    if (key === 'fit') {
+      const measured = [byId('site-x').valueAsNumber, byId('site-y').valueAsNumber];
+      if (!measured.every(Number.isFinite)) {
+        status.textContent = 'Enter both measured site coordinates.';
+        return;
+      }
+      if (geometry.fit.some(point => point.pixel.join() === draft[0].join() ||
+                                     point.floor_m.join() === measured.join()) ||
+          geometry.distances.some(check => [check.first_pixel, check.second_pixel]
+                              .some(pixel => pixel.join() === draft[0].join()))) {
+        status.textContent = 'Use distinct surveyed points and keep validation endpoints separate.';
+        return;
+      }
+      item = {pixel: draft[0], floor_m: measured};
+      byId('site-x').value = byId('site-y').value = '';
+    } else if (key === 'distances') {
+      const metres = byId('metres').valueAsNumber;
+      if (!Number.isFinite(metres) || metres <= 0) {
+        status.textContent = 'Enter a positive independent distance in metres.';
+        return;
+      }
+      if (geometry.fit.some(point => draft.some(pixel => pixel.join() === point.pixel.join()))) {
+        status.textContent = 'Validation endpoints must be separate from calibration points.';
+        return;
+      }
+      item = {first_pixel: draft[0], second_pixel: draft[1], measured_m: metres};
+      byId('metres').value = '';
+    }
+    if (key === 'floor_seeds') geometry[key].push(...draft);
+    else geometry[key].push(item);
+    draft = [];
+    status.textContent = 'Annotation added.';
+    render();
+  });
+  byId('remove').addEventListener('click', () => { geometry[kind.value].pop(); render(); });
+  byId('download').addEventListener('click', () => {
+    const contents = {...config, ...geometry, assistance_mode: 'human-assisted'};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(contents, null, 2) + '\n'],
+                                             {type: 'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'capture.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   render();
 </script>

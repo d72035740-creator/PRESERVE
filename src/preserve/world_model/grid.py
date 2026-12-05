@@ -41,7 +41,9 @@ class GridSpec(Contract):
     def bounds(self, row: int, col: int) -> tuple[float, float, float, float]:
         x0 = self.origin.x_m + col * self.resolution_m
         y0 = self.origin.y_m + row * self.resolution_m
-        return x0, y0, x0 + self.resolution_m, y0 + self.resolution_m
+        x1 = self.origin.x_m + (col + 1) * self.resolution_m
+        y1 = self.origin.y_m + (row + 1) * self.resolution_m
+        return x0, y0, x1, y1
 
 
 @dataclass(frozen=True)

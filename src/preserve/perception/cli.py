@@ -55,6 +55,8 @@ def site_diagnostics(result: ObservationResult, config: CaptureConfig, output: P
     _write_image(output / "annotation-reference.png", result.image)
     diagnostics = {
         "synthetic": config.synthetic,
+        "assistance_mode": config.assistance_mode,
+        "scene_version": config.scene_version,
         "fit_errors_px": calibration.fit_errors_px,
         "fit_errors_m": calibration.fit_errors_m,
         "holdout_errors_m": calibration.holdout_errors_m,
@@ -135,8 +137,8 @@ def main() -> None:
     except (ValueError, OSError, cv2.error) as error:
         parser.error(str(error))
     print(f"{result.observation.observation_id}: {args.output_directory}")
-    if not result.floor.automated_accepted:
-        print("Automatic floor coverage unavailable. Supply reviewed floor polygons if needed.")
+    if not result.floor.floor_mask.any():
+        print("No visible floor coverage. Review the diagnostics and add verified floor polygons.")
 
 
 if __name__ == "__main__":

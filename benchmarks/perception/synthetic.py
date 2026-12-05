@@ -12,8 +12,13 @@ from preserve.perception.cli import process_photo
 from preserve.schemas import OccupancyState, SpatialObservation
 from preserve.world_model.fusion import ConservativeFusion, FusionConfig
 from preserve.world_model.grid import GridSpec
+from preserve.world_model.scene import StaticScene
 
 WIDTH, HEIGHT = 960, 720
+SCENE = StaticScene.model_validate_json(
+    '{"scene_version":"synthetic-static-1","valid_from":"2026-12-05T00:00:00Z",'
+    '"valid_until":"2026-12-05T01:00:00Z"}'
+)
 INTRINSICS = np.array([[785.0, 0, 480], [0, 785, 360], [0, 0, 1]])
 BOX_LO = np.array([2.45, 1.55, 0.0])
 BOX_HI = np.array([3.45, 2.45, 0.95])
@@ -38,7 +43,14 @@ GRID = GridSpec.model_validate_json(
 )
 
 
-def scene(camera_xyz, distortion):
+VIEWS = (
+    ((0.1, -2.7, 3.5), (-0.18, 0.035, 0.001, -0.001, 0.0)),
+    ((5.8, 6.9, 3.8), (0.075, -0.028, -0.001, 0.001, 0.0)),
+    ((-1.7, 3.9, 4.7), (0.0, 0.0, 0.0, 0.0, 0.0)),
+)
+
+
+def scene(camera_xyz, distortion, *, floor_colored_box=False):
     """Render pixel rays against a 6 × 4 m floor and an opaque 3-D box."""
     camera = np.asarray(camera_xyz, dtype=np.float64)
     distortion = np.asarray(distortion, dtype=np.float64)
@@ -85,6 +97,8 @@ def scene(camera_xyz, distortion):
     top = hit & np.isclose(surface[..., 2], BOX_HI[2])
     image[hit] = (82, 101, 161)
     image[top] = (95, 126, 194)
+    if floor_colored_box:
+        image[hit] = (171, 189, 204)
     contours, _ = cv2.findContours(hit.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     silhouettes = [
         cv2.approxPolyDP(contour, 1, True).reshape(-1, 2).tolist() for contour in contours
@@ -122,6 +136,8 @@ def scene(camera_xyz, distortion):
         "grid": GRID.model_dump(mode="json"),
         "floor_plane_id": "synthetic-z0",
         "captured_at": "2026-12-05T00:00:00Z",
+        "scene_version": SCENE.scene_version,
+        "assistance_mode": "ground-truth-assisted",
         "intrinsics_matrix": INTRINSICS.tolist(),
         "distortion": distortion.tolist(),
         "markers": markers,
@@ -162,15 +178,10 @@ def hidden_centres(camera_xyz):
 
 
 def run(output: Path):
-    voxel_views = (
-        ((0.1, -2.7, 3.5), (-0.18, 0.035, 0.001, -0.001, 0.0)),
-        ((5.8, 6.9, 3.8), (0.075, -0.028, -0.001, 0.001, 0.0)),
-        ((-1.7, 3.9, 4.7), (0.0, 0.0, 0.0, 0.0, 0.0)),
-    )
     output.mkdir(parents=True, exist_ok=True)
     observations: list[SpatialObservation] = []
     measurements = []
-    for index, (camera, distortion) in enumerate(voxel_views, start=1):
+    for index, (camera, distortion) in enumerate(VIEWS, start=1):
         name = f"synthetic-view-{index}"
         image, config, elevated_px = scene(camera, distortion)
         photo = output / f"{name}.png"
@@ -218,7 +229,9 @@ def run(output: Path):
         )
         observations.append(result.observation)
     fusion = ConservativeFusion(
-        FusionConfig(world_id="synthetic-world", floor_plane_id="synthetic-z0", grid=GRID)
+        FusionConfig(
+            world_id="synthetic-world", floor_plane_id="synthetic-z0", grid=GRID, scene=SCENE
+        )
     )
     fused = fusion.fuse_detailed(tuple(observations))
     (output / "synthetic-world.json").write_text(fused.world.model_dump_json(indent=2) + "\n")

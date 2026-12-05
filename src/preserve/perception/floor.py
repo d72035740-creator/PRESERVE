@@ -84,6 +84,8 @@ def _polygon_mask(
     shape: tuple[int, int],
     polygons: tuple[tuple[XY, ...], ...],
     calibration: CalibrationResult,
+    *,
+    erode_boundary: bool = False,
 ) -> Image:
     mask = np.zeros(shape, dtype=np.uint8)
     for ring in polygons:
@@ -96,6 +98,16 @@ def _polygon_mask(
             raise ValueError("annotation polygon must be within the image")
         # Rasterize in raw pixels first so straight annotation edges may bend under correction.
         cv2.fillPoly(mask, [np.rint(raw * 16).astype(np.int32)], 255, shift=4)
+    if erode_boundary:
+        # fillPoly includes pixels touched by a rasterized boundary. Exclude that strip
+        # before warping to ensure a fractional annotation edge cannot authorize free space.
+        eroded = cv2.erode(
+            mask,
+            np.ones((3, 3), dtype=np.uint8),
+            borderType=cv2.BORDER_CONSTANT,
+            borderValue=0,
+        )
+        mask = np.asarray(eroded, dtype=np.uint8).reshape(shape)
     corrected = _undistorted(mask, calibration)
     result: Image = np.where(corrected == 255, 255, 0).astype(np.uint8)
     return np.asarray(result, dtype=np.uint8)
@@ -270,7 +282,7 @@ def floor_evidence(
     corrected = _undistorted(image, calibration)
     valid = _undistorted(np.full(shape, 255, dtype=np.uint8), calibration)
     occluders = _polygon_mask(shape, annotations.occluder_polygons, calibration)
-    manual = _polygon_mask(shape, annotations.floor_polygons, calibration)
+    manual = _polygon_mask(shape, annotations.floor_polygons, calibration, erode_boundary=True)
     manual[occluders != 0] = 0
     manual[valid != 255] = 0
     automatic, fraction, accepted = _segment(corrected, valid, occluders, segmentation, calibration)

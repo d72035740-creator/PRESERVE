@@ -208,3 +208,97 @@ def test_rendered_cpu_pipeline(tmp_path):
 def test_backend_is_structurally_compatible():
     backend_type: type[PerceptionBackend] = OpenCVBackend
     assert backend_type is OpenCVBackend
+
+
+def test_fractional_floor_edge_and_corner_contact_do_not_create_free_cells():
+    image = np.full((100, 100, 3), 180, dtype=np.uint8)
+    fit = tuple(
+        Correspondence((x * 10, y * 10), (x, y)) for x, y in ((0, 0), (9, 0), (9, 9), (0, 9))
+    )
+    calibration = calibrate(fit, frame_id="site", floor_plane_id="floor", evidence=(SOURCE,))
+    grid = GridSpec(
+        frame_id="site",
+        origin=MetricPoint(x_m=0, y_m=0),
+        resolution_m=1,
+        width_cells=8,
+        height_cells=8,
+    )
+    floor = floor_evidence(
+        image,
+        calibration,
+        grid,
+        FloorAnnotations(
+            floor_polygons=(((1, 1), (79, 1), (79, 39.8), (1, 39.8)),),
+            contact_segments=(((19.8, 19.9), (20.2, 20.1)),),
+        ),
+    )
+    assert floor.labels[3][4] is CellEvidence.PARTIAL_COVERAGE
+    assert floor.labels[2][2] is CellEvidence.OBSTACLE_CONTACT
+    assert floor.labels[2][4] is CellEvidence.FLOOR_MANUAL
+
+
+def test_marker_free_photo_pipeline_with_independent_tape_measurement(tmp_path):
+    import json
+
+    from preserve.perception.backend import CaptureConfig
+    from preserve.perception.cli import process_photo
+
+    template = Path(__file__).parents[2] / "examples" / "perception" / "capture.template.json"
+    config = CaptureConfig.model_validate_json(template.read_bytes()).model_dump(mode="json")
+    site = np.array([[0, 0], [4, 0], [4, 3], [0, 3]], dtype=np.float32)
+    pixels = np.array([[28, 154], [217, 148], [180, 40], [61, 38]], dtype=np.float32)
+    h = cv2.getPerspectiveTransform(site, pixels)
+
+    def project_fixture(points):
+        return cv2.perspectiveTransform(np.asarray([points], dtype=np.float64), h)[0].tolist()
+
+    image = np.full((180, 250, 3), 60, dtype=np.uint8)
+    cv2.fillPoly(image, [pixels.astype(np.int32)], (160, 172, 185))
+    assert cv2.imwrite(str(tmp_path / "room.jpg"), image)
+    first, second = project_fixture(((0.5, 0.5), (3.0, 2.0)))
+    config.update(
+        synthetic=True,
+        fit=[
+            {"pixel": pixel.tolist(), "floor_m": point.tolist()}
+            for pixel, point in zip(pixels, site, strict=True)
+        ],
+        floor_polygons=[pixels.tolist()],
+        distances=[{"first_pixel": first, "second_pixel": second, "measured_m": 8.5**0.5}],
+        max_holdout_error_m=0.01,
+    )
+    capture = tmp_path / "capture.json"
+    capture.write_text(json.dumps(config))
+    result = process_photo(tmp_path / "room.jpg", capture, tmp_path / "output")
+    assert len(result.calibration.fit_errors_px) == 4
+    assert result.calibration.distance_errors_m[0] < 1e-9
+    assert result.floor.labels[20][20] is CellEvidence.FLOOR_MANUAL
+    assert result.floor.labels[0][0] is not CellEvidence.FLOOR_MANUAL
+    assert (
+        "Static scene version: terrace-before-move-01" in result.observation.uncertainty.assumptions
+    )
+
+
+def test_assistance_mode_rejects_oracle_and_manual_input_in_automatic_mode(tmp_path):
+    import json
+
+    from preserve.perception.backend import CaptureConfig
+    from preserve.perception.cli import process_photo
+
+    benchmark = _load_benchmark()
+    image, config, _ = benchmark.scene(*benchmark.VIEWS[0])
+    with pytest.raises(ValueError, match="no manual geometry"):
+        CaptureConfig.model_validate_json(json.dumps({**config, "assistance_mode": "automatic"}))
+    with pytest.raises(ValueError, match="requires synthetic"):
+        CaptureConfig.model_validate_json(json.dumps({**config, "synthetic": False}))
+    for key in ("floor_seeds", "occluder_polygons", "contact_segments"):
+        config.pop(key)
+    config["assistance_mode"] = "automatic"
+    path = tmp_path / "capture.json"
+    path.write_text(json.dumps(config))
+    photo = tmp_path / "view.png"
+    assert cv2.imwrite(str(photo), image)
+    result = process_photo(photo, path, tmp_path / "output")
+    assert result.floor.automated_accepted
+    assert not result.floor.contact_boundaries_m
+    assert not result.floor.occluder_mask.any()
+    assert "Perception assistance mode: automatic." in result.observation.uncertainty.assumptions

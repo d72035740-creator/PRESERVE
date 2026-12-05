@@ -3,12 +3,12 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal, Self
 from urllib.parse import unquote, urlsplit
 
 import cv2  # type: ignore[import-not-found, unused-ignore]
 import numpy as np  # type: ignore[import-not-found, unused-ignore]
-from pydantic import AwareDatetime, Field, FiniteFloat
+from pydantic import AwareDatetime, Field, FiniteFloat, model_validator
 
 from preserve.schemas import (
     CalibrationEvidence,
@@ -21,6 +21,7 @@ from preserve.schemas import (
 from preserve.schemas.base import Contract, Identifier, Positive, Text
 from preserve.schemas.spatial import Matrix3
 from preserve.world_model.grid import GridSpec, runs
+from preserve.world_model.scene import scene_assumption
 
 from .calibration import (
     XY,
@@ -59,6 +60,7 @@ class CaptureConfig(Contract):
     grid: GridSpec
     floor_plane_id: Identifier
     captured_at: AwareDatetime
+    scene_version: Identifier
     intrinsics_matrix: Matrix3 | None = None
     distortion: tuple[FiniteFloat, ...] = ()
     fit: tuple[ReferencePoint, ...] = ()
@@ -78,6 +80,27 @@ class CaptureConfig(Contract):
     occluder_polygons: tuple[tuple[Pixel, ...], ...] = ()
     inferred_footprints: tuple[Polygon2D, ...] = ()
     synthetic: bool = False
+
+    assistance_mode: Literal["automatic", "human-assisted", "ground-truth-assisted"] = (
+        "human-assisted"
+    )
+
+    @model_validator(mode="after")
+    def validate_assistance(self) -> Self:
+        if self.assistance_mode == "automatic" and (
+            not self.markers
+            or self.fit
+            or self.external_reference_pixel is not None
+            or self.floor_seeds
+            or self.floor_polygons
+            or self.contact_segments
+            or self.occluder_polygons
+            or self.inferred_footprints
+        ):
+            raise ValueError("automatic mode requires a marker plan and no manual geometry")
+        if self.assistance_mode == "ground-truth-assisted" and not self.synthetic:
+            raise ValueError("ground-truth-assisted configuration requires synthetic inputs")
+        return self
 
 
 @dataclass(frozen=True)
@@ -119,6 +142,28 @@ def _validate_capture_points(image: Image, points: tuple[XY, ...]) -> None:
         raise ValueError("calibration pixels must be inside the original stored image")
 
 
+def _marker_floor_seeds(image: Image, matched: dict[int, tuple[XY, ...]]) -> tuple[XY, ...]:
+    """Choose a common surface color from pixels just outside surveyed floor tags."""
+    candidates = []
+    for marker_id, corners in matched.items():
+        vertices = np.asarray(corners, dtype=np.float64)
+        centre = vertices.mean(axis=0)
+        points = centre + 1.5 * ((vertices + np.roll(vertices, 1, axis=0)) / 2.0 - centre)
+        for u, v in np.rint(points).astype(int):
+            if 1 <= u < image.shape[1] - 1 and 1 <= v < image.shape[0] - 1:
+                candidates.append((marker_id, int(u), int(v)))
+    if len(candidates) < 4:
+        return ()
+    samples = np.array([image[v, u] for _, u, v in candidates], dtype=np.uint8).reshape(-1, 1, 3)
+    lab = cv2.cvtColor(samples, cv2.COLOR_BGR2LAB).reshape(-1, 3).astype(np.float64)
+    similar = np.linalg.norm(lab[:, None, :] - lab[None, :, :], axis=-1) <= 8.0
+    clusters = [[candidates[i] for i in np.flatnonzero(close)] for close in similar]
+    best = max(clusters, key=lambda group: (len({marker for marker, _, _ in group}), len(group)))
+    if len({marker for marker, _, _ in best}) < 2 or len(best) * 2 <= len(candidates):
+        return ()
+    return tuple(dict.fromkeys((float(u), float(v)) for _, u, v in best))
+
+
 class OpenCVBackend:
     """Configure one capture, then use observe or access sidecars through analyze."""
 
@@ -132,7 +177,11 @@ class OpenCVBackend:
         return self.analyze(source, calibration).observation
 
     def _calibration(
-        self, image: Image, source: EvidenceReference, external: CalibrationEvidence | None
+        self,
+        image: Image,
+        source: EvidenceReference,
+        external: CalibrationEvidence | None,
+        matched: dict[int, tuple[XY, ...]],
     ) -> CalibrationResult:
         config = self.config
         intrinsics = _intrinsics(config)
@@ -165,13 +214,7 @@ class OpenCVBackend:
             raise ValueError("external_reference_pixel requires external calibration evidence")
         manual = tuple(Correspondence(point.pixel, point.floor_m) for point in config.fit)
         layout = {marker.marker_id: marker.floor_corners_m for marker in config.markers}
-        if len(layout) != len(config.markers):
-            raise ValueError("marker layout IDs must be unique")
-        automatic = (
-            marker_correspondences(detect_markers(image, config.dictionary), layout)
-            if (layout)
-            else ()
-        )
+        automatic = marker_correspondences(matched, layout)
         holdout = tuple(Correspondence(point.pixel, point.floor_m) for point in config.holdout)
         distances = tuple(
             DistanceCheck(item.first_pixel, item.second_pixel, item.measured_m)
@@ -215,8 +258,18 @@ class OpenCVBackend:
             if self.config.synthetic
             else source.description,
         )
-        calibrated = self._calibration(image, source, calibration)
         config = self.config
+        marker_ids = {marker.marker_id for marker in config.markers}
+        if len(marker_ids) != len(config.markers):
+            raise ValueError("marker layout IDs must be unique")
+        detected = detect_markers(image, config.dictionary) if marker_ids else {}
+        matched = {marker: points for marker, points in detected.items() if marker in marker_ids}
+        calibrated = self._calibration(image, source, calibration, matched)
+        seeds = (
+            _marker_floor_seeds(image, matched)
+            if config.assistance_mode == "automatic"
+            else config.floor_seeds
+        )
         floor = floor_evidence(
             image,
             calibrated,
@@ -228,7 +281,7 @@ class OpenCVBackend:
                 config.inferred_footprints,
             ),
             SegmentationConfig(
-                config.floor_seeds,
+                seeds,
                 config.lab_threshold,
                 config.min_floor_fraction,
                 config.max_floor_fraction,
@@ -267,6 +320,8 @@ class OpenCVBackend:
                 evidence=evidence,
                 unknown_region_ids=tuple(run.region_id for run in runs(reasons)),
                 assumptions=(
+                    scene_assumption(config.scene_version),
+                    f"Perception assistance mode: {config.assistance_mode}.",
                     *report.assumptions,
                     "Free cells require full projected pixel coverage under the floor model.",
                     "Seeded material is assumed to identify visible floor.",
