@@ -13,3 +13,4 @@ dist/
 
 # Private contextual decision traces
 contextual-traces/
+.venv-geo3d/
