@@ -232,7 +232,8 @@ def calibrate(
     reference = (float(center[0]), float(center[1]))
     side = float(matrix[2] @ (*reference, 1))
     recovered = project(matrix, pixels, side=side)
-    reprojection = project(np.linalg.inv(matrix), floor)
+    inverse_matrix: FloatArray = np.asarray(np.linalg.inv(matrix), dtype=np.float64)
+    reprojection = project(inverse_matrix, floor)
     pixel_errors = tuple(map(float, np.linalg.norm(reprojection - pixels, axis=1)))
     if max(pixel_errors) > max_fit_error_px:
         raise ValueError("fit exceeded the maximum reprojection error")
