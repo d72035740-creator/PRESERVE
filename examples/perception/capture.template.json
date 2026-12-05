@@ -1,0 +1,27 @@
+{
+  "grid": {
+    "frame_id": "terrace-local",
+    "origin": {"x_m": 0, "y_m": 0},
+    "resolution_m": 0.05,
+    "width_cells": 80,
+    "height_cells": 60
+  },
+  "floor_plane_id": "terrace-floor",
+  "scene_version": "terrace-before-move-01",
+  "captured_at": "2026-12-05T12:00:00+00:00",
+  "assistance_mode": "human-assisted",
+  "synthetic": false,
+  "intrinsics_matrix": null,
+  "distortion": [],
+  "fit": [],
+  "holdout": [],
+  "distances": [],
+  "markers": [],
+  "max_fit_error_px": 3.0,
+  "max_holdout_error_m": null,
+  "floor_seeds": [],
+  "floor_polygons": [],
+  "contact_segments": [],
+  "occluder_polygons": [],
+  "inferred_footprints": []
+}
