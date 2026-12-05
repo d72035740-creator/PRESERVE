@@ -110,12 +110,21 @@ def test_all_five_tools_registered_on_fastmcp() -> None:
     tools = asyncio.run(mcp.list_tools())
     names = {tool.name for tool in tools}
     assert names == {
+        "create_project",
         "ingest_site_observation",
+        "reconstruct_neural_scene",
+        "inspect_world",
         "check_equipment_reachability",
+        "simulate_future_schedule",
         "discover_access_debt",
+        "explain_blocking_sets",
         "repair_schedule",
-        "evaluate_construction",
+        "verify_schedule",
         "rank_next_best_views",
+        "compare_mitigations",
+        "evaluate_construction",
+        "generate_decision_report",
+        "get_artifact",
     }
 
 
