@@ -203,7 +203,6 @@ class ArtifactRetrievalResult(Contract):
     project_id: Identifier
     artifact_id: Identifier
     content_json: Text
->>>>>>> antigravity/intelligence-platform
     telemetry: ToolTelemetry
 
 
@@ -734,4 +733,3 @@ def get_artifact(project_id: str, artifact_id: str) -> ArtifactRetrievalResult:
         content_json=content,
         telemetry=timer.telemetry,
     )
->>>>>>> antigravity/intelligence-platform
