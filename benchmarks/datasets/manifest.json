@@ -1,0 +1,95 @@
+{
+  "benchmark": "PreserveBench",
+  "manifest_version": 1,
+  "split_unit": "source recording",
+  "split_policy": "Develop on freiburg1_floor and hold out freiburg1_room. These are separate trajectory recordings from the same benchmark and sensor family. Fixture data is excluded from real evaluation.",
+  "scenes": [
+    {
+      "scene_id": "freiburg1_floor",
+      "dataset": "TUM RGB-D",
+      "source_url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_floor.tgz",
+      "archive_root": "rgbd_dataset_freiburg1_floor",
+      "archive_sha256": "16f8e7f13e0fc3983711b5d9db8ee663c73a5e29225b64dbe5ccaa9257e082bb",
+      "max_bytes": 900000000,
+      "split": "development",
+      "license": "CC-BY-4.0 unless specified by the publisher",
+      "attribution": "J\u00fcrgen Sturm, Nikolas Engelhard, Felix Endres, Wolfram Burgard and Daniel Cremers, A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012, TUM Computer Vision Group",
+      "license_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+      "calibration_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats",
+      "candidate_features": [
+        "floor coverage",
+        "obstacles",
+        "multiple viewpoints"
+      ],
+      "review": "reviews/freiburg1_floor.json"
+    },
+    {
+      "scene_id": "freiburg1_room",
+      "dataset": "TUM RGB-D",
+      "source_url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_room.tgz",
+      "archive_root": "rgbd_dataset_freiburg1_room",
+      "archive_sha256": "5ace47a1d2e53696bc939a84999293a04a7226958e848a609666691fd3cc38da",
+      "max_bytes": 900000000,
+      "split": "test",
+      "license": "CC-BY-4.0 unless specified by the publisher",
+      "attribution": "J\u00fcrgen Sturm, Nikolas Engelhard, Felix Endres, Wolfram Burgard and Daniel Cremers, A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012, TUM Computer Vision Group",
+      "license_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+      "calibration_source": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats",
+      "candidate_features": [
+        "furniture",
+        "multiple viewpoints",
+        "occlusion"
+      ],
+      "review": "reviews/freiburg1_room.json"
+    }
+  ],
+  "scan_references": [
+    {
+      "scene_id": "rohbau3d_site01_scene01016",
+      "dataset": "Rohbau3D",
+      "source_record": "https://doi.org/10.60776/ZWJFI4",
+      "dataset_version": "4.0",
+      "split": "scan_reference",
+      "license": "CC-BY-4.0",
+      "license_source": "https://open-data.unibw.de/dataset.xhtml?persistentId=doi:10.60776/ZWJFI4",
+      "attribution": "Rauch et al., Rohbau3D: A Shell Construction Site 3D Point Cloud Dataset, Scientific Data 12, 1478 (2025), DOI 10.1038/s41597-025-05827-7",
+      "source_scene_uuid": "5eb030d7-b6e5-46b5-960b-1ff28a977a8f",
+      "scene_member_prefix": "site_01/scene_01016",
+      "candidate_features": [
+        "structural walls",
+        "rough door openings",
+        "single scanner viewpoint"
+      ],
+      "files": {
+        "coords": {
+          "filename": "site_01.coord.part001.tar.zst",
+          "source_url": "https://open-data.unibw.de/api/access/datafile/1233",
+          "archive_sha256": "8e313e9a60988327a6e15702769669620ca731ab6664bb2224c37f95b9eec331",
+          "publisher_md5": "b32588a7196b51defc894b3b51f6b337",
+          "max_bytes": 556702434
+        },
+        "classes": {
+          "filename": "site_01.class.part000.tar.zst",
+          "source_url": "https://open-data.unibw.de/api/access/datafile/7387",
+          "archive_sha256": "318c45f10f9d1955edf34f55b0924265653094551e7e35b3dfbc3291981ef5e1",
+          "publisher_md5": "5219878d9050fff90566d5b85d2c5c07",
+          "max_bytes": 1141699
+        },
+        "metadata": {
+          "filename": "site_01.metadata.part000.tar.zst",
+          "source_url": "https://open-data.unibw.de/api/access/datafile/7475",
+          "archive_sha256": "c8c1903e5a2a12e76fe80eb7b76125eff9d54b0694859dfe6b78c7cb45bf573a",
+          "publisher_md5": "8bd01399dab4d0685809223c279599ea",
+          "max_bytes": 19638
+        },
+        "registry": {
+          "filename": "class_registry.json",
+          "source_url": "https://open-data.unibw.de/api/access/datafile/7447",
+          "archive_sha256": "32da237f200114f66c6e9f7bf32f8b57a5bc8774482d009b361350b4d98ac7cc",
+          "publisher_md5": "82401b6e2d76f8f012719e98a5943258",
+          "max_bytes": 3585
+        }
+      }
+    }
+  ]
+}

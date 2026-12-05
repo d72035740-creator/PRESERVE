@@ -1,0 +1,332 @@
+{
+  "scene_id": "freiburg1_room",
+  "archive_sha256": "5ace47a1d2e53696bc939a84999293a04a7226958e848a609666691fd3cc38da",
+  "reviewer": "Codex visual review of paired RGB and rendered depth previews",
+  "frames": [
+    {
+      "timestamp": "1305031912.565146",
+      "rgb_member": "rgb/1305031912.565146.png",
+      "depth_member": "depth/1305031912.572025.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "ac4adadf8b01b97090ff91f2ac60ec28c3b9caecbb4e4435828b61452a7f82c3",
+      "depth_sha256": "c36f08b91a95c0be7c1d4fd01eae913c58cb09c8865fe1060a0c3f22c67eb159",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031914.365058",
+      "rgb_member": "rgb/1305031914.365058.png",
+      "depth_member": "depth/1305031914.376077.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "107a6954fc205a6dc28f1327add39dcb3f53157f586ef808f0e229e53cc3d703",
+      "depth_sha256": "b1103767d0ca6a51d1aca71540a67045e09976d62da4212f43d29f955d0b438e",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031916.201031",
+      "rgb_member": "rgb/1305031916.201031.png",
+      "depth_member": "depth/1305031916.213438.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "5b9e1ca92ecbd53e75f80d4ae40d799c1a5adfed51cc2f69b8851a7fcb4dfdbf",
+      "depth_sha256": "05915543d4bd3792ed20054c8685d8ea23d6f2de20032084c151e6a33fcf3138",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031918.001098",
+      "rgb_member": "rgb/1305031918.001098.png",
+      "depth_member": "depth/1305031918.011404.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "56c0604ac525889c7929f3d447da2aa3151e2ca6ad430dd802a2a7b3614a90d8",
+      "depth_sha256": "207bc6eafbe497a1748c2e4689f848bda65511a13c337c8f820fa743d7fb9882",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031919.833072",
+      "rgb_member": "rgb/1305031919.833072.png",
+      "depth_member": "depth/1305031919.849456.png",
+      "decision": "people_free",
+      "rgb_sha256": "ed4e1a5d960510213a55233cc023cd80e6d4c0aca665c461735e37a0d5ba5e30",
+      "depth_sha256": "23365c1154bab0a38e30db03504b6bed460a500a0d9337773d803b081900638b",
+      "floor_pixels": [
+        [
+          43,
+          180
+        ],
+        [
+          86,
+          230
+        ],
+        [
+          48,
+          340
+        ],
+        [
+          105,
+          400
+        ],
+        [
+          65,
+          445
+        ]
+      ],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031921.633107",
+      "rgb_member": "rgb/1305031921.633107.png",
+      "depth_member": "depth/1305031921.648077.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "36e9a406b91ba87c7181406c3b129515b48ad23a3e129b1d8e9c09a4f76a90f4",
+      "depth_sha256": "6d1728da292add6be12d096b6942f905fa75a36c59e3ad84381d57988dba49f8",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031923.465290",
+      "rgb_member": "rgb/1305031923.465290.png",
+      "depth_member": "depth/1305031923.452014.png",
+      "decision": "uncertain",
+      "rgb_sha256": "9cbd65257b8e2f867076218c38ab5a93759e77294dcf62f5bc90156c488d57eb",
+      "depth_sha256": "4e5381dacc9ad0f8e78a61045803f72ee9d15816f43c706163b822c79fbe5d50",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031925.269164",
+      "rgb_member": "rgb/1305031925.269164.png",
+      "depth_member": "depth/1305031925.287610.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "13617cc7a4a87940b4a52d7e1b1ba1455c462544ba8e9b4df64e5b3de539a468",
+      "depth_sha256": "0f8c41996057107c13281a42c5120a1a8dde6f95abfbcb541aa12bb13acb2173",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031927.101272",
+      "rgb_member": "rgb/1305031927.101272.png",
+      "depth_member": "depth/1305031927.088782.png",
+      "decision": "people_free",
+      "rgb_sha256": "5cd5b6c42bd8a6f3e018cbd17bfeb895b42853a532020c4e8ca4fd7acc14093c",
+      "depth_sha256": "2399796b4e1fc2e3baa251bb1a0dde954a7ae5ca9b550d3224bb87d1c9a0ef12",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031928.901197",
+      "rgb_member": "rgb/1305031928.901197.png",
+      "depth_member": "depth/1305031928.891499.png",
+      "decision": "people_free",
+      "rgb_sha256": "953b0a95d0d9371824a1b7cf6b40a22768d2b60ef8c4b0310f648cf0c5e52c8a",
+      "depth_sha256": "a9064d63acc4ba8c94cc1f0c72d6e6dc457e8bd73b71ac4fb0a474d63c797872",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031930.733195",
+      "rgb_member": "rgb/1305031930.733195.png",
+      "depth_member": "depth/1305031930.723254.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "b7e3492b196094e8446037e106bbcfcb36a2fe521d1f399ca82a2b77ececfb20",
+      "depth_sha256": "ca1025657a4e47ec9af72a004fd2b67765952e75353356366f298cb83c9f0b18",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031932.532959",
+      "rgb_member": "rgb/1305031932.532959.png",
+      "depth_member": "depth/1305031932.527699.png",
+      "decision": "people_free",
+      "rgb_sha256": "e04f5c62e686a31432a87865fc68532f7927a78e3b75dd1d55f14e21812cb8d5",
+      "depth_sha256": "771f1926bd94263461cc95c0b3cadf2974bf964414aa2fb6b6684b7363966837",
+      "floor_pixels": [],
+      "holdout_floor_pixels": [
+        [
+          250,
+          400
+        ],
+        [
+          300,
+          430
+        ],
+        [
+          347,
+          449
+        ]
+      ]
+    },
+    {
+      "timestamp": "1305031934.368906",
+      "rgb_member": "rgb/1305031934.368906.png",
+      "depth_member": "depth/1305031934.363432.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "3ccf67758025b1e3b91fb1062e85ede26259764a007ebf007f311656ff5d6d14",
+      "depth_sha256": "3d1f1f4cddc304a2e96546462763e2f0fc5940ca446304bc52d2591cb20e5f49",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031936.168897",
+      "rgb_member": "rgb/1305031936.168897.png",
+      "depth_member": "depth/1305031936.163443.png",
+      "decision": "person_present",
+      "rgb_sha256": "a0dc6263c6fff3ab875312902fe684f89a80fa1a2e7518cea1e2d3ce18aca6dc",
+      "depth_sha256": "7c970f6a5d5d0f196b1d38be8f730726c95a9034f6ca6063689935a955cd1345",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031938.000822",
+      "rgb_member": "rgb/1305031938.000822.png",
+      "depth_member": "depth/1305031938.000042.png",
+      "decision": "person_present",
+      "rgb_sha256": "ea99c6057e8e70a5d987c063d3307f03c5ae904772e14feccf439663a071d75e",
+      "depth_sha256": "7108a47f2a0f13679c07cec5a4e465d0ebc7ccf70d92d74af42f6ab7b6404562",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031939.803671",
+      "rgb_member": "rgb/1305031939.803671.png",
+      "depth_member": "depth/1305031939.803685.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "343b0a46ec9c2b1dc5c5f77594f497bdc6913fcdeb7c544297561d92c8c4382a",
+      "depth_sha256": "09dde46e6f3171e74ff8b0f4fd1a1bd34c4b0ceb63c90c193d2071377ae1603f",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031941.636822",
+      "rgb_member": "rgb/1305031941.636822.png",
+      "depth_member": "depth/1305031941.635675.png",
+      "decision": "people_free",
+      "rgb_sha256": "61e4053150c6b374efd4687d3d441c24c35b94612bebe0b18d6c754caf85bb9e",
+      "depth_sha256": "03165055b537951a15d4965c9b4d6a31c7c7cc23da9f0ad3f3e40809e7b610d4",
+      "floor_pixels": [
+        [
+          257,
+          304
+        ],
+        [
+          283,
+          335
+        ],
+        [
+          312,
+          365
+        ],
+        [
+          330,
+          409
+        ],
+        [
+          363,
+          448
+        ]
+      ],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031943.440153",
+      "rgb_member": "rgb/1305031943.440153.png",
+      "depth_member": "depth/1305031943.440230.png",
+      "decision": "people_free",
+      "rgb_sha256": "022be24d722693eb37585bf54da86e645cecd1baf33cebc04f10b44113c2bf50",
+      "depth_sha256": "98724aeb288a8f123bba6517dd441882f0abcc663980abfdfaaf18ce4db4e5f2",
+      "floor_pixels": [
+        [
+          318,
+          280
+        ],
+        [
+          376,
+          304
+        ],
+        [
+          318,
+          350
+        ],
+        [
+          400,
+          380
+        ],
+        [
+          345,
+          444
+        ]
+      ],
+      "holdout_floor_pixels": [
+        [
+          285,
+          398
+        ],
+        [
+          371,
+          440
+        ]
+      ]
+    },
+    {
+      "timestamp": "1305031945.269070",
+      "rgb_member": "rgb/1305031945.269070.png",
+      "depth_member": "depth/1305031945.276136.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "9c181e4204a456cb44132c90fbdc4d94f60d1bb2b4495e3273d6249e1bfd8441",
+      "depth_sha256": "a2539f8296abc9de15b2fb8921d2040a27cdb254592f7fd27d78cf53f93130d0",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031947.068973",
+      "rgb_member": "rgb/1305031947.068973.png",
+      "depth_member": "depth/1305031947.074589.png",
+      "decision": "people_free",
+      "rgb_sha256": "3033dbeb7ccd6fd8484ed0c4d6335dfea2038554eee18e8168b7d7b124397792",
+      "depth_sha256": "775c769bcb91117fbb9d9f911848216fb61ea313346c5213184c6db8e3c0eaae",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031948.905077",
+      "rgb_member": "rgb/1305031948.905077.png",
+      "depth_member": "depth/1305031948.915493.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "fec2e72c9f13f7e019c9801a047296be6e96e00b8ad68b48bd831211cabaa08a",
+      "depth_sha256": "2d60afd2a0e9b793eb68d1de342a16284d1b1f039e0c3e515ee6486c429bad0f",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031950.704873",
+      "rgb_member": "rgb/1305031950.704873.png",
+      "depth_member": "depth/1305031950.707517.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "7f777412369609dd6648e46f785ae07f902cb900d11c3fcb3d926bf12181c8cd",
+      "depth_sha256": "721c8f597440d970fb99f0782518d99d08d7dfdf8742ae8af33488ad11aebc36",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031952.536948",
+      "rgb_member": "rgb/1305031952.536948.png",
+      "depth_member": "depth/1305031952.549624.png",
+      "decision": "unreviewed",
+      "rgb_sha256": "4512794501f5194aac9ac44ec446703884c60d1268959d4bbccc4e9b3e594a7d",
+      "depth_sha256": "a16856a4d7f56e0c3161b79307ccda9f0decf7b50686fcd326ba74910a383d24",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    },
+    {
+      "timestamp": "1305031954.336921",
+      "rgb_member": "rgb/1305031954.336921.png",
+      "depth_member": "depth/1305031954.348938.png",
+      "decision": "uncertain",
+      "rgb_sha256": "4fa315f90cece808527c2dd1d5916b3f978a8c8876d3e313982639e10a6afb23",
+      "depth_sha256": "4ea58f49d272d7ddff402ee7a592d32a150d5610aab5b42b6bdb0857cd8cc280",
+      "floor_pixels": [],
+      "holdout_floor_pixels": []
+    }
+  ]
+}
