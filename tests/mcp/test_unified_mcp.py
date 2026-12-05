@@ -15,6 +15,7 @@ from preserve.interfaces import MotionQuery, RepairStatus
 from preserve.mcp import (
     AccessDebtToolResult,
     IngestSiteObservationResult,
+    RankViewsToolResult,
     ReachabilityToolResult,
     RepairScheduleToolResult,
     check_equipment_reachability,
@@ -22,6 +23,7 @@ from preserve.mcp import (
     evaluate_construction,
     ingest_site_observation,
     mcp,
+    rank_next_best_views,
     repair_schedule,
 )
 from preserve.provenance import (
@@ -113,6 +115,7 @@ def test_all_five_tools_registered_on_fastmcp() -> None:
         "discover_access_debt",
         "repair_schedule",
         "evaluate_construction",
+        "rank_next_best_views",
     }
 
 
@@ -296,3 +299,25 @@ def test_telemetry_and_provenance_helpers() -> None:
 
     bad_call: Any = {"tool_name": "x", "elapsed_s": 0.1, "started_at": datetime.now(UTC)}
     assert build_telemetry(**bad_call).model_id is None
+
+
+def test_rank_next_best_views_tool() -> None:
+    obs = _synthetic_observation()
+    # Mark a full column across the corridor as UNKNOWN so reachability is UNKNOWN.
+    rows = [list(row) for row in obs.floor_occupancy.cells]  # type: ignore[union-attr]
+    for row in rows:
+        row[4] = OccupancyState.UNKNOWN
+    unknown_grid = obs.floor_occupancy.model_copy(  # type: ignore[union-attr]
+        update={"cells": tuple(tuple(r) for r in rows)}
+    )
+    obs_unknown = obs.model_copy(update={"floor_occupancy": unknown_grid})
+    ingest_res = ingest_site_observation(obs_unknown.model_dump_json())
+    _, _, operation = fixture()
+    query = MotionQuery(world=ingest_res.world, operation=operation, model_id="holonomic-se2-v1")
+    reach = check_equipment_reachability(query.model_dump_json(), timeout_s=5.0)
+    assert reach.result.verdict is ReachabilityVerdict.UNKNOWN
+    ranked = rank_next_best_views(query.model_dump_json(), reach.result.model_dump_json())
+    assert isinstance(ranked, RankViewsToolResult)
+    assert ranked.telemetry.tool_name == "rank_next_best_views"
+    assert len(ranked.candidates) >= 1
+    assert ranked.candidates[0].information_gain_bits > 0.0

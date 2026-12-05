@@ -10,10 +10,17 @@ from typing import Literal, TypeVar
 from fastmcp import FastMCP
 from pydantic import BaseModel, TypeAdapter
 
+from preserve.active_perception import DecisionValueNBV
 from preserve.ai.contracts import Report, Request
 from preserve.ai.providers import CompatibleProvider
 from preserve.ai.service import ContextualService
-from preserve.interfaces import AccessDebtAssessment, MotionQuery, RepairOutcome, RepairStatus
+from preserve.interfaces import (
+    AccessDebtAssessment,
+    CameraViewCandidate,
+    MotionQuery,
+    RepairOutcome,
+    RepairStatus,
+)
 from preserve.optimization import (
     CpSatScheduleOptimizer,
     ReplayScheduleVerifier,
@@ -81,6 +88,13 @@ class RepairScheduleToolResult(Contract):
     outcome: RepairOutcome
     telemetry: ToolTelemetry
     approval: Literal["pending", "not_requested"] = "not_requested"
+
+
+class RankViewsToolResult(Contract):
+    """Output of rank_next_best_views with decision-value camera candidates and telemetry."""
+
+    candidates: tuple[CameraViewCandidate, ...]
+    telemetry: ToolTelemetry
 
 
 def _validate_json_size(raw_json: str, label: str) -> None:
@@ -305,3 +319,18 @@ async def evaluate_construction(request_json: str, timeout_s: float = 60.0) -> R
     except asyncio.CancelledError:
         cancelled.set()
         raise
+
+
+@mcp.tool
+def rank_next_best_views(
+    motion_query_json: str,
+    reachability_result_json: str,
+) -> RankViewsToolResult:
+    """Rank decision-value camera viewpoints for unresolved UNKNOWN regions."""
+    with ToolTimer("rank_next_best_views") as timer:
+        query = _parse_model(motion_query_json, MotionQuery, "motion_query_json")
+        result = _parse_model(
+            reachability_result_json, ReachabilityResult, "reachability_result_json"
+        )
+        candidates = DecisionValueNBV().rank_views(query, result)
+    return RankViewsToolResult(candidates=candidates, telemetry=timer.telemetry)
