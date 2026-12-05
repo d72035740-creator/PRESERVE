@@ -12,21 +12,31 @@ from preserve.schemas import ReachabilityVerdict
 from preserve.ui import (
     ApprovalState,
     approve_repair,
+    build_3d_world_figure,
+    build_active_perception_figure,
     build_benchmark_summary_figure,
     build_blocking_cutsets_figure,
     build_occupancy_map_figure,
+    build_preservebench30_figure,
     build_schedule_gantt_figure,
     build_switchgear_scenario,
     build_trajectory_sweep_figure,
     build_two_corridor_scenario,
+    compute_active_perception_views,
+    compute_signature_comparison,
     detect_ui_capabilities,
     initial_approval_state,
     load_benchmark_json,
     load_evaluation_benchmark,
     load_evidence_gating_benchmark,
+    load_preservebench30_benchmark,
+    probe_geo3d_status,
     request_revision,
     reset_approval,
+    run_contextual_query,
     run_contextual_switchgear,
+    run_live_planner,
+    simulate_world_at_time,
     summarize_reachability,
     summarize_revalidation,
 )
@@ -165,3 +175,58 @@ def test_benchmark_loaders_and_figure(tmp_path: Path) -> None:
     corrupt = load_benchmark_json(bad_json)
     assert corrupt.loaded is False
     assert corrupt.error is not None
+
+    pb30 = load_preservebench30_benchmark()
+    assert pb30.loaded is True
+    pb30_fig = build_preservebench30_figure(pb30.data)
+    assert len(pb30_fig.data) >= 2
+
+
+def test_command_center_live_services_and_3d_figures() -> None:
+    bundle = build_two_corridor_scenario()
+    fig_3d = build_3d_world_figure(bundle.world)
+    assert len(fig_3d.data) >= 2
+
+    _, live_res = run_live_planner(
+        bundle.world,
+        bundle.operation,
+        width_m=0.4,
+        length_m=0.6,
+        start_x=bundle.operation.start.position.x_m,
+        start_y=bundle.operation.start.position.y_m,
+        start_yaw=bundle.operation.start.yaw_rad,
+        goal_x=bundle.operation.goal.position.x_m,
+        goal_y=bundle.operation.goal.position.y_m,
+        goal_yaw=bundle.operation.goal.yaw_rad,
+    )
+    assert live_res.verdict is ReachabilityVerdict.CERTIFIED_INFEASIBLE_UNDER_MODEL
+
+    evolved, applied = simulate_world_at_time(bundle.world, bundle.baseline, 100)
+    assert len(applied) >= 1
+    assert evolved.version > bundle.world.version
+
+    sig_rows = compute_signature_comparison(
+        bundle.world, bundle.baseline, bundle.operation, bundle.repair_outcome
+    )
+    assert len(sig_rows) >= 4
+
+    nbv_world, _, views = compute_active_perception_views(bundle.world, bundle.operation)
+    assert len(views) >= 1
+    nbv_fig = build_active_perception_figure(nbv_world, bundle.operation, views)
+    assert len(nbv_fig.data) >= 2
+
+    geo_caps = probe_geo3d_status()
+    assert geo_caps.fallback_mode in ("cpu-deterministic", "torch-neural")
+
+    rep = run_contextual_query("Check access for switchgear delivery.", bundle)
+    assert rep.status in ("evaluated", "clarification")
+
+
+def test_streamlit_apptest_smoke() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    app_path = Path(__file__).resolve().parents[2] / "ui" / "app.py"
+    at = AppTest.from_file(str(app_path), default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert len(at.title) >= 1
