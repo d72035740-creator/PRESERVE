@@ -36,14 +36,22 @@ independent verifier supports the canonical linear translation plus shortest
 signed yaw interpolation, including simultaneous movement if rotation is
 enabled. A half-turn interpolates in the negative direction.
 
-A* orders lattice nodes using translation distance and shortest yaw distance
-scaled by the maximum footprint radius. The search cost adds translation and
-scaled rotation. These terms lower-bound the corresponding costs under the
-continuous interpolation model. The planner takes the first accepted exact
+A* orders lattice nodes using a translation lower bound and shortest yaw
+distance scaled by the maximum footprint radius. The translation bound is
+the larger of Euclidean distance and Manhattan distance minus the maximum
+saving from the final diagonal connector. That connector has length at most
+1.5 lattice steps, so it can save at most `(sqrt(2) - 1) * 1.5 * step` relative
+to Manhattan motion. The search cost adds translation and scaled rotation. The planner takes the first accepted exact
 goal connector and may attempt a direct connection before lattice search, so
-it makes no optimality or completeness claim. Search checks translation with
-a swept convex hull when it can and screens other edges with bounded uniform
-samples. An expansion budget is shared by both occupancy modes and a
+it makes no optimality or completeness claim. Search screens an interval
+when the sum of its two endpoint gaps above the required margin exceeds the
+maximum material-point displacement across it. A violation anywhere in the
+interval would require the sum of the two gaps above the margin to be at
+most that displacement. If this test is inconclusive, search uses a swept
+convex hull for fixed-yaw translation or subdivides the remaining interval
+to a bounded depth. Search caches placed-body gaps, directed edge decisions,
+and orientation-dependent footprint transforms within each occupancy mode.
+Shapely STRtree provides exact-geometry nearest-distance candidates. An expansion budget is shared by both occupancy modes and a
 monotonic deadline applies to the whole assessment. Deadline checks are
 cooperative. A geometry build, individual GEOS operation, or injected
 verification call can overrun the deadline before control returns.
@@ -101,8 +109,14 @@ checker subtracts the closed intervals of known occupied rectangles from
 the workspace span. If every remaining interval is shorter than the disk
 diameter, even this relaxed motion is impossible. The check considers the
 midpoint slice and can use a full-span known rectangle elsewhere between the
-endpoints. Together these are sufficient obstruction tests. They can miss
-barriers formed by other arrangements or footprints without a centered disk.
+endpoints. A further test clips known occupied rectangles to the endpoint
+slab. It uses an STRtree to find a chain of touching or overlapping closed
+rectangles from one perpendicular workspace boundary to the other. Such a
+chain contains a continuous crosscut of the workspace separating the two
+endpoint sides. A reference point in the interior of the equipment cannot
+cross it while avoiding those rectangles. The certificate records the clipped
+chain for replay. These are sufficient tests and can miss barriers formed by
+other arrangements or footprints without a centered disk.
 Endpoint rejection, bounded lattice exhaustion, unsupported geometry,
 verification failure, and timeout remain unresolved in the absence of a
 certificate.
@@ -124,7 +138,7 @@ Analytic obstructions and independently specified waypoints provide ground
 truth for selected scenarios. Property tests vary translations, orientations,
 thin obstacle locations and aperture widths.
 
-### Measured synthetic scenarios
+### Sprint 1B reference measurements at `0adef01`
 
 Median wall-clock time from three runs on an x86-64 AMD EPYC 7763 Cloud
 executor with Python 3.12.14, Shapely 2.2.0, and GEOS 3.14.1. Planner times
@@ -148,3 +162,69 @@ Expansion and edge counts are from the first run.
 The standalone verifier rejected intermediate rotation collision in a median
 0.498 ms and translation tunneling in a median 0.521 ms. The test suite also
 uses a controlled clock to trigger timeout during lattice expansion.
+
+
+## Evidence reuse and integration
+
+The planner has a bounded per-instance LRU cache for independently verified
+trajectories and certified obstructions. Its key is the complete canonical
+query serialization plus the model and search settings. The query includes
+all world fields, occupied and unknown cells, obstacle polygons, provenance
+and uncertainty, equipment dimensions, operation poses, frame and revision.
+This also invalidates evidence when a producer supplies changed data under
+the same revision. A cache hit returns the original matching evidence and
+records lookup latency with no search counts. Unresolved verdicts are
+evaluated afresh. Calls with a custom verifier bypass the cache. Set
+`cache_capacity=0` to disable reuse.
+
+Sprint 1A producers supply their validated `SpatialWorldState` directly as
+`MotionQuery.world`. The planner consumes the canonical occupancy grid,
+polygons, frame and uncertainty from that snapshot. A producer can also
+exchange it using the canonical JSON schema. The example uses a synthetic
+producer snapshot to demonstrate this boundary and avoids dependencies on a
+specific Sprint 1A backend.
+
+Run `python -m examples.two_corridor_integration` from the repository root.
+The example gives Sprint 1C a typed `BlockingCutSet` with independent
+witnesses for baseline and both singleton subsets. Its staggered walls form
+a continuous crosscut only when both are in place. It gives Sprint 1D two
+candidate `ScheduleRepairPlan` values. Each delays one wall until after
+delivery and replays completed additions at the operation start before
+independent swept-motion verification. Replay is specific to these additive
+fixture effects.
+
+To reproduce the alternative-route profile and compare cold and warm
+execution against the predecessor in the same Python environment:
+
+```sh
+old_checkout=$(mktemp -d /tmp/preserve-sprint-1b.XXXXXX)
+git archive 0adef01 | tar -x -C "$old_checkout"
+PYTHONPATH="$old_checkout/src:$old_checkout/tests" python benchmarks/sprint_1b1_planning.py --profile
+PYTHONPATH=tests python benchmarks/sprint_1b1_planning.py --profile
+```
+
+Cold samples construct a fresh planner per call. Warm samples repeat the
+exact query on a primed planner. At `0adef01` the primed planner still
+performs a full search on each call. The optional profile is a separate cold
+call and its timings include profiler overhead.
+
+### Sprint 1B.1 performance
+
+Five repeats per mode on the same Cloud executor with Python 3.12.14,
+Shapely 2.2.0 and GEOS 3.14.1. Latency is the unprofiled median. Search
+counts are from the first run of each mode.
+
+| Alternative-route benchmark | Cold median | Warm median | Cold expansions / edge checks |
+| --- | ---: | ---: | ---: |
+| `0adef01` | 2595.774 ms | 2668.027 ms | 2510 / 4532 |
+| Sprint 1B.1 | 350.609 ms | 0.043 ms | 1454 / 2423 |
+
+The predecessor's cold profile spent 4.114 of 4.367 profiled seconds
+in edge checks. Footprint transforms took 2.144 cumulative seconds and
+scene gap queries took 1.228. In the updated cold profile, STRtree nearest
+queries fell from 25,875 to 3,188 and affine transforms fell from 49,074
+to 3,611. The updated cold call took 0.571 seconds with profiling enabled.
+The five updated warm calls all hit the exact-query cache and performed
+zero search or verification work. Warm latency applies to an in-process
+cache hit and includes serialization and lookup. Changed snapshots still
+require cold evaluation.

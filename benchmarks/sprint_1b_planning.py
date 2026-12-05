@@ -21,11 +21,10 @@ def main() -> None:
         f"Python {platform.python_version()} | Shapely {shapely.__version__} | "
         f"GEOS {shapely.geos_version_string} | {platform.machine()} | {args.repeats} repeats"
     )
-    print("Planner case | reason | median ms | conservative expansions/edges | optimistic")
-    planner = LatticeMotionPlanner()
+    print("Planner case | reason | cold median ms | conservative expansions/edges | optimistic")
     for case in scenarios():
         runs = [
-            planner.assess_detailed(case.motion, timeout_s=case.timeout_s)
+            LatticeMotionPlanner().assess_detailed(case.motion, timeout_s=case.timeout_s)
             for _ in range(args.repeats)
         ]
         for run in runs:

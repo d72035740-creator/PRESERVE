@@ -1,6 +1,10 @@
 """Sufficient continuous obstructions in an optimistic geometric relaxation."""
 
+from collections import deque
 from fractions import Fraction
+
+from shapely import STRtree
+from shapely.geometry import box
 
 from preserve.interfaces import MotionQuery
 from preserve.schemas import ObstructionCertificate, Polygon2D
@@ -38,6 +42,44 @@ def _slice_is_blocked(
         if low >= high:
             return True
     return (Fraction(high) - Fraction(low)) ** 2 < squared_diameter
+
+
+def _connected_crosscut(
+    scene: Scene, axis: int, a: float, b: float
+) -> tuple[tuple[float, float, float, float], ...]:
+    """Find a chain of occupied rectangles across the endpoint slab."""
+    other = 1 - axis
+    low, high = scene.bounds[other], scene.bounds[other + 2]
+    # The tree's x axis represents the endpoint axis, y the perpendicular axis.
+    # Ignore degenerate clips. This only makes the relaxation more permissive.
+    clips: list[tuple[float, float, float, float]] = []
+    for rect in scene.rectangles:
+        left, right = max(a, rect[axis]), min(b, rect[axis + 2])
+        bottom, top = max(low, rect[other]), min(high, rect[other + 2])
+        if left < right and bottom < top:
+            clips.append((left, bottom, right, top))
+    roots = [i for i, rect in enumerate(clips) if rect[1] == low]
+    if not roots or not any(rect[3] == high for rect in clips):
+        return ()
+    shapes = [box(*rect) for rect in clips]
+    index = STRtree(shapes)
+    parents: dict[int, int | None] = dict.fromkeys(roots)
+    frontier = deque(roots)
+    while frontier:
+        current = frontier.popleft()
+        if clips[current][3] == high:
+            chain = []
+            cursor: int | None = current
+            while cursor is not None:
+                chain.append(clips[cursor])
+                cursor = parents[cursor]
+            return tuple(reversed(chain))
+        # For axis-aligned rectangles the bounding-box query is exact, including contact.
+        for neighbor in sorted(map(int, index.query(shapes[current]))):
+            if neighbor not in parents:
+                parents[neighbor] = current
+                frontier.append(neighbor)
+    return ()
 
 
 def certify(query: MotionQuery, scene: Scene) -> ObstructionCertificate | None:
@@ -86,6 +128,17 @@ def certify(query: MotionQuery, scene: Scene) -> ObstructionCertificate | None:
                 f"wide enough for the centered disk on the slice {name}={cut!r} m. "
                 "The endpoint reference points straddle the slice. Every continuous "
                 "reference-point path crosses it while carrying the disk at every yaw."
+            )
+            break
+        chain = _connected_crosscut(scene, axis, a, b)
+        if chain:
+            method = "known-occupied-connected-crosscut-v1"
+            proof = (
+                f"In coordinates with {name} as the endpoint axis, the closed occupied "
+                f"rectangle chain {chain!r} connects the opposite workspace boundaries "
+                f"inside the endpoint slab [{a!r}, {b!r}]. The chain contains a boundary "
+                "crosscut, which separates the endpoint sides for a continuous "
+                "reference-point path avoiding known occupancy."
             )
             break
     if not proof:

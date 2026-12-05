@@ -64,7 +64,7 @@ def test_alternative_route_witnesses_and_determinism() -> None:
         assert verifier.verify(
             motion, trajectory(motion, pose(1, y), pose(7, y))
         ).swept_motion_verified
-    planner = LatticeMotionPlanner()
+    planner = LatticeMotionPlanner(cache_capacity=0)
     first = planner.assess_detailed(motion, timeout_s=10)
     second = planner.assess_detailed(motion, timeout_s=10)
     assert first.result == second.result
