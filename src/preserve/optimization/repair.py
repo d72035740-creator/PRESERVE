@@ -282,3 +282,6 @@ class CpSatScheduleOptimizer:
                 label, solver.wall_time, candidate, objective, report, verification_s, tuple(cuts)
             )
         return finish(RepairStatus.UNRESOLVED, "Repair iteration budget exhausted.")
+
+
+CPSATScheduleOptimizer = CpSatScheduleOptimizer
