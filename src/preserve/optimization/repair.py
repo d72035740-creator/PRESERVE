@@ -45,6 +45,7 @@ class Iteration:
 class PhysicalOptimality(StrEnum):
     NOT_ESTABLISHED = "NOT_ESTABLISHED"
     VERIFIED_FEASIBLE = "VERIFIED_FEASIBLE"
+    BEST_VERIFIED_WITH_UNRESOLVED = "BEST_VERIFIED_WITH_UNRESOLVED"
     PROVEN_OPTIMAL_UNDER_MODEL = "PROVEN_OPTIMAL_UNDER_MODEL"
 
 
@@ -55,6 +56,7 @@ class RepairRun:
     elapsed_s: float
     requires_human_approval: bool = True
     physical_optimality: PhysicalOptimality = PhysicalOptimality.NOT_ESTABLISHED
+    skipped_unresolved_candidates: int = 0
 
     @property
     def solver_elapsed_s(self) -> float:
@@ -136,6 +138,7 @@ class CpSatScheduleOptimizer:
             model.validate_rule(rule)
         trace: list[Iteration] = []
         physical_models: dict[str, str] | None = None
+        skipped_unresolved = 0
         run_id = uuid4().hex
 
         def finish(
@@ -143,16 +146,18 @@ class CpSatScheduleOptimizer:
         ) -> RepairRun:
             optimality = PhysicalOptimality.NOT_ESTABLISHED
             if plan is not None:
-                optimality = (
-                    PhysicalOptimality.PROVEN_OPTIMAL_UNDER_MODEL
-                    if trace[-1].solver_status == "OPTIMAL"
-                    else PhysicalOptimality.VERIFIED_FEASIBLE
-                )
+                if skipped_unresolved > 0:
+                    optimality = PhysicalOptimality.BEST_VERIFIED_WITH_UNRESOLVED
+                elif trace[-1].solver_status == "OPTIMAL":
+                    optimality = PhysicalOptimality.PROVEN_OPTIMAL_UNDER_MODEL
+                else:
+                    optimality = PhysicalOptimality.VERIFIED_FEASIBLE
             return RepairRun(
                 RepairOutcome(status=status, detail=detail, plan=plan),
                 tuple(trace),
                 monotonic() - started,
                 physical_optimality=optimality,
+                skipped_unresolved_candidates=skipped_unresolved,
             )
 
         for index in range(self.settings.max_iterations):
@@ -167,6 +172,12 @@ class CpSatScheduleOptimizer:
             if status not in (cp_model.FEASIBLE, cp_model.OPTIMAL):
                 trace.append(Iteration(label, solver.wall_time))
                 if status == cp_model.INFEASIBLE:
+                    if skipped_unresolved > 0:
+                        return finish(
+                            RepairStatus.UNRESOLVED,
+                            "Remaining candidates are solver-infeasible after skipping "
+                            "unresolved candidates; physical infeasibility is unproven.",
+                        )
                     return finish(RepairStatus.SOLVER_INFEASIBLE, "Encoded model is infeasible.")
                 if status == cp_model.UNKNOWN:
                     return finish(RepairStatus.TIMEOUT, "CP-SAT exhausted its search time budget.")
@@ -239,9 +250,14 @@ class CpSatScheduleOptimizer:
                 return finish(
                     RepairStatus.VERIFIED_REPAIR,
                     (
-                        "Independently verified and optimal under the declared model. "
-                        if status == cp_model.OPTIMAL
-                        else "Independently verified with physical optimality unproven. "
+                        "Best independently verified feasible solution found; cheaper unresolved "
+                        "candidates were skipped and not proven infeasible. "
+                        if skipped_unresolved > 0
+                        else (
+                            "Independently verified and optimal under the declared model. "
+                            if status == cp_model.OPTIMAL
+                            else "Independently verified with physical optimality unproven. "
+                        )
                     )
                     + "Human approval required before external changes.",
                     plan,
@@ -253,7 +269,11 @@ class CpSatScheduleOptimizer:
                 if result.obstruction is not None
             }
             if not obstructions:
-                return finish(RepairStatus.UNRESOLVED, "Physical reachability remains unknown.")
+                # Skip this unresolved candidate (do NOT treat as mathematically infeasible)
+                # and continue exploring other legal schedule candidates.
+                skipped_unresolved += 1
+                model.exclude(candidate)
+                continue
             for rule in self.rules:
                 proof = rule.cut.obstruction
                 observed = obstructions.get(proof.context.operation_id)

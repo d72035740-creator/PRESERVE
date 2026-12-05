@@ -10,7 +10,11 @@ from typing import Literal, TypeVar
 from fastmcp import FastMCP
 from pydantic import BaseModel, TypeAdapter
 
-from preserve.active_perception import DecisionValueNBV
+from preserve.active_perception import (
+    CounterfactualDVNBV,
+    CounterfactualNBVReport,
+    DecisionValueNBV,
+)
 from preserve.ai.contracts import Report, Request
 from preserve.ai.providers import CompatibleProvider
 from preserve.ai.service import ContextualService
@@ -94,6 +98,13 @@ class RankViewsToolResult(Contract):
     """Output of rank_next_best_views with decision-value camera candidates and telemetry."""
 
     candidates: tuple[CameraViewCandidate, ...]
+    telemetry: ToolTelemetry
+
+
+class CounterfactualViewsToolResult(Contract):
+    """Output of rank_counterfactual_views with schedule-aware DV-NBV analysis and telemetry."""
+
+    report: CounterfactualNBVReport
     telemetry: ToolTelemetry
 
 
@@ -334,3 +345,26 @@ def rank_next_best_views(
         )
         candidates = DecisionValueNBV().rank_views(query, result)
     return RankViewsToolResult(candidates=candidates, telemetry=timer.telemetry)
+
+
+@mcp.tool
+def rank_counterfactual_views(
+    initial_world_json: str,
+    schedule_json: str,
+    operations_json: str,
+    mitigations_json: str = "[]",
+) -> CounterfactualViewsToolResult:
+    """Rank viewpoints by counterfactual FREE/OCCUPIED scheduling consequences."""
+    with ToolTimer("rank_counterfactual_views") as timer:
+        initial = _parse_model(initial_world_json, SpatialWorldState, "initial_world_json")
+        schedule = _parse_model(schedule_json, Schedule, "schedule_json")
+        _validate_json_size(operations_json, "operations_json")
+        operations = _OPERATIONS_ADAPTER.validate_json(operations_json)
+        if not operations:
+            raise ValueError("operations_json must contain at least one EquipmentOperation")
+        _validate_json_size(mitigations_json, "mitigations_json")
+        mitigations = _MITIGATIONS_ADAPTER.validate_json(mitigations_json)
+        report = CounterfactualDVNBV().analyze(
+            initial, schedule, operations, mitigations=mitigations
+        )
+    return CounterfactualViewsToolResult(report=report, telemetry=timer.telemetry)

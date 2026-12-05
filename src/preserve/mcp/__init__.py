@@ -2,6 +2,7 @@
 
 from .server import (
     AccessDebtToolResult,
+    CounterfactualViewsToolResult,
     IngestSiteObservationResult,
     RankViewsToolResult,
     ReachabilityToolResult,
@@ -11,12 +12,14 @@ from .server import (
     evaluate_construction,
     ingest_site_observation,
     mcp,
+    rank_counterfactual_views,
     rank_next_best_views,
     repair_schedule,
 )
 
 __all__ = [
     "AccessDebtToolResult",
+    "CounterfactualViewsToolResult",
     "IngestSiteObservationResult",
     "RankViewsToolResult",
     "ReachabilityToolResult",
@@ -26,6 +29,7 @@ __all__ = [
     "evaluate_construction",
     "ingest_site_observation",
     "mcp",
+    "rank_counterfactual_views",
     "rank_next_best_views",
     "repair_schedule",
 ]
