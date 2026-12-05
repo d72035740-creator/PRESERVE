@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "preserve": {
+      "command": "python",
+      "args": ["-m", "preserve.mcp"],
+      "env": {
+        "PRESERVE_TRACE_DIR": "contextual-traces"
+      }
+    }
+  }
+}
