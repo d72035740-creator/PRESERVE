@@ -1,0 +1,211 @@
+{
+  "risk_coverage_curve": [
+    {
+      "min_confidence": 0.3,
+      "latency_s": 0.013677516999450745,
+      "depth_rmse_m": 0.0,
+      "scale_error": 0.0,
+      "overhang_conflicts_flagged": 14,
+      "hypothesis_metrics": {
+        "total_cells": 64,
+        "predicted_free": 6,
+        "false_free": 0,
+        "false_free_rate": 0.0,
+        "occupancy_precision": 1.0,
+        "occupancy_recall": 1.0,
+        "free_coverage": 0.09375,
+        "unknown_coverage": 0.6875
+      },
+      "evidence_metrics": {
+        "total_cells": 64,
+        "predicted_free": 50,
+        "false_free": 0,
+        "false_free_rate": 0.0,
+        "occupancy_precision": null,
+        "occupancy_recall": 0.0,
+        "free_coverage": 0.78125,
+        "unknown_coverage": 0.21875
+      }
+    },
+    {
+      "min_confidence": 0.5,
+      "latency_s": 0.00258131400187267,
+      "depth_rmse_m": 0.0,
+      "scale_error": 0.0,
+      "overhang_conflicts_flagged": 14,
+      "hypothesis_metrics": {
+        "total_cells": 64,
+        "predicted_free": 6,
+        "false_free": 0,
+        "false_free_rate": 0.0,
+        "occupancy_precision": 1.0,
+        "occupancy_recall": 1.0,
+        "free_coverage": 0.09375,
+        "unknown_coverage": 0.6875
+      },
+      "evidence_metrics": {
+        "total_cells": 64,
+        "predicted_free": 50,
+        "false_free": 0,
+        "false_free_rate": 0.0,
+        "occupancy_precision": null,
+        "occupancy_recall": 0.0,
+        "free_coverage": 0.78125,
+        "unknown_coverage": 0.21875
+      }
+    },
+    {
+      "min_confidence": 0.7,
+      "latency_s": 0.0012053939972247463,
+      "depth_rmse_m": 0.0,
+      "scale_error": 0.0,
+      "overhang_conflicts_flagged": 8,
+      "hypothesis_metrics": {
+        "total_cells": 64,
+        "predicted_free": 8,
+        "false_free": 2,
+        "false_free_rate": 0.25,
+        "occupancy_precision": 1.0,
+        "occupancy_recall": 0.5714285714285714,
+        "free_coverage": 0.125,
+        "unknown_coverage": 0.75
+      },
+      "evidence_metrics": {
+        "total_cells": 64,
+        "predicted_free": 56,
+        "false_free": 6,
+        "false_free_rate": 0.5,
+        "occupancy_precision": null,
+        "occupancy_recall": 0.0,
+        "free_coverage": 0.875,
+        "unknown_coverage": 0.125
+      }
+    },
+    {
+      "min_confidence": 0.9,
+      "latency_s": 0.0005744340014643967,
+      "depth_rmse_m": 0.0,
+      "scale_error": 0.0,
+      "overhang_conflicts_flagged": 0,
+      "hypothesis_metrics": {
+        "total_cells": 64,
+        "predicted_free": 0,
+        "false_free": 0,
+        "false_free_rate": null,
+        "occupancy_precision": null,
+        "occupancy_recall": 0.0,
+        "free_coverage": 0.0,
+        "unknown_coverage": 1.0
+      },
+      "evidence_metrics": {
+        "total_cells": 64,
+        "predicted_free": 64,
+        "false_free": 14,
+        "false_free_rate": 0.7,
+        "occupancy_precision": null,
+        "occupancy_recall": 0.0,
+        "free_coverage": 1.0,
+        "unknown_coverage": 0.0
+      }
+    }
+  ],
+  "downstream_reachability": {
+    "exploratory_verdict": "UNKNOWN",
+    "evidence_verdict": "UNKNOWN"
+  },
+  "waterfall": {
+    "total_pixels": 3072,
+    "valid_depth_pixels": 3064,
+    "confidence_filtered": 3064,
+    "discontinuity_filtered": 2830,
+    "semantic_floor_filtered": 2830,
+    "surface_normal_filtered": 2830,
+    "ground_plane_support": 842,
+    "scale_alignment_accepted": 842,
+    "camera_pose_consistent": 842,
+    "ray_traversal_supported": 842,
+    "voxel_evidence_accepted": 20,
+    "stages": [
+      {
+        "name": "valid_depth_pixels",
+        "input_count": 3072,
+        "surviving_count": 3064,
+        "rejected_count": 8,
+        "retention_ratio": 0.9973958333333334,
+        "reason": "finite depth > 0 within range"
+      },
+      {
+        "name": "confidence_filtered",
+        "input_count": 3064,
+        "surviving_count": 3064,
+        "rejected_count": 0,
+        "retention_ratio": 1.0,
+        "reason": "model confidence/mask threshold"
+      },
+      {
+        "name": "discontinuity_filtered",
+        "input_count": 3064,
+        "surviving_count": 2830,
+        "rejected_count": 234,
+        "retention_ratio": 0.9236292428198434,
+        "reason": "relative depth gradient <= max_rel_grad"
+      },
+      {
+        "name": "semantic_floor_filtered",
+        "input_count": 2830,
+        "surviving_count": 2830,
+        "rejected_count": 0,
+        "retention_ratio": 1.0,
+        "reason": "floor semantic probability >= min_floor_prob"
+      },
+      {
+        "name": "surface_normal_filtered",
+        "input_count": 2830,
+        "surviving_count": 2830,
+        "rejected_count": 0,
+        "retention_ratio": 1.0,
+        "reason": "surface normal aligned with upward floor normal"
+      },
+      {
+        "name": "ground_plane_support",
+        "input_count": 2830,
+        "surviving_count": 842,
+        "rejected_count": 1988,
+        "retention_ratio": 0.29752650176678447,
+        "reason": "height within floor plane band"
+      },
+      {
+        "name": "scale_alignment_accepted",
+        "input_count": 842,
+        "surviving_count": 842,
+        "rejected_count": 0,
+        "retention_ratio": 1.0,
+        "reason": "metric scale alignment residual within tolerance"
+      },
+      {
+        "name": "camera_pose_consistent",
+        "input_count": 842,
+        "surviving_count": 842,
+        "rejected_count": 0,
+        "retention_ratio": 1.0,
+        "reason": "multi-view w2c/c2w reprojection consistency"
+      },
+      {
+        "name": "ray_traversal_supported",
+        "input_count": 842,
+        "surviving_count": 842,
+        "rejected_count": 0,
+        "retention_ratio": 1.0,
+        "reason": "unoccluded camera-to-floor ray traversal"
+      },
+      {
+        "name": "voxel_evidence_accepted",
+        "input_count": 842,
+        "surviving_count": 20,
+        "rejected_count": 822,
+        "retention_ratio": 0.023752969121140142,
+        "reason": "minimum voxel support without conflict"
+      }
+    ]
+  }
+}
