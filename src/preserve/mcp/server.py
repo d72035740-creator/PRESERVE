@@ -16,7 +16,7 @@ from preserve.active_perception import (
     DecisionValueNBV,
 )
 from preserve.ai.contracts import Report, Request
-from preserve.ai.providers import CompatibleProvider
+from preserve.ai.providers import provider_from_env
 from preserve.ai.service import ContextualService
 from preserve.interfaces import (
     AccessDebtAssessment,
@@ -30,25 +30,39 @@ from preserve.optimization import (
     ReplayScheduleVerifier,
     Settings,
 )
+from preserve.perception import (
+    Geo3DCapabilities,
+    Geo3DPerceptionBackend,
+    Geo3DPerceptionConfig,
+    geo3d_capabilities,
+)
 from preserve.planning import LatticeMotionPlanner, SweptMotionVerifier
 from preserve.schemas import (
+    CalibrationEvidence,
     EquipmentOperation,
+    EvidenceReference,
     MitigationOption,
+    OccupancyState,
     ReachabilityResult,
     Schedule,
+    ScheduleRevalidationReport,
     SpatialObservation,
     SpatialWorldState,
     ToolTelemetry,
 )
-from preserve.schemas.base import Contract
+from preserve.schemas.base import Contract, Identifier, Text
 from preserve.telemetry import ToolTimer
 from preserve.temporal import BlockingSetDiscovery, TemporalSimulator
 from preserve.world_model.fusion import ConservativeFusion, FusionConfig
 from preserve.world_model.grid import GridSpec
 from preserve.world_model.scene import SCENE_PREFIX, StaticScene
 
+from .store import ProjectRecord, ProjectStore, SafePathPolicy, validate_safe_id
+
 MAX_JSON_BYTES = 50_000_000
 DEFAULT_MODEL_ID = "holonomic-se2-v1"
+_CONCURRENCY_LIMIT = asyncio.Semaphore(4)
+_PROJECT_STORE = ProjectStore()
 
 ModelT = TypeVar("ModelT", bound=BaseModel)
 
@@ -105,6 +119,91 @@ class CounterfactualViewsToolResult(Contract):
     """Output of rank_counterfactual_views with schedule-aware DV-NBV analysis and telemetry."""
 
     report: CounterfactualNBVReport
+    telemetry: ToolTelemetry
+
+
+class CreateProjectResult(Contract):
+    project: ProjectRecord
+    telemetry: ToolTelemetry
+
+
+class NeuralReconstructionResult(Contract):
+    observation: SpatialObservation
+    capabilities: Geo3DCapabilities
+    telemetry: ToolTelemetry
+
+
+class WorldInspectionResult(Contract):
+    world_id: Identifier
+    version: int
+    free_cells: int
+    occupied_cells: int
+    unknown_cells: int
+    obstacle_ids: tuple[Identifier, ...]
+    assumptions: tuple[Text, ...]
+    evidence_ids: tuple[Identifier, ...]
+    telemetry: ToolTelemetry
+
+
+class SimulatedOperationState(Contract):
+    operation_id: Identifier
+    world_revision: int
+    mid_transport_geometry_change: bool
+
+
+class SimulateScheduleResult(Contract):
+    schedule_id: Identifier
+    operations: tuple[SimulatedOperationState, ...]
+    telemetry: ToolTelemetry
+
+
+class BlockingSetExplanationItem(Contract):
+    operation_id: Identifier
+    blocker_activity_ids: tuple[Identifier, ...]
+    proper_subset_witness_count: int
+    summary: Text
+
+
+class ExplainBlockingSetsResult(Contract):
+    cut_set_count: int
+    unresolved_count: int
+    completed: bool
+    explanations: tuple[BlockingSetExplanationItem, ...]
+    telemetry: ToolTelemetry
+
+
+class VerifyScheduleResult(Contract):
+    report: ScheduleRevalidationReport
+    all_feasible: bool
+    telemetry: ToolTelemetry
+
+
+class MitigationComparisonItem(Contract):
+    label: Text
+    status: RepairStatus
+    makespan_s: int | None = None
+    weighted_total: int | None = None
+    detail: Text
+
+
+class CompareMitigationsResult(Contract):
+    comparisons: tuple[MitigationComparisonItem, ...]
+    telemetry: ToolTelemetry
+
+
+class DecisionReportArtifactResult(Contract):
+    project_id: Identifier
+    artifact_id: Identifier
+    approval: Literal["pending", "not_requested"]
+    summary: Text
+    telemetry: ToolTelemetry
+
+
+class ArtifactRetrievalResult(Contract):
+    project_id: Identifier
+    artifact_id: Identifier
+    content_json: Text
+>>>>>>> antigravity/intelligence-platform
     telemetry: ToolTelemetry
 
 
@@ -317,16 +416,17 @@ async def evaluate_construction(request_json: str, timeout_s: float = 60.0) -> R
     request = Request.model_validate_json(request_json)
     service = ContextualService(
         Path(os.getenv("PRESERVE_TRACE_DIR", "contextual-traces")),
-        provider=CompatibleProvider.from_env(),
+        provider=provider_from_env(),
     )
     cancelled = Event()
     try:
-        return await asyncio.to_thread(
-            service.evaluate,
-            request,
-            timeout_s=timeout_s,
-            cancelled=cancelled.is_set,
-        )
+        async with _CONCURRENCY_LIMIT:
+            return await asyncio.to_thread(
+                service.evaluate,
+                request,
+                timeout_s=timeout_s,
+                cancelled=cancelled.is_set,
+            )
     except asyncio.CancelledError:
         cancelled.set()
         raise
@@ -368,3 +468,270 @@ def rank_counterfactual_views(
             initial, schedule, operations, mitigations=mitigations
         )
     return CounterfactualViewsToolResult(report=report, telemetry=timer.telemetry)
+
+
+@mcp.tool
+def create_project(
+    project_id: str,
+    name: str,
+    initial_world_json: str | None = None,
+) -> CreateProjectResult:
+    """Create a session-isolated, versioned PRESERVE project."""
+    with ToolTimer("create_project") as timer:
+        world = (
+            _parse_model(initial_world_json, SpatialWorldState, "initial_world_json")
+            if initial_world_json is not None
+            else None
+        )
+        record = _PROJECT_STORE.create_project(project_id, name, world=world)
+    return CreateProjectResult(project=record, telemetry=timer.telemetry)
+
+
+@mcp.tool
+def reconstruct_neural_scene(
+    image_path: str,
+    image_ref_json: str,
+    capture_config_json: str,
+    calibration_json: str | None = None,
+) -> NeuralReconstructionResult:
+    """Run A1 Geo3DPerceptionBackend on a validated local image path."""
+    with ToolTimer("reconstruct_neural_scene") as timer:
+        safe_path = SafePathPolicy.check_image_path(image_path)
+        image_ref = _parse_model(image_ref_json, EvidenceReference, "image_ref_json")
+        # Bind the source URI to the validated local path so backend reads safely.
+        bound_ref = image_ref.model_copy(update={"source_uri": safe_path.as_uri()})
+        config = _parse_model(capture_config_json, Geo3DPerceptionConfig, "capture_config_json")
+        calibration = (
+            _parse_model(calibration_json, CalibrationEvidence, "calibration_json")
+            if calibration_json is not None
+            else None
+        )
+        caps = geo3d_capabilities(prefer_gpu=(config.device != "cpu"))
+        obs = Geo3DPerceptionBackend(config, bound_ref).observe(bound_ref, calibration)
+    return NeuralReconstructionResult(observation=obs, capabilities=caps, telemetry=timer.telemetry)
+
+
+@mcp.tool
+def inspect_world(
+    world_json: str | None = None,
+    project_id: str | None = None,
+) -> WorldInspectionResult:
+    """Inspect a SpatialWorldState (from JSON or an isolated project store)."""
+    with ToolTimer("inspect_world") as timer:
+        if world_json is not None:
+            world = _parse_model(world_json, SpatialWorldState, "world_json")
+        elif project_id is not None:
+            rec = _PROJECT_STORE.get_project(project_id)
+            if rec.world is None:
+                raise ValueError(f"project {project_id!r} has no stored world")
+            world = rec.world
+        else:
+            raise ValueError("supply either world_json or project_id")
+        free_cnt = sum(c is OccupancyState.FREE for r in world.occupancy.cells for c in r)
+        occ_cnt = sum(c is OccupancyState.OCCUPIED for r in world.occupancy.cells for c in r)
+        unk_cnt = sum(c is OccupancyState.UNKNOWN for r in world.occupancy.cells for c in r)
+    return WorldInspectionResult(
+        world_id=world.world_id,
+        version=world.version,
+        free_cells=free_cnt,
+        occupied_cells=occ_cnt,
+        unknown_cells=unk_cnt,
+        obstacle_ids=tuple(obs.obstacle_id for obs in world.obstacles),
+        assumptions=world.uncertainty.assumptions,
+        evidence_ids=tuple(ev.evidence_id for ev in world.evidence),
+        telemetry=timer.telemetry,
+    )
+
+
+@mcp.tool
+def simulate_future_schedule(
+    initial_world_json: str,
+    schedule_json: str,
+    operations_json: str,
+) -> SimulateScheduleResult:
+    """Replay schedule effects before each operation and flag mid-transport changes."""
+    with ToolTimer("simulate_future_schedule") as timer:
+        initial = _parse_model(initial_world_json, SpatialWorldState, "initial_world_json")
+        schedule = _parse_model(schedule_json, Schedule, "schedule_json")
+        _validate_json_size(operations_json, "operations_json")
+        operations = _OPERATIONS_ADAPTER.validate_json(operations_json)
+        if not operations:
+            raise ValueError("operations_json must contain at least one EquipmentOperation")
+        sim = TemporalSimulator()
+        entries = {e.activity.activity_id: e for e in schedule.activities}
+        changes = {e.finish_s for e in schedule.activities if e.activity.completion_effects}
+        states: list[SimulatedOperationState] = []
+        for op in operations:
+            world_before = sim.before_operation(initial, schedule, op)
+            ent = entries[op.activity_id]
+            mid_change = any(ent.start_s < ch < ent.finish_s for ch in changes)
+            states.append(
+                SimulatedOperationState(
+                    operation_id=op.operation_id,
+                    world_revision=world_before.version,
+                    mid_transport_geometry_change=mid_change,
+                )
+            )
+    return SimulateScheduleResult(
+        schedule_id=schedule.schedule_id,
+        operations=tuple(states),
+        telemetry=timer.telemetry,
+    )
+
+
+@mcp.tool
+def explain_blocking_sets(access_debt_json: str) -> ExplainBlockingSetsResult:
+    """Produce structured explanations of minimal blocking cut-sets and witnesses."""
+    with ToolTimer("explain_blocking_sets") as timer:
+        debt = _parse_model(access_debt_json, AccessDebtAssessment, "access_debt_json")
+        items = tuple(
+            BlockingSetExplanationItem(
+                operation_id=cut.obstruction.context.operation_id,
+                blocker_activity_ids=cut.activity_ids,
+                proper_subset_witness_count=len(cut.proper_subset_checks),
+                summary=(
+                    f"Activities {list(cut.activity_ids)} together obstruct "
+                    f"{cut.obstruction.context.operation_id}; all "
+                    f"{len(cut.proper_subset_checks)} proper-subset witnesses remain feasible."
+                ),
+            )
+            for cut in debt.cut_sets
+        )
+    return ExplainBlockingSetsResult(
+        cut_set_count=len(debt.cut_sets),
+        unresolved_count=len(debt.unresolved_cases),
+        completed=debt.completed,
+        explanations=items,
+        telemetry=timer.telemetry,
+    )
+
+
+@mcp.tool
+def verify_schedule(
+    initial_world_json: str,
+    candidate_schedule_json: str,
+    operations_json: str,
+    model_id: str = DEFAULT_MODEL_ID,
+) -> VerifyScheduleResult:
+    """Independently replay and verify every required operation on a candidate schedule."""
+    with ToolTimer("verify_schedule") as timer:
+        initial = _parse_model(initial_world_json, SpatialWorldState, "initial_world_json")
+        candidate = _parse_model(candidate_schedule_json, Schedule, "candidate_schedule_json")
+        _validate_json_size(operations_json, "operations_json")
+        operations = _OPERATIONS_ADAPTER.validate_json(operations_json)
+        if not operations:
+            raise ValueError("operations_json must contain at least one EquipmentOperation")
+        swept = SweptMotionVerifier()
+        verifier = ReplayScheduleVerifier(
+            TemporalSimulator(),
+            LatticeMotionPlanner(verifier=swept),
+            swept,
+            model_id=model_id,
+        )
+        report = verifier.revalidate(initial, candidate, operations)
+        all_ok = all(r.verdict.value == "FEASIBLE_UNDER_MODEL" for r in report.results)
+    return VerifyScheduleResult(report=report, all_feasible=all_ok, telemetry=timer.telemetry)
+
+
+@mcp.tool
+def compare_mitigations(
+    initial_world_json: str,
+    baseline_schedule_json: str,
+    operations_json: str,
+    access_debt_json: str,
+    mitigations_json: str = "[]",
+    timeout_s: float = 20.0,
+) -> CompareMitigationsResult:
+    """Compare baseline repair (no mitigations) against declared mitigation options."""
+    if not 0 < timeout_s <= 300:
+        raise ValueError("timeout_s must be in (0, 300]")
+    with ToolTimer("compare_mitigations") as timer:
+        initial = _parse_model(initial_world_json, SpatialWorldState, "initial_world_json")
+        baseline = _parse_model(baseline_schedule_json, Schedule, "baseline_schedule_json")
+        _validate_json_size(operations_json, "operations_json")
+        operations = _OPERATIONS_ADAPTER.validate_json(operations_json)
+        access_debt = _parse_model(access_debt_json, AccessDebtAssessment, "access_debt_json")
+        _validate_json_size(mitigations_json, "mitigations_json")
+        mitigations = _MITIGATIONS_ADAPTER.validate_json(mitigations_json)
+        horizon = max((e.finish_s for e in baseline.activities), default=0) + 100
+        swept = SweptMotionVerifier()
+        verifier = ReplayScheduleVerifier(
+            TemporalSimulator(),
+            LatticeMotionPlanner(verifier=swept),
+            swept,
+            model_id=DEFAULT_MODEL_ID,
+        )
+        opt = CpSatScheduleOptimizer(verifier, Settings(horizon_s=horizon))
+        items: list[MitigationComparisonItem] = []
+        variants: list[tuple[str, tuple[MitigationOption, ...]]] = [("no_mitigation", ())]
+        if mitigations:
+            variants.append(("all_mitigations", mitigations))
+        for label, mits in variants:
+            run = opt.repair_with_trace(
+                initial, baseline, operations, access_debt, mits, timeout_s=timeout_s
+            )
+            obj = run.iterations[-1].objective if run.iterations else None
+            items.append(
+                MitigationComparisonItem(
+                    label=label,
+                    status=run.outcome.status,
+                    makespan_s=obj.makespan_s if obj is not None else None,
+                    weighted_total=obj.weighted_total if obj is not None else None,
+                    detail=run.outcome.detail,
+                )
+            )
+    return CompareMitigationsResult(comparisons=tuple(items), telemetry=timer.telemetry)
+
+
+@mcp.tool
+def generate_decision_report(
+    project_id: str,
+    artifact_id: str,
+    repair_outcome_json: str,
+    access_debt_json: str | None = None,
+) -> DecisionReportArtifactResult:
+    """Persist an advisory engineering decision report inside the isolated project store."""
+    with ToolTimer("generate_decision_report") as timer:
+        pid = validate_safe_id(project_id, "project_id")
+        aid = validate_safe_id(artifact_id, "artifact_id")
+        outcome = _parse_model(repair_outcome_json, RepairOutcome, "repair_outcome_json")
+        debt = (
+            _parse_model(access_debt_json, AccessDebtAssessment, "access_debt_json")
+            if access_debt_json is not None
+            else None
+        )
+        approval: Literal["pending", "not_requested"] = (
+            "pending" if outcome.status is RepairStatus.VERIFIED_REPAIR else "not_requested"
+        )
+        payload = (
+            '{"project_id": "'
+            + pid
+            + '", "approval": "'
+            + approval
+            + '", "repair_outcome": '
+            + outcome.model_dump_json()
+            + (', "access_debt": ' + debt.model_dump_json() if debt is not None else "")
+            + "}"
+        )
+        _PROJECT_STORE.save_artifact(pid, aid, payload)
+    return DecisionReportArtifactResult(
+        project_id=pid,
+        artifact_id=aid,
+        approval=approval,
+        summary=f"Saved decision report {aid} for project {pid} (approval={approval}).",
+        telemetry=timer.telemetry,
+    )
+
+
+@mcp.tool
+def get_artifact(project_id: str, artifact_id: str) -> ArtifactRetrievalResult:
+    """Retrieve a previously saved JSON artifact from an isolated project directory."""
+    with ToolTimer("get_artifact") as timer:
+        content = _PROJECT_STORE.load_artifact(project_id, artifact_id)
+    return ArtifactRetrievalResult(
+        project_id=project_id,
+        artifact_id=artifact_id,
+        content_json=content,
+        telemetry=timer.telemetry,
+    )
+>>>>>>> antigravity/intelligence-platform
