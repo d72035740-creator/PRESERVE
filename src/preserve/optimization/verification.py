@@ -197,3 +197,6 @@ class ReplayScheduleVerifier:
             model_id=self.model_id,
             frame_id=operation.frame_id,
         )
+
+
+IndependentScheduleVerifier = ReplayScheduleVerifier

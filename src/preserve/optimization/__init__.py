@@ -9,15 +9,24 @@ from .model import (
     Settings,
     TemporaryOpening,
 )
-from .repair import CpSatScheduleOptimizer, CutExplanation, Iteration, PhysicalOptimality, RepairRun
-from .verification import ReplayScheduleVerifier
+from .repair import (
+    CPSATScheduleOptimizer,
+    CpSatScheduleOptimizer,
+    CutExplanation,
+    Iteration,
+    PhysicalOptimality,
+    RepairRun,
+)
+from .verification import IndependentScheduleVerifier, ReplayScheduleVerifier
 
 __all__ = [
     "AlternateRoute",
     "Blocker",
     "BlockingRule",
+    "CPSATScheduleOptimizer",
     "CpSatScheduleOptimizer",
     "CutExplanation",
+    "IndependentScheduleVerifier",
     "Iteration",
     "Objective",
     "RepairRun",
