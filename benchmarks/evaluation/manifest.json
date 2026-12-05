@@ -1,0 +1,18 @@
+{
+  "benchmark": "PreserveBench Sprint 2E",
+  "protocol_version": 1,
+  "verified_integration_base": "e94c3dfe9d44419de35fad688f127e843b7800f1",
+  "production_commit": "d77690114ef5f472492a561994793980b68a89b7",
+  "dataset_commit": "3e1e715d4290c6f26f260d93043ed1e13b6ddc6b",
+  "dataset_catalog": "../datasets/manifest.json",
+  "rgb_scenes": ["freiburg1_floor", "freiburg1_room"],
+  "reference_scenes": ["rohbau3d_site01_scene01016", "freiburg1_floor", "freiburg1_room"],
+  "split": {"freiburg1_floor": "development", "freiburg1_room": "held-out test", "rohbau3d_site01_scene01016": "scan reference"},
+  "rgb_grid": {"origin_m": [-5, -5], "size_cells": [100, 100], "resolution_m": 0.1},
+  "fixed_rgb_floor_seed_px": [320, 420],
+  "planning_timeout_s": 3,
+  "debt_timeout_per_order_s": 12,
+  "repair_timeout_s": 12,
+  "reference_use": "Depth and point clouds enter only scoring, explicitly reference-calibrated tracks, or explicitly reference-world planning. RGB-only worker receives only RGB input paths and no evaluator object.",
+  "license": "Source attribution and licenses are in the dataset catalog. Published scan illustration is a derived visualization of Rohbau3D CC BY 4.0 grid cells."
+}
