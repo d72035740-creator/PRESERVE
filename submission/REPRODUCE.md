@@ -17,4 +17,4 @@ python -m benchmarks.decision_intelligence.eval --output /tmp/preserve-final-act
 streamlit run ui/app.py
 ```
 
-For the non-editable path, install `'.[dev,cv,planning,optimization,ai,mcp,ui]'` in a separate environment and run the commands from the checkout. The checkout supplies the examples, application entry point, and scene assets. Use `PRESERVE_SYNTHETIC_SCENES` in Streamlit or `--assets` on the demo CLI to select a compatible six-scene renderer bundle. The [scene asset contract](../assets/synthetic_scenes/README.md) specifies image and calibration conventions.
+For the non-editable path, install `'.[dev,cv,planning,optimization,ai,mcp,ui]'` in a separate environment and run the commands from the checkout. The checkout supplies the examples, application entry point, and original 1280×720 Blender scene bundle. The commands above consume the checked-in images directly. Use `PRESERVE_SYNTHETIC_SCENES` in Streamlit or `--assets` on the demo CLI to select a compatible six-scene renderer bundle. The [scene asset contract](../assets/synthetic_scenes/README.md) specifies image and calibration conventions.

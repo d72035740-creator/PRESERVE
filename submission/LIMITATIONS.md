@@ -1,6 +1,6 @@
 # Limitations and disclosures
 
-- The six images are deterministic software renders. Synthetic camera calibration and optional renderer-assisted reviews are identified per track. Photorealistic Blender asset generation is separate.
+- The six published 1280×720 RGB observations are Blender Cycles renders. The reference depth and semantic masks are ray-cast from parametric geometry with the same camera. Artistic detail and lighting in RGB can differ from the simplified reference geometry. Both observation tracks use synthetic calibration controls, and only the assisted track uses reference-derived occupancy annotations.
 - The held-out and PreserveBench-30 inputs are synthetic. Their denominators are scenario counts, and their timings describe individual runs.
 - The pinned TUM real-data evaluation found unavailable RGB-only calibration in 20/20 frames and fully UNKNOWN fused occupancy in all six assisted tracks. The Rohbau3D reference grid comes from one registered scanner view. Benchmark objects and schedules in the reference scans are synthetic.
 - Planar holonomic SE(2) covers rigid floor translation and yaw. Overhead clearance, loading and lifting are outside scope. Geometry changes inside a transport interval can remain UNKNOWN.

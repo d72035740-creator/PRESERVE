@@ -1,7 +1,7 @@
 {
   "benchmark": "PreserveBench-30",
   "scenario_count": 30,
-  "total_runtime_s": 28.720707350999874,
+  "total_runtime_s": 36.06176417899951,
   "environment": {
     "python": "3.12.14",
     "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
@@ -28,24 +28,24 @@
       "false_feasibility_rate": 0.0,
       "cut_set_recall": 1.0,
       "repair_validity_rate": 1.0,
-      "mean_latency_s": 0.11205907753336154,
-      "median_latency_s": 0.001264781499912715,
-      "p95_latency_s": 0.7143064380002215,
-      "total_latency_s": 3.361772326000846,
+      "mean_latency_s": 0.1143440904998594,
+      "median_latency_s": 0.0011505914999361266,
+      "p95_latency_s": 0.727214183999422,
+      "total_latency_s": 3.430322714995782,
       "matched_cuts": 12,
       "expected_cuts": 12,
       "discovered_cuts": 12,
       "cut_set_precision": 1.0,
       "discovery_budget_exhausted_count": 0,
       "discovery_scenarios": 12,
-      "discovery_mean_latency_s": 1.0511798747500052,
-      "discovery_total_latency_s": 12.614158497000062,
+      "discovery_mean_latency_s": 1.4159898872500587,
+      "discovery_total_latency_s": 16.991878647000703,
       "repair_valid_count": 6,
       "repair_scenarios": 6,
       "repair_timeout_count": 0,
       "repair_false_feasibility_count": 0,
-      "repair_mean_latency_s": 0.2536367736665852,
-      "repair_total_latency_s": 1.5218206419995113
+      "repair_mean_latency_s": 0.3809543118336478,
+      "repair_total_latency_s": 2.285725871001887
     },
     "point_proxy": {
       "evaluated_scenarios": 30,
@@ -61,10 +61,10 @@
       "false_feasibility_rate": 0.4,
       "cut_set_recall": null,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.014062478699967566,
-      "median_latency_s": 0.002852677999953812,
-      "p95_latency_s": 0.06601749799983736,
-      "total_latency_s": 0.421874360999027
+      "mean_latency_s": 0.018438806433399197,
+      "median_latency_s": 0.0026160380002693273,
+      "p95_latency_s": 0.07109190500068507,
+      "total_latency_s": 0.553164193001976
     },
     "unknown_as_free": {
       "evaluated_scenarios": 30,
@@ -80,10 +80,10 @@
       "false_feasibility_rate": 0.2,
       "cut_set_recall": null,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.041220612300018424,
-      "median_latency_s": 0.0008187445000658045,
-      "p95_latency_s": 0.29821050100008506,
-      "total_latency_s": 1.2366183690005528
+      "mean_latency_s": 0.04162693290018069,
+      "median_latency_s": 0.0011148250000587723,
+      "p95_latency_s": 0.29952286800016736,
+      "total_latency_s": 1.2488079870054207
     },
     "no_rotation": {
       "evaluated_scenarios": 30,
@@ -99,10 +99,10 @@
       "false_feasibility_rate": 0.0,
       "cut_set_recall": null,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.020151718633420992,
-      "median_latency_s": 0.001214792500149997,
-      "p95_latency_s": 0.07223562600029254,
-      "total_latency_s": 0.6045515590026298
+      "mean_latency_s": 0.02195903603330104,
+      "median_latency_s": 0.0011124049997306429,
+      "p95_latency_s": 0.06909090699991793,
+      "total_latency_s": 0.6587710809990313
     },
     "single_activity_blocking": {
       "evaluated_scenarios": 12,
@@ -117,10 +117,10 @@
       "discovery_budget_exhausted_count": 0,
       "discovery_scenarios": 12,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.7334254339166364,
-      "median_latency_s": 0.6644273834999694,
-      "p95_latency_s": 1.192085200999827,
-      "total_latency_s": 8.801105206999637
+      "mean_latency_s": 0.8938969804166087,
+      "median_latency_s": 0.6936387275000016,
+      "p95_latency_s": 2.060180077000041,
+      "total_latency_s": 10.726763764999305
     },
     "scheduling_only": {
       "evaluated_scenarios": 6,
@@ -129,10 +129,10 @@
       "false_feasibility_rate": 1.0,
       "cut_set_recall": null,
       "repair_validity_rate": 0.0,
-      "mean_latency_s": 0.0015717015000215422,
-      "median_latency_s": 0.0014469070001723594,
-      "p95_latency_s": 0.00293028400028561,
-      "total_latency_s": 0.009430209000129253
+      "mean_latency_s": 0.0016811016665390828,
+      "median_latency_s": 0.001435766499980673,
+      "p95_latency_s": 0.0030100229996605776,
+      "total_latency_s": 0.010086609999234497
     }
   },
   "scenarios": [
@@ -154,8 +154,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.005957238000064535,
-          "audit_runtime_s": 0.0023322519996327173
+          "runtime_s": 0.006172770000375749,
+          "audit_runtime_s": 0.0029383080000116024
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -166,8 +166,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.003853854999761097,
-          "audit_runtime_s": 4.2037999719468644e-05
+          "runtime_s": 0.003567777999705868,
+          "audit_runtime_s": 5.124600011185976e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -178,8 +178,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.003192094000041834,
-          "audit_runtime_s": 0.0015816550003364682
+          "runtime_s": 0.004963142000633525,
+          "audit_runtime_s": 0.0027224030000070343
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -190,7 +190,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.10543112200002724,
+          "runtime_s": 0.12341773199932504,
           "audit_runtime_s": null
         }
       }
@@ -213,8 +213,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.004089366000243899,
-          "audit_runtime_s": 0.003073080999911326
+          "runtime_s": 0.0038536030006071087,
+          "audit_runtime_s": 0.002284842999870307
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -225,8 +225,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.0026334069998483756,
-          "audit_runtime_s": 2.821299995048321e-05
+          "runtime_s": 0.0027778459998444305,
+          "audit_runtime_s": 2.8493999707279727e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -237,8 +237,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.0047104010000111884,
-          "audit_runtime_s": 0.003060206999634829
+          "runtime_s": 0.00415533800060075,
+          "audit_runtime_s": 0.0020373789993755054
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -249,7 +249,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.033347746999879746,
+          "runtime_s": 0.027383866000491253,
           "audit_runtime_s": null
         }
       }
@@ -272,7 +272,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0017303730001003714,
+          "runtime_s": 0.0005509519996849122,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -284,8 +284,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.003465335999862873,
-          "audit_runtime_s": 0.0007484530001420353
+          "runtime_s": 0.002454230000694224,
+          "audit_runtime_s": 0.0005394410000008065
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -296,7 +296,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.000690634999955364,
+          "runtime_s": 0.00043162900055904174,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -308,7 +308,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.00043375299992476357,
+          "runtime_s": 0.00038897900049050804,
           "audit_runtime_s": null
         }
       }
@@ -331,8 +331,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.005464804999974149,
-          "audit_runtime_s": 0.002978194000206713
+          "runtime_s": 0.0033921880003617844,
+          "audit_runtime_s": 0.0020742169999721227
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -343,8 +343,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.0026408310000078927,
-          "audit_runtime_s": 6.56729998809169e-05
+          "runtime_s": 0.0021877899998798966,
+          "audit_runtime_s": 2.940500053227879e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -355,8 +355,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.004114232999654632,
-          "audit_runtime_s": 0.0034078779999617836
+          "runtime_s": 0.004238274000272213,
+          "audit_runtime_s": 0.006022257999575231
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -367,7 +367,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.07030654400023195,
+          "runtime_s": 0.06909090699991793,
           "audit_runtime_s": null
         }
       }
@@ -390,7 +390,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005260059997453936,
+          "runtime_s": 0.0005285399993226747,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -402,8 +402,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.0028065110000170534,
-          "audit_runtime_s": 0.0005411840002125246
+          "runtime_s": 0.004523587999756273,
+          "audit_runtime_s": 0.0021702370004277327
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -414,7 +414,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005755289998887747,
+          "runtime_s": 0.0007951300003696815,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -426,7 +426,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006056750003153866,
+          "runtime_s": 0.0008945569998104475,
           "audit_runtime_s": null
         }
       }
@@ -449,8 +449,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.05425505199991676,
-          "audit_runtime_s": 0.009014059000037378
+          "runtime_s": 0.08167584500006342,
+          "audit_runtime_s": 0.014372397999977693
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -461,8 +461,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.0028988449998905708,
-          "audit_runtime_s": 2.9445000109262764e-05
+          "runtime_s": 0.0038423109999712324,
+          "audit_runtime_s": 4.6176999603630975e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -473,8 +473,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.06094398100003673,
-          "audit_runtime_s": 0.009013457000037306
+          "runtime_s": 0.06423665500005882,
+          "audit_runtime_s": 0.010998181000104523
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -485,7 +485,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.031474224000248796,
+          "runtime_s": 0.044778331000088656,
           "audit_runtime_s": null
         }
       }
@@ -508,7 +508,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0009606800003894023,
+          "runtime_s": 0.0011975950001215097,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -520,7 +520,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008402749999731896,
+          "runtime_s": 0.0010085410003739526,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -532,7 +532,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005577250003625522,
+          "runtime_s": 0.0009651600003053318,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -544,7 +544,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007151310001063393,
+          "runtime_s": 0.0009434290004719514,
           "audit_runtime_s": null
         }
       },
@@ -570,7 +570,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.2609530230001837
+          "runtime_s": 1.4118034909997732
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -588,7 +588,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.1378831379997791
+          "runtime_s": 1.1067642730004081
         }
       }
     },
@@ -610,7 +610,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007074360000842717,
+          "runtime_s": 0.0006982289996813051,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -622,7 +622,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005760100002589752,
+          "runtime_s": 0.0006673319994661142,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -634,7 +634,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007143789998735883,
+          "runtime_s": 0.0005303750003804453,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -646,7 +646,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006182590000207711,
+          "runtime_s": 0.0009573750003255554,
           "audit_runtime_s": null
         }
       },
@@ -672,7 +672,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 0.605135213000267
+          "runtime_s": 0.7686443120001059
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -690,7 +690,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 0.6714936899998065
+          "runtime_s": 0.604614455999581
         }
       }
     },
@@ -712,7 +712,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007400670001516119,
+          "runtime_s": 0.0008830549995764159,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -724,7 +724,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0057823990000542835,
+          "runtime_s": 0.0006616999999096151,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -736,7 +736,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006561599998349266,
+          "runtime_s": 0.0006904439997015288,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -748,7 +748,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.008695802000147523,
+          "runtime_s": 0.0005507730002136668,
           "audit_runtime_s": null
         }
       },
@@ -774,7 +774,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 0.7194515840001259
+          "runtime_s": 0.6786252129995773
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -792,7 +792,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 0.6573610770001324
+          "runtime_s": 0.7199858369995127
         }
       }
     },
@@ -814,7 +814,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007016049999037932,
+          "runtime_s": 0.0007087989997671684,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -826,7 +826,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007448760002262134,
+          "runtime_s": 0.0012851789997512242,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -838,7 +838,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005921299998590257,
+          "runtime_s": 0.0011741409998649033,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -850,7 +850,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006172570001581335,
+          "runtime_s": 0.001199357999212225,
           "audit_runtime_s": null
         }
       },
@@ -878,7 +878,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 8,
           "budget_exhausted": false,
-          "runtime_s": 1.7808133170001383
+          "runtime_s": 3.2932007389999853
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -897,7 +897,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 5,
           "budget_exhausted": false,
-          "runtime_s": 0.6453170459999455
+          "runtime_s": 0.6672916180004904
         }
       }
     },
@@ -919,7 +919,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.000571261000004597,
+          "runtime_s": 0.000640991999716789,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -931,7 +931,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008279920002678409,
+          "runtime_s": 0.0006156540002848487,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -943,7 +943,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005941640001765336,
+          "runtime_s": 0.0005478069997479906,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -955,7 +955,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005166890000509738,
+          "runtime_s": 0.0005720420003854088,
           "audit_runtime_s": null
         }
       },
@@ -983,7 +983,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 8,
           "budget_exhausted": false,
-          "runtime_s": 1.9231852339999023
+          "runtime_s": 2.006848806000562
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -1002,7 +1002,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 5,
           "budget_exhausted": false,
-          "runtime_s": 0.6191998269996475
+          "runtime_s": 0.5872245250002379
         }
       }
     },
@@ -1024,7 +1024,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007778189997225127,
+          "runtime_s": 0.0006217550007932005,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1036,7 +1036,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008562650000385474,
+          "runtime_s": 0.0005901960003029671,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1048,7 +1048,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.000762238999868714,
+          "runtime_s": 0.0006206530006238609,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -1060,7 +1060,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005504010000549897,
+          "runtime_s": 0.0005855069994140649,
           "audit_runtime_s": null
         }
       },
@@ -1088,7 +1088,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 8,
           "budget_exhausted": false,
-          "runtime_s": 1.837170273999618
+          "runtime_s": 1.7897799619995567
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -1107,7 +1107,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 5,
           "budget_exhausted": false,
-          "runtime_s": 0.5904097600000568
+          "runtime_s": 0.48633214500023314
         }
       }
     },
@@ -1129,7 +1129,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.28045733699991615,
+          "runtime_s": 0.3002788630001305,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1141,7 +1141,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.06601749799983736,
+          "runtime_s": 0.07382338299976254,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1153,8 +1153,8 @@
           "audit_passed": false,
           "audit_explanation": "A trajectory pose violates containment, occupancy or clearance.",
           "false_feasible": true,
-          "runtime_s": 0.2795752629999697,
-          "audit_runtime_s": 0.0020456450001802295
+          "runtime_s": 0.29952286800016736,
+          "audit_runtime_s": 0.002512519000447355
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1165,7 +1165,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.03801692400020329,
+          "runtime_s": 0.03788800199981779,
           "audit_runtime_s": null
         }
       }
@@ -1188,7 +1188,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.6939545249997536,
+          "runtime_s": 0.6756888459995025,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1200,7 +1200,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.07426184499990995,
+          "runtime_s": 0.06795581799997308,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1212,8 +1212,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.001364058000035584,
-          "audit_runtime_s": 0.0004339639999670908
+          "runtime_s": 0.00140079499942658,
+          "audit_runtime_s": 0.00048009999954956584
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1224,7 +1224,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.03673731400022007,
+          "runtime_s": 0.032685811999726866,
           "audit_runtime_s": null
         }
       }
@@ -1247,7 +1247,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.7143064380002215,
+          "runtime_s": 0.727214183999422,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1259,7 +1259,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.036806725000133156,
+          "runtime_s": 0.07109190500068507,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1271,8 +1271,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.0018738629996732925,
-          "audit_runtime_s": 0.000607228000262694
+          "runtime_s": 0.003073449000112305,
+          "audit_runtime_s": 0.0010402300003988785
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1283,7 +1283,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.03424186600022949,
+          "runtime_s": 0.06507511899962992,
           "audit_runtime_s": null
         }
       }
@@ -1306,7 +1306,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.06582132099993032,
+          "runtime_s": 0.0696586579997529,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1318,7 +1318,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.02857541299999866,
+          "runtime_s": 0.047744128999511304,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1330,8 +1330,8 @@
           "audit_passed": false,
           "audit_explanation": "A trajectory pose violates containment, occupancy or clearance.",
           "false_feasible": true,
-          "runtime_s": 0.08594070199978887,
-          "audit_runtime_s": 0.0030038820000299893
+          "runtime_s": 0.11712039700068999,
+          "audit_runtime_s": 0.0048646360000930144
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1342,7 +1342,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.038896009999916714,
+          "runtime_s": 0.05194661600035033,
           "audit_runtime_s": null
         }
       }
@@ -1365,7 +1365,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.001957819999915955,
+          "runtime_s": 0.0012462160002542078,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1377,7 +1377,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0016582389998802682,
+          "runtime_s": 0.0014523919999192003,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1389,8 +1389,8 @@
           "audit_passed": false,
           "audit_explanation": "A trajectory pose violates containment, occupancy or clearance.",
           "false_feasible": true,
-          "runtime_s": 0.002742422000210354,
-          "audit_runtime_s": 0.0005712810002478363
+          "runtime_s": 0.003517601999192266,
+          "audit_runtime_s": 0.0009109959992201766
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1401,7 +1401,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0010696249996726692,
+          "runtime_s": 0.0017037330007951823,
           "audit_runtime_s": null
         }
       }
@@ -1424,7 +1424,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.7555231050000657,
+          "runtime_s": 0.7494112770000356,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1436,7 +1436,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.037971037999795954,
+          "runtime_s": 0.06260225999994873,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1448,8 +1448,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.002480870999988838,
-          "audit_runtime_s": 0.0008617759999651753
+          "runtime_s": 0.003915692000191484,
+          "audit_runtime_s": 0.0011364600004526437
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1460,7 +1460,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.03879570400022203,
+          "runtime_s": 0.05614395999964472,
           "audit_runtime_s": null
         }
       }
@@ -1483,7 +1483,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0011646640000435582,
+          "runtime_s": 0.001036623999425501,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1495,8 +1495,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.003626107999934902,
-          "audit_runtime_s": 0.0005566639997596212
+          "runtime_s": 0.005162059000213048,
+          "audit_runtime_s": 0.0010052249999716878
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -1507,7 +1507,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005993439999656403,
+          "runtime_s": 0.0008001000005606329,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -1519,7 +1519,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.000554790000023786,
+          "runtime_s": 0.0007468899993909872,
           "audit_runtime_s": null
         }
       }
@@ -1542,7 +1542,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.000927749999846128,
+          "runtime_s": 0.0014908250004737056,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1554,8 +1554,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.023661900999741192,
-          "audit_runtime_s": 5.923100025029271e-05
+          "runtime_s": 0.037847618000341754,
+          "audit_runtime_s": 9.462800062465249e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -1566,7 +1566,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0012728360002256522,
+          "runtime_s": 0.0015136380006879335,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -1578,7 +1578,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0012019340001643286,
+          "runtime_s": 0.0013723230003961362,
           "audit_runtime_s": null
         }
       }
@@ -1601,7 +1601,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005518150001080357,
+          "runtime_s": 0.0008031159995880444,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1613,8 +1613,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.0031945789996825624,
-          "audit_runtime_s": 0.0006484960003945162
+          "runtime_s": 0.005208505000155128,
+          "audit_runtime_s": 0.0010414320004201727
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -1625,7 +1625,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008580680000704888,
+          "runtime_s": 0.0008064430003287271,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -1637,7 +1637,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005887339998480456,
+          "runtime_s": 0.0008402459998251288,
           "audit_runtime_s": null
         }
       }
@@ -1658,8 +1658,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.12410898699999962,
-          "audit_runtime_s": 0.006501247999949555
+          "runtime_s": 0.16987779099963518,
+          "audit_runtime_s": 0.010175076999985322
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -1670,8 +1670,8 @@
           "audit_passed": false,
           "audit_explanation": "A trajectory pose violates containment, occupancy or clearance.",
           "false_feasible": true,
-          "runtime_s": 0.03480549300002167,
-          "audit_runtime_s": 0.0009997340002882993
+          "runtime_s": 0.05147478700018837,
+          "audit_runtime_s": 0.0009076120004465338
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -1682,8 +1682,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.11755351800002245,
-          "audit_runtime_s": 0.005665561000114394
+          "runtime_s": 0.11747230099990702,
+          "audit_runtime_s": 0.006346739000036905
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1694,8 +1694,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.038631434999842895,
-          "audit_runtime_s": 0.007099920000200655
+          "runtime_s": 0.03713467099987611,
+          "audit_runtime_s": 0.0068520069999067346
         }
       }
     },
@@ -1717,8 +1717,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.3898516020003626,
-          "audit_runtime_s": 0.00864342500017301
+          "runtime_s": 0.40338437300033547,
+          "audit_runtime_s": 0.009341352999399533
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -1729,8 +1729,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.028074082999864913,
-          "audit_runtime_s": 5.196800020712544e-05
+          "runtime_s": 0.050884790000054636,
+          "audit_runtime_s": 6.31990005786065e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -1741,8 +1741,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.36240275800037125,
-          "audit_runtime_s": 0.008735856999919633
+          "runtime_s": 0.3259607990003133,
+          "audit_runtime_s": 0.008068265999099822
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1753,8 +1753,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.04574587400020391,
-          "audit_runtime_s": 0.008795289000318007
+          "runtime_s": 0.04296563299976697,
+          "audit_runtime_s": 0.007581353999739804
         }
       }
     },
@@ -1776,8 +1776,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.25130112700026075,
-          "audit_runtime_s": 0.010101246999965952
+          "runtime_s": 0.22461679699972592,
+          "audit_runtime_s": 0.008709116999852995
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -1788,8 +1788,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.05166028300027392,
-          "audit_runtime_s": 6.283799984885263e-05
+          "runtime_s": 0.04914341600033367,
+          "audit_runtime_s": 0.0001712909997877432
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -1800,8 +1800,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.29821050100008506,
-          "audit_runtime_s": 0.017431069999929605
+          "runtime_s": 0.28608599200015306,
+          "audit_runtime_s": 0.008393926999815449
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -1812,7 +1812,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.07223562600029254,
+          "runtime_s": 0.05513557900030719,
           "audit_runtime_s": null
         }
       }
@@ -1835,7 +1835,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0009590380000190635,
+          "runtime_s": 0.0006738729998687631,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1847,7 +1847,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007445460000781168,
+          "runtime_s": 0.0006096520000937744,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1859,7 +1859,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.00056697299987718,
+          "runtime_s": 0.0005315159996825969,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -1871,7 +1871,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0013043049998486822,
+          "runtime_s": 0.0005549999996219412,
           "audit_runtime_s": null
         }
       },
@@ -1897,7 +1897,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.1783002209999722
+          "runtime_s": 1.02690211800018
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -1915,7 +1915,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.118705284999578
+          "runtime_s": 1.347191037999437
         }
       },
       "repair": {
@@ -1932,7 +1932,7 @@
             "wall-B": 25,
             "delivery": 20
           },
-          "runtime_s": 0.39497605599990493
+          "runtime_s": 0.6516118160006954
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -1940,7 +1940,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0013148140001248976,
+          "runtime_s": 0.00152320500001224,
           "weighted_objective": 0
         }
       }
@@ -1963,7 +1963,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006261440003072494,
+          "runtime_s": 0.0011035879997507436,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -1975,7 +1975,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005262869999569375,
+          "runtime_s": 0.0009754190004969132,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -1987,7 +1987,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005664530003741675,
+          "runtime_s": 0.0010555090002526413,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -1999,7 +1999,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0012276510001356655,
+          "runtime_s": 0.0010254520002490608,
           "audit_runtime_s": null
         }
       },
@@ -2025,7 +2025,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.0568838210001559
+          "runtime_s": 2.6989120440002807
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -2043,7 +2043,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.0418539700003748
+          "runtime_s": 1.749610293999467
         }
       },
       "repair": {
@@ -2060,7 +2060,7 @@
             "wall-B": 25,
             "delivery": 20
           },
-          "runtime_s": 0.3917054839998855
+          "runtime_s": 0.4282606750002742
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -2068,7 +2068,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0015790000002198212,
+          "runtime_s": 0.0012736580001728726,
           "weighted_objective": 0
         }
       }
@@ -2091,7 +2091,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006243899997571134,
+          "runtime_s": 0.0005858879994775634,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -2103,7 +2103,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006278169998950034,
+          "runtime_s": 0.0006887409999762895,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -2115,7 +2115,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007794210000611201,
+          "runtime_s": 0.0006156440003906027,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -2127,7 +2127,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005334800002856355,
+          "runtime_s": 0.0006177779996505706,
           "audit_runtime_s": null
         }
       },
@@ -2153,7 +2153,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.127418648999992
+          "runtime_s": 1.4345480090005367
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -2171,7 +2171,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.192085200999827
+          "runtime_s": 1.3885383909992015
         }
       },
       "repair": {
@@ -2190,7 +2190,7 @@
             "act-open-wall-B": 10,
             "act-restore-wall-B": 22
           },
-          "runtime_s": 0.3631714079997437
+          "runtime_s": 0.7572016000003714
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -2198,7 +2198,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.00293028400028561,
+          "runtime_s": 0.001884624000012991,
           "weighted_objective": 0
         }
       }
@@ -2221,7 +2221,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0013648989997818717,
+          "runtime_s": 0.0006543259996760753,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -2233,7 +2233,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008558839999750489,
+          "runtime_s": 0.0006139410006653634,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -2245,7 +2245,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007542839998677664,
+          "runtime_s": 0.0005310759997882997,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -2257,7 +2257,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005585670000982645,
+          "runtime_s": 0.0006863259995952831,
           "audit_runtime_s": null
         }
       },
@@ -2283,7 +2283,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.119394327000009
+          "runtime_s": 1.873568824999893
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -2301,7 +2301,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 4,
           "budget_exhausted": false,
-          "runtime_s": 1.1208830670002499
+          "runtime_s": 2.060180077000041
         }
       },
       "repair": {
@@ -2320,7 +2320,7 @@
             "act-open-wall-B": 10,
             "act-restore-wall-B": 22
           },
-          "runtime_s": 0.34495889500021804
+          "runtime_s": 0.41219716500017967
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -2328,7 +2328,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0017542489999868849,
+          "runtime_s": 0.0030100229996605776,
           "weighted_objective": 0
         }
       }
@@ -2351,7 +2351,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0006899240001985163,
+          "runtime_s": 0.0009116389992414042,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -2363,7 +2363,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.000406531999942672,
+          "runtime_s": 0.0008181940002032206,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -2375,7 +2375,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005975100002615363,
+          "runtime_s": 0.0007784790004734532,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -2387,7 +2387,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.00037870000005568727,
+          "runtime_s": 0.0007447260004482814,
           "audit_runtime_s": null
         }
       },
@@ -2411,7 +2411,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 2,
           "budget_exhausted": false,
-          "runtime_s": 0.0027247589996477473
+          "runtime_s": 0.004540653000731254
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -2432,7 +2432,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 2,
           "budget_exhausted": false,
-          "runtime_s": 0.0027598850001595565
+          "runtime_s": 0.004702406000433257
         }
       },
       "repair": {
@@ -2448,7 +2448,7 @@
             "stage-pallet": 20,
             "delivery": 15
           },
-          "runtime_s": 0.01748781800006327
+          "runtime_s": 0.023880391000602685
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -2456,7 +2456,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0010859959998015256,
+          "runtime_s": 0.001348327999949106,
           "weighted_objective": 0
         }
       }
@@ -2479,7 +2479,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0010997320000569744,
+          "runtime_s": 0.0007615079994138796,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -2491,7 +2491,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.00047348799989777035,
+          "runtime_s": 0.0008850389995131991,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -2503,7 +2503,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0003758540001399524,
+          "runtime_s": 0.0007569389999844134,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -2515,7 +2515,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0005204160001994751,
+          "runtime_s": 0.000740358999792079,
           "audit_runtime_s": null
         }
       },
@@ -2539,7 +2539,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 2,
           "budget_exhausted": false,
-          "runtime_s": 0.002728075000050012
+          "runtime_s": 0.004504474999521335
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -2560,7 +2560,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 2,
           "budget_exhausted": false,
-          "runtime_s": 0.0031532610000795103
+          "runtime_s": 0.004328705000261834
         }
       },
       "repair": {
@@ -2576,7 +2576,7 @@
             "stage-pallet": 17,
             "delivery": 12
           },
-          "runtime_s": 0.009520980999695894
+          "runtime_s": 0.01257422399976349
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -2584,7 +2584,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0007658659997105133,
+          "runtime_s": 0.00104677199942671,
           "weighted_objective": 0
         }
       }

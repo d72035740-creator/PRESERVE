@@ -39,7 +39,7 @@ python -m examples.competition_mcp --output /tmp/preserve-competition-mcp.json
 streamlit run ui/app.py
 ```
 
-The competition view compares calibrated RGB, visibility-gated synthetic review, and separate reference geometry across six construction scenes. The reference track presents a collective-blocking certificate, an independently verified repair, and pending human approval.
+The competition view compares calibrated RGB, visibility-gated synthetic review, and separate reference geometry across six published 1280×720 Blender Cycles construction scenes. The reference track presents a collective-blocking certificate, an independently verified repair, and pending human approval.
 
 The final integration rerun produced **30/30** PreserveBench verdict agreement, **12/12** expected blocking sets, **6/6** verified repairs, and **6/6** held-out verdicts. [Results and evidence](submission/RESULTS.md).
 

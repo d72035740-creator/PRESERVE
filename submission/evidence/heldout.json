@@ -1,6 +1,6 @@
 {
   "benchmark": "PRESERVE scientific verification",
-  "runtime_s": 7.106602447000114,
+  "runtime_s": 6.483642231999511,
   "summary": {
     "production": {
       "evaluated_scenarios": 6,
@@ -16,24 +16,24 @@
       "false_feasibility_rate": 0.0,
       "cut_set_recall": 1.0,
       "repair_validity_rate": 1.0,
-      "mean_latency_s": 0.10180670133324081,
-      "median_latency_s": 0.0011745169999812788,
-      "p95_latency_s": 0.6017637119998653,
-      "total_latency_s": 0.6108402079994448,
+      "mean_latency_s": 0.10283440299993647,
+      "median_latency_s": 0.0010044589998869924,
+      "p95_latency_s": 0.6085530579994156,
+      "total_latency_s": 0.6170064179996189,
       "matched_cuts": 3,
       "expected_cuts": 3,
       "discovered_cuts": 3,
       "cut_set_precision": 1.0,
       "discovery_budget_exhausted_count": 0,
       "discovery_scenarios": 3,
-      "discovery_mean_latency_s": 1.6253944963333804,
-      "discovery_total_latency_s": 4.876183489000141,
+      "discovery_mean_latency_s": 1.3958904996667723,
+      "discovery_total_latency_s": 4.1876714990003165,
       "repair_valid_count": 3,
       "repair_scenarios": 3,
       "repair_timeout_count": 0,
       "repair_false_feasibility_count": 0,
-      "repair_mean_latency_s": 0.021124208000098104,
-      "repair_total_latency_s": 0.06337262400029431
+      "repair_mean_latency_s": 0.02137529366700619,
+      "repair_total_latency_s": 0.06412588100101857
     },
     "point_proxy": {
       "evaluated_scenarios": 6,
@@ -49,10 +49,10 @@
       "false_feasibility_rate": 0.3333333333333333,
       "cut_set_recall": null,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.010553264000085013,
-      "median_latency_s": 0.00203002150010434,
-      "p95_latency_s": 0.030811696000000666,
-      "total_latency_s": 0.06331958400051008
+      "mean_latency_s": 0.010579787500015906,
+      "median_latency_s": 0.001974126000277465,
+      "p95_latency_s": 0.029515121999793337,
+      "total_latency_s": 0.06347872500009544
     },
     "unknown_as_free": {
       "evaluated_scenarios": 6,
@@ -68,10 +68,10 @@
       "false_feasibility_rate": 0.16666666666666666,
       "cut_set_recall": null,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.002217784333348997,
-      "median_latency_s": 0.001039764500092133,
-      "p95_latency_s": 0.006136083000001236,
-      "total_latency_s": 0.013306706000093982
+      "mean_latency_s": 0.002354789666696888,
+      "median_latency_s": 0.001244683499862731,
+      "p95_latency_s": 0.005293983999763441,
+      "total_latency_s": 0.014128738000181329
     },
     "no_rotation": {
       "evaluated_scenarios": 6,
@@ -87,10 +87,10 @@
       "false_feasibility_rate": 0.0,
       "cut_set_recall": null,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.008837747166732393,
-      "median_latency_s": 0.001150341000084154,
-      "p95_latency_s": 0.02812412699995548,
-      "total_latency_s": 0.053026483000394364
+      "mean_latency_s": 0.008049367166677257,
+      "median_latency_s": 0.0009357295002700994,
+      "p95_latency_s": 0.02903008300017973,
+      "total_latency_s": 0.04829620300006354
     },
     "single_activity_blocking": {
       "evaluated_scenarios": 3,
@@ -105,10 +105,10 @@
       "discovery_budget_exhausted_count": 0,
       "discovery_scenarios": 3,
       "repair_validity_rate": null,
-      "mean_latency_s": 0.20908421466674554,
-      "median_latency_s": 0.2925711230000161,
-      "p95_latency_s": 0.3306814120001036,
-      "total_latency_s": 0.6272526440002366
+      "mean_latency_s": 0.2288802276664986,
+      "median_latency_s": 0.3185143459995743,
+      "p95_latency_s": 0.3643810260000464,
+      "total_latency_s": 0.6866406829994958
     },
     "scheduling_only": {
       "evaluated_scenarios": 3,
@@ -117,10 +117,10 @@
       "false_feasibility_rate": 1.0,
       "cut_set_recall": null,
       "repair_validity_rate": 0.0,
-      "mean_latency_s": 0.0007858203333247123,
-      "median_latency_s": 0.0007399379996968491,
-      "p95_latency_s": 0.0009700489999886486,
-      "total_latency_s": 0.002357460999974137
+      "mean_latency_s": 0.0006993546667217743,
+      "median_latency_s": 0.0007024269998510135,
+      "p95_latency_s": 0.000759624999773223,
+      "total_latency_s": 0.002098064000165323
     }
   },
   "scenarios": [
@@ -140,7 +140,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0013987120000820141,
+          "runtime_s": 0.0009713720000945614,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -152,7 +152,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007998500000212516,
+          "runtime_s": 0.0012116520001654862,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -164,7 +164,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0009041049997904338,
+          "runtime_s": 0.0007555370002592099,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -176,7 +176,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008525580001332855,
+          "runtime_s": 0.0007118949997675372,
           "audit_runtime_s": null
         }
       },
@@ -204,7 +204,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 8,
           "budget_exhausted": false,
-          "runtime_s": 1.3218557860000146
+          "runtime_s": 1.1232515140000032
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -223,7 +223,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 5,
           "budget_exhausted": false,
-          "runtime_s": 0.2925711230000161
+          "runtime_s": 0.3643810260000464
         }
       },
       "repair": {
@@ -241,7 +241,7 @@
             "install-2": 0,
             "delivery": 5
           },
-          "runtime_s": 0.02210910200028593
+          "runtime_s": 0.029188173000875395
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -249,7 +249,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0007399379996968491,
+          "runtime_s": 0.000759624999773223,
           "weighted_objective": 0
         }
       },
@@ -273,7 +273,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.000870481999754702,
+          "runtime_s": 0.0010375459996794234,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -285,7 +285,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0009098860000449349,
+          "runtime_s": 0.0007801530000506318,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -297,7 +297,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008543509998162335,
+          "runtime_s": 0.0012264099996173172,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -309,7 +309,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0014481240000350226,
+          "runtime_s": 0.0010833920005097752,
           "audit_runtime_s": null
         }
       },
@@ -339,7 +339,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 16,
           "budget_exhausted": false,
-          "runtime_s": 3.5502581840000857
+          "runtime_s": 3.061275619999833
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -359,7 +359,7 @@
           "cut_set_recall": 0.0,
           "planner_calls": 6,
           "budget_exhausted": false,
-          "runtime_s": 0.3306814120001036
+          "runtime_s": 0.3185143459995743
         }
       },
       "repair": {
@@ -378,7 +378,7 @@
             "install-3": 0,
             "delivery": 5
           },
-          "runtime_s": 0.022482790999674762
+          "runtime_s": 0.018331625999962853
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -386,7 +386,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0009700489999886486,
+          "runtime_s": 0.0007024269998510135,
           "weighted_objective": 0
         }
       },
@@ -410,7 +410,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007816849997652753,
+          "runtime_s": 0.0005270480005492573,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -422,7 +422,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007618280001224775,
+          "runtime_s": 0.0005166390001249965,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -434,7 +434,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0011265220000495901,
+          "runtime_s": 0.0004522180006460985,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -446,7 +446,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0007839300001251104,
+          "runtime_s": 0.0005218979995333939,
           "audit_runtime_s": null
         }
       },
@@ -470,7 +470,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 2,
           "budget_exhausted": false,
-          "runtime_s": 0.0040695190000406
+          "runtime_s": 0.0031443650004803203
         },
         "single_activity_blocking": {
           "track": "single_activity_blocking",
@@ -491,7 +491,7 @@
           "cut_set_recall": 1.0,
           "planner_calls": 2,
           "budget_exhausted": false,
-          "runtime_s": 0.004000109000116936
+          "runtime_s": 0.0037453109998750733
         }
       },
       "repair": {
@@ -509,7 +509,7 @@
             "remove-gate": 3,
             "restore-gate": 10
           },
-          "runtime_s": 0.018780731000333617
+          "runtime_s": 0.016606082000180322
         },
         "scheduling_only": {
           "solver_status": "OPTIMAL",
@@ -517,7 +517,7 @@
           "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
           "repair_valid": false,
           "false_feasible": true,
-          "runtime_s": 0.0006474740002886392,
+          "runtime_s": 0.0006360120005410863,
           "weighted_objective": 0
         }
       },
@@ -541,7 +541,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0009503219998805434,
+          "runtime_s": 0.0009262670000680373,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -553,8 +553,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.030811696000000666,
-          "audit_runtime_s": 5.099599957247847e-05
+          "runtime_s": 0.028718558999571542,
+          "audit_runtime_s": 9.381600011693081e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -565,7 +565,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0009530070001346758,
+          "runtime_s": 0.0012629570001081447,
           "audit_runtime_s": null
         },
         "no_rotation": {
@@ -577,7 +577,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.0008191860001716122,
+          "runtime_s": 0.0007880670000304235,
           "audit_runtime_s": null
         }
       }
@@ -598,8 +598,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.005075295000096958,
-          "audit_runtime_s": 0.004340006000347785
+          "runtime_s": 0.004991126999811968,
+          "audit_runtime_s": 0.0033518540003569797
         },
         "point_proxy": {
           "track": "point_proxy",
@@ -610,8 +610,8 @@
           "audit_passed": false,
           "audit_explanation": "Trajectory frame or required endpoints differ.",
           "false_feasible": true,
-          "runtime_s": 0.0031501570001637447,
-          "audit_runtime_s": 2.7812000098492717e-05
+          "runtime_s": 0.002736600000389444,
+          "audit_runtime_s": 2.7692000003298745e-05
         },
         "unknown_as_free": {
           "track": "unknown_as_free",
@@ -622,8 +622,8 @@
           "audit_passed": true,
           "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
           "false_feasible": false,
-          "runtime_s": 0.006136083000001236,
-          "audit_runtime_s": 0.003855288000067958
+          "runtime_s": 0.005293983999763441,
+          "audit_runtime_s": 0.0038912749996597995
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -634,7 +634,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.020998557999973855,
+          "runtime_s": 0.016160868000042683,
           "audit_runtime_s": null
         }
       }
@@ -655,7 +655,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.6017637119998653,
+          "runtime_s": 0.6085530579994156,
           "audit_runtime_s": null
         },
         "point_proxy": {
@@ -667,7 +667,7 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.026886167000157002,
+          "runtime_s": 0.029515121999793337,
           "audit_runtime_s": null
         },
         "unknown_as_free": {
@@ -679,8 +679,8 @@
           "audit_passed": false,
           "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
           "false_feasible": true,
-          "runtime_s": 0.003332638000301813,
-          "audit_runtime_s": 0.0006304920002548897
+          "runtime_s": 0.005137631999787118,
+          "audit_runtime_s": 0.0009140230004049954
         },
         "no_rotation": {
           "track": "no_rotation",
@@ -691,14 +691,14 @@
           "audit_passed": null,
           "audit_explanation": null,
           "false_feasible": false,
-          "runtime_s": 0.02812412699995548,
+          "runtime_s": 0.02903008300017973,
           "audit_runtime_s": null
         }
       }
     }
   ],
   "active_perception": {
-    "runtime_s": 0.7716315759998906,
+    "runtime_s": 0.7753540329995303,
     "views_requested": 2,
     "top_view": {
       "candidate": {
@@ -742,8 +742,8 @@
         "audit_passed": true,
         "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
         "false_feasible": false,
-        "runtime_s": 0.003880624999965221,
-        "audit_runtime_s": 0.002567744000316452
+        "runtime_s": 0.003438244999415474,
+        "audit_runtime_s": 0.002523760999793012
       },
       "OCCUPIED": {
         "track": "production",
@@ -754,7 +754,7 @@
         "audit_passed": null,
         "audit_explanation": null,
         "false_feasible": false,
-        "runtime_s": 0.0004633680000551976,
+        "runtime_s": 0.0005666520000886521,
         "audit_runtime_s": null
       }
     },

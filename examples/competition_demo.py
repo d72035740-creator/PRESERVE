@@ -43,6 +43,9 @@ WALL_IDS = {"wall_a": WALLS[0], "wall_b": WALLS[1]}
 
 class SceneReport(Contract):
     scene_id: str
+    render_backend: str
+    image_size_px: tuple[int, int]
+    asset_provenance: dict[str, str]
     rgb_only_world: SpatialWorldState
     rgb_only: ReachabilityResult
     rgb_evidence_requests: tuple[EvidenceRequest, ...]
@@ -72,6 +75,27 @@ def footprint(points: tuple[tuple[float, float], ...]) -> Polygon2D:
     return Polygon2D(exterior=tuple(MetricPoint(x_m=x, y_m=y) for x, y in points))
 
 
+def visible_floor_plane(scene: LoadedSyntheticScene, mask: np.ndarray) -> np.ndarray:
+    """Select floor-top pixels using the published, camera-aligned reference Z-depth."""
+    manifest = scene.manifest
+    intrinsics = manifest.camera_intrinsics
+    camera = manifest.camera_extrinsics
+    depth = cv2.imread(str(scene.depth_path), cv2.IMREAD_UNCHANGED)
+    if depth is None or depth.dtype != np.uint16 or depth.shape != mask.shape:
+        raise ValueError("renderer reference Z-depth must be aligned 16-bit depth")
+    rows, cols = np.nonzero(mask == manifest.artifacts.segmentation_legend["floor"])
+    rays = np.column_stack((cols, rows, np.ones_like(cols)))
+    vertical = np.linalg.solve(np.asarray(intrinsics.matrix).T, camera.camera_to_world[2][:3])
+    height = camera.position_m[2] + (
+        (rays @ vertical) * depth[rows, cols] / manifest.artifacts.depth_units_per_m
+    )
+    # The floor semantic ID includes vertical slab faces. Retain the z=0 top only,
+    # allowing 1 mm for the published 0.2 mm optical-depth quantization.
+    mask_on_plane = np.zeros_like(mask, dtype=bool)
+    mask_on_plane[rows, cols] = np.abs(height) <= 0.001
+    return mask_on_plane
+
+
 def capture(
     scene: LoadedSyntheticScene, fusion: FusionConfig, *, assisted: bool, sequence: int
 ) -> SpatialObservation:
@@ -85,7 +109,7 @@ def capture(
     mask = cv2.imread(str(scene.segmentation_path), cv2.IMREAD_GRAYSCALE)
     if mask is None or mask.shape != (intrinsics.height_px, intrinsics.width_px):
         raise ValueError("renderer segmentation dimensions must match camera calibration")
-    floor_mask = mask == manifest.artifacts.segmentation_legend["floor"]
+    floor_mask = visible_floor_plane(scene, mask)
     pixels = cv2.findNonZero(floor_mask.astype(np.uint8))
     if pixels is None:
         raise ValueError("synthetic view has no visible floor for calibration")
@@ -151,7 +175,7 @@ def capture(
         description=(
             "Renderer calibration and visibility-gated synthetic review annotations."
             if assisted
-            else "Renderer calibration only. Occupancy uses RGB without annotations."
+            else "Renderer camera and reference floor-plane calibration controls only."
         ),
     )
     return OpenCVBackend(config, annotations).observe(source)
@@ -206,6 +230,12 @@ def run_scene(
     )
     return SceneReport(
         scene_id=state,
+        render_backend=scene.manifest.render_backend,
+        image_size_px=(
+            scene.manifest.camera_intrinsics.width_px,
+            scene.manifest.camera_intrinsics.height_px,
+        ),
+        asset_provenance=scene.manifest.data_provenance,
         rgb_only_world=raw,
         rgb_only=assess(raw),
         rgb_evidence_requests=requests_for_world(raw),
@@ -291,7 +321,7 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "tracks": {
-            "rgb_only": "Synthetic camera calibration, RGB with no occupancy annotations.",
+            "rgb_only": "Renderer-assisted camera calibration, RGB with no occupancy annotations.",
             "assisted": "Ground-truth-assisted geometric annotations gated by renderer visibility.",
             "reference": "Separate reference geometry from the renderer manifest.",
         },

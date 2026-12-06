@@ -10,6 +10,14 @@
 
 See the [evidence manifest](EVIDENCE_MANIFEST.json) and the [prior real-data audit](../benchmarks/scientific_verification/REPORT.md).
 
+## Blender asset validation
+
+All six published 1280×720 bundles use the same declared camera grid for the rendered RGB observation, 16-bit ground-truth optical Z-depth, and ground-truth semantic IDs. The depth and mask backgrounds coincide. Camera extrinsics invert each other and the floor homography agrees with the intrinsics and extrinsics. The calibration fit uses only top-of-slab pixels. The nominal floor class also covers the slab sides in the overview camera.
+
+Adding Wall A or Wall B changed the RGB image predominantly within its corresponding wall mask. With the antialiased silhouette band excluded, 67.9% of Wall A interior pixels and 90.3% of Wall B interior pixels changed by a mean of over 20 intensity levels. The corresponding exterior shares were 0.7% and 3.3%. Wall B had zero labeled pixels in the occluded view and 293,320 in the resolving view. These checks establish alignment for the tested structures. The render includes artistic details beyond the parametric ground truth.
+
+[Four-panel collective blocking](evidence/comparison_4panel.png) · [Two-panel occlusion comparison](evidence/comparison_occlusion_2panel.png).
+
 ## Counterfactual active perception
 
 The synthetic oracle study gave each policy at most three acquisitions. The decision-value policy resolved 4/4 scenarios with a mean of 2 views. Geometric bottleneck and maximum-unknown-coverage policies also resolved 4/4 and 4/4. Random acquisition resolved 1/4. The benchmark preserves one static scene epoch per trial and uses the same conservative fusion for each policy. [Per-policy results](evidence/active-perception.json).

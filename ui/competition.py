@@ -36,9 +36,13 @@ def render_competition() -> None:
         return
     state = st.selectbox("Synthetic scene", list(SceneStateId), format_func=lambda key: key.value)
     scene = scenes[state]
-    st.caption(f"Synthetic renderer · {scene.manifest.render_backend}")
+    camera = scene.manifest.camera_intrinsics
+    st.caption(
+        f"Synthetic renderer · {scene.manifest.render_backend} · "
+        f"{camera.width_px} × {camera.height_px}"
+    )
     rgb, depth_col, seg = st.columns(3)
-    rgb.image(str(scene.rgb_path), caption="Rendered RGB")
+    rgb.image(str(scene.rgb_path), caption="Rendered RGB observation")
     depth = cv2.imread(str(scene.depth_path), cv2.IMREAD_UNCHANGED)
     if depth is not None and depth.max():
         scale = scene.manifest.artifacts.depth_units_per_m
@@ -58,8 +62,18 @@ def render_competition() -> None:
             {
                 "intrinsics": scene.manifest.camera_intrinsics.model_dump(mode="json"),
                 "extrinsics": scene.manifest.camera_extrinsics.model_dump(mode="json"),
+                "asset_provenance": scene.manifest.data_provenance,
             }
         )
+    comparisons = (
+        (root / "comparison_4panel.png", "Collective blocking · four rendered states"),
+        (root / "comparison_occlusion_2panel.png", "Occlusion · two rendered viewpoints"),
+    )
+    available = [(path, caption) for path, caption in comparisons if path.is_file()]
+    if available:
+        with st.expander("Published Blender comparisons"):
+            for path, caption in available:
+                st.image(str(path), caption=caption)
     if st.button("Run selected scene"):
         previous = (
             scenes[SceneStateId.OCCLUDED_VIEW_UNKNOWN]

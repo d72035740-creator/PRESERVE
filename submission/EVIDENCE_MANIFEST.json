@@ -4,7 +4,8 @@
     "round-1/release": "58fc0905940279a02f12d4a7dede8e62df1217f2",
     "sprint-3/live-intelligence": "9ad3d77188858dc76eeccaa56e763d17496ed242",
     "sprint-3/scientific-verification": "0a3be39791e23740f4efc7eae51301f9c8dc7932",
-    "sprint-3/blender-synthetic-scenes": "d90fdfc158bed6267c858f07d5501d2c7026236e"
+    "sprint-3/blender-synthetic-scenes": "d90fdfc158bed6267c858f07d5501d2c7026236e",
+    "sprint-3/photorealistic-rendering": "6ac6c413428644ecd3fb52edb2dd0f06921b4d79"
   },
   "artifacts": [
     {
@@ -14,32 +15,46 @@
     },
     {
       "path": "evidence/command-center.png",
-      "sha256": "120725c916a6aa69dd32dde5a0ddfbaed1cde8dfdb97c24a38a008226345c03f",
+      "sha256": "a3bf1bbdb4069e8afb654a365567f8532d52d3df2740677087550727ff1fab74",
       "reproduce": "streamlit run ui/app.py; select resolved_additional_view and run it"
     },
     {
+      "path": "evidence/comparison_4panel.png",
+      "source_commit": "6ac6c413428644ecd3fb52edb2dd0f06921b4d79",
+      "source_path": "assets/synthetic_scenes/comparison_4panel.png",
+      "reproduce": "Copy the published comparison image byte for byte.",
+      "sha256": "c2d2d30244ac85aafd193df16b24f4977489780fa96db5e180c5881afed000c5"
+    },
+    {
+      "path": "evidence/comparison_occlusion_2panel.png",
+      "source_commit": "6ac6c413428644ecd3fb52edb2dd0f06921b4d79",
+      "source_path": "assets/synthetic_scenes/comparison_occlusion_2panel.png",
+      "reproduce": "Copy the published comparison image byte for byte.",
+      "sha256": "3fa95e1802a8bf565850bfde3999e429663a0ef7ae388cc3b4363897ca2f6084"
+    },
+    {
       "path": "evidence/competition-demo.json.gz",
-      "sha256": "3622236cab6e66310fbc142e73e442a7f1c1a14eea86b0494aa3b693ef4bc0e9",
+      "sha256": "0ecf3b46735e06d3dbc46353ec7e266bc9b6b6b1ed099871c808c30d2556fa3a",
       "reproduce": "python -m examples.competition_demo --output /tmp/preserve-competition.json"
     },
     {
       "path": "evidence/fastmcp-stdio.json.gz",
-      "sha256": "d9274297e5470a327ef577002792e7c6f82e687ab8068f7408f7e0301e5b63a2",
+      "sha256": "144a0861ead886b306495173db3f955487ddb7b400a5978efb925fe573153d6c",
       "reproduce": "python -m examples.competition_mcp --output /tmp/preserve-competition-mcp.json"
     },
     {
       "path": "evidence/heldout.json",
-      "sha256": "38e9d22deb7c7f9607f2eacc1240162d49ef0e4200e2ca780a4986dab5128a37",
+      "sha256": "2d48f65b4b0bf325207bccab4978035d891cd12402274cdf946b47c8ea6f6e7e",
       "reproduce": "python -m benchmarks.scientific_verification.run --output /tmp/preserve-final-heldout.json"
     },
     {
       "path": "evidence/preservebench30.json",
-      "sha256": "d47d04169b3fa5435faf240c7a3fdb7aec508636195a9efd45cee50a4ddac602",
+      "sha256": "1e97e385857a3a463c0a89a88b596b595271ccad5f761d7f7972a2dc6c034ee0",
       "reproduce": "python -m benchmarks.preservebench30.run --output /tmp/preserve-final-bench"
     },
     {
       "path": "evidence/signature.json.gz",
-      "sha256": "477ded4358f9c6ac9ae3adde6139c31d8950af6154d8c660666e358b936fd44d",
+      "sha256": "d228356c5d58651b23fd086a7374bcd1b4cdf913b8adaae97151e9d3557442d3",
       "reproduce": "python -m examples.signature_demo --output /tmp/preserve-final-signature.json"
     }
   ]
