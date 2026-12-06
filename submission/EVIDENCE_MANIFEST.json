@@ -8,6 +8,11 @@
   },
   "artifacts": [
     {
+      "path": "evidence/active-perception.json",
+      "sha256": "2953b90d750c3ac228437ce366119ed2e8902c1a000719b98d0732edfd844518",
+      "reproduce": "python -m benchmarks.decision_intelligence.eval --output /tmp/preserve-final-active"
+    },
+    {
       "path": "evidence/command-center.png",
       "sha256": "120725c916a6aa69dd32dde5a0ddfbaed1cde8dfdb97c24a38a008226345c03f",
       "reproduce": "streamlit run ui/app.py; select resolved_additional_view and run it"
