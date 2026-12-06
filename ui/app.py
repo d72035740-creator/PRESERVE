@@ -242,7 +242,7 @@ def _render_active_perception_view(bundle: ScenarioBundle) -> None:
                     "Candidate": v.candidate_id,
                     "Position (x, y)": f"({v.floor_position.x_m:.2f}, {v.floor_position.y_m:.2f})",
                     "Target (x, y)": f"({v.target_on_floor.x_m:.2f}, {v.target_on_floor.y_m:.2f})",
-                    "Info Gain (bits)": round(v.information_gain_bits, 3),
+                    "Visibility score": round(v.visibility_score, 3),
                     "Rationale": v.rationale,
                 }
                 for v in views

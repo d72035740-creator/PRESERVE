@@ -99,6 +99,7 @@ def test_counterfactual_dv_nbv_and_fusion_loop() -> None:
         duration_s=2,
         earliest_start_s=0,
         latest_finish_s=6,
+        reschedule_penalty_per_s=8,
         completion_effects=(
             GeometryTransformation(
                 effect=GeometryEffect.ADD,
@@ -146,6 +147,7 @@ def test_counterfactual_dv_nbv_and_fusion_loop() -> None:
     assert len(report.consequences) == len(report.clusters)
     assert report.has_useful_viewpoint is True
     assert any(req.is_human_safe_location for req in report.ranked_requests)
+    assert report.ranked_requests[0].net_decision_value > 0
     # Original world evidence is untouched.
     assert initial.occupancy.cells[4][3] is OccupancyState.UNKNOWN
 
@@ -191,3 +193,15 @@ def test_counterfactual_dv_nbv_and_fusion_loop() -> None:
     assert updated_world.version > initial.version
     assert repair_status is RepairStatus.VERIFIED_REPAIR
     assert post_nbv.has_useful_viewpoint is False
+
+    other_scene = obs.model_copy(
+        update={
+            "uncertainty": obs.uncertainty.model_copy(
+                update={
+                    "assumptions": (GATE_ASSUMPTION, scene_assumption("different-static-scene")),
+                }
+            ),
+        }
+    )
+    with pytest.raises(ValueError, match="matching static scene"):
+        fuse_and_recompute_decision(updated_world, other_scene, baseline, (op,))

@@ -144,6 +144,12 @@ def run(captures: Path) -> dict:
     plan = repair.outcome.plan
     if plan is None:
         raise RuntimeError(f"signature schedule repair failed: {repair.outcome.detail}")
+    baseline_starts = {entry.activity.activity_id: entry.start_s for entry in schedule.activities}
+    repair_starts = {
+        entry.activity.activity_id: entry.start_s for entry in plan.candidate.activities
+    }
+    objective = repair.iterations[-1].objective
+    verified = plan.revalidation.results[0].verification
     finished = perf_counter()
     return {
         "input": "synthetic ground-truth-assisted floor images and synthetic as-built divider",
@@ -155,6 +161,13 @@ def run(captures: Path) -> dict:
         "blocking_sets": [cut.model_dump(mode="json") for cut in discovery.assessment.cut_sets],
         "discovery_planner_calls": discovery.planner_calls,
         "repair": plan.model_dump(mode="json"),
+        "benefits": {
+            "delivery_shift_s": repair_starts["delivery"] - baseline_starts["delivery"],
+            "wall_shifts_s": {wall: repair_starts[wall] - baseline_starts[wall] for wall in WALLS},
+            "independent_minimum_clearance_m": verified.minimum_clearance_m if verified else None,
+            "weighted_repair_objective": objective.weighted_total if objective else None,
+            "physical_optimality": repair.physical_optimality.value,
+        },
         "repair_iterations": len(repair.iterations),
         "requires_human_approval": repair.requires_human_approval,
         "runtime_s": {
@@ -183,6 +196,7 @@ def main() -> None:
     print("Scheduled", report["scheduled"]["verdict"])
     print("Minimal blocking set", report["blocking_sets"][0]["activity_ids"])
     print("Revalidated", report["repair"]["revalidation"]["results"][0]["verdict"])
+    print("Repair benefits", json.dumps(report["benefits"]))
     print("Runtime seconds", json.dumps(report["runtime_s"]))
 
 

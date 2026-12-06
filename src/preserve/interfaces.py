@@ -3,7 +3,7 @@
 from enum import StrEnum
 from typing import Protocol, Self
 
-from pydantic import model_validator
+from pydantic import AliasChoices, Field, model_validator
 
 from preserve.schemas import (
     BlockingCutSet,
@@ -150,7 +150,10 @@ class CameraViewCandidate(Contract):
     floor_position: MetricPoint
     camera_height_m: Positive
     target_on_floor: MetricPoint
-    information_gain_bits: Nonnegative
+    visibility_score: Nonnegative = Field(
+        validation_alias=AliasChoices("visibility_score", "information_gain_bits"),
+        description="Dimensionless weighted visibility heuristic.",
+    )
     rationale: Text
 
 

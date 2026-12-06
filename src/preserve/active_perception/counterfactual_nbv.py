@@ -4,14 +4,16 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass
-from datetime import timedelta
-from math import exp, hypot
+from datetime import datetime, timedelta
+from hashlib import sha256
+from math import atan2, exp, hypot, isfinite
 
-from shapely.geometry import Polygon, box
+from shapely.geometry import Point, Polygon, box
 
 from preserve.interfaces import CameraViewCandidate, MotionQuery, RepairStatus
 from preserve.optimization import (
     CpSatScheduleOptimizer,
+    RepairRun,
     ReplayScheduleVerifier,
     Settings,
 )
@@ -23,6 +25,7 @@ from preserve.schemas import (
     MitigationOption,
     OccupancyState,
     PoseSE2,
+    ReachabilityResult,
     ReachabilityVerdict,
     Schedule,
     SpatialObservation,
@@ -33,7 +36,7 @@ from preserve.schemas.base import Contract, Identifier, Nonnegative, Text
 from preserve.temporal import BlockingSetDiscovery, TemporalSimulator
 from preserve.world_model.fusion import ConservativeFusion, FusionConfig
 from preserve.world_model.grid import GridSpec
-from preserve.world_model.scene import SCENE_PREFIX, StaticScene
+from preserve.world_model.scene import SCENE_PREFIX, StaticScene, scene_assumption
 
 from .dv_nbv import DecisionValueNBV, NBVConfig, _wrap_angle
 from .requests import EvidenceRequest, requests_for_world
@@ -58,6 +61,10 @@ class CounterfactualConsequence(Contract):
     occupied_objective: float | None = None
     cost_delta: float | None = None
     unresolved_impact: bool = False
+    prior_decision_risk: Nonnegative = 0.0
+    posterior_decision_risk: Nonnegative = 0.0
+    clear_reachability: tuple[ReachabilityVerdict, ...] = ()
+    occupied_reachability: tuple[ReachabilityVerdict, ...] = ()
     affected_deliveries: int = 0
 
 
@@ -70,6 +77,8 @@ class RankedObservationRequest(Contract):
     affected_deliveries: int = 0
     is_human_safe_location: bool = False
     capture_effort: Nonnegative = 0.0
+    full_cluster_visibility: bool = False
+    net_decision_value: float = 0.0
     evidence_request: EvidenceRequest | None = None
     rationale: Text
 
@@ -84,6 +93,7 @@ class CounterfactualNBVReport(Contract):
     ranked_requests: tuple[RankedObservationRequest, ...]
     has_useful_viewpoint: bool
     detail: Text
+    decision_model_assumptions: tuple[Text, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -96,6 +106,32 @@ class CounterfactualNBVConfig:
     repair_timeout_s: float = 3.0
     nbv_config: NBVConfig = NBVConfig()
     diversity_min_separation_m: float = 0.75
+    assumed_free_probability: float = 0.5
+    defer_decision_cost: float = 100.0
+    capture_cost_per_m: float = 0.1
+
+    def __post_init__(self) -> None:
+        if not 0 <= self.assumed_free_probability <= 1:
+            raise ValueError("assumed_free_probability must be in [0, 1]")
+        for cost in (self.defer_decision_cost, self.capture_cost_per_m):
+            if not isfinite(cost) or cost < 0:
+                raise ValueError("decision costs must be finite and nonnegative")
+
+
+def _world_with_cells(
+    world: SpatialWorldState, cells: tuple[tuple[OccupancyState, ...], ...], suffix: str
+) -> SpatialWorldState:
+    occupancy = world.occupancy.model_copy(update={"cells": cells})
+    digest = sha256(f"{world.world_id}/{world.version}/{suffix}".encode())
+    digest.update(occupancy.model_dump_json().encode())
+    return world.model_copy(
+        update={
+            "world_id": f"{world.world_id[:45]}-cf-{digest.hexdigest()}",
+            "version": world.version + 1,
+            "occupancy": occupancy,
+            "assumptions": (*world.assumptions, f"Hypothetical occupancy: {suffix}."),
+        }
+    )
 
 
 def _optimistic_world(
@@ -115,14 +151,7 @@ def _optimistic_world(
         )
         for r, row in enumerate(world.occupancy.cells)
     )
-    occ = world.occupancy.model_copy(update={"cells": new_cells})
-    return world.model_copy(
-        update={
-            "world_id": f"{world.world_id}-{suffix}",
-            "version": world.version + 1,
-            "occupancy": occ,
-        }
-    )
+    return _world_with_cells(world, new_cells, suffix)
 
 
 def _swept_cells_for_trajectory(
@@ -255,39 +284,55 @@ def _counterfactual_world(
         tuple(state if (r, c) in cluster_cells else cell for c, cell in enumerate(row))
         for r, row in enumerate(world.occupancy.cells)
     )
-    occ = world.occupancy.model_copy(update={"cells": new_cells})
-    return world.model_copy(
-        update={
-            "world_id": f"{world.world_id}-{suffix}",
-            "version": world.version + 1,
-            "occupancy": occ,
-        }
-    )
+    return _world_with_cells(world, new_cells, suffix)
 
 
-def _evaluate_schedule_cost(
+def _evaluate_schedule(
     world: SpatialWorldState,
     baseline: Schedule,
     operations: tuple[EquipmentOperation, ...],
     mitigations: tuple[MitigationOption, ...],
     settings: Settings,
     timeout_s: float,
-) -> tuple[RepairStatus, float | None]:
-    swept = SweptMotionVerifier()
-    planner = LatticeMotionPlanner(verifier=swept)
-    debt = BlockingSetDiscovery(planner, model_id="holonomic-se2-v1").discover(
+    verifier: ReplayScheduleVerifier,
+) -> RepairRun:
+    debt = BlockingSetDiscovery(verifier.planner, model_id=verifier.model_id).discover(
         world, baseline, operations, max_order=2, timeout_s=timeout_s
     )
-    verifier = ReplayScheduleVerifier(
-        TemporalSimulator(), planner, swept, model_id="holonomic-se2-v1"
-    )
-    run = CpSatScheduleOptimizer(verifier, settings).repair_with_trace(
+    return CpSatScheduleOptimizer(verifier, settings).repair_with_trace(
         world, baseline, operations, debt, mitigations, timeout_s=timeout_s
     )
-    if run.outcome.status is RepairStatus.VERIFIED_REPAIR and run.iterations:
-        obj = run.iterations[-1].objective
-        return run.outcome.status, (float(obj.weighted_total) if obj is not None else 0.0)
-    return run.outcome.status, None
+
+
+def _verified_cost(run: RepairRun) -> float | None:
+    if run.outcome.plan is None or not run.iterations:
+        return None
+    objective = run.iterations[-1].objective
+    return float(objective.weighted_total) if objective is not None else None
+
+
+def _decision_risks(
+    free_cost: float | None,
+    occupied_cost: float | None,
+    free_plan_works_when_occupied: bool,
+    occupied_plan_works_when_free: bool,
+    p_free: float,
+    defer_cost: float,
+) -> tuple[float, float]:
+    """Choose one jointly verified plan or defer, then compare to state-specific decisions."""
+    prior_costs = [defer_cost]
+    if free_cost is not None and (free_plan_works_when_occupied or p_free == 1):
+        prior_costs.append(free_cost)
+    if occupied_cost is not None and (occupied_plan_works_when_free or p_free == 0):
+        prior_costs.append(occupied_cost)
+    # A cross-verified plan is also available in the corresponding posterior.
+    free = min(defer_cost, free_cost if free_cost is not None else defer_cost)
+    occupied = min(defer_cost, occupied_cost if occupied_cost is not None else defer_cost)
+    if free_plan_works_when_occupied and free_cost is not None:
+        occupied = min(occupied, free_cost)
+    if occupied_plan_works_when_free and occupied_cost is not None:
+        free = min(free, occupied_cost)
+    return min(prior_costs), p_free * free + (1 - p_free) * occupied
 
 
 class CounterfactualDVNBV:
@@ -309,7 +354,8 @@ class CounterfactualDVNBV:
     ) -> CounterfactualNBVReport:
         """Rank viewpoints by counterfactual scheduling consequence and visibility."""
         spec = GridSpec.from_grid(initial.occupancy)
-        planner = LatticeMotionPlanner(verifier=SweptMotionVerifier())
+        swept = SweptMotionVerifier()
+        planner = LatticeMotionPlanner(verifier=swept)
         cfg_settings = settings or Settings(
             horizon_s=max((e.finish_s for e in schedule.activities), default=0) + 100
         )
@@ -318,9 +364,20 @@ class CounterfactualDVNBV:
         sim = TemporalSimulator()
         relevant_unknown: dict[tuple[int, int], set[str]] = {}
         opt_count = 0
-        unresolved_queries: list[tuple[MotionQuery, object]] = []
+        unresolved_queries: list[tuple[MotionQuery, ReachabilityResult]] = []
         for op in operations:
-            world_at_op = sim.before_operation(initial, schedule, op)
+            try:
+                world_at_op = sim.before_operation(initial, schedule, op)
+            except ValueError:
+                return CounterfactualNBVReport(
+                    world_id=initial.world_id,
+                    optimistic_trajectory_count=0,
+                    clusters=(),
+                    consequences=(),
+                    ranked_requests=(),
+                    has_useful_viewpoint=False,
+                    detail="Temporal replay is invalid. Schedule validation requires valid replay.",
+                )
             q = MotionQuery(world=world_at_op, operation=op, model_id="holonomic-se2-v1")
             res = planner.assess(q, timeout_s=self.config.planning_timeout_s)
             if res.verdict is not ReachabilityVerdict.UNKNOWN:
@@ -369,6 +426,13 @@ class CounterfactualDVNBV:
         # 5-6: Evaluate FREE vs OCCUPIED counterfactual worlds.
         consequences: list[CounterfactualConsequence] = []
         consequence_by_cluster: dict[str, CounterfactualConsequence] = {}
+        replay = ReplayScheduleVerifier(
+            sim,
+            planner,
+            swept,
+            model_id="holonomic-se2-v1",
+            operation_timeout_s=self.config.planning_timeout_s,
+        )
         for cluster in clusters:
             cset = set(cluster.cells)
             w_free = _counterfactual_world(
@@ -377,49 +441,96 @@ class CounterfactualDVNBV:
             w_occ = _counterfactual_world(
                 initial, cset, OccupancyState.OCCUPIED, f"{cluster.cluster_id}-occ"
             )
-            st_free, obj_free = _evaluate_schedule_cost(
+            free = _evaluate_schedule(
                 w_free,
                 schedule,
                 operations,
                 mitigations,
                 cfg_settings,
                 self.config.repair_timeout_s,
+                replay,
             )
-            st_occ, obj_occ = _evaluate_schedule_cost(
-                w_occ, schedule, operations, mitigations, cfg_settings, self.config.repair_timeout_s
+            occ = _evaluate_schedule(
+                w_occ,
+                schedule,
+                operations,
+                mitigations,
+                cfg_settings,
+                self.config.repair_timeout_s,
+                replay,
             )
-            delta = obj_occ - obj_free if (obj_free is not None and obj_occ is not None) else None
-            unresolved_impact = (st_free is RepairStatus.VERIFIED_REPAIR) and (
-                st_occ is not RepairStatus.VERIFIED_REPAIR
+            obj_free, obj_occ = _verified_cost(free), _verified_cost(occ)
+            free_plan, occ_plan = free.outcome.plan, occ.outcome.plan
+
+            def verifies(world: SpatialWorldState, candidate: Schedule) -> bool:
+                return all(
+                    result.verdict is ReachabilityVerdict.FEASIBLE_UNDER_MODEL
+                    for result in replay.revalidate(world, candidate, operations).results
+                )
+
+            prior, posterior = _decision_risks(
+                obj_free,
+                obj_occ,
+                free_plan is not None and verifies(w_occ, free_plan.candidate),
+                occ_plan is not None and verifies(w_free, occ_plan.candidate),
+                self.config.assumed_free_probability,
+                self.config.defer_decision_cost,
             )
             cons = CounterfactualConsequence(
                 cluster_id=cluster.cluster_id,
-                clear_status=st_free,
-                occupied_status=st_occ,
+                clear_status=free.outcome.status,
+                occupied_status=occ.outcome.status,
                 clear_objective=obj_free,
                 occupied_objective=obj_occ,
-                cost_delta=delta,
-                unresolved_impact=unresolved_impact,
+                cost_delta=obj_occ - obj_free
+                if obj_free is not None and obj_occ is not None
+                else None,
+                unresolved_impact=(free_plan is None) != (occ_plan is None),
+                prior_decision_risk=prior,
+                posterior_decision_risk=posterior,
+                clear_reachability=tuple(
+                    result.verdict
+                    for result in replay.revalidate(w_free, schedule, operations).results
+                ),
+                occupied_reachability=tuple(
+                    result.verdict
+                    for result in replay.revalidate(w_occ, schedule, operations).results
+                ),
                 affected_deliveries=len(cluster.affected_operation_ids),
             )
             consequences.append(cons)
             consequence_by_cluster[cluster.cluster_id] = cons
 
-        # 7-8: Generate & rank candidate viewpoints (including human-declared safe positions).
-        base_q, base_res = unresolved_queries[0]
-        from preserve.schemas import ReachabilityResult
-
-        assert isinstance(base_res, ReachabilityResult)
-        geom_candidates = list(self._geom_nbv.rank_views(base_q, base_res))
+        # Geometry proposes views. Full-cluster line of sight gates the binary decision model.
+        geom_candidates = [
+            candidate
+            for query, result in unresolved_queries
+            for candidate in self._geom_nbv.rank_views(query, result)
+        ]
         obstacles = [
             Polygon([(p.x_m, p.y_m) for p in obs.footprint.exterior]) for obs in initial.obstacles
         ]
-        safe_extra: list[tuple[CameraViewCandidate, bool]] = []
-        for idx, pt in enumerate(human_safe_positions):
-            # Ensure safe position is not inside a declared obstacle.
-            from shapely.geometry import Point
+        occupied = self._geom_nbv._occupied_boxes(spec, initial.occupancy.cells, obstacles)
+        cfg = self.config.nbv_config
 
-            if any(obs.contains(Point(pt.x_m, pt.y_m)) for obs in obstacles):
+        def visible(candidate: CameraViewCandidate, cluster: UnknownBottleneckCluster) -> bool:
+            vx, vy = candidate.floor_position.x_m, candidate.floor_position.y_m
+            aim = atan2(candidate.target_on_floor.y_m - vy, candidate.target_on_floor.x_m - vx)
+            for row, col in cluster.cells:
+                x0, y0, x1, y1 = spec.bounds(row, col)
+                x, y = (x0 + x1) / 2, (y0 + y1) / 2
+                if (
+                    not cfg.min_range_m <= hypot(x - vx, y - vy) <= cfg.max_range_m
+                    or abs(_wrap_angle(atan2(y - vy, x - vx) - aim)) > cfg.fov_rad / 2
+                    or self._geom_nbv._line_blocked(vx, vy, x, y, occupied)
+                ):
+                    return False
+            return True
+
+        safe_extra: list[tuple[CameraViewCandidate, bool]] = []
+        for idx, pt in enumerate(human_safe_positions[:64]):
+            # Ensure safe position is not inside a declared obstacle.
+            if any(obs.covers(Point(pt.x_m, pt.y_m)) for obs in occupied):
                 continue
             best_cl = min(
                 clusters,
@@ -436,7 +547,7 @@ class CounterfactualDVNBV:
                         floor_position=pt,
                         camera_height_m=self.config.nbv_config.camera_height_m,
                         target_on_floor=best_cl.centroid,
-                        information_gain_bits=max(0.5, 4.0 * exp(-dist / 5.0)),
+                        visibility_score=exp(-dist / 5.0),
                         rationale="Human-declared safe observation standpoint aimed at bottleneck.",
                     ),
                     True,
@@ -445,38 +556,50 @@ class CounterfactualDVNBV:
 
         all_candidates = [(cand, False) for cand in geom_candidates] + safe_extra
         reqs = requests_for_world(initial)
-        scored_requests: list[tuple[float, RankedObservationRequest]] = []
+        scored_requests: list[tuple[tuple[float, bool, float], RankedObservationRequest]] = []
+        consequences_by_value = {
+            c.cluster_id: c.posterior_decision_risk - c.prior_decision_risk for c in consequences
+        }
         for cand, is_safe in all_candidates:
-            nearest_cl = min(
-                clusters,
-                key=lambda cl: hypot(
-                    cl.centroid.x_m - cand.target_on_floor.x_m,
-                    cl.centroid.y_m - cand.target_on_floor.y_m,
-                ),
-            )
-            cons = consequence_by_cluster[nearest_cl.cluster_id]
             dist = hypot(
                 cand.target_on_floor.x_m - cand.floor_position.x_m,
                 cand.target_on_floor.y_m - cand.floor_position.y_m,
             )
-            effort = 0.1 * dist
-            impact_score = (
-                max(0.0, cons.cost_delta)
-                if cons.cost_delta is not None
-                else (20.0 if cons.unresolved_impact else 1.0)
+            effort = self.config.capture_cost_per_m * dist
+            fully_visible = tuple(cluster for cluster in clusters if visible(cand, cluster))
+            nearest_cl = min(
+                (
+                    (
+                        consequences_by_value[cluster.cluster_id] if fully_visible else 0.0,
+                        hypot(
+                            cluster.centroid.x_m - cand.target_on_floor.x_m,
+                            cluster.centroid.y_m - cand.target_on_floor.y_m,
+                        ),
+                        cluster.cluster_id,
+                    ),
+                    cluster,
+                )
+                for cluster in fully_visible or clusters
+            )[1]
+            cons = consequence_by_cluster[nearest_cl.cluster_id]
+            net_value = (
+                cons.prior_decision_risk - cons.posterior_decision_risk if fully_visible else 0.0
+            ) - effort
+            matched_req = next(
+                (
+                    req
+                    for req in reqs
+                    if req.bounds_xyxy_m is None
+                    or (
+                        req.bounds_xyxy_m[0] <= nearest_cl.centroid.x_m <= req.bounds_xyxy_m[2]
+                        and req.bounds_xyxy_m[1] <= nearest_cl.centroid.y_m <= req.bounds_xyxy_m[3]
+                    )
+                ),
+                None,
             )
-            safe_bonus = 2.0 if is_safe else 0.0
-            total_score = (
-                impact_score
-                + 2.0 * cons.affected_deliveries
-                + cand.information_gain_bits
-                + safe_bonus
-                - effort
-            )
-            matched_req = reqs[0] if reqs else None
             scored_requests.append(
                 (
-                    total_score,
+                    (net_value, is_safe, cand.visibility_score),
                     RankedObservationRequest(
                         candidate=cand,
                         target_cluster_id=nearest_cl.cluster_id,
@@ -484,6 +607,8 @@ class CounterfactualDVNBV:
                         affected_deliveries=cons.affected_deliveries,
                         is_human_safe_location=is_safe,
                         capture_effort=effort,
+                        full_cluster_visibility=bool(fully_visible),
+                        net_decision_value=net_value,
                         evidence_request=matched_req,
                         rationale=(
                             f"Targets {nearest_cl.cluster_id} (affecting "
@@ -496,7 +621,7 @@ class CounterfactualDVNBV:
             )
 
         # Enforce viewpoint diversity when selecting final ranked list.
-        scored_requests.sort(key=lambda item: -item[0])
+        scored_requests.sort(key=lambda item: item[0], reverse=True)
         selected: list[RankedObservationRequest] = []
         for _, req in scored_requests:
             px = req.candidate.floor_position.x_m
@@ -520,7 +645,17 @@ class CounterfactualDVNBV:
             clusters=clusters,
             consequences=tuple(consequences),
             ranked_requests=tuple(selected),
-            has_useful_viewpoint=bool(selected),
+            has_useful_viewpoint=any(req.net_decision_value > 0 for req in selected),
+            decision_model_assumptions=(
+                f"Illustrative all-FREE prior: {self.config.assumed_free_probability:g}; "
+                "the other outcome sets the entire cluster OCCUPIED. Mixed states are omitted.",
+                "A plan can be committed only where independently verified. The action menu "
+                "contains verified conditional repair candidates and deferral.",
+                f"Deferral loss: {self.config.defer_decision_cost:g} objective units; capture "
+                f"cost: {self.config.capture_cost_per_m:g} units per metre of target range.",
+                "Full cluster coverage assumes line of sight to every cell centre and ideal "
+                "observation. Scores are scenario sensitivities, with no calibration claim.",
+            ),
             detail=(
                 f"Ranked {len(selected)} diverse viewpoint(s) across {len(clusters)} "
                 f"UNKNOWN bottleneck cluster(s)."
@@ -554,51 +689,64 @@ def fuse_and_recompute_decision(
         ),
         None,
     )
-    scene_ver = declared_scene or f"{prior_world.world_id}-v{prior_world.version + 1}"
-    scene = StaticScene(
-        scene_version=scene_ver,
-        valid_from=new_observation.captured_at - timedelta(seconds=60),
-        valid_until=new_observation.captured_at + timedelta(seconds=60),
-    )
-    fusion = ConservativeFusion(
-        FusionConfig(
-            world_id=prior_world.world_id,
-            floor_plane_id=floor_plane_id,
-            grid=spec,
-            scene=scene,
-        )
-    )
     plane_token = f"Floor plane: {floor_plane_id}."
-    if (
-        prior_world.world_id == scene.qualify_world_id(prior_world.world_id)
-        and plane_token in prior_world.assumptions
-    ):
-        updated_world = fusion.fuse((new_observation,), prior=prior_world)
-    else:
-        fused_new = fusion.fuse((new_observation,), prior=None)
-        merged_cells = tuple(
-            tuple(
-                OccupancyState.UNKNOWN
-                if (
-                    (a is OccupancyState.FREE and b is OccupancyState.OCCUPIED)
-                    or (a is OccupancyState.OCCUPIED and b is OccupancyState.FREE)
-                )
-                else (
-                    b if a is OccupancyState.UNKNOWN else (a if b is OccupancyState.UNKNOWN else a)
-                )
-                for a, b in zip(row_a, row_b, strict=True)
-            )
-            for row_a, row_b in zip(
-                prior_world.occupancy.cells, fused_new.occupancy.cells, strict=True
-            )
+    existing_scene = next(
+        (
+            value[len(SCENE_PREFIX) :]
+            for value in prior_world.assumptions
+            if value.startswith(SCENE_PREFIX)
+        ),
+        None,
+    )
+    world_id, _, _ = prior_world.world_id.partition(":scene:")
+    if existing_scene is not None:
+        prefix = "Static capture window [from, until): "
+        window = next(
+            (value[len(prefix) :] for value in prior_world.assumptions if value.startswith(prefix)),
+            "",
         )
-        updated_world = prior_world.model_copy(
+        start, separator, stop = window.partition(" / ")
+        if not separator:
+            raise ValueError("prior world does not specify a static capture window")
+        scene = StaticScene(
+            scene_version=existing_scene,
+            valid_from=datetime.fromisoformat(start),
+            valid_until=datetime.fromisoformat(stop),
+        )
+    else:
+        if (
+            declared_scene is None
+            or prior_world.observation_ids
+            or ":scene:" in prior_world.world_id
+        ):
+            raise ValueError("fusion requires a declared static scene and compatible prior")
+        if any(
+            value.startswith("Floor plane: ") and value != plane_token
+            for value in prior_world.assumptions
+        ):
+            raise ValueError("the prior and observation use different floor planes")
+        scene = StaticScene(
+            scene_version=declared_scene,
+            valid_from=new_observation.captured_at - timedelta(seconds=60),
+            valid_until=new_observation.captured_at + timedelta(seconds=60),
+        )
+        # Adopt a supplied reference map into the observation epoch, preserving its evidence.
+        prior_world = prior_world.model_copy(
             update={
-                "version": prior_world.version + 1,
-                "occupancy": prior_world.occupancy.model_copy(update={"cells": merged_cells}),
-                "evidence": (*prior_world.evidence, *fused_new.evidence),
+                "world_id": scene.qualify_world_id(world_id),
+                "assumptions": (
+                    *prior_world.assumptions,
+                    plane_token,
+                    scene_assumption(declared_scene),
+                    scene.window_assumption,
+                    "Supplied reference map assumed valid for the declared static scene.",
+                ),
             }
         )
+    fusion = ConservativeFusion(
+        FusionConfig(world_id=world_id, floor_plane_id=floor_plane_id, grid=spec, scene=scene)
+    )
+    updated_world = fusion.fuse((new_observation,), prior=prior_world)
 
     swept = SweptMotionVerifier()
     planner = LatticeMotionPlanner(verifier=swept)

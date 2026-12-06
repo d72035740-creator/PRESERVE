@@ -704,7 +704,7 @@ def build_active_perception_figure(
                 x=[vx, tx],
                 y=[vy, ty],
                 mode="lines+markers+text",
-                name=f"View #{idx} ({cand.information_gain_bits:.2f} bits)",
+                name=f"View #{idx} ({cand.visibility_score:.2f} visibility)",
                 text=[f"Cam #{idx}", "Target"],
                 textposition="top center",
                 marker={"size": [11, 7], "symbol": ["diamond", "x"], "color": "#6a1b9a"},

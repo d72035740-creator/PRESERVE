@@ -1,0 +1,31 @@
+{
+  "freiburg1_floor": {
+    "archive_sha256": "16f8e7f13e0fc3983711b5d9db8ee663c73a5e29225b64dbe5ccaa9257e082bb",
+    "review_sha256": "fbb8192b62d340c99d430fd63afa5fcd983253db579d7f16129cdb68348a7abc",
+    "calibration_method": "SVD fit to reviewed registered depth floor pixels",
+    "floor_holdout_vertical_rmse_m": 0.005075414015591227,
+    "floor_holdout_samples": 7
+  },
+  "freiburg1_room": {
+    "archive_sha256": "5ace47a1d2e53696bc939a84999293a04a7226958e848a609666691fd3cc38da",
+    "review_sha256": "a235430c88004b91cacfe0f859134c0ac70cf7a5907cfef9e631a8faa9efc1f8",
+    "calibration_method": "SVD fit to reviewed registered depth floor pixels",
+    "floor_holdout_vertical_rmse_m": 0.012779792594079263,
+    "floor_holdout_samples": 5
+  },
+  "rohbau3d_site01_scene01016": {
+    "calibration_method": "SVD fit to publisher Floor class, scanner-local +z up",
+    "floor_holdout_vertical_rmse_m": 0.0015055272249465824,
+    "floor_holdout_samples": 166442,
+    "source_scan_points": 10670874,
+    "exported_labeled_points": 637214,
+    "sample_stride": 16,
+    "room_crop": "scanner-local +/-5 m in x and y",
+    "archive_sha256_by_file": {
+      "site_01.coord.part001.tar.zst": "8e313e9a60988327a6e15702769669620ca731ab6664bb2224c37f95b9eec331",
+      "site_01.class.part000.tar.zst": "318c45f10f9d1955edf34f55b0924265653094551e7e35b3dfbc3291981ef5e1",
+      "site_01.metadata.part000.tar.zst": "c8c1903e5a2a12e76fe80eb7b76125eff9d54b0694859dfe6b78c7cb45bf573a",
+      "class_registry.json": "32da237f200114f66c6e9f7bf32f8b57a5bc8774482d009b361350b4d98ac7cc"
+    }
+  }
+}

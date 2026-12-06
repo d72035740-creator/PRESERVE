@@ -163,7 +163,7 @@ def test_ranks_bottleneck_unknown_higher_than_irrelevant_corner() -> None:
     # Top candidate should target the bottleneck at (4.5, 2.5), not the corner at (0.5, 4.5)
     assert abs(top.target_on_floor.x_m - 4.5) < 1e-6
     assert abs(top.target_on_floor.y_m - 2.5) < 1e-6
-    assert top.information_gain_bits > 0.0
+    assert top.visibility_score > 0.0
     assert "bottleneck" in top.rationale.lower()
     assert op.operation_id in top.rationale
 
@@ -173,7 +173,7 @@ def test_ranks_bottleneck_unknown_higher_than_irrelevant_corner() -> None:
         if abs(c.target_on_floor.x_m - 0.5) < 1e-6 and abs(c.target_on_floor.y_m - 4.5) < 1e-6
     ]
     if corner_views:
-        assert top.information_gain_bits > corner_views[0].information_gain_bits
+        assert top.visibility_score > corner_views[0].visibility_score
 
 
 def test_no_candidate_views_placed_inside_occupied_obstacles() -> None:

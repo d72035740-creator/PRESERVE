@@ -21,6 +21,7 @@ from preserve.schemas import (
     EquipmentOperation,
     MetricPoint,
     OccupancyState,
+    PlanningContext,
     ReachabilityResult,
     ReachabilityVerdict,
     Schedule,
@@ -77,7 +78,7 @@ class _CellInfo:
 
 
 class DecisionValueNBV(ActivePerception):
-    """Rank camera viewpoints by decision-relevant information gain over UNKNOWN regions."""
+    """Rank camera viewpoints by weighted visibility over UNKNOWN regions."""
 
     def __init__(self, config: NBVConfig | None = None) -> None:
         self.config = NBVConfig() if config is None else config
@@ -85,10 +86,14 @@ class DecisionValueNBV(ActivePerception):
     def rank_views(
         self, query: MotionQuery, result: ReachabilityResult
     ) -> tuple[CameraViewCandidate, ...]:
-        if result.context.frame_id != query.operation.frame_id:
-            raise ValueError("result frame_id must match query operation frame_id")
-        if result.context.world_id != query.world.world_id:
-            raise ValueError("result world_id must match query world_id")
+        if result.context != PlanningContext(
+            world_id=query.world.world_id,
+            world_version=query.world.version,
+            operation_id=query.operation.operation_id,
+            frame_id=query.operation.frame_id,
+            model_id=query.model_id,
+        ):
+            raise ValueError("reachability result does not match the motion query")
         if result.verdict is not ReachabilityVerdict.UNKNOWN:
             return ()
 
@@ -142,8 +147,6 @@ class DecisionValueNBV(ActivePerception):
                 visible_count = 0
                 bottleneck_count = 0
                 reasons: set[str] = set()
-                primary_target = target
-                best_visible_weight = -1.0
 
                 for u in unknown_cells:
                     ux, uy = u.center
@@ -151,7 +154,8 @@ class DecisionValueNBV(ActivePerception):
                     if udist < self.config.min_range_m or udist > self.config.max_range_m:
                         continue
                     bearing = atan2(uy - vy, ux - vx)
-                    if abs(_wrap_angle(bearing - aim_yaw)) > half_fov:
+                    off_axis = abs(_wrap_angle(bearing - aim_yaw))
+                    if off_axis > half_fov:
                         continue
                     if self._line_blocked(vx, vy, ux, uy, occupied_boxes):
                         continue
@@ -161,14 +165,12 @@ class DecisionValueNBV(ActivePerception):
                     )
                     los_factor = 0.7**intervening_unknown
                     range_factor = exp(-0.5 * (udist / self.config.max_range_m) ** 2)
-                    gain += u.weight * los_factor * range_factor
+                    angular_factor = exp(-0.5 * (off_axis / half_fov) ** 2)
+                    gain += u.weight * los_factor * range_factor * angular_factor
                     visible_count += 1
                     if u.is_bottleneck:
                         bottleneck_count += 1
                     reasons.update(u.request_reasons)
-                    if u.weight > best_visible_weight:
-                        best_visible_weight = u.weight
-                        primary_target = u
 
                 if gain <= 0.0:
                     continue
@@ -176,8 +178,8 @@ class DecisionValueNBV(ActivePerception):
                 if vp.state is OccupancyState.FREE:
                     gain *= 1.1  # Prefer verified FREE standpoints over UNKNOWN ones
 
-                ptx, pty = primary_target.center
-                cand_id = f"nbv-r{vp.row}c{vp.col}-to-r{primary_target.row}c{primary_target.col}"
+                ptx, pty = target.center
+                cand_id = f"nbv-r{vp.row}c{vp.col}-to-r{target.row}c{target.col}"
                 reason_summary = (
                     f"requests={','.join(sorted(reasons))}" if reasons else "requests=corridor-gap"
                 )
@@ -193,7 +195,7 @@ class DecisionValueNBV(ActivePerception):
                     floor_position=MetricPoint(x_m=vx, y_m=vy),
                     camera_height_m=self.config.camera_height_m,
                     target_on_floor=MetricPoint(x_m=ptx, y_m=pty),
-                    information_gain_bits=gain,
+                    visibility_score=gain,
                     rationale=rationale,
                 )
                 if best_for_vp is None or gain > best_for_vp[0]:
