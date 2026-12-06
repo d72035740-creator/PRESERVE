@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_family_id": "two_corridor_switchgear",
+  "scenario_id": "two_corridor_switchgear__wall_b_only",
+  "coordinate_frame": "site_z_up_right_handed_si_m",
+  "render_backend": "python_software_3d",
+  "camera_intrinsics": {
+    "width_px": 640,
+    "height_px": 480,
+    "fx": 492.756788,
+    "fy": 492.756788,
+    "cx": 319.5,
+    "cy": 239.5,
+    "fov_horizontal_deg": 66.0,
+    "fov_vertical_deg": 51.937323,
+    "matrix": [
+      [
+        492.7567884206665,
+        0.0,
+        319.5
+      ],
+      [
+        0.0,
+        492.7567884206665,
+        239.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "camera_extrinsics": {
+    "camera_id": "cam_site_elevated",
+    "position_m": [
+      -1.1,
+      -1.0,
+      5.2
+    ],
+    "target_m": [
+      4.1,
+      3.1,
+      0.5
+    ],
+    "up_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "world_to_camera": [
+      [
+        0.6191545344372866,
+        -0.7852691656277782,
+        -0.0,
+        -0.10419917774676246
+      ],
+      [
+        -0.4545084180711236,
+        -0.3583624065560782,
+        -0.8154743916701621,
+        3.3821451702505287
+      ],
+      [
+        0.6403668951376483,
+        0.5049046673200689,
+        -0.5787931552205668,
+        4.2190326591184295
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_to_world": [
+      [
+        0.6191545344372866,
+        -0.4545084180711235,
+        0.6403668951376481,
+        -1.1
+      ],
+      [
+        -0.7852691656277782,
+        -0.35836240655607815,
+        0.5049046673200687,
+        -1.0
+      ],
+      [
+        0.0,
+        -0.8154743916701621,
+        -0.5787931552205666,
+        5.2
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pixel_to_floor_homography": [
+      [
+        0.0358139066750027,
+        -0.03626844362037994,
+        12.006123740173596
+      ],
+      [
+        -0.04542251578293025,
+        -0.029799937129128578,
+        32.868173481806124
+      ],
+      [
+        1.956354642546259e-19,
+        0.009071093083928864,
+        1.0
+      ]
+    ]
+  },
+  "objects": [
+    {
+      "object_id": "floor_slab",
+      "category": "floor",
+      "label": "Unfinished concrete floor slab",
+      "semantic_id": 1,
+      "center_m": [
+        4.0,
+        3.0,
+        -0.075
+      ],
+      "size_m": [
+        8.0,
+        6.0,
+        0.15
+      ],
+      "bounds_min_m": [
+        0.0,
+        0.0,
+        -0.15
+      ],
+      "bounds_max_m": [
+        8.0,
+        6.0,
+        0.0
+      ],
+      "footprint_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          8.0,
+          0.0
+        ],
+        [
+          8.0,
+          6.0
+        ],
+        [
+          0.0,
+          6.0
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        176,
+        174,
+        168
+      ],
+      "is_obstacle": false,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "central_divider",
+      "category": "structural_divider",
+      "label": "Central structural core / divider",
+      "semantic_id": 2,
+      "center_m": [
+        4.0,
+        3.0,
+        1.4
+      ],
+      "size_m": [
+        2.0,
+        3.0,
+        2.8
+      ],
+      "bounds_min_m": [
+        3.0,
+        1.5,
+        0.0
+      ],
+      "bounds_max_m": [
+        5.0,
+        4.5,
+        2.8
+      ],
+      "footprint_m": [
+        [
+          3.0,
+          1.5
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          5.0,
+          4.5
+        ],
+        [
+          3.0,
+          4.5
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        128,
+        132,
+        138
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "perimeter_wall_north",
+      "category": "perimeter_wall",
+      "label": "North unfinished concrete wall",
+      "semantic_id": 3,
+      "center_m": [
+        4.0,
+        6.1,
+        1.4
+      ],
+      "size_m": [
+        8.2,
+        0.2,
+        2.8
+      ],
+      "bounds_min_m": [
+        -0.1,
+        6.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        8.1,
+        6.2,
+        2.8
+      ],
+      "footprint_m": [
+        [
+          -0.1,
+          6.0
+        ],
+        [
+          8.1,
+          6.0
+        ],
+        [
+          8.1,
+          6.2
+        ],
+        [
+          -0.1,
+          6.2
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        148,
+        146,
+        140
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "perimeter_wall_east",
+      "category": "perimeter_wall",
+      "label": "East unfinished concrete wall",
+      "semantic_id": 3,
+      "center_m": [
+        8.1,
+        3.0,
+        1.4
+      ],
+      "size_m": [
+        0.2,
+        6.0,
+        2.8
+      ],
+      "bounds_min_m": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        8.2,
+        6.0,
+        2.8
+      ],
+      "footprint_m": [
+        [
+          8.0,
+          0.0
+        ],
+        [
+          8.2,
+          0.0
+        ],
+        [
+          8.2,
+          6.0
+        ],
+        [
+          8.0,
+          6.0
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        142,
+        140,
+        134
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "switchgear_cabinet",
+      "category": "equipment",
+      "label": "Switchgear cabinet delivery unit",
+      "semantic_id": 4,
+      "center_m": [
+        1.0,
+        3.0,
+        0.9
+      ],
+      "size_m": [
+        0.8,
+        0.6,
+        1.8
+      ],
+      "bounds_min_m": [
+        0.6,
+        2.7,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.4,
+        3.3,
+        1.8
+      ],
+      "footprint_m": [
+        [
+          0.6,
+          2.7
+        ],
+        [
+          1.4,
+          2.7
+        ],
+        [
+          1.4,
+          3.3
+        ],
+        [
+          0.6,
+          3.3
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        42,
+        118,
+        142
+      ],
+      "is_obstacle": false,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "delivery_target",
+      "category": "goal_marker",
+      "label": "Switchgear installation pad",
+      "semantic_id": 5,
+      "center_m": [
+        7.0,
+        3.0,
+        0.015
+      ],
+      "size_m": [
+        1.0,
+        0.8,
+        0.03
+      ],
+      "bounds_min_m": [
+        6.5,
+        2.6,
+        0.0
+      ],
+      "bounds_max_m": [
+        7.5,
+        3.4,
+        0.03
+      ],
+      "footprint_m": [
+        [
+          6.5,
+          2.6
+        ],
+        [
+          7.5,
+          2.6
+        ],
+        [
+          7.5,
+          3.4
+        ],
+        [
+          6.5,
+          3.4
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        54,
+        168,
+        108
+      ],
+      "is_obstacle": false,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "wall_b",
+      "category": "partition_wall",
+      "label": "Partition Wall B (lower corridor)",
+      "semantic_id": 7,
+      "center_m": [
+        4.75,
+        0.75,
+        1.2
+      ],
+      "size_m": [
+        0.5,
+        1.5,
+        2.4
+      ],
+      "bounds_min_m": [
+        4.5,
+        0.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        5.0,
+        1.5,
+        2.4
+      ],
+      "footprint_m": [
+        [
+          4.5,
+          0.0
+        ],
+        [
+          5.0,
+          0.0
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          4.5,
+          1.5
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        196,
+        86,
+        72
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": "lower_corridor"
+    }
+  ],
+  "obstacles": [
+    {
+      "object_id": "central_divider",
+      "category": "structural_divider",
+      "label": "Central structural core / divider",
+      "semantic_id": 2,
+      "center_m": [
+        4.0,
+        3.0,
+        1.4
+      ],
+      "size_m": [
+        2.0,
+        3.0,
+        2.8
+      ],
+      "bounds_min_m": [
+        3.0,
+        1.5,
+        0.0
+      ],
+      "bounds_max_m": [
+        5.0,
+        4.5,
+        2.8
+      ],
+      "footprint_m": [
+        [
+          3.0,
+          1.5
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          5.0,
+          4.5
+        ],
+        [
+          3.0,
+          4.5
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        128,
+        132,
+        138
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "perimeter_wall_north",
+      "category": "perimeter_wall",
+      "label": "North unfinished concrete wall",
+      "semantic_id": 3,
+      "center_m": [
+        4.0,
+        6.1,
+        1.4
+      ],
+      "size_m": [
+        8.2,
+        0.2,
+        2.8
+      ],
+      "bounds_min_m": [
+        -0.1,
+        6.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        8.1,
+        6.2,
+        2.8
+      ],
+      "footprint_m": [
+        [
+          -0.1,
+          6.0
+        ],
+        [
+          8.1,
+          6.0
+        ],
+        [
+          8.1,
+          6.2
+        ],
+        [
+          -0.1,
+          6.2
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        148,
+        146,
+        140
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "perimeter_wall_east",
+      "category": "perimeter_wall",
+      "label": "East unfinished concrete wall",
+      "semantic_id": 3,
+      "center_m": [
+        8.1,
+        3.0,
+        1.4
+      ],
+      "size_m": [
+        0.2,
+        6.0,
+        2.8
+      ],
+      "bounds_min_m": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        8.2,
+        6.0,
+        2.8
+      ],
+      "footprint_m": [
+        [
+          8.0,
+          0.0
+        ],
+        [
+          8.2,
+          0.0
+        ],
+        [
+          8.2,
+          6.0
+        ],
+        [
+          8.0,
+          6.0
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        142,
+        140,
+        134
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": null
+    },
+    {
+      "object_id": "wall_b",
+      "category": "partition_wall",
+      "label": "Partition Wall B (lower corridor)",
+      "semantic_id": 7,
+      "center_m": [
+        4.75,
+        0.75,
+        1.2
+      ],
+      "size_m": [
+        0.5,
+        1.5,
+        2.4
+      ],
+      "bounds_min_m": [
+        4.5,
+        0.0,
+        0.0
+      ],
+      "bounds_max_m": [
+        5.0,
+        1.5,
+        2.4
+      ],
+      "footprint_m": [
+        [
+          4.5,
+          0.0
+        ],
+        [
+          5.0,
+          0.0
+        ],
+        [
+          5.0,
+          1.5
+        ],
+        [
+          4.5,
+          1.5
+        ]
+      ],
+      "yaw_rad": 0.0,
+      "color_rgb": [
+        196,
+        86,
+        72
+      ],
+      "is_obstacle": true,
+      "blocks_corridor": "lower_corridor"
+    }
+  ],
+  "scene_state": {
+    "state_id": "wall_b_only",
+    "accessible": true,
+    "uncertainty_status": "resolved",
+    "collective_blocking": false,
+    "corridor_status": {
+      "upper_corridor": "FREE",
+      "lower_corridor": "OCCUPIED"
+    },
+    "occluded_regions": [],
+    "description": "Partition Wall B installed in lower corridor; upper corridor remains clear.",
+    "notes": "Wall B alone does not block delivery because the upper corridor is open."
+  },
+  "artifacts": {
+    "rgb_image": "rgb.png",
+    "depth_map": "depth.png",
+    "segmentation_mask": "segmentation.png",
+    "topdown_schematic": "topdown.png",
+    "depth_units_per_m": 5000,
+    "segmentation_legend": {
+      "background": 0,
+      "floor": 1,
+      "structural_divider": 2,
+      "perimeter_wall": 3,
+      "equipment": 4,
+      "goal_marker": 5,
+      "wall_a": 6,
+      "wall_b": 7
+    }
+  }
+}

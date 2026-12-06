@@ -1,0 +1,84 @@
+{
+  "scenario_family_id": "two_corridor_switchgear",
+  "scene_count": 6,
+  "scenes": [
+    {
+      "scenario_id": "two_corridor_switchgear__baseline_accessible",
+      "state_id": "baseline_accessible",
+      "accessible": true,
+      "uncertainty_status": "resolved",
+      "collective_blocking": false,
+      "render_backend": "python_software_3d",
+      "manifest_path": "baseline_accessible/manifest.json",
+      "rgb_path": "baseline_accessible/rgb.png",
+      "depth_path": "baseline_accessible/depth.png",
+      "segmentation_path": "baseline_accessible/segmentation.png",
+      "topdown_path": "baseline_accessible/topdown.png"
+    },
+    {
+      "scenario_id": "two_corridor_switchgear__wall_a_only",
+      "state_id": "wall_a_only",
+      "accessible": true,
+      "uncertainty_status": "resolved",
+      "collective_blocking": false,
+      "render_backend": "python_software_3d",
+      "manifest_path": "wall_a_only/manifest.json",
+      "rgb_path": "wall_a_only/rgb.png",
+      "depth_path": "wall_a_only/depth.png",
+      "segmentation_path": "wall_a_only/segmentation.png",
+      "topdown_path": "wall_a_only/topdown.png"
+    },
+    {
+      "scenario_id": "two_corridor_switchgear__wall_b_only",
+      "state_id": "wall_b_only",
+      "accessible": true,
+      "uncertainty_status": "resolved",
+      "collective_blocking": false,
+      "render_backend": "python_software_3d",
+      "manifest_path": "wall_b_only/manifest.json",
+      "rgb_path": "wall_b_only/rgb.png",
+      "depth_path": "wall_b_only/depth.png",
+      "segmentation_path": "wall_b_only/segmentation.png",
+      "topdown_path": "wall_b_only/topdown.png"
+    },
+    {
+      "scenario_id": "two_corridor_switchgear__wall_a_and_b_blocked",
+      "state_id": "wall_a_and_b_blocked",
+      "accessible": false,
+      "uncertainty_status": "resolved",
+      "collective_blocking": true,
+      "render_backend": "python_software_3d",
+      "manifest_path": "wall_a_and_b_blocked/manifest.json",
+      "rgb_path": "wall_a_and_b_blocked/rgb.png",
+      "depth_path": "wall_a_and_b_blocked/depth.png",
+      "segmentation_path": "wall_a_and_b_blocked/segmentation.png",
+      "topdown_path": "wall_a_and_b_blocked/topdown.png"
+    },
+    {
+      "scenario_id": "two_corridor_switchgear__occluded_view_unknown",
+      "state_id": "occluded_view_unknown",
+      "accessible": null,
+      "uncertainty_status": "occluded_unknown",
+      "collective_blocking": true,
+      "render_backend": "python_software_3d",
+      "manifest_path": "occluded_view_unknown/manifest.json",
+      "rgb_path": "occluded_view_unknown/rgb.png",
+      "depth_path": "occluded_view_unknown/depth.png",
+      "segmentation_path": "occluded_view_unknown/segmentation.png",
+      "topdown_path": "occluded_view_unknown/topdown.png"
+    },
+    {
+      "scenario_id": "two_corridor_switchgear__resolved_additional_view",
+      "state_id": "resolved_additional_view",
+      "accessible": false,
+      "uncertainty_status": "resolved",
+      "collective_blocking": true,
+      "render_backend": "python_software_3d",
+      "manifest_path": "resolved_additional_view/manifest.json",
+      "rgb_path": "resolved_additional_view/rgb.png",
+      "depth_path": "resolved_additional_view/depth.png",
+      "segmentation_path": "resolved_additional_view/segmentation.png",
+      "topdown_path": "resolved_additional_view/topdown.png"
+    }
+  ]
+}
