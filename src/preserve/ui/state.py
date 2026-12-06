@@ -167,8 +167,14 @@ class BenchmarkLoadResult:
 
 
 def default_repo_root() -> Path:
-    """Return the repository root directory relative to this module."""
-    return Path(__file__).resolve().parents[3]
+    """Return the repository root directory, supporting editable and wheel installs."""
+    candidate = Path(__file__).resolve().parents[3]
+    if (candidate / "benchmarks").is_dir():
+        return candidate
+    cwd = Path.cwd().resolve()
+    if (cwd / "benchmarks").is_dir():
+        return cwd
+    return candidate
 
 
 def load_benchmark_json(path: Path) -> BenchmarkLoadResult:
@@ -446,7 +452,7 @@ def build_switchgear_scenario(trace_dir: Path | None = None) -> ScenarioBundle:
 
 def load_preservebench30_benchmark(repo_root: Path | None = None) -> BenchmarkLoadResult:
     """Load `benchmarks/preservebench30/artifacts/results.json` if present."""
-    root = repo_root if repo_root is not None else Path(__file__).resolve().parents[3]
+    root = repo_root if repo_root is not None else default_repo_root()
     return load_benchmark_json(
         root / "benchmarks" / "preservebench30" / "artifacts" / "results.json"
     )
