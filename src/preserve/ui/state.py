@@ -11,9 +11,8 @@ from tempfile import TemporaryDirectory
 from typing import Any, Literal
 
 from preserve.active_perception import DecisionValueNBV
+from preserve.ai.adapters import build_contextual_service
 from preserve.ai.contracts import Attachment, Job, Report, Request
-from preserve.ai.providers import CompatibleProvider
-from preserve.ai.service import ContextualService
 from preserve.interfaces import (
     CameraViewCandidate,
     MotionQuery,
@@ -395,11 +394,11 @@ def run_contextual_switchgear(
         )
 
     if trace_dir is not None:
-        service = ContextualService(trace_dir, provider=CompatibleProvider.from_env())
+        service = build_contextual_service(trace_dir)
         return service.evaluate(request)
 
     with TemporaryDirectory(prefix="preserve-ui-trace-") as tmp:
-        service = ContextualService(Path(tmp), provider=CompatibleProvider.from_env())
+        service = build_contextual_service(Path(tmp))
         return service.evaluate(request)
 
 
@@ -650,8 +649,16 @@ def compute_active_perception_views(
     return target_world, nbv_result, DecisionValueNBV().rank_views(nbv_query, nbv_result)
 
 
-def run_contextual_query(goal_text: str, bundle: ScenarioBundle) -> Report:
-    """Execute ContextualService.evaluate on a custom user natural-language query."""
+def run_contextual_query(
+    goal_text: str,
+    bundle: ScenarioBundle,
+    *,
+    image_bytes: bytes | None = None,
+    image_media_type: Literal["image/png", "image/jpeg"] = "image/png",
+) -> Report:
+    """Execute ContextualService.evaluate with Geo3D + fusion and optional site image."""
+    import base64
+
     ev = EvidenceReference(
         evidence_id="ui-query-context",
         source_uri="urn:preserve:ui:context",
@@ -662,13 +669,25 @@ def run_contextual_query(goal_text: str, bundle: ScenarioBundle) -> Report:
         schedule=bundle.baseline,
         operations=(bundle.operation,),
     )
-    payload = job.model_dump_json()
-    request = Request(
-        goal=goal_text,
-        attachments=(Attachment(source=ev, media_type="application/json", data=payload),),
-    )
+    attachments: list[Attachment] = [
+        Attachment(source=ev, media_type="application/json", data=job.model_dump_json())
+    ]
+    if image_bytes is not None:
+        img_ev = EvidenceReference(
+            evidence_id="ui-uploaded-photo",
+            source_uri="urn:preserve:ui:uploaded-photo",
+            description="User-uploaded site photograph",
+        )
+        attachments.append(
+            Attachment(
+                source=img_ev,
+                media_type=image_media_type,
+                data=base64.b64encode(image_bytes).decode("ascii"),
+            )
+        )
+    request = Request(goal=goal_text, attachments=tuple(attachments))
     with TemporaryDirectory(prefix="preserve-ui-query-") as tmp:
-        service = ContextualService(Path(tmp), provider=CompatibleProvider.from_env())
+        service = build_contextual_service(Path(tmp))
         return service.evaluate(request)
 
 

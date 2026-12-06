@@ -46,23 +46,27 @@ from .floor import (
     floor_evidence,
     occupancy,
 )
+from .neural_models import SequentialNeuralRunner, pretrained_checkpoint_cached
 
 
 class Geo3DCapabilities(Contract):
-    """Runtime probe result for optional torch/CUDA Geo3D perception."""
+    """Runtime probe result for optional torch/CUDA and pretrained Geo3D models."""
 
     torch_available: bool
     torch_version: Text | None = None
     cuda_available: bool = False
+    transformers_available: bool = False
     neural_depth_available: bool = False
     neural_segmentation_available: bool = False
+    pretrained_depth_model: Text | None = None
+    pretrained_segmentation_model: Text | None = None
     active_device: Literal["cpu", "cuda"] = "cpu"
-    fallback_mode: Literal["cpu-deterministic", "torch-neural"]
+    fallback_mode: Literal["cpu-deterministic", "torch-classical-cues", "pretrained-neural"]
     detail: Text
 
 
 def geo3d_capabilities(*, prefer_gpu: bool = True) -> Geo3DCapabilities:
-    """Detect optional torch/CUDA availability without import-time crashes."""
+    """Detect torch/CUDA and whether actual pretrained neural checkpoints are available."""
     try:
         torch = import_module("torch")
     except ImportError:
@@ -70,31 +74,72 @@ def geo3d_capabilities(*, prefer_gpu: bool = True) -> Geo3DCapabilities:
             torch_available=False,
             torch_version=None,
             cuda_available=False,
+            transformers_available=False,
             neural_depth_available=False,
             neural_segmentation_available=False,
             active_device="cpu",
             fallback_mode="cpu-deterministic",
             detail=(
-                "torch is not installed; using deterministic CPU monocular depth-proxy "
-                "and Lab/edge floor-obstacle estimator."
+                "torch is not installed; using deterministic CPU classical Lab/edge "
+                "floor-obstacle estimator."
             ),
         )
 
     cuda_available = bool(torch.cuda.is_available())
     active_device: Literal["cpu", "cuda"] = "cuda" if (prefer_gpu and cuda_available) else "cpu"
     version = str(getattr(torch, "__version__", "unknown"))
+
+    try:
+        import_module("transformers")
+        tf_avail = True
+    except ImportError:
+        tf_avail = False
+
+    depth_model: str | None = None
+    seg_model: str | None = None
+    if tf_avail:
+        for candidate in (
+            "depth-anything/Depth-Anything-V2-Small-hf",
+            "depth-anything/DA3-SMALL",
+            "depth-anything/DA3-BASE",
+            "Ruicheng/moge-2-vitb-normal",
+        ):
+            if pretrained_checkpoint_cached(candidate):
+                depth_model = candidate
+                break
+        if pretrained_checkpoint_cached("nvidia/segformer-b2-finetuned-ade-512-512"):
+            seg_model = "nvidia/segformer-b2-finetuned-ade-512-512"
+
+    neural_depth = depth_model is not None
+    neural_seg = seg_model is not None
+    if neural_depth or neural_seg:
+        mode: Literal["cpu-deterministic", "torch-classical-cues", "pretrained-neural"] = (
+            "pretrained-neural"
+        )
+        detail = (
+            f"torch {version} on {active_device}; pretrained models cached: "
+            f"depth={depth_model}, seg={seg_model}."
+        )
+    else:
+        mode = "torch-classical-cues"
+        detail = (
+            f"torch {version} on {active_device}, but no pretrained neural depth/segmentation "
+            f"checkpoints are cached locally; using classical Sobel/Lab cues (not trained neural "
+            f"inference)."
+        )
+
     return Geo3DCapabilities(
         torch_available=True,
         torch_version=version,
         cuda_available=cuda_available,
-        neural_depth_available=True,
-        neural_segmentation_available=True,
+        transformers_available=tf_avail,
+        neural_depth_available=neural_depth,
+        neural_segmentation_available=neural_seg,
+        pretrained_depth_model=depth_model,
+        pretrained_segmentation_model=seg_model,
         active_device=active_device,
-        fallback_mode="torch-neural",
-        detail=(
-            f"torch {version} available; running lightweight neural plane/depth/edge "
-            f"cue inference on {active_device}."
-        ),
+        fallback_mode=mode,
+        detail=detail,
     )
 
 
@@ -438,14 +483,33 @@ class Geo3DPerceptionBackend:
         valid = _undistorted(np.full(shape, 255, dtype=np.uint8), calibrated)
         occluders = _polygon_mask(shape, config.occluder_polygons, calibrated)
 
-        if caps.torch_available:
-            obstacle_mask, _ = _torch_cue_masks(
-                corrected, valid, occluders, calibrated, seeds, config, active_device
-            )
-        else:
-            obstacle_mask, _ = _cpu_cue_masks(
-                corrected, valid, occluders, calibrated, seeds, config
-            )
+        used_pretrained_model: str | None = None
+        if caps.neural_depth_available and caps.pretrained_depth_model == (
+            "depth-anything/Depth-Anything-V2-Small-hf"
+        ):
+            try:
+                rgb = cv2.cvtColor(corrected, cv2.COLOR_BGR2RGB)
+                runner = SequentialNeuralRunner(prefer_gpu=(active_device == "cuda"))
+                depth_out = runner.run_depth_anything_v2_hf(
+                    (np.asarray(rgb, dtype=np.uint8),), local_files_only=True
+                )
+                rel = depth_out.depth_m[0]
+                rel_norm = (rel - float(np.min(rel))) / max(float(np.max(rel) - np.min(rel)), 1e-6)
+                in_front = _in_front_mask(shape, valid, occluders, calibrated)
+                obstacle_mask = (in_front & (rel_norm > 0.65)).astype(np.uint8) * 255
+                used_pretrained_model = depth_out.telemetry.model_id
+            except Exception:
+                used_pretrained_model = None
+
+        if used_pretrained_model is None:
+            if caps.torch_available:
+                obstacle_mask, _ = _torch_cue_masks(
+                    corrected, valid, occluders, calibrated, seeds, config, active_device
+                )
+            else:
+                obstacle_mask, _ = _cpu_cue_masks(
+                    corrected, valid, occluders, calibrated, seeds, config
+                )
 
         estimated_hypotheses = (
             _extract_inferred_footprints(obstacle_mask, calibrated, config)
@@ -536,7 +600,7 @@ class Geo3DPerceptionBackend:
             tool_name="geo3d_perception",
             elapsed_s=elapsed_s,
             started_at=started_at,
-            model_id=f"geo3d-{caps.fallback_mode}-{active_device}",
+            model_id=used_pretrained_model or f"geo3d-{caps.fallback_mode}-{active_device}",
         )
         self._last_telemetry = telemetry
         return Geo3DObservationResult(
