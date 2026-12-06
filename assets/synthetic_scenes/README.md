@@ -57,5 +57,7 @@ from pathlib import Path
 from preserve.synthetic.loader import discover_scenes
 
 for scene in discover_scenes(Path("assets/synthetic_scenes")):
-    print(scene.manifest.scene_state.state_id, scene.rgb_path, scene.manifest.scene_state.accessible)
+    print(
+        scene.manifest.scene_state.state_id, scene.rgb_path, scene.manifest.scene_state.accessible
+    )
 ```

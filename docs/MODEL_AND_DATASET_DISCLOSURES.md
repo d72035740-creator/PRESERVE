@@ -23,3 +23,7 @@
 - Planar SE(2) reasoning covers rigid-body floor translation and yaw. Overhead clearance, structural loading, and crane lifting dynamics are outside the current model scope and are explicitly disclosed as unresolved.
 - No real people are recorded, identified, or tracked.
 - All benchmark metrics, latencies, and test counts are measured from actual local executions; no numbers are extrapolated or fabricated.
+
+## Competition execution
+
+The software-rendered scenes use synthetic calibration and separately identified reviewed annotations. The competition run used CPU OpenCV. Local MCP was verified over stdio. [Execution limits](../submission/LIMITATIONS.md).

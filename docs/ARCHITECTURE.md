@@ -23,3 +23,7 @@ Place algorithms in their corresponding module. Shared implementations can impor
 Treat `MotionQuery.model_id` as a versioned identity for the model and its policy. A planner must match endpoints to the requested operation. A replay adapter must ensure that required operations reference scheduled activities and that the result context matches the world revision at the operation. Contract validators check available references and consistency. Execution-time evidence and independent physical proof require real implementations.
 
 The optimizer proposes repairs for review. An external schedule update requires explicit human approval. A repair may introduce declared mitigation activities and change start times while preserving existing activity definitions. Physical repairs that need other edits require a coordinated contract extension.
+
+## Competition workflow
+
+The six-scene CLI and Streamlit share the same capture, fusion, and reference engineering code. The protocol client uses a local FastMCP stdio subprocess. [Competition architecture](../submission/ARCHITECTURE.md).

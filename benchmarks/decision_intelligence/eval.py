@@ -4,14 +4,13 @@ import argparse
 import json
 import random
 import time
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from preserve.active_perception import (
     CounterfactualDVNBV,
     DecisionValueNBV,
-    fuse_and_recompute_decision,
 )
 from preserve.interfaces import MotionQuery
 from preserve.planning import LatticeMotionPlanner, SweptMotionVerifier
@@ -38,7 +37,9 @@ from preserve.schemas import (
 )
 from preserve.temporal import TemporalSimulator
 from preserve.world_model.evidence import GATE_ASSUMPTION
-from preserve.world_model.scene import scene_assumption
+from preserve.world_model.fusion import ConservativeFusion, FusionConfig
+from preserve.world_model.grid import GridSpec
+from preserve.world_model.scene import StaticScene, scene_assumption
 
 EVIDENCE = EvidenceReference(
     evidence_id="di-eval-oracle",
@@ -161,20 +162,22 @@ def _synthetic_oracle_observation(
     target_x_m: float,
     target_y_m: float,
     step: int,
+    *,
+    scene_version: str,
+    radius_m: float = 2.5,
 ) -> SpatialObservation:
     """Reveal a 2.5 m radius patch around target_x_m, target_y_m from SYNTHETIC_ORACLE."""
     new_cells = []
     for r, row in enumerate(world.occupancy.cells):
         new_row = []
         cy = world.occupancy.origin.y_m + (r + 0.5) * world.occupancy.resolution_m
-        for c, cell in enumerate(row):
+        for c, _cell in enumerate(row):
             cx = world.occupancy.origin.x_m + (c + 0.5) * world.occupancy.resolution_m
-            if ((cx - target_x_m) ** 2 + (cy - target_y_m) ** 2) <= 2.5**2:
+            if ((cx - target_x_m) ** 2 + (cy - target_y_m) ** 2) <= radius_m**2:
                 new_row.append(gt_grid.cells[r][c])
             else:
-                new_row.append(cell)
+                new_row.append(OccupancyState.UNKNOWN)
         new_cells.append(tuple(new_row))
-    scene_ver = f"{world.world_id}-v{world.version + 1}"
     return SpatialObservation(
         observation_id=f"oracle-obs-{step}",
         captured_at=datetime(2026, 12, 6, 10, 0, tzinfo=UTC),
@@ -198,7 +201,7 @@ def _synthetic_oracle_observation(
             assumptions=(
                 "SYNTHETIC_ORACLE patch observation.",
                 GATE_ASSUMPTION,
-                scene_assumption(scene_ver),
+                scene_assumption(scene_version),
             ),
             evidence=(EVIDENCE,),
         ),
@@ -224,7 +227,30 @@ def run_comparative_evaluation(output_dir: Path, n_scenarios: int = 4) -> dict[s
         total_time = 0.0
         for idx in range(n_scenarios):
             world, gt_grid, schedule, ops = _make_scenario(idx)
-            cur_world = world
+            captured = datetime(2026, 12, 6, 10, 0, tzinfo=UTC)
+            scene = StaticScene(
+                scene_version=f"oracle-scene-{idx}",
+                valid_from=captured,
+                valid_until=captured + timedelta(minutes=1),
+            )
+            fusion = ConservativeFusion(
+                FusionConfig(
+                    world_id=world.world_id,
+                    floor_plane_id="floor-z0",
+                    grid=GridSpec.from_grid(world.occupancy),
+                    scene=scene,
+                )
+            )
+            baseline = _synthetic_oracle_observation(
+                world,
+                world.occupancy,
+                4.0,
+                3.0,
+                0,
+                scene_version=scene.scene_version,
+                radius_m=10.0,
+            )
+            cur_world = fusion.fuse((baseline,)).model_copy(update={"obstacles": world.obstacles})
             t0 = time.perf_counter()
             is_resolved = False
             views_used = 0
@@ -259,8 +285,10 @@ def run_comparative_evaluation(output_dir: Path, n_scenarios: int = 4) -> dict[s
                         tx, ty = tgt.x_m, tgt.y_m
                     else:
                         tx, ty = (3.5, 4.5)
-                obs = _synthetic_oracle_observation(cur_world, gt_grid, tx, ty, step)
-                cur_world, _, repair_st = fuse_and_recompute_decision(cur_world, obs, schedule, ops)
+                obs = _synthetic_oracle_observation(
+                    cur_world, gt_grid, tx, ty, step, scene_version=scene.scene_version
+                )
+                cur_world = fusion.fuse((obs,), prior=cur_world)
                 views_used = step
                 w_after = sim.before_operation(cur_world, schedule, ops[0])
                 res_after = planner.assess(

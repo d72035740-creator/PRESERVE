@@ -1,0 +1,41 @@
+{
+  "branch": "sprint-3/final-integration",
+  "inputs": {
+    "round-1/release": "58fc0905940279a02f12d4a7dede8e62df1217f2",
+    "sprint-3/live-intelligence": "9ad3d77188858dc76eeccaa56e763d17496ed242",
+    "sprint-3/scientific-verification": "0a3be39791e23740f4efc7eae51301f9c8dc7932",
+    "sprint-3/blender-synthetic-scenes": "d90fdfc158bed6267c858f07d5501d2c7026236e"
+  },
+  "artifacts": [
+    {
+      "path": "evidence/command-center.png",
+      "sha256": "120725c916a6aa69dd32dde5a0ddfbaed1cde8dfdb97c24a38a008226345c03f",
+      "reproduce": "streamlit run ui/app.py; select resolved_additional_view and run it"
+    },
+    {
+      "path": "evidence/competition-demo.json.gz",
+      "sha256": "3622236cab6e66310fbc142e73e442a7f1c1a14eea86b0494aa3b693ef4bc0e9",
+      "reproduce": "python -m examples.competition_demo --output /tmp/preserve-competition.json"
+    },
+    {
+      "path": "evidence/fastmcp-stdio.json.gz",
+      "sha256": "d9274297e5470a327ef577002792e7c6f82e687ab8068f7408f7e0301e5b63a2",
+      "reproduce": "python -m examples.competition_mcp --output /tmp/preserve-competition-mcp.json"
+    },
+    {
+      "path": "evidence/heldout.json",
+      "sha256": "38e9d22deb7c7f9607f2eacc1240162d49ef0e4200e2ca780a4986dab5128a37",
+      "reproduce": "python -m benchmarks.scientific_verification.run --output /tmp/preserve-final-heldout.json"
+    },
+    {
+      "path": "evidence/preservebench30.json",
+      "sha256": "d47d04169b3fa5435faf240c7a3fdb7aec508636195a9efd45cee50a4ddac602",
+      "reproduce": "python -m benchmarks.preservebench30.run --output /tmp/preserve-final-bench"
+    },
+    {
+      "path": "evidence/signature.json.gz",
+      "sha256": "477ded4358f9c6ac9ae3adde6139c31d8950af6154d8c660666e358b936fd44d",
+      "reproduce": "python -m examples.signature_demo --output /tmp/preserve-final-signature.json"
+    }
+  ]
+}

@@ -40,6 +40,7 @@ from preserve.ui.state import (
     run_live_planner,
     simulate_world_at_time,
 )
+from ui.competition import render_competition
 
 
 def _get_or_init_scenario(scenario_key: str) -> ScenarioBundle:
@@ -414,6 +415,11 @@ def main() -> None:
         "Predictive Reachability Engine for Spatial Execution, Risk and Verified Environments "
         f"| UI Ready: {caps.ready} | Kaya AI Grand Challenge 2026 Track 02"
     )
+
+    view = st.sidebar.radio("Workspace", ("Competition scenes", "Engineering workspace"))
+    if view == "Competition scenes":
+        render_competition()
+        return
 
     with st.sidebar:
         st.header("Project Workspace")
