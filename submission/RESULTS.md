@@ -24,4 +24,4 @@ The synthetic oracle study gave each policy at most three acquisitions. The deci
 
 ## Validation
 
-The editable environment passed 216 tests with one opt-in TUM test skipped. Ruff lint, Ruff formatting, and mypy passed. A separate non-editable package installation passed the integrated rendering and Streamlit smoke checks. The command-center screenshot comes from a live browser session after executing the resolving scene.
+The editable environment passed 219 tests with the opt-in TUM bundle enabled. Ruff lint, Ruff formatting, and mypy passed. A separate non-editable package installation passed the integrated rendering and Streamlit smoke checks. The command-center screenshot comes from a live browser session after executing the resolving scene.

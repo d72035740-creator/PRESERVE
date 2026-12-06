@@ -5,7 +5,7 @@
     "resolution_rate": 0.25,
     "unresolved_cases": 3,
     "mean_views_to_resolution": 3.0,
-    "total_time_s": 25.911684685000637
+    "total_time_s": 22.672008477999952
   },
   "max_unknown_coverage": {
     "oracle_label": "SYNTHETIC_ORACLE",
@@ -13,7 +13,7 @@
     "resolution_rate": 1.0,
     "unresolved_cases": 0,
     "mean_views_to_resolution": 2.0,
-    "total_time_s": 14.302093590000368
+    "total_time_s": 22.157029805000093
   },
   "geometric_bottleneck": {
     "oracle_label": "SYNTHETIC_ORACLE",
@@ -21,7 +21,7 @@
     "resolution_rate": 1.0,
     "unresolved_cases": 0,
     "mean_views_to_resolution": 2.0,
-    "total_time_s": 12.133330622000358
+    "total_time_s": 19.384719482000037
   },
   "schedule_aware_dv_nbv": {
     "oracle_label": "SYNTHETIC_ORACLE",
@@ -29,6 +29,6 @@
     "resolution_rate": 1.0,
     "unresolved_cases": 0,
     "mean_views_to_resolution": 2.0,
-    "total_time_s": 44.89164873399977
+    "total_time_s": 39.85534916799952
   }
 }

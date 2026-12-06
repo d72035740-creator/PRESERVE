@@ -10,7 +10,7 @@
   "artifacts": [
     {
       "path": "evidence/active-perception.json",
-      "sha256": "2953b90d750c3ac228437ce366119ed2e8902c1a000719b98d0732edfd844518",
+      "sha256": "a2d9e364a876bec7463160f9b73b9a62fe2acaa71bfe82112f43b8b00597fc1b",
       "reproduce": "python -m benchmarks.decision_intelligence.eval --output /tmp/preserve-final-active"
     },
     {
