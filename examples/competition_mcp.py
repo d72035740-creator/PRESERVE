@@ -61,6 +61,11 @@ async def run(output: Path) -> None:
                     raise RuntimeError(f"tool {tool_name} did not provide structured success")
                 if schema.get("outputSchema") is not None:
                     Draft202012Validator(schema["outputSchema"]).validate(response)
+                if "confidence_score" in response:
+                    assert 0.0 <= response["confidence_score"] <= 1.0
+                    assert response["confidence_calibrated"] is False
+                    assert response["real_world_confidence"] is None
+                    assert response["human_review_required"] is True
                 trace.append(
                     {
                         "tool": tool_name,
@@ -138,6 +143,9 @@ async def run(output: Path) -> None:
                 "scope": "Local stdio validation with separate reference geometry for repair.",
                 "schemas": schemas,
                 "calls": trace,
+                "client_wall_s_total": sum(call["client_wall_s"] for call in trace),
+                "paid_api_cost_usd": 0.0,
+                "local_compute_cost_usd": None,
             },
             indent=2,
         )

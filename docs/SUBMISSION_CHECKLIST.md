@@ -4,7 +4,9 @@
 - [x] Reproducible scene workflow, reference certificate, verified repair, and approval request.
 - [x] Local FastMCP tool schemas and captured stdio calls.
 - [x] Scientific reruns and evidence package.
-- [ ] Live Gemini, GPU checkpoint inference, photorealistic Blender assets, and Amber runtime validation by the parallel workstream.
+- [x] Published Blender Cycles assets integrated and validated.
+- [x] Uncalibrated conditional certificate scores, human review and cost disclosures.
+- [ ] Live Gemini, GPU checkpoint inference, and actual hosted Amber runtime validation.
 
 [Submission evidence and commands](../submission/REPRODUCE.md).
 

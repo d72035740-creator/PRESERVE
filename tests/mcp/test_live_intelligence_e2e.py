@@ -89,6 +89,8 @@ def test_mcp_evaluate_construction_end_to_end_with_site_photo() -> None:
                 "evaluate_construction", {"request_json": req.model_dump_json()}
             )
             assert missing_res.structured_content["status"] == "clarification"
+            assert missing_res.structured_content["confidence_score"] == 0.0
+            assert missing_res.structured_content["human_review_required"] is True
             assert len(missing_res.structured_content["clarifications"]) >= 1
 
             # 2) With calibrated capture config, Geo3D + Fusion + Planner + Repair runs end-to-end.

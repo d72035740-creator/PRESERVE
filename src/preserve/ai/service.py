@@ -17,6 +17,7 @@ from uuid import uuid4
 
 from pydantic import ValidationError
 
+from preserve.confidence import certificate_score
 from preserve.interfaces import MotionQuery, ObservationFusion
 from preserve.optimization import CpSatScheduleOptimizer, ReplayScheduleVerifier, Settings
 from preserve.planning import LatticeMotionPlanner, SweptMotionVerifier
@@ -328,7 +329,41 @@ class ContextualService:
             step = events[-1].step if events else "input interpretation"
             questions.append(f"Engineering workflow stopped during {step} ({type(exc).__name__}).")
 
+        decision_score = 0.0
+        baseline_report = output.get("baseline")
+        debt_report = output.get("access_debt")
+        repair_outcome = output.get("repair")
+        final_check = output.get("candidate_check")
+        if (
+            output["status"] == "evaluated"
+            and baseline_report is not None
+            and debt_report is not None
+            and debt_report.assessment.completed
+            and not debt_report.assessment.unresolved_cases
+            and certificate_score(baseline_report.results) == 1.0
+        ):
+            if all(
+                r.verdict is ReachabilityVerdict.FEASIBLE_UNDER_MODEL
+                for r in baseline_report.results
+            ) or (
+                repair_outcome is not None
+                and repair_outcome.plan is not None
+                and final_check is not None
+                and output.get("approval") == "pending"
+                and certificate_score(final_check.results) == 1.0
+            ):
+                decision_score = 1.0
+        known_costs = [call.estimated_cost_usd for call in calls]
+        estimated_cost = (
+            sum(cost for cost in known_costs if cost is not None)
+            if all(cost is not None for cost in known_costs)
+            else None
+        )
         report = Report(
+            confidence_score=decision_score,
+            elapsed_s=monotonic() - started,
+            paid_api_cost_usd=0.0 if not calls else None,
+            estimated_api_cost_usd=estimated_cost,
             run_id=uuid4().hex,
             goal=request.goal,
             inputs=EvidenceJob(job=job, sources=sources),

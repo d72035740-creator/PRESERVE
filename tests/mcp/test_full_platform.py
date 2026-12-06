@@ -97,6 +97,12 @@ def test_full_10_step_mcp_client_workflow(tmp_path: Path, monkeypatch: pytest.Mo
             )
             assert eval_res.structured_content["status"] == "evaluated"
             assert eval_res.structured_content["approval"] == "pending"
+            assert eval_res.structured_content["confidence_score"] in (0.0, 1.0)
+            assert eval_res.structured_content["confidence_calibrated"] is False
+            assert eval_res.structured_content["real_world_confidence"] is None
+            assert eval_res.structured_content["human_review_required"] is True
+            assert eval_res.structured_content["elapsed_s"] >= 0.0
+            assert eval_res.structured_content["paid_api_cost_usd"] == 0.0
 
             # 5. Evaluate baseline reachability & simulate future schedule.
             _, baseline, operation = fixture()
@@ -113,6 +119,9 @@ def test_full_10_step_mcp_client_workflow(tmp_path: Path, monkeypatch: pytest.Mo
                 "check_equipment_reachability", {"query_json": q.model_dump_json()}
             )
             assert reach.structured_content["result"]["verdict"] == "FEASIBLE_UNDER_MODEL"
+            assert reach.structured_content["confidence_score"] == 1.0
+            assert reach.structured_content["real_world_confidence"] is None
+            assert reach.structured_content["paid_api_cost_usd"] == 0.0
 
             sim = await client.call_tool(
                 "simulate_future_schedule",
@@ -155,6 +164,8 @@ def test_full_10_step_mcp_client_workflow(tmp_path: Path, monkeypatch: pytest.Mo
             )
             assert rep.structured_content["outcome"]["status"] == "VERIFIED_REPAIR"
             assert rep.structured_content["approval"] == "pending"
+            assert rep.structured_content["confidence_score"] == 1.0
+            assert rep.structured_content["human_review_required"] is True
             cand_sched_json = json.dumps(rep.structured_content["outcome"]["plan"]["candidate"])
 
             comp = await client.call_tool(

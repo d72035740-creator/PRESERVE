@@ -17,6 +17,7 @@ from preserve.active_perception import (
 )
 from preserve.ai.adapters import build_contextual_service
 from preserve.ai.contracts import Report, Request
+from preserve.confidence import LocalDecisionResponse, certificate_score
 from preserve.interfaces import (
     AccessDebtAssessment,
     CameraViewCandidate,
@@ -85,21 +86,21 @@ class IngestSiteObservationResult(Contract):
     telemetry: ToolTelemetry
 
 
-class ReachabilityToolResult(Contract):
+class ReachabilityToolResult(LocalDecisionResponse):
     """Output of check_equipment_reachability with reachability verdict and telemetry."""
 
     result: ReachabilityResult
     telemetry: ToolTelemetry
 
 
-class AccessDebtToolResult(Contract):
+class AccessDebtToolResult(LocalDecisionResponse):
     """Output of discover_access_debt with minimal blocking cut-sets and telemetry."""
 
     assessment: AccessDebtAssessment
     telemetry: ToolTelemetry
 
 
-class RepairScheduleToolResult(Contract):
+class RepairScheduleToolResult(LocalDecisionResponse):
     """Advisory output of repair_schedule; never mutates external schedules."""
 
     outcome: RepairOutcome
@@ -107,14 +108,14 @@ class RepairScheduleToolResult(Contract):
     approval: Literal["pending", "not_requested"] = "not_requested"
 
 
-class RankViewsToolResult(Contract):
+class RankViewsToolResult(LocalDecisionResponse):
     """Output of rank_next_best_views with decision-value camera candidates and telemetry."""
 
     candidates: tuple[CameraViewCandidate, ...]
     telemetry: ToolTelemetry
 
 
-class CounterfactualViewsToolResult(Contract):
+class CounterfactualViewsToolResult(LocalDecisionResponse):
     """Output of rank_counterfactual_views with schedule-aware DV-NBV analysis and telemetry."""
 
     report: CounterfactualNBVReport
@@ -163,7 +164,7 @@ class BlockingSetExplanationItem(Contract):
     summary: Text
 
 
-class ExplainBlockingSetsResult(Contract):
+class ExplainBlockingSetsResult(LocalDecisionResponse):
     cut_set_count: int
     unresolved_count: int
     completed: bool
@@ -171,7 +172,7 @@ class ExplainBlockingSetsResult(Contract):
     telemetry: ToolTelemetry
 
 
-class VerifyScheduleResult(Contract):
+class VerifyScheduleResult(LocalDecisionResponse):
     report: ScheduleRevalidationReport
     all_feasible: bool
     telemetry: ToolTelemetry
@@ -185,12 +186,12 @@ class MitigationComparisonItem(Contract):
     detail: Text
 
 
-class CompareMitigationsResult(Contract):
+class CompareMitigationsResult(LocalDecisionResponse):
     comparisons: tuple[MitigationComparisonItem, ...]
     telemetry: ToolTelemetry
 
 
-class DecisionReportArtifactResult(Contract):
+class DecisionReportArtifactResult(LocalDecisionResponse):
     project_id: Identifier
     artifact_id: Identifier
     approval: Literal["pending", "not_requested"]
@@ -315,7 +316,9 @@ def check_equipment_reachability(
         query = _parse_model(query_json, MotionQuery, "query_json")
         planner = LatticeMotionPlanner(verifier=SweptMotionVerifier())
         result = planner.assess(query, timeout_s=timeout_s)
-    return ReachabilityToolResult(result=result, telemetry=timer.telemetry)
+    return ReachabilityToolResult(
+        result=result, telemetry=timer.telemetry, confidence_score=certificate_score((result,))
+    )
 
 
 @mcp.tool
@@ -348,7 +351,11 @@ def discover_access_debt(
             max_order=max_order,
             timeout_s=timeout_s,
         )
-    return AccessDebtToolResult(assessment=assessment, telemetry=timer.telemetry)
+    return AccessDebtToolResult(
+        assessment=assessment,
+        telemetry=timer.telemetry,
+        confidence_score=float(assessment.completed and not assessment.unresolved_cases),
+    )
 
 
 @mcp.tool
@@ -404,6 +411,7 @@ def repair_schedule(
         outcome=outcome,
         telemetry=timer.telemetry,
         approval=approval,
+        confidence_score=float(outcome.status is RepairStatus.VERIFIED_REPAIR),
     )
 
 
@@ -644,7 +652,12 @@ def verify_schedule(
         )
         report = verifier.revalidate(initial, candidate, operations)
         all_ok = all(r.verdict.value == "FEASIBLE_UNDER_MODEL" for r in report.results)
-    return VerifyScheduleResult(report=report, all_feasible=all_ok, telemetry=timer.telemetry)
+    return VerifyScheduleResult(
+        report=report,
+        all_feasible=all_ok,
+        telemetry=timer.telemetry,
+        confidence_score=certificate_score(report.results),
+    )
 
 
 @mcp.tool
@@ -694,7 +707,13 @@ def compare_mitigations(
                     detail=run.outcome.detail,
                 )
             )
-    return CompareMitigationsResult(comparisons=tuple(items), telemetry=timer.telemetry)
+    return CompareMitigationsResult(
+        comparisons=tuple(items),
+        telemetry=timer.telemetry,
+        confidence_score=float(
+            bool(items) and all(item.status is RepairStatus.VERIFIED_REPAIR for item in items)
+        ),
+    )
 
 
 @mcp.tool

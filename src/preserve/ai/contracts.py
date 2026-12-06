@@ -4,6 +4,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, JsonValue, model_validator
 
+from preserve.confidence import DecisionResponse
 from preserve.interfaces import RepairOutcome
 from preserve.optimization.model import Settings
 from preserve.schemas import (
@@ -98,7 +99,10 @@ class TraceEvent(Contract):
     status: Literal["completed", "invalid", "failed"]
 
 
-class Report(Contract):
+class Report(DecisionResponse):
+    elapsed_s: Nonnegative | None = None
+    paid_api_cost_usd: Nonnegative | None = None
+    estimated_api_cost_usd: Nonnegative | None = None
     run_id: str
     status: Literal["clarification", "evaluated", "stopped", "failed"]
     goal: str
