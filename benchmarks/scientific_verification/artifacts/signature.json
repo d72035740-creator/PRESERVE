@@ -1,0 +1,43 @@
+{
+  "baseline_verdict": "FEASIBLE_UNDER_MODEL",
+  "scheduled_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+  "blocking_activities": [
+    "wall-A",
+    "wall-B"
+  ],
+  "proper_subset_verdicts": [
+    {
+      "activities": [],
+      "verdict": "FEASIBLE_UNDER_MODEL"
+    },
+    {
+      "activities": [
+        "wall-A"
+      ],
+      "verdict": "FEASIBLE_UNDER_MODEL"
+    },
+    {
+      "activities": [
+        "wall-B"
+      ],
+      "verdict": "FEASIBLE_UNDER_MODEL"
+    }
+  ],
+  "verification_verdict": "FEASIBLE_UNDER_MODEL",
+  "benefits": {
+    "delivery_shift_s": 0,
+    "wall_shifts_s": {
+      "wall-A": 0,
+      "wall-B": 15
+    },
+    "independent_minimum_clearance_m": 0.03749999900000009,
+    "weighted_repair_objective": 10,
+    "physical_optimality": "PROVEN_OPTIMAL_UNDER_MODEL"
+  },
+  "runtime_s": {
+    "capture_and_fusion": 0.02340176099994551,
+    "discovery": 1.1449419159999934,
+    "repair_and_revalidation": 0.34901484400006666,
+    "solver": 0.003027857
+  }
+}

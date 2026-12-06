@@ -6,6 +6,7 @@ from math import isfinite
 from time import monotonic
 
 from preserve.interfaces import MotionPlanner, MotionQuery, TemporalSimulator, TrajectoryVerifier
+from preserve.planning import SweptMotionVerifier
 from preserve.schemas import (
     EquipmentOperation,
     EvidenceReference,
@@ -110,7 +111,9 @@ class ReplayScheduleVerifier:
 
         if monotonic() >= deadline:
             return unknown(initial, PlanningTerminationReason.TIMEOUT)
-        transport = entries[operation.activity_id]
+        transport = entries.get(operation.activity_id)
+        if transport is None:
+            return unknown(initial, PlanningTerminationReason.MISSING_EVIDENCE)
         try:
             world = self.simulator.before_operation(initial, candidate, operation)
         except ValueError:
@@ -148,7 +151,12 @@ class ReplayScheduleVerifier:
             or route_path.poses[-1] != operation.goal
         ):
             return unknown(world, PlanningTerminationReason.VERIFICATION_FAILED)
-        check = self.trajectory_verifier.verify(query, route_path)
+        if isinstance(self.trajectory_verifier, SweptMotionVerifier):
+            check = self.trajectory_verifier.verify(query, route_path, deadline=deadline)
+        else:
+            check = self.trajectory_verifier.verify(query, route_path)
+        if monotonic() >= deadline:
+            return unknown(world, PlanningTerminationReason.TIMEOUT)
         if (
             not check.swept_motion_verified
             or check.context != context

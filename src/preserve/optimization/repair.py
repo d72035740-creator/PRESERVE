@@ -11,6 +11,7 @@ from ortools.sat.python import cp_model  # type: ignore[import-not-found, unused
 from preserve.interfaces import AccessDebtAssessment, RepairOutcome, RepairStatus, ScheduleVerifier
 from preserve.schemas import (
     EquipmentOperation,
+    GeometryEffect,
     MitigationOption,
     ReachabilityVerdict,
     Schedule,
@@ -136,6 +137,15 @@ class CpSatScheduleOptimizer:
             ):
                 raise ValueError("blocking rule is not scoped to this assessment and problem")
             model.validate_rule(rule)
+        # A certified subset may rely on initial obstacles. Other original activities
+        # can remove them, invalidating an interval-wide implication.
+        initial_obstacle_ids = {obstacle.obstacle_id for obstacle in initial.obstacles}
+        original_removes_initial = any(
+            effect.effect is GeometryEffect.REMOVE and effect.obstacle_id in initial_obstacle_ids
+            for entry in baseline.activities
+            for effect in entry.activity.completion_effects
+        )
+        usable_rules = () if original_removes_initial else self.rules
         trace: list[Iteration] = []
         physical_models: dict[str, str] | None = None
         skipped_unresolved = 0
@@ -234,7 +244,7 @@ class CpSatScheduleOptimizer:
                     model.rule_violated(rule, candidate)
                     and results[rule.cut.obstruction.context.operation_id].context.model_id
                     == rule.cut.obstruction.context.model_id
-                    for rule in self.rules
+                    for rule in usable_rules
                 ):
                     return finish(
                         RepairStatus.UNRESOLVED,
@@ -274,7 +284,7 @@ class CpSatScheduleOptimizer:
                 skipped_unresolved += 1
                 model.exclude(candidate)
                 continue
-            for rule in self.rules:
+            for rule in usable_rules:
                 proof = rule.cut.obstruction
                 observed = obstructions.get(proof.context.operation_id)
                 if observed is not None and observed.context.model_id == proof.context.model_id:

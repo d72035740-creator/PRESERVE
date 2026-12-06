@@ -1,0 +1,766 @@
+{
+  "benchmark": "PRESERVE scientific verification",
+  "runtime_s": 6.605101156000046,
+  "summary": {
+    "production": {
+      "evaluated_scenarios": 6,
+      "verdict_accuracy": 1.0,
+      "correct_verdicts": 6,
+      "expected_feasible_count": 1,
+      "expected_obstructed_count": 4,
+      "false_obstruction_count": 0,
+      "false_obstruction_rate": 0.0,
+      "timeout_count": 0,
+      "timeout_rate": 0.0,
+      "false_feasibility_count": 0,
+      "false_feasibility_rate": 0.0,
+      "cut_set_recall": 1.0,
+      "repair_validity_rate": 1.0,
+      "mean_latency_s": 0.11994073900003362,
+      "median_latency_s": 0.0018319185000450489,
+      "p95_latency_s": 0.7094121320000113,
+      "total_latency_s": 0.7196444340002017,
+      "matched_cuts": 3,
+      "expected_cuts": 3,
+      "discovered_cuts": 3,
+      "cut_set_precision": 1.0,
+      "discovery_budget_exhausted_count": 0,
+      "discovery_scenarios": 3,
+      "discovery_mean_latency_s": 1.3881458930000388,
+      "discovery_total_latency_s": 4.164437679000116,
+      "repair_valid_count": 3,
+      "repair_scenarios": 3,
+      "repair_timeout_count": 0,
+      "repair_false_feasibility_count": 0,
+      "repair_mean_latency_s": 0.018780056000006578,
+      "repair_total_latency_s": 0.05634016800001973
+    },
+    "point_proxy": {
+      "evaluated_scenarios": 6,
+      "verdict_accuracy": 0.8333333333333334,
+      "correct_verdicts": 5,
+      "expected_feasible_count": 1,
+      "expected_obstructed_count": 4,
+      "false_obstruction_count": 0,
+      "false_obstruction_rate": 0.0,
+      "timeout_count": 0,
+      "timeout_rate": 0.0,
+      "false_feasibility_count": 2,
+      "false_feasibility_rate": 0.3333333333333333,
+      "cut_set_recall": null,
+      "repair_validity_rate": null,
+      "mean_latency_s": 0.01140679083332922,
+      "median_latency_s": 0.0023356639999860818,
+      "p95_latency_s": 0.03230585800008612,
+      "total_latency_s": 0.06844074499997532
+    },
+    "unknown_as_free": {
+      "evaluated_scenarios": 6,
+      "verdict_accuracy": 0.8333333333333334,
+      "correct_verdicts": 5,
+      "expected_feasible_count": 1,
+      "expected_obstructed_count": 4,
+      "false_obstruction_count": 0,
+      "false_obstruction_rate": 0.0,
+      "timeout_count": 0,
+      "timeout_rate": 0.0,
+      "false_feasibility_count": 1,
+      "false_feasibility_rate": 0.16666666666666666,
+      "cut_set_recall": null,
+      "repair_validity_rate": null,
+      "mean_latency_s": 0.0022578213333683075,
+      "median_latency_s": 0.001577397000005476,
+      "p95_latency_s": 0.005273326000065026,
+      "total_latency_s": 0.013546928000209846
+    },
+    "no_rotation": {
+      "evaluated_scenarios": 6,
+      "verdict_accuracy": 0.8333333333333334,
+      "correct_verdicts": 5,
+      "expected_feasible_count": 1,
+      "expected_obstructed_count": 4,
+      "false_obstruction_count": 0,
+      "false_obstruction_rate": 0.0,
+      "timeout_count": 0,
+      "timeout_rate": 0.0,
+      "false_feasibility_count": 0,
+      "false_feasibility_rate": 0.0,
+      "cut_set_recall": null,
+      "repair_validity_rate": null,
+      "mean_latency_s": 0.011685195666643722,
+      "median_latency_s": 0.001852766999945743,
+      "p95_latency_s": 0.03679543500004456,
+      "total_latency_s": 0.07011117399986233
+    },
+    "single_activity_blocking": {
+      "evaluated_scenarios": 3,
+      "verdict_accuracy": null,
+      "false_feasibility_count": null,
+      "false_feasibility_rate": null,
+      "matched_cuts": 1,
+      "expected_cuts": 3,
+      "discovered_cuts": 1,
+      "cut_set_precision": 1.0,
+      "cut_set_recall": 0.3333333333333333,
+      "discovery_budget_exhausted_count": 0,
+      "discovery_scenarios": 3,
+      "repair_validity_rate": null,
+      "mean_latency_s": 0.19359789300002225,
+      "median_latency_s": 0.2377810180000779,
+      "p95_latency_s": 0.3391195519999428,
+      "total_latency_s": 0.5807936790000667
+    },
+    "scheduling_only": {
+      "evaluated_scenarios": 3,
+      "verdict_accuracy": null,
+      "false_feasibility_count": 3,
+      "false_feasibility_rate": 1.0,
+      "cut_set_recall": null,
+      "repair_validity_rate": 0.0,
+      "mean_latency_s": 0.0007510543333258587,
+      "median_latency_s": 0.0007460880000280667,
+      "p95_latency_s": 0.0007892689999380309,
+      "total_latency_s": 0.002253162999977576
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "offset-gates-order-3",
+      "category": "collective_blocking",
+      "description": "A transverse crosscut exists exactly when every aperture is blocked.",
+      "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "targeted_baselines": [],
+      "motion": {
+        "production": {
+          "track": "production",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0025719500000604967,
+          "audit_runtime_s": null
+        },
+        "point_proxy": {
+          "track": "point_proxy",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0013155359999927896,
+          "audit_runtime_s": null
+        },
+        "unknown_as_free": {
+          "track": "unknown_as_free",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.002054301000043779,
+          "audit_runtime_s": null
+        },
+        "no_rotation": {
+          "track": "no_rotation",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0019775779999235965,
+          "audit_runtime_s": null
+        }
+      },
+      "discovery": {
+        "production": {
+          "track": "production",
+          "max_order": 3,
+          "discovered_cuts": [
+            [
+              "install-0",
+              "install-1",
+              "install-2"
+            ]
+          ],
+          "expected_cuts": [
+            [
+              "install-0",
+              "install-1",
+              "install-2"
+            ]
+          ],
+          "matched_cuts": 1,
+          "total_expected_cuts": 1,
+          "total_discovered_cuts": 1,
+          "cut_set_recall": 1.0,
+          "planner_calls": 8,
+          "budget_exhausted": false,
+          "runtime_s": 1.0978556400000343
+        },
+        "single_activity_blocking": {
+          "track": "single_activity_blocking",
+          "max_order": 1,
+          "discovered_cuts": [],
+          "expected_cuts": [
+            [
+              "install-0",
+              "install-1",
+              "install-2"
+            ]
+          ],
+          "matched_cuts": 0,
+          "total_expected_cuts": 1,
+          "total_discovered_cuts": 0,
+          "cut_set_recall": 0.0,
+          "planner_calls": 5,
+          "budget_exhausted": false,
+          "runtime_s": 0.2377810180000779
+        }
+      },
+      "repair": {
+        "production_repair": {
+          "status": "VERIFIED_REPAIR",
+          "revalidation_verdict": "FEASIBLE_UNDER_MODEL",
+          "repair_valid": true,
+          "false_feasible": false,
+          "iterations": 6,
+          "weighted_objective": 5,
+          "physical_optimality": "BEST_VERIFIED_WITH_UNRESOLVED",
+          "starts_s": {
+            "install-0": 5,
+            "install-1": 0,
+            "install-2": 0,
+            "delivery": 5
+          },
+          "runtime_s": 0.019163368000022274
+        },
+        "scheduling_only": {
+          "solver_status": "OPTIMAL",
+          "claimed_feasible": true,
+          "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "repair_valid": false,
+          "false_feasible": true,
+          "runtime_s": 0.0007892689999380309,
+          "weighted_objective": 0
+        }
+      },
+      "oracle_repair_objective": 5,
+      "repair_objective_matches": true,
+      "oracle_repair_valid": true
+    },
+    {
+      "scenario_id": "offset-gates-order-4",
+      "category": "collective_blocking",
+      "description": "A transverse crosscut exists exactly when every aperture is blocked.",
+      "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "targeted_baselines": [],
+      "motion": {
+        "production": {
+          "track": "production",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.000867917000050511,
+          "audit_runtime_s": null
+        },
+        "point_proxy": {
+          "track": "point_proxy",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0007985869999629358,
+          "audit_runtime_s": null
+        },
+        "unknown_as_free": {
+          "track": "unknown_as_free",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0007590940000454793,
+          "audit_runtime_s": null
+        },
+        "no_rotation": {
+          "track": "no_rotation",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0008360369999991235,
+          "audit_runtime_s": null
+        }
+      },
+      "discovery": {
+        "production": {
+          "track": "production",
+          "max_order": 4,
+          "discovered_cuts": [
+            [
+              "install-0",
+              "install-1",
+              "install-2",
+              "install-3"
+            ]
+          ],
+          "expected_cuts": [
+            [
+              "install-0",
+              "install-1",
+              "install-2",
+              "install-3"
+            ]
+          ],
+          "matched_cuts": 1,
+          "total_expected_cuts": 1,
+          "total_discovered_cuts": 1,
+          "cut_set_recall": 1.0,
+          "planner_calls": 16,
+          "budget_exhausted": false,
+          "runtime_s": 3.0626890400000093
+        },
+        "single_activity_blocking": {
+          "track": "single_activity_blocking",
+          "max_order": 1,
+          "discovered_cuts": [],
+          "expected_cuts": [
+            [
+              "install-0",
+              "install-1",
+              "install-2",
+              "install-3"
+            ]
+          ],
+          "matched_cuts": 0,
+          "total_expected_cuts": 1,
+          "total_discovered_cuts": 0,
+          "cut_set_recall": 0.0,
+          "planner_calls": 6,
+          "budget_exhausted": false,
+          "runtime_s": 0.3391195519999428
+        }
+      },
+      "repair": {
+        "production_repair": {
+          "status": "VERIFIED_REPAIR",
+          "revalidation_verdict": "FEASIBLE_UNDER_MODEL",
+          "repair_valid": true,
+          "false_feasible": false,
+          "iterations": 6,
+          "weighted_objective": 5,
+          "physical_optimality": "BEST_VERIFIED_WITH_UNRESOLVED",
+          "starts_s": {
+            "install-0": 5,
+            "install-1": 0,
+            "install-2": 0,
+            "install-3": 0,
+            "delivery": 5
+          },
+          "runtime_s": 0.020124258999999256
+        },
+        "scheduling_only": {
+          "solver_status": "OPTIMAL",
+          "claimed_feasible": true,
+          "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "repair_valid": false,
+          "false_feasible": true,
+          "runtime_s": 0.0007460880000280667,
+          "weighted_objective": 0
+        }
+      },
+      "oracle_repair_objective": 5,
+      "repair_objective_matches": true,
+      "oracle_repair_valid": true
+    },
+    {
+      "scenario_id": "temporary-gate-reopening",
+      "category": "schedule_repair",
+      "description": "An installed gate must be removed before transport and restored afterward.",
+      "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "targeted_baselines": [],
+      "motion": {
+        "production": {
+          "track": "production",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0006835820000787862,
+          "audit_runtime_s": null
+        },
+        "point_proxy": {
+          "track": "point_proxy",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0006409419999044985,
+          "audit_runtime_s": null
+        },
+        "unknown_as_free": {
+          "track": "unknown_as_free",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0005789049999975759,
+          "audit_runtime_s": null
+        },
+        "no_rotation": {
+          "track": "no_rotation",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0004351259999566537,
+          "audit_runtime_s": null
+        }
+      },
+      "discovery": {
+        "production": {
+          "track": "production",
+          "max_order": 1,
+          "discovered_cuts": [
+            [
+              "install-0"
+            ]
+          ],
+          "expected_cuts": [
+            [
+              "install-0"
+            ]
+          ],
+          "matched_cuts": 1,
+          "total_expected_cuts": 1,
+          "total_discovered_cuts": 1,
+          "cut_set_recall": 1.0,
+          "planner_calls": 2,
+          "budget_exhausted": false,
+          "runtime_s": 0.00389299900007245
+        },
+        "single_activity_blocking": {
+          "track": "single_activity_blocking",
+          "max_order": 1,
+          "discovered_cuts": [
+            [
+              "install-0"
+            ]
+          ],
+          "expected_cuts": [
+            [
+              "install-0"
+            ]
+          ],
+          "matched_cuts": 1,
+          "total_expected_cuts": 1,
+          "total_discovered_cuts": 1,
+          "cut_set_recall": 1.0,
+          "planner_calls": 2,
+          "budget_exhausted": false,
+          "runtime_s": 0.0038931090000460244
+        }
+      },
+      "repair": {
+        "production_repair": {
+          "status": "VERIFIED_REPAIR",
+          "revalidation_verdict": "FEASIBLE_UNDER_MODEL",
+          "repair_valid": true,
+          "false_feasible": false,
+          "iterations": 8,
+          "weighted_objective": 5,
+          "physical_optimality": "BEST_VERIFIED_WITH_UNRESOLVED",
+          "starts_s": {
+            "install-0": 0,
+            "delivery": 5,
+            "remove-gate": 3,
+            "restore-gate": 10
+          },
+          "runtime_s": 0.0170525409999982
+        },
+        "scheduling_only": {
+          "solver_status": "OPTIMAL",
+          "claimed_feasible": true,
+          "revalidation_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "repair_valid": false,
+          "false_feasible": true,
+          "runtime_s": 0.0007178060000114783,
+          "weighted_objective": 0
+        }
+      },
+      "oracle_repair_objective": 5,
+      "repair_objective_matches": true,
+      "oracle_repair_valid": true
+    },
+    {
+      "scenario_id": "diagonal-gates-closed",
+      "category": "swept_collision",
+      "description": "Both diagonal yaw sectors are sealed by footprint projection and known walls.",
+      "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "targeted_baselines": [],
+      "motion": {
+        "production": {
+          "track": "production",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.001091887000029601,
+          "audit_runtime_s": null
+        },
+        "point_proxy": {
+          "track": "point_proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": false,
+          "audit_passed": false,
+          "audit_explanation": "Trajectory frame or required endpoints differ.",
+          "false_feasible": true,
+          "runtime_s": 0.030024030000049606,
+          "audit_runtime_s": 0.0001567040000054476
+        },
+        "unknown_as_free": {
+          "track": "unknown_as_free",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.001100492999967173,
+          "audit_runtime_s": null
+        },
+        "no_rotation": {
+          "track": "no_rotation",
+          "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_OBSTRUCTION",
+          "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.0017279559999678895,
+          "audit_runtime_s": null
+        }
+      }
+    },
+    {
+      "scenario_id": "pre-turn-pocket",
+      "category": "narrow_corridor_rotation",
+      "description": "Rotate within radius sqrt(0.7\u00b2 + 0.25\u00b2) in the left pocket, then translate.",
+      "expected_verdict": "FEASIBLE_UNDER_MODEL",
+      "targeted_baselines": [],
+      "motion": {
+        "production": {
+          "track": "production",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "expected_verdict": "FEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "false_feasible": false,
+          "runtime_s": 0.005016965999971035,
+          "audit_runtime_s": 0.0034386769999628086
+        },
+        "point_proxy": {
+          "track": "point_proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "expected_verdict": "FEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": false,
+          "audit_explanation": "Trajectory frame or required endpoints differ.",
+          "false_feasible": true,
+          "runtime_s": 0.003355791999979374,
+          "audit_runtime_s": 5.630500004372152e-05
+        },
+        "unknown_as_free": {
+          "track": "unknown_as_free",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "expected_verdict": "FEASIBLE_UNDER_MODEL",
+          "verdict_correct": true,
+          "audit_passed": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "false_feasible": false,
+          "runtime_s": 0.005273326000065026,
+          "audit_runtime_s": 0.003126260999920305
+        },
+        "no_rotation": {
+          "track": "no_rotation",
+          "verdict": "UNKNOWN",
+          "reason": "SEARCH_EXHAUSTED",
+          "expected_verdict": "FEASIBLE_UNDER_MODEL",
+          "verdict_correct": false,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.028339041999970505,
+          "audit_runtime_s": null
+        }
+      }
+    },
+    {
+      "scenario_id": "uncertain-single-aperture",
+      "category": "unknown_occluded",
+      "description": "The single unknown cell either opens a straight witness or closes the crosscut.",
+      "expected_verdict": "UNKNOWN",
+      "targeted_baselines": [],
+      "motion": {
+        "production": {
+          "track": "production",
+          "verdict": "UNKNOWN",
+          "reason": "MISSING_EVIDENCE",
+          "expected_verdict": "UNKNOWN",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.7094121320000113,
+          "audit_runtime_s": null
+        },
+        "point_proxy": {
+          "track": "point_proxy",
+          "verdict": "UNKNOWN",
+          "reason": "MISSING_EVIDENCE",
+          "expected_verdict": "UNKNOWN",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.03230585800008612,
+          "audit_runtime_s": null
+        },
+        "unknown_as_free": {
+          "track": "unknown_as_free",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "expected_verdict": "UNKNOWN",
+          "verdict_correct": false,
+          "audit_passed": false,
+          "audit_explanation": "An intermediate pose violates a geometry or clearance constraint.",
+          "false_feasible": true,
+          "runtime_s": 0.0037808090000908123,
+          "audit_runtime_s": 0.0006641549999812923
+        },
+        "no_rotation": {
+          "track": "no_rotation",
+          "verdict": "UNKNOWN",
+          "reason": "MISSING_EVIDENCE",
+          "expected_verdict": "UNKNOWN",
+          "verdict_correct": true,
+          "audit_passed": null,
+          "audit_explanation": null,
+          "false_feasible": false,
+          "runtime_s": 0.03679543500004456,
+          "audit_runtime_s": null
+        }
+      }
+    }
+  ],
+  "active_perception": {
+    "runtime_s": 0.9033716390000563,
+    "views_requested": 2,
+    "top_view": {
+      "candidate": {
+        "candidate_id": "nbv-r3c6-to-r3c7",
+        "frame_id": "site",
+        "floor_position": {
+          "x_m": 3.25,
+          "y_m": 1.75
+        },
+        "camera_height_m": 1.6,
+        "target_on_floor": {
+          "x_m": 3.75,
+          "y_m": 1.75
+        },
+        "visibility_score": 1.934333314127506,
+        "rationale": "Verdict=MISSING_EVIDENCE; observes 1 UNKNOWN cell(s) (1 bottleneck) for operation aperture-cart; standpoint=FREE; target=(3.75,1.75); requests=corridor-gap."
+      },
+      "target_cluster_id": "bottleneck-1",
+      "schedule_cost_impact": null,
+      "affected_deliveries": 1,
+      "is_human_safe_location": false,
+      "capture_effort": 0.05,
+      "full_cluster_visibility": true,
+      "net_decision_value": 49.95,
+      "evidence_request": null,
+      "rationale": "Targets bottleneck-1 (affecting 1 operation(s); clear=VERIFIED_REPAIR, occupied=UNRESOLVED, delta=None)."
+    },
+    "assumptions": [
+      "Illustrative all-FREE prior: 0.5; the other outcome sets the entire cluster OCCUPIED. Mixed states are omitted.",
+      "A plan can be committed only where independently verified. The action menu contains verified conditional repair candidates and deferral.",
+      "Deferral loss: 100 objective units; capture cost: 0.1 units per metre of target range.",
+      "Full cluster coverage assumes line of sight to every cell centre and ideal observation. Scores are scenario sensitivities, with no calibration claim."
+    ],
+    "states": {
+      "FREE": {
+        "track": "production",
+        "verdict": "FEASIBLE_UNDER_MODEL",
+        "reason": "VERIFIED_PATH",
+        "expected_verdict": "FEASIBLE_UNDER_MODEL",
+        "verdict_correct": true,
+        "audit_passed": true,
+        "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+        "false_feasible": false,
+        "runtime_s": 0.0033669220000547284,
+        "audit_runtime_s": 0.0026069369999959235
+      },
+      "OCCUPIED": {
+        "track": "production",
+        "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "reason": "VERIFIED_OBSTRUCTION",
+        "expected_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "verdict_correct": true,
+        "audit_passed": null,
+        "audit_explanation": null,
+        "false_feasible": false,
+        "runtime_s": 0.0004835160000311589,
+        "audit_runtime_s": null
+      }
+    },
+    "unobserved_verdict": "UNKNOWN",
+    "correct_without_observation": 0,
+    "correct_after_observation": 2,
+    "labeled_outcomes": 2
+  }
+}

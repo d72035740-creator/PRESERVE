@@ -1,0 +1,3650 @@
+{
+  "manifest": {
+    "benchmark": "PreserveBench Sprint 2E",
+    "protocol_version": 1,
+    "verified_integration_base": "e94c3dfe9d44419de35fad688f127e843b7800f1",
+    "production_commit": "d77690114ef5f472492a561994793980b68a89b7",
+    "dataset_commit": "3e1e715d4290c6f26f260d93043ed1e13b6ddc6b",
+    "dataset_catalog": "../datasets/manifest.json",
+    "rgb_scenes": [
+      "freiburg1_floor",
+      "freiburg1_room"
+    ],
+    "reference_scenes": [
+      "rohbau3d_site01_scene01016",
+      "freiburg1_floor",
+      "freiburg1_room"
+    ],
+    "split": {
+      "freiburg1_floor": "development",
+      "freiburg1_room": "held-out test",
+      "rohbau3d_site01_scene01016": "scan reference"
+    },
+    "rgb_grid": {
+      "origin_m": [
+        -5,
+        -5
+      ],
+      "size_cells": [
+        100,
+        100
+      ],
+      "resolution_m": 0.1
+    },
+    "fixed_rgb_floor_seed_px": [
+      320,
+      420
+    ],
+    "planning_timeout_s": 3,
+    "debt_timeout_per_order_s": 12,
+    "repair_timeout_s": 12,
+    "reference_use": "Depth and point clouds enter only scoring, explicitly reference-calibrated tracks, or explicitly reference-world planning. RGB-only worker receives only RGB input paths and no evaluator object.",
+    "license": "Source attribution and licenses are in the dataset catalog. Published scan illustration is a derived visualization of Rohbau3D CC BY 4.0 grid cells."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "opencv-contrib-python-headless": "4.14.0.94",
+      "ortools": "9.15.6755"
+    }
+  },
+  "rgb": {
+    "freiburg1_floor": {
+      "rgb_only": [
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033529.270157",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.04323308599998654
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033535.774484",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006690423000009105
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033539.003002",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006575268999995387
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033542.240318",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006765803999996933
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033548.740008",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006605815000057191
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033550.339999",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006886089999966316
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033553.440081",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006356817999972009
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033555.075830",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.00638213500008078
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033556.775974",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.00639957799990043
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033561.643844",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006328545999963353
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033564.943990",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006352822000053493
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033568.208754",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006445353999993131
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_floor-1305033572.418248",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006626924999977746
+        }
+      ],
+      "measurements": [
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033529.270157",
+          "status": "scored",
+          "runtime_s": 0.08331585400003405,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033535.774484",
+          "status": "scored",
+          "runtime_s": 0.06175415999996403,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033539.003002",
+          "status": "scored",
+          "runtime_s": 0.0698997419999614,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033542.240318",
+          "status": "scored",
+          "runtime_s": 0.08075670799996715,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033548.740008",
+          "status": "scored",
+          "runtime_s": 0.074776705999966,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033550.339999",
+          "status": "scored",
+          "runtime_s": 0.07134827800007315,
+          "calibration_errors_m": [
+            0.006069602112787758,
+            0.005332448098431827,
+            0.00448424219151556,
+            0.004782573245856239
+          ],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033553.440081",
+          "status": "scored",
+          "runtime_s": 0.06941608499994345,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033555.075830",
+          "status": "scored",
+          "runtime_s": 0.06868245900000147,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033556.775974",
+          "status": "scored",
+          "runtime_s": 0.07229676600002222,
+          "calibration_errors_m": [
+            0.012568914325433351,
+            0.003158297563997328,
+            0.00590548146666679
+          ],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033561.643844",
+          "status": "scored",
+          "runtime_s": 0.13091212100005123,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033564.943990",
+          "status": "scored",
+          "runtime_s": 0.08466457400004401,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033568.208754",
+          "status": "scored",
+          "runtime_s": 0.06856734300004064,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_floor-1305033572.418248",
+          "status": "scored",
+          "runtime_s": 0.07086003200004143,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "fused",
+          "status": "scored",
+          "views": 13,
+          "runtime_s": 0.22731049399999392,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033529.270157",
+          "status": "scored",
+          "runtime_s": 0.14217459600001803,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033535.774484",
+          "status": "scored",
+          "runtime_s": 0.07231275599997389,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033539.003002",
+          "status": "scored",
+          "runtime_s": 0.07638069400002223,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033542.240318",
+          "status": "scored",
+          "runtime_s": 0.08302568999999949,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033548.740008",
+          "status": "scored",
+          "runtime_s": 0.08693753500006096,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033550.339999",
+          "status": "scored",
+          "runtime_s": 0.08517172399990613,
+          "calibration_errors_m": [
+            0.006069602112787758,
+            0.005332448098431827,
+            0.00448424219151556,
+            0.004782573245856239
+          ],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033553.440081",
+          "status": "scored",
+          "runtime_s": 0.08268904900000962,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033555.075830",
+          "status": "scored",
+          "runtime_s": 0.08662956799992116,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033556.775974",
+          "status": "scored",
+          "runtime_s": 0.08303024900010314,
+          "calibration_errors_m": [
+            0.012568914325433351,
+            0.003158297563997328,
+            0.00590548146666679
+          ],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033561.643844",
+          "status": "scored",
+          "runtime_s": 0.08432615899994289,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033564.943990",
+          "status": "scored",
+          "runtime_s": 0.09071278299995811,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033568.208754",
+          "status": "scored",
+          "runtime_s": 0.08197350799991909,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_floor-1305033572.418248",
+          "status": "scored",
+          "runtime_s": 0.07342542300000332,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "fused",
+          "status": "scored",
+          "views": 13,
+          "runtime_s": 0.2193203929999754,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "freiburg1_floor-1305033548.740008",
+          "status": "scored",
+          "runtime_s": 0.1496928530000332,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "freiburg1_floor-1305033555.075830",
+          "status": "scored",
+          "runtime_s": 0.12750130700010232,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "freiburg1_floor-1305033561.643844",
+          "status": "scored",
+          "runtime_s": 0.13739242100007232,
+          "calibration_errors_m": [],
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "fused",
+          "status": "scored",
+          "views": 3,
+          "runtime_s": 0.0592387140000028,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        }
+      ],
+      "summary": [
+        {
+          "track": "reference-calibrated",
+          "mode": "pooled-views",
+          "view_count": 13,
+          "sum_runtime_s": 1.0072508280001102,
+          "common_cells": 35568,
+          "reference_known": 16900,
+          "reference_occupied": 5590,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 35568,
+          "unknown_reference_known": 16900,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 7,
+          "calibration_xy_rmse_m": 0.006666372643887005
+        },
+        {
+          "track": "reference-calibrated",
+          "mode": "first-view",
+          "view_count": 1,
+          "sum_runtime_s": 0.08331585400003405,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated",
+          "mode": "fused",
+          "view_count": 13,
+          "sum_runtime_s": 0.22731049399999392,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "mode": "pooled-views",
+          "view_count": 13,
+          "sum_runtime_s": 1.128789733999838,
+          "common_cells": 35568,
+          "reference_known": 16900,
+          "reference_occupied": 5590,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 35568,
+          "unknown_reference_known": 16900,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 7,
+          "calibration_xy_rmse_m": 0.006666372643887005
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "mode": "first-view",
+          "view_count": 1,
+          "sum_runtime_s": 0.14217459600001803,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "mode": "fused",
+          "view_count": 13,
+          "sum_runtime_s": 0.2193203929999754,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-human",
+          "mode": "pooled-views",
+          "view_count": 3,
+          "sum_runtime_s": 0.41458658100020784,
+          "common_cells": 8208,
+          "reference_known": 3900,
+          "reference_occupied": 1290,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 8208,
+          "unknown_reference_known": 3900,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-human",
+          "mode": "first-view",
+          "view_count": 1,
+          "sum_runtime_s": 0.1496928530000332,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-human",
+          "mode": "fused",
+          "view_count": 3,
+          "sum_runtime_s": 0.0592387140000028,
+          "common_cells": 2736,
+          "reference_known": 1300,
+          "reference_occupied": 430,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 2736,
+          "unknown_reference_known": 1300,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        }
+      ],
+      "rgb_only_runtime_median_s": 0.006575268999995387
+    },
+    "freiburg1_room": {
+      "rgb_only": [
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_room-1305031919.833072",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.015051500000026863
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_room-1305031927.101272",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.035596048000002156
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_room-1305031928.901197",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.009880875999897398
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_room-1305031932.532959",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.00732035500004713
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_room-1305031941.636822",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006712625999966804
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_room-1305031943.440153",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006953115999976944
+        },
+        {
+          "track": "rgb-only",
+          "frame": "freiburg1_room-1305031947.068973",
+          "status": "calibration_unavailable",
+          "reason": "four or more correspondences and a positive pixel threshold are required",
+          "runtime_s": 0.006763981000062813
+        }
+      ],
+      "measurements": [
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_room-1305031919.833072",
+          "status": "scored",
+          "runtime_s": 0.11909290599999167,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_room-1305031927.101272",
+          "status": "scored",
+          "runtime_s": 0.059664333000000624,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_room-1305031928.901197",
+          "status": "scored",
+          "runtime_s": 0.08962252300000273,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_room-1305031932.532959",
+          "status": "scored",
+          "runtime_s": 0.06715804600003139,
+          "calibration_errors_m": [
+            0.012601489886351323,
+            0.012717139215790598,
+            0.009288443604196077
+          ],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_room-1305031941.636822",
+          "status": "scored",
+          "runtime_s": 0.09014430800004902,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_room-1305031943.440153",
+          "status": "scored",
+          "runtime_s": 0.07799458199997389,
+          "calibration_errors_m": [
+            0.006661603162453878,
+            0.0009593786956875954
+          ],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "freiburg1_room-1305031947.068973",
+          "status": "scored",
+          "runtime_s": 0.09416616900000463,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated",
+          "frame": "fused",
+          "status": "scored",
+          "views": 7,
+          "runtime_s": 0.13242052700002205,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_room-1305031919.833072",
+          "status": "scored",
+          "runtime_s": 0.11712316800003464,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_room-1305031927.101272",
+          "status": "scored",
+          "runtime_s": 0.06731440900000507,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_room-1305031928.901197",
+          "status": "scored",
+          "runtime_s": 0.060938785999951506,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_room-1305031932.532959",
+          "status": "scored",
+          "runtime_s": 0.06821391500000118,
+          "calibration_errors_m": [
+            0.012601489886351323,
+            0.012717139215790598,
+            0.009288443604196077
+          ],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_room-1305031941.636822",
+          "status": "scored",
+          "runtime_s": 0.09538709799994649,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_room-1305031943.440153",
+          "status": "scored",
+          "runtime_s": 0.0859309799999437,
+          "calibration_errors_m": [
+            0.006661603162453878,
+            0.0009593786956875954
+          ],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "freiburg1_room-1305031947.068973",
+          "status": "scored",
+          "runtime_s": 0.09987153700001272,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "frame": "fused",
+          "status": "scored",
+          "views": 7,
+          "runtime_s": 0.13716156800001045,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "freiburg1_room-1305031919.833072",
+          "status": "scored",
+          "runtime_s": 0.1496247750000066,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "freiburg1_room-1305031941.636822",
+          "status": "scored",
+          "runtime_s": 0.20494585999995252,
+          "calibration_errors_m": [],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "freiburg1_room-1305031943.440153",
+          "status": "scored",
+          "runtime_s": 0.12667980799994893,
+          "calibration_errors_m": [
+            0.006661603162453878,
+            0.0009593786956875954
+          ],
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        },
+        {
+          "track": "reference-calibrated-human",
+          "frame": "fused",
+          "status": "scored",
+          "views": 3,
+          "runtime_s": 0.060087760999977036,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0
+        }
+      ],
+      "summary": [
+        {
+          "track": "reference-calibrated",
+          "mode": "pooled-views",
+          "view_count": 7,
+          "sum_runtime_s": 0.597842867000054,
+          "common_cells": 25326,
+          "reference_known": 8246,
+          "reference_occupied": 6811,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 25326,
+          "unknown_reference_known": 8246,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 5,
+          "calibration_xy_rmse_m": 0.009508898211188293
+        },
+        {
+          "track": "reference-calibrated",
+          "mode": "first-view",
+          "view_count": 1,
+          "sum_runtime_s": 0.11909290599999167,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated",
+          "mode": "fused",
+          "view_count": 7,
+          "sum_runtime_s": 0.13242052700002205,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "mode": "pooled-views",
+          "view_count": 7,
+          "sum_runtime_s": 0.5947798929998953,
+          "common_cells": 25326,
+          "reference_known": 8246,
+          "reference_occupied": 6811,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 25326,
+          "unknown_reference_known": 8246,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 5,
+          "calibration_xy_rmse_m": 0.009508898211188293
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "mode": "first-view",
+          "view_count": 1,
+          "sum_runtime_s": 0.11712316800003464,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-rgb-prior",
+          "mode": "fused",
+          "view_count": 7,
+          "sum_runtime_s": 0.13716156800001045,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-human",
+          "mode": "pooled-views",
+          "view_count": 3,
+          "sum_runtime_s": 0.48125044299990805,
+          "common_cells": 10854,
+          "reference_known": 3534,
+          "reference_occupied": 2919,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 10854,
+          "unknown_reference_known": 3534,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 2,
+          "calibration_xy_rmse_m": 0.004759063152331283
+        },
+        {
+          "track": "reference-calibrated-human",
+          "mode": "first-view",
+          "view_count": 1,
+          "sum_runtime_s": 0.1496247750000066,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        },
+        {
+          "track": "reference-calibrated-human",
+          "mode": "fused",
+          "view_count": 3,
+          "sum_runtime_s": 0.060087760999977036,
+          "common_cells": 3618,
+          "reference_known": 1178,
+          "reference_occupied": 973,
+          "predicted_free": 0,
+          "predicted_free_scored": 0,
+          "false_free": 0,
+          "predicted_occupied_scored": 0,
+          "true_occupied": 0,
+          "unknown": 3618,
+          "unknown_reference_known": 1178,
+          "floor_distance_n": 0,
+          "floor_squared_distance_m2": 0.0,
+          "occupancy_precision": null,
+          "occupancy_recall": 0.0,
+          "false_free_rate": null,
+          "unknown_coverage": 1.0,
+          "unknown_on_labeled": 1.0,
+          "occupied_false_free_rate": 0.0,
+          "floor_contact_nn_rmse_m": null,
+          "calibration_holdout_count": 0,
+          "calibration_xy_rmse_m": null
+        }
+      ],
+      "rgb_only_runtime_median_s": 0.00732035500004713
+    }
+  },
+  "reference": {
+    "rohbau3d_site01_scene01016": {
+      "planning": [
+        {
+          "case": "cart",
+          "track": "production-se2",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.01687007700002141,
+          "audit_runtime_s": 0.0073612709999224535,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart",
+          "track": "point-proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.01699528200003897,
+          "audit_runtime_s": 0.007898358000034023,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart",
+          "track": "unknown-as-free",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.011236306000000695,
+          "audit_runtime_s": 0.007649031000028117,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart",
+          "track": "rotation-disabled",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.018642741000007845,
+          "audit_runtime_s": 0.007562818000110383,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "production-se2",
+          "verdict": "UNKNOWN",
+          "reason": "VERIFICATION_FAILED",
+          "runtime_s": 0.00807501899998897,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "point-proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.016399465000063174,
+          "audit_runtime_s": 0.0069714600000452265,
+          "full_body_audit": false,
+          "audit_explanation": "A trajectory pose violates containment, occupancy or clearance.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "unknown-as-free",
+          "verdict": "UNKNOWN",
+          "reason": "VERIFICATION_FAILED",
+          "runtime_s": 0.004675366000014947,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "rotation-disabled",
+          "verdict": "UNKNOWN",
+          "reason": "VERIFICATION_FAILED",
+          "runtime_s": 0.007867018999945685,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "production-se2",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.018272226000021874,
+          "audit_runtime_s": 0.007968629999936638,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 1.5707963267948966
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "point-proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.07092769199994109,
+          "audit_runtime_s": 6.609299998672213e-05,
+          "full_body_audit": false,
+          "audit_explanation": "Trajectory frame or required endpoints differ.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "unknown-as-free",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.02077614100005576,
+          "audit_runtime_s": 0.016432247000011557,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.17999999999999947,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.8800000000000006,
+                "y_m": -3.4499999999999997
+              },
+              "yaw_rad": 1.5707963267948966
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "rotation-disabled",
+          "verdict": "UNKNOWN",
+          "reason": "SEARCH_EXHAUSTED",
+          "runtime_s": 0.21078461600006904,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.17999999999999947,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.8800000000000006,
+              "y_m": -3.4499999999999997
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 1043
+        }
+      ],
+      "schedule": {
+        "debt": {
+          "1": {
+            "runtime_s": 0.06748035100008565,
+            "status": "no_loss",
+            "scheduled_world_version": 81377280510796536990065102596004044519346569448758961385516661883612019136909,
+            "baseline": "FEASIBLE_UNDER_MODEL",
+            "scheduled": "FEASIBLE_UNDER_MODEL",
+            "scheduled_reason": "VERIFIED_PATH",
+            "unresolved": [],
+            "budget_exhausted": false,
+            "candidate_visits": 1,
+            "planner_calls": 2,
+            "cuts": []
+          },
+          "2": {
+            "runtime_s": 0.06532098200000291,
+            "status": "no_loss",
+            "scheduled_world_version": 81377280510796536990065102596004044519346569448758961385516661883612019136909,
+            "baseline": "FEASIBLE_UNDER_MODEL",
+            "scheduled": "FEASIBLE_UNDER_MODEL",
+            "scheduled_reason": "VERIFIED_PATH",
+            "unresolved": [],
+            "budget_exhausted": false,
+            "candidate_visits": 1,
+            "planner_calls": 2,
+            "cuts": []
+          }
+        },
+        "no_reachability_constraints": {
+          "solver_status": "OPTIMAL",
+          "runtime_s": 0.0019452469999805544,
+          "objective": {
+            "makespan_s": 4080,
+            "delay_s": 0,
+            "reschedule_cost": 0,
+            "mitigation_cost": 0,
+            "weighted_total": 0
+          },
+          "starts": {
+            "stage": 0,
+            "deliver": 600,
+            "clear": 900,
+            "install": 1380
+          },
+          "audit": "FEASIBLE_UNDER_MODEL",
+          "audit_reason": "VERIFIED_PATH"
+        },
+        "revalidation_disabled": {
+          "counterfactual": "same scheduling-only candidate accepted on CP-SAT status alone",
+          "status_without_gate": "OPTIMAL",
+          "independent_audit": "FEASIBLE_UNDER_MODEL"
+        },
+        "repair": {
+          "status": "VERIFIED_REPAIR",
+          "detail": "Independently verified and optimal under the declared model. Human approval required before external changes.",
+          "iterations": 1,
+          "solver_s": 0.0012916820000000002,
+          "verification_s": 0.06333053100001962,
+          "runtime_s": 0.06576864200008004,
+          "optimality": "PROVEN_OPTIMAL_UNDER_MODEL",
+          "revalidation": "FEASIBLE_UNDER_MODEL",
+          "starts": {
+            "stage": 0,
+            "deliver": 600,
+            "clear": 900,
+            "install": 1380
+          }
+        },
+        "runtime_s": 0.2697759910000741,
+        "adverse_pallet_at_goal": {
+          "debt": {
+            "1": {
+              "runtime_s": 0.026231758999983867,
+              "status": "possible",
+              "scheduled_world_version": 6862922571587012174238084485059855347254962395537507558916191145409464996530,
+              "baseline": "FEASIBLE_UNDER_MODEL",
+              "scheduled": "UNKNOWN",
+              "scheduled_reason": "VERIFICATION_FAILED",
+              "unresolved": [
+                {
+                  "operation_id": "synthetic-trolley-delivery",
+                  "activity_ids": [
+                    "stage"
+                  ],
+                  "detail": "VERIFICATION_FAILED"
+                }
+              ],
+              "budget_exhausted": false,
+              "candidate_visits": 1,
+              "planner_calls": 2,
+              "cuts": []
+            },
+            "2": {
+              "runtime_s": 0.026912555999956567,
+              "status": "possible",
+              "scheduled_world_version": 6862922571587012174238084485059855347254962395537507558916191145409464996530,
+              "baseline": "FEASIBLE_UNDER_MODEL",
+              "scheduled": "UNKNOWN",
+              "scheduled_reason": "VERIFICATION_FAILED",
+              "unresolved": [
+                {
+                  "operation_id": "synthetic-trolley-delivery",
+                  "activity_ids": [
+                    "stage"
+                  ],
+                  "detail": "VERIFICATION_FAILED"
+                }
+              ],
+              "budget_exhausted": false,
+              "candidate_visits": 1,
+              "planner_calls": 2,
+              "cuts": []
+            }
+          },
+          "no_reachability_constraints": {
+            "solver_status": "OPTIMAL",
+            "runtime_s": 0.0013713710000047286,
+            "objective": {
+              "makespan_s": 4080,
+              "delay_s": 0,
+              "reschedule_cost": 0,
+              "mitigation_cost": 0,
+              "weighted_total": 0
+            },
+            "starts": {
+              "stage": 0,
+              "deliver": 600,
+              "clear": 900,
+              "install": 1380
+            },
+            "audit": "UNKNOWN",
+            "audit_reason": "VERIFICATION_FAILED"
+          },
+          "revalidation_disabled": {
+            "counterfactual": "same scheduling-only candidate accepted on CP-SAT status alone",
+            "status_without_gate": "OPTIMAL",
+            "independent_audit": "UNKNOWN"
+          },
+          "repair": {
+            "status": "UNRESOLVED",
+            "detail": "Repair iteration budget exhausted.",
+            "iterations": 100,
+            "solver_s": 0.964143476,
+            "verification_s": 1.1140463709995174,
+            "runtime_s": 2.1288788549999254,
+            "optimality": "NOT_ESTABLISHED",
+            "revalidation": null,
+            "starts": null
+          },
+          "runtime_s": 2.194380567000053
+        }
+      }
+    },
+    "freiburg1_floor": {
+      "planning": [
+        {
+          "case": "cart",
+          "track": "production-se2",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.01187511299997368,
+          "audit_runtime_s": 0.00439276500003416,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart",
+          "track": "point-proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.012047886999994262,
+          "audit_runtime_s": 0.005829758999993828,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart",
+          "track": "unknown-as-free",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.006205473999898459,
+          "audit_runtime_s": 0.004786093000006986,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart",
+          "track": "rotation-disabled",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.011800865000054728,
+          "audit_runtime_s": 0.006779690000030314,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "production-se2",
+          "verdict": "UNKNOWN",
+          "reason": "VERIFICATION_FAILED",
+          "runtime_s": 0.004567903999941336,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "point-proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.014941400999987309,
+          "audit_runtime_s": 0.005628322999996271,
+          "full_body_audit": false,
+          "audit_explanation": "A trajectory pose violates containment, occupancy or clearance.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "unknown-as-free",
+          "verdict": "UNKNOWN",
+          "reason": "VERIFICATION_FAILED",
+          "runtime_s": 0.003316238000024896,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "wide",
+          "track": "rotation-disabled",
+          "verdict": "UNKNOWN",
+          "reason": "VERIFICATION_FAILED",
+          "runtime_s": 0.004371154999944338,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              -0.325
+            ],
+            [
+              0.45,
+              0.325
+            ],
+            [
+              -0.45,
+              0.325
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "production-se2",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.01139455200006978,
+          "audit_runtime_s": 0.005532101999961014,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 1.5707963267948966
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "point-proxy",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.01006636099998559,
+          "audit_runtime_s": 5.135600008543406e-05,
+          "full_body_audit": false,
+          "audit_explanation": "Trajectory frame or required endpoints differ.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "unknown-as-free",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.006927958000005674,
+          "audit_runtime_s": 0.005155685999966408,
+          "full_body_audit": true,
+          "audit_explanation": "Verified every pose and bounded the continuous conservative sweep.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.4800000000000001,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 1.5707963267948966
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-quarter-turn",
+          "track": "rotation-disabled",
+          "verdict": "UNKNOWN",
+          "reason": "SEARCH_EXHAUSTED",
+          "runtime_s": 0.08064086400008819,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.4800000000000001,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 1.5707963267948966
+          },
+          "expanded": 251
+        },
+        {
+          "case": "cart-unknown-goal",
+          "track": "production-se2",
+          "verdict": "UNKNOWN",
+          "reason": "MISSING_EVIDENCE",
+          "runtime_s": 0.005543722999959755,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.75,
+              "y_m": -0.4500000000000002
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-unknown-goal",
+          "track": "point-proxy",
+          "verdict": "UNKNOWN",
+          "reason": "MISSING_EVIDENCE",
+          "runtime_s": 0.004831899000009798,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.75,
+              "y_m": -0.4500000000000002
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-unknown-goal",
+          "track": "unknown-as-free",
+          "verdict": "FEASIBLE_UNDER_MODEL",
+          "reason": "VERIFIED_PATH",
+          "runtime_s": 0.006041205999963495,
+          "audit_runtime_s": 0.003681050999944091,
+          "full_body_audit": false,
+          "audit_explanation": "A trajectory pose violates containment, occupancy or clearance.",
+          "poses": [
+            {
+              "position": {
+                "x_m": -0.58,
+                "y_m": -0.04999999999999999
+              },
+              "yaw_rad": 0.0
+            },
+            {
+              "position": {
+                "x_m": 0.75,
+                "y_m": -0.4500000000000002
+              },
+              "yaw_rad": 0.0
+            }
+          ],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.75,
+              "y_m": -0.4500000000000002
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        },
+        {
+          "case": "cart-unknown-goal",
+          "track": "rotation-disabled",
+          "verdict": "UNKNOWN",
+          "reason": "MISSING_EVIDENCE",
+          "runtime_s": 0.007105260999992424,
+          "audit_runtime_s": null,
+          "full_body_audit": null,
+          "audit_explanation": null,
+          "poses": [],
+          "equipment_exterior_m": [
+            [
+              -0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              -0.175
+            ],
+            [
+              0.2,
+              0.175
+            ],
+            [
+              -0.2,
+              0.175
+            ]
+          ],
+          "start": {
+            "position": {
+              "x_m": -0.58,
+              "y_m": -0.04999999999999999
+            },
+            "yaw_rad": 0.0
+          },
+          "goal": {
+            "position": {
+              "x_m": 0.75,
+              "y_m": -0.4500000000000002
+            },
+            "yaw_rad": 0.0
+          },
+          "expanded": 0
+        }
+      ],
+      "schedule": {
+        "debt": {
+          "1": {
+            "runtime_s": 0.0221401879999803,
+            "status": "possible",
+            "scheduled_world_version": 78238201803815353389164471156929321884785263209713196466752353076079416117480,
+            "baseline": "FEASIBLE_UNDER_MODEL",
+            "scheduled": "UNKNOWN",
+            "scheduled_reason": "SEARCH_EXHAUSTED",
+            "unresolved": [
+              {
+                "operation_id": "synthetic-trolley-delivery",
+                "activity_ids": [
+                  "stage"
+                ],
+                "detail": "SEARCH_EXHAUSTED"
+              }
+            ],
+            "budget_exhausted": false,
+            "candidate_visits": 1,
+            "planner_calls": 2,
+            "cuts": []
+          },
+          "2": {
+            "runtime_s": 0.02015321299995776,
+            "status": "possible",
+            "scheduled_world_version": 78238201803815353389164471156929321884785263209713196466752353076079416117480,
+            "baseline": "FEASIBLE_UNDER_MODEL",
+            "scheduled": "UNKNOWN",
+            "scheduled_reason": "SEARCH_EXHAUSTED",
+            "unresolved": [
+              {
+                "operation_id": "synthetic-trolley-delivery",
+                "activity_ids": [
+                  "stage"
+                ],
+                "detail": "SEARCH_EXHAUSTED"
+              }
+            ],
+            "budget_exhausted": false,
+            "candidate_visits": 1,
+            "planner_calls": 2,
+            "cuts": []
+          }
+        },
+        "no_reachability_constraints": {
+          "solver_status": "OPTIMAL",
+          "runtime_s": 0.0016326009999829694,
+          "objective": {
+            "makespan_s": 4080,
+            "delay_s": 0,
+            "reschedule_cost": 0,
+            "mitigation_cost": 0,
+            "weighted_total": 0
+          },
+          "starts": {
+            "stage": 0,
+            "deliver": 600,
+            "clear": 900,
+            "install": 1380
+          },
+          "audit": "UNKNOWN",
+          "audit_reason": "SEARCH_EXHAUSTED"
+        },
+        "revalidation_disabled": {
+          "counterfactual": "same scheduling-only candidate accepted on CP-SAT status alone",
+          "status_without_gate": "OPTIMAL",
+          "independent_audit": "UNKNOWN"
+        },
+        "repair": {
+          "status": "UNRESOLVED",
+          "detail": "Repair iteration budget exhausted.",
+          "iterations": 100,
+          "solver_s": 0.9101759880000001,
+          "verification_s": 1.1811089900002116,
+          "runtime_s": 2.1390730030000213,
+          "optimality": "NOT_ESTABLISHED",
+          "revalidation": null,
+          "starts": null
+        },
+        "runtime_s": 2.197374695999997,
+        "adverse_pallet_at_goal": {
+          "debt": {
+            "1": {
+              "runtime_s": 0.014868175999936284,
+              "status": "possible",
+              "scheduled_world_version": 84916146910291517501270944911624364292449226571793531710920894666702641306254,
+              "baseline": "FEASIBLE_UNDER_MODEL",
+              "scheduled": "UNKNOWN",
+              "scheduled_reason": "VERIFICATION_FAILED",
+              "unresolved": [
+                {
+                  "operation_id": "synthetic-trolley-delivery",
+                  "activity_ids": [
+                    "stage"
+                  ],
+                  "detail": "VERIFICATION_FAILED"
+                }
+              ],
+              "budget_exhausted": false,
+              "candidate_visits": 1,
+              "planner_calls": 2,
+              "cuts": []
+            },
+            "2": {
+              "runtime_s": 0.013638528000001315,
+              "status": "possible",
+              "scheduled_world_version": 84916146910291517501270944911624364292449226571793531710920894666702641306254,
+              "baseline": "FEASIBLE_UNDER_MODEL",
+              "scheduled": "UNKNOWN",
+              "scheduled_reason": "VERIFICATION_FAILED",
+              "unresolved": [
+                {
+                  "operation_id": "synthetic-trolley-delivery",
+                  "activity_ids": [
+                    "stage"
+                  ],
+                  "detail": "VERIFICATION_FAILED"
+                }
+              ],
+              "budget_exhausted": false,
+              "candidate_visits": 1,
+              "planner_calls": 2,
+              "cuts": []
+            }
+          },
+          "no_reachability_constraints": {
+            "solver_status": "OPTIMAL",
+            "runtime_s": 0.001577367999971102,
+            "objective": {
+              "makespan_s": 4080,
+              "delay_s": 0,
+              "reschedule_cost": 0,
+              "mitigation_cost": 0,
+              "weighted_total": 0
+            },
+            "starts": {
+              "stage": 0,
+              "deliver": 600,
+              "clear": 900,
+              "install": 1380
+            },
+            "audit": "UNKNOWN",
+            "audit_reason": "VERIFICATION_FAILED"
+          },
+          "revalidation_disabled": {
+            "counterfactual": "same scheduling-only candidate accepted on CP-SAT status alone",
+            "status_without_gate": "OPTIMAL",
+            "independent_audit": "UNKNOWN"
+          },
+          "repair": {
+            "status": "UNRESOLVED",
+            "detail": "Repair iteration budget exhausted.",
+            "iterations": 100,
+            "solver_s": 0.9055491410000001,
+            "verification_s": 0.6044487079997225,
+            "runtime_s": 1.552017931000023,
+            "optimality": "NOT_ESTABLISHED",
+            "revalidation": null,
+            "starts": null
+          },
+          "runtime_s": 1.5889511929999571
+        }
+      }
+    },
+    "freiburg1_room": {
+      "planning": [],
+      "schedule": {
+        "status": "insufficient_observed_floor"
+      }
+    }
+  },
+  "synthetic": {
+    "debt": {
+      "1": {
+        "runtime_s": 1.4240864270000202,
+        "status": "confirmed",
+        "scheduled_world_version": 38809141357394904458581489009635142696631628452915519084098046720319506486372,
+        "baseline": "FEASIBLE_UNDER_MODEL",
+        "scheduled": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "scheduled_reason": "VERIFIED_OBSTRUCTION",
+        "unresolved": [],
+        "budget_exhausted": false,
+        "candidate_visits": 2,
+        "planner_calls": 4,
+        "cuts": []
+      },
+      "2": {
+        "runtime_s": 1.1329188460000523,
+        "status": "confirmed",
+        "scheduled_world_version": 38809141357394904458581489009635142696631628452915519084098046720319506486372,
+        "baseline": "FEASIBLE_UNDER_MODEL",
+        "scheduled": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "scheduled_reason": "VERIFIED_OBSTRUCTION",
+        "unresolved": [],
+        "budget_exhausted": false,
+        "candidate_visits": 3,
+        "planner_calls": 4,
+        "cuts": [
+          [
+            "wall-A",
+            "wall-B"
+          ]
+        ]
+      }
+    },
+    "no_reachability_constraints": {
+      "solver_status": "OPTIMAL",
+      "runtime_s": 0.0033181009999907474,
+      "objective": {
+        "makespan_s": 25,
+        "delay_s": 0,
+        "reschedule_cost": 0,
+        "mitigation_cost": 0,
+        "weighted_total": 0
+      },
+      "starts": {
+        "wall-A": 0,
+        "wall-B": 10,
+        "delivery": 20
+      },
+      "audit": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "audit_reason": "VERIFIED_OBSTRUCTION"
+    },
+    "revalidation_disabled": {
+      "counterfactual": "same scheduling-only candidate accepted on CP-SAT status alone",
+      "status_without_gate": "OPTIMAL",
+      "independent_audit": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+    },
+    "repair": {
+      "status": "VERIFIED_REPAIR",
+      "detail": "Independently verified and optimal under the declared model. Human approval required before external changes.",
+      "iterations": 2,
+      "solver_s": 0.001313753,
+      "verification_s": 0.3351161240000238,
+      "runtime_s": 0.33774555299999065,
+      "optimality": "PROVEN_OPTIMAL_UNDER_MODEL",
+      "revalidation": "FEASIBLE_UNDER_MODEL",
+      "starts": {
+        "wall-A": 0,
+        "wall-B": 25,
+        "delivery": 20
+      }
+    },
+    "runtime_s": 2.900692045000028
+  },
+  "vlm": {
+    "status": "not_run",
+    "reason": "No configured vision-language API in benchmark run."
+  },
+  "runtime_s": 21.83392127700006
+}

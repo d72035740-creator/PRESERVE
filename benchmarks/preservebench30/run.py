@@ -159,6 +159,7 @@ def _run_discovery(
         "expected_cuts": [sorted(cut) for cut in scenario.expected_cut_sets],
         "matched_cuts": matched,
         "total_expected_cuts": len(expected_cuts),
+        "total_discovered_cuts": len(discovered_cuts),
         "cut_set_recall": recall,
         "planner_calls": report.planner_calls,
         "budget_exhausted": report.budget_exhausted,
@@ -221,14 +222,16 @@ def _run_schedule_repair(
     sched_audit_verdict: str | None = None
     sched_valid = False
     sched_false_feasible = False
+    sched_objective = None
     if sched_claimed_feasible:
-        candidate, _, _ = csp.result(solver, "scheduling-only-baseline")
+        candidate, _, sched_objective = csp.result(solver, "scheduling-only-baseline")
         audit = verifier.revalidate(scenario.world, candidate, (scenario.operation,))
         audit_verdict = audit.results[0].verdict
         sched_audit_verdict = audit_verdict.value
         sched_valid = audit_verdict is ReachabilityVerdict.FEASIBLE_UNDER_MODEL
         sched_false_feasible = not sched_valid
 
+    objective = next((i.objective for i in reversed(repair_run.iterations) if i.objective), None)
     return {
         "production_repair": {
             "status": repair_run.outcome.status.value,
@@ -236,6 +239,13 @@ def _run_schedule_repair(
             "repair_valid": prod_valid,
             "false_feasible": prod_false_feasible,
             "iterations": len(repair_run.iterations),
+            "weighted_objective": objective.weighted_total if plan and objective else None,
+            "physical_optimality": repair_run.physical_optimality.value,
+            "starts_s": {
+                entry.activity.activity_id: entry.start_s for entry in plan.candidate.activities
+            }
+            if plan
+            else None,
             "runtime_s": repair_run.elapsed_s,
         },
         "scheduling_only": {
@@ -245,6 +255,7 @@ def _run_schedule_repair(
             "repair_valid": sched_valid,
             "false_feasible": sched_false_feasible,
             "runtime_s": sched_only_solve_s,
+            "weighted_objective": sched_objective.weighted_total if sched_objective else None,
         },
     }
 
@@ -300,9 +311,26 @@ def compute_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         latencies = [row["runtime_s"] for row in rows]
         correct = sum(1 for row in rows if row["verdict_correct"])
         false_feas = sum(1 for row in rows if row["false_feasible"])
+        feasible = ReachabilityVerdict.FEASIBLE_UNDER_MODEL.value
+        obstructed = ReachabilityVerdict.CERTIFIED_INFEASIBLE_UNDER_MODEL.value
+        expected_feasible = sum(row["expected_verdict"] == feasible for row in rows)
+        expected_obstructed = sum(row["expected_verdict"] == obstructed for row in rows)
+        false_obstructions = sum(
+            row["verdict"] == obstructed and row["expected_verdict"] == feasible for row in rows
+        )
+        timeouts = sum(row["reason"] == "TIMEOUT" for row in rows)
         methods[track] = {
             "evaluated_scenarios": len(rows),
             "verdict_accuracy": correct / len(rows) if rows else None,
+            "correct_verdicts": correct,
+            "expected_feasible_count": expected_feasible,
+            "expected_obstructed_count": expected_obstructed,
+            "false_obstruction_count": false_obstructions,
+            "false_obstruction_rate": (
+                false_obstructions / expected_feasible if expected_feasible else None
+            ),
+            "timeout_count": timeouts,
+            "timeout_rate": timeouts / len(rows) if rows else None,
             "false_feasibility_count": false_feas,
             "false_feasibility_rate": false_feas / len(rows) if rows else None,
             "cut_set_recall": None,
@@ -320,9 +348,19 @@ def compute_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
             rows = [d[track] for d in disc_records]
             matched = sum(r["matched_cuts"] for r in rows)
             total_exp = sum(r["total_expected_cuts"] for r in rows)
+            total_found = sum(r["total_discovered_cuts"] for r in rows)
+            cut_metrics = {
+                "matched_cuts": matched,
+                "expected_cuts": total_exp,
+                "discovered_cuts": total_found,
+                "cut_set_precision": matched / total_found if total_found else None,
+                "cut_set_recall": matched / total_exp if total_exp else None,
+                "discovery_budget_exhausted_count": sum(r["budget_exhausted"] for r in rows),
+                "discovery_scenarios": len(rows),
+            }
             latencies = [r["runtime_s"] for r in rows]
             if track == "production":
-                methods["production"]["cut_set_recall"] = matched / total_exp if total_exp else None
+                methods["production"].update(cut_metrics)
                 methods["production"]["discovery_mean_latency_s"] = mean(latencies)
                 methods["production"]["discovery_total_latency_s"] = sum(latencies)
             else:
@@ -331,7 +369,7 @@ def compute_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
                     "verdict_accuracy": None,
                     "false_feasibility_count": None,
                     "false_feasibility_rate": None,
-                    "cut_set_recall": matched / total_exp if total_exp else None,
+                    **cut_metrics,
                     "repair_validity_rate": None,
                     "mean_latency_s": mean(latencies),
                     "median_latency_s": median(latencies),
@@ -347,6 +385,11 @@ def compute_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         prod_ff = sum(1 for r in prod_rows if r["false_feasible"])
         prod_lat = [r["runtime_s"] for r in prod_rows]
         methods["production"]["repair_validity_rate"] = prod_valid / len(prod_rows)
+        methods["production"]["repair_valid_count"] = prod_valid
+        methods["production"]["repair_scenarios"] = len(prod_rows)
+        methods["production"]["repair_timeout_count"] = sum(
+            row["status"] == RepairStatus.TIMEOUT.value for row in prod_rows
+        )
         methods["production"]["repair_false_feasibility_count"] = prod_ff
         methods["production"]["repair_mean_latency_s"] = mean(prod_lat)
         methods["production"]["repair_total_latency_s"] = sum(prod_lat)

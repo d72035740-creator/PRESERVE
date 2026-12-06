@@ -330,4 +330,4 @@ def test_rank_next_best_views_tool() -> None:
     assert isinstance(ranked, RankViewsToolResult)
     assert ranked.telemetry.tool_name == "rank_next_best_views"
     assert len(ranked.candidates) >= 1
-    assert ranked.candidates[0].information_gain_bits > 0.0
+    assert ranked.candidates[0].visibility_score > 0.0

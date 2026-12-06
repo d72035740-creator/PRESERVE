@@ -2,6 +2,7 @@
 
 from collections import deque
 from fractions import Fraction
+from math import pi
 
 from shapely import STRtree
 from shapely.geometry import box
@@ -82,6 +83,60 @@ def _connected_crosscut(
     return ()
 
 
+def _diagonal_orientation_barrier(query: MotionQuery, scene: Scene) -> str:
+    """Separate endpoint yaw sectors when both gates have no legal reference point."""
+    low_gate, high_gate = pi / 4, 3 * pi / 4
+    start, goal = query.operation.start.yaw_rad, query.operation.goal.yaw_rad
+    # Keep endpoint classification away from floating-point representations of the gates.
+    if min(abs(yaw - gate) for yaw in (start, goal) for gate in (low_gate, high_gate)) < 1e-12:
+        return ""
+    if (low_gate < start < high_gate) == (low_gate < goal < high_gate):
+        return ""
+
+    workspace = scene.bounds
+    limits = list(workspace)
+    for axis in (0, 1):
+        other = 1 - axis
+        for rect in scene.rectangles:
+            if rect[other] > workspace[other] or rect[other + 2] < workspace[other + 2]:
+                continue
+            if rect[axis] <= workspace[axis]:
+                limits[axis] = max(limits[axis], rect[axis + 2])
+            if rect[axis + 2] >= workspace[axis + 2]:
+                limits[axis + 2] = min(limits[axis + 2], rect[axis])
+
+    # Rational interval enclosing 1/sqrt(2). Widen all reference-point bounds.
+    lower = Fraction(70710678, 100000000)
+    upper = Fraction(70710679, 100000000)
+    points = [(Fraction(x), Fraction(y)) for x, y in scene.footprint.exterior.coords]
+    for sign in (1, -1):
+        x = [sign * a - b for a, b in points]
+        y = [a + sign * b for a, b in points]
+        bounds = []
+        for coefficients, lo, hi in zip((x, y), limits[:2], limits[2:], strict=True):
+            minimum, maximum = min(coefficients), max(coefficients)
+            bounds.append(
+                (
+                    Fraction(lo) - max(minimum * lower, minimum * upper),
+                    Fraction(hi) - min(maximum * lower, maximum * upper),
+                )
+            )
+        (x0, x1), (y0, y1) = bounds
+        if x0 > x1 or y0 > y1:
+            continue
+        if not any(
+            Fraction(a) <= x0 <= x1 <= Fraction(c) and Fraction(b) <= y0 <= y1 <= Fraction(d)
+            for a, b, c, d in scene.rectangles
+        ):
+            return ""
+    return (
+        "Full-span known boundary bands restrict the footprint to an inner rectangle. "
+        "At yaw pi/4 and 3pi/4, outward-rounded reference-point bounds are empty "
+        "or lie within a known occupied rectangle. The endpoint yaws are in different "
+        "components of the orientation circle with these two yaws removed."
+    )
+
+
 def certify(query: MotionQuery, scene: Scene) -> ObstructionCertificate | None:
     x0, y0, x1, y1 = scene.bounds
     workspace = (x0, y0, x1, y1)
@@ -141,6 +196,9 @@ def certify(query: MotionQuery, scene: Scene) -> ObstructionCertificate | None:
                 "reference-point path avoiding known occupancy."
             )
             break
+    if not proof:
+        proof = _diagonal_orientation_barrier(query, scene)
+        method = "known-occupied-diagonal-orientation-barrier-v1"
     if not proof:
         return None
     return ObstructionCertificate(
