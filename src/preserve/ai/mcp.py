@@ -7,9 +7,8 @@ from threading import Event
 
 from fastmcp import FastMCP
 
+from .adapters import build_contextual_service
 from .contracts import Report, Request
-from .providers import provider_from_env
-from .service import ContextualService
 
 mcp = FastMCP("PRESERVE contextual intelligence")
 
@@ -20,9 +19,8 @@ async def evaluate_construction(request_json: str, timeout_s: float = 60.0) -> R
     if len(request_json) > 50_000_000:
         raise ValueError("request exceeds 50 MB")
     request = Request.model_validate_json(request_json)
-    service = ContextualService(
+    service = build_contextual_service(
         Path(os.getenv("PRESERVE_TRACE_DIR", "contextual-traces")),
-        provider=provider_from_env(),
     )
     cancelled = Event()
     try:

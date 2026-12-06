@@ -16,11 +16,28 @@ from pydantic import Field
 from preserve.schemas.base import Contract, Nonnegative, Text
 
 PINNED_MODEL_REVISIONS: dict[str, str] = {
+    "depth-anything/Depth-Anything-V2-Small-hf": "main",
     "depth-anything/DA3-BASE": "main",
     "depth-anything/DA3-SMALL": "main",
     "Ruicheng/moge-2-vitb-normal": "main",
     "nvidia/segformer-b2-finetuned-ade-512-512": "main",
 }
+
+
+def pretrained_checkpoint_cached(model_id: str, revision: str = "main") -> bool:
+    """Return True only if pretrained weights for model_id exist in the local HF cache."""
+    try:
+        hf_hub = import_module("huggingface_hub")
+        for filename in ("model.safetensors", "pytorch_model.bin"):
+            hit = hf_hub.try_to_load_from_cache(
+                repo_id=model_id, filename=filename, revision=revision
+            )
+            if isinstance(hit, str) and Path(hit).is_file():
+                return True
+    except Exception:
+        return False
+    return False
+
 
 ADE20K_FLOOR_CLASS_IDS: tuple[int, ...] = (3, 6, 11, 13, 28)
 
@@ -51,6 +68,7 @@ class NeuralDepthOutput:
     extrinsics_w2c: NDArray[np.float64] | None  # (N, 3, 4) when provided (DA3)
     intrinsics: NDArray[np.float64] | None  # (N, 3, 3) when provided (DA3)
     telemetry: ModelRunTelemetry
+    depth_is_relative: bool = False  # True for relative monocular inverse-depth (DA-V2)
 
 
 @dataclass(frozen=True)
@@ -429,3 +447,111 @@ class SequentialNeuralRunner:
             tel.model_dump(mode="json"),
         )
         return SemanticFloorOutput(floor_prob=floor_prob, class_ids=class_ids, telemetry=tel)
+
+    def run_depth_anything_v2_hf(
+        self,
+        images_rgb: tuple[NDArray[np.uint8], ...],
+        *,
+        model_id: str = "depth-anything/Depth-Anything-V2-Small-hf",
+        revision: str | None = None,
+        local_files_only: bool = True,
+    ) -> NeuralDepthOutput:
+        """Run pretrained Depth-Anything-V2-Small-hf (outputs relative inverse-depth)."""
+        rev = revision or PINNED_MODEL_REVISIONS.get(model_id, "main")
+        cfg = {"max_edge_px": self.max_edge_px, "relative": True}
+        key = compute_cache_key(images_rgb, model_id, rev, cfg)
+        cached = self._load_cache(key)
+        if cached is not None:
+            arr = cached["arrays"]
+            tel = ModelRunTelemetry.model_validate(cached["meta"]).model_copy(
+                update={"cache_hit": True}
+            )
+            return NeuralDepthOutput(
+                depth_m=arr["depth_m"],
+                confidence=arr["confidence"],
+                points_cam=None,
+                normals_cam=None,
+                extrinsics_w2c=None,
+                intrinsics=None,
+                telemetry=tel,
+                depth_is_relative=True,
+            )
+
+        torch = import_module("torch")
+        f_nn = import_module("torch.nn.functional")
+        tf = import_module("transformers")
+        device = self.select_device()
+        if device == "cuda":
+            torch.cuda.reset_peak_memory_stats()
+
+        started = time.perf_counter()
+        dtype_name = "float16" if device == "cuda" else "float32"
+        processor = tf.AutoImageProcessor.from_pretrained(
+            model_id, revision=rev, local_files_only=local_files_only
+        )
+        model = tf.AutoModelForDepthEstimation.from_pretrained(
+            model_id, revision=rev, local_files_only=local_files_only
+        ).to(device)
+        if device == "cuda":
+            model = model.half()
+        model.eval()
+        depths_list: list[NDArray[np.float64]] = []
+        confs_list: list[NDArray[np.float64]] = []
+        try:
+            with torch.no_grad():
+                for img in images_rgb:
+                    inputs = processor(images=img, return_tensors="pt")
+                    pixel_values = inputs["pixel_values"].to(device)
+                    if device == "cuda":
+                        pixel_values = pixel_values.half()
+                    pred = model(pixel_values=pixel_values).predicted_depth
+                    upsampled = (
+                        f_nn.interpolate(
+                            pred.unsqueeze(1).float(),
+                            size=img.shape[:2],
+                            mode="bicubic",
+                            align_corners=False,
+                        )
+                        .squeeze(0)
+                        .squeeze(0)
+                    )
+                    rel_depth = upsampled.detach().cpu().numpy().astype(np.float64)
+                    depths_list.append(rel_depth)
+                    confs_list.append(np.ones_like(rel_depth, dtype=np.float64))
+        finally:
+            peak_alloc = (
+                float(torch.cuda.max_memory_allocated()) / (1024**2) if device == "cuda" else 0.0
+            )
+            peak_res = (
+                float(torch.cuda.max_memory_reserved()) / (1024**2) if device == "cuda" else 0.0
+            )
+            del model
+            _clear_torch_memory(device)
+
+        depth_arr = np.stack(depths_list, axis=0)
+        conf_arr = np.stack(confs_list, axis=0)
+        tel = ModelRunTelemetry(
+            model_id=model_id,
+            checkpoint_revision=rev,
+            device=device,
+            dtype=dtype_name,
+            cache_hit=False,
+            latency_s=max(0.0, time.perf_counter() - started),
+            peak_allocated_mb=peak_alloc,
+            peak_reserved_mb=peak_res,
+            peak_rss_mb=_peak_rss_mb(),
+            input_count=len(images_rgb),
+        )
+        self._save_cache(
+            key, {"depth_m": depth_arr, "confidence": conf_arr}, tel.model_dump(mode="json")
+        )
+        return NeuralDepthOutput(
+            depth_m=depth_arr,
+            confidence=conf_arr,
+            points_cam=None,
+            normals_cam=None,
+            extrinsics_w2c=None,
+            intrinsics=None,
+            telemetry=tel,
+            depth_is_relative=True,
+        )

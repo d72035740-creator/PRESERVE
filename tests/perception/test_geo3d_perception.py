@@ -92,14 +92,21 @@ def test_capability_detection_cpu_fallback_and_optional_torch(monkeypatch):
         __version__="2.5.0+cu124",
         cuda=SimpleNamespace(is_available=lambda: True),
     )
-    monkeypatch.setattr("preserve.perception.geo3d.import_module", lambda _name: fake_torch)
+
+    def _fake_import(name: str) -> object:
+        if name == "torch":
+            return fake_torch
+        raise ImportError(name)
+
+    monkeypatch.setattr("preserve.perception.geo3d.import_module", _fake_import)
+    monkeypatch.setattr("preserve.perception.geo3d.pretrained_checkpoint_cached", lambda _m: False)
     gpu_caps = geo3d_capabilities(prefer_gpu=True)
     assert gpu_caps.torch_available
     assert gpu_caps.cuda_available
-    assert gpu_caps.neural_depth_available
-    assert gpu_caps.neural_segmentation_available
+    assert not gpu_caps.neural_depth_available
+    assert not gpu_caps.neural_segmentation_available
     assert gpu_caps.active_device == "cuda"
-    assert gpu_caps.fallback_mode == "torch-neural"
+    assert gpu_caps.fallback_mode == "torch-classical-cues"
 
     cpu_pref_caps = geo3d_capabilities(prefer_gpu=False)
     assert cpu_pref_caps.active_device == "cpu"

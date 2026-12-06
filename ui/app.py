@@ -260,8 +260,27 @@ def _render_contextual_assistant_view(bundle: ScenarioBundle) -> None:
         else "Verify whether delivery preserves access before wall installation and propose repair."
     )
     goal_text = st.text_area("Construction Query", value=default_goal, height=90)
+    uploaded_photo = st.file_uploader(
+        "Upload Site Photograph (optional PNG/JPEG for Geo3D / VLM)",
+        type=["png", "jpg", "jpeg"],
+        key="contextual_site_photo",
+    )
     if st.button("Evaluate Contextual Query"):
-        report = run_contextual_query(goal_text, bundle)
+        img_bytes: bytes | None = None
+        img_mime: str = "image/png"
+        if uploaded_photo is not None:
+            img_bytes = uploaded_photo.getvalue()
+            img_mime = (
+                "image/jpeg"
+                if uploaded_photo.name.lower().endswith((".jpg", ".jpeg"))
+                else "image/png"
+            )
+        report = run_contextual_query(
+            goal_text,
+            bundle,
+            image_bytes=img_bytes,
+            image_media_type="image/jpeg" if img_mime == "image/jpeg" else "image/png",
+        )
         st.session_state["last_contextual_report"] = report
 
     active_report = st.session_state.get("last_contextual_report", bundle.report)

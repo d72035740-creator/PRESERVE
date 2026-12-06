@@ -15,9 +15,8 @@ from preserve.active_perception import (
     CounterfactualNBVReport,
     DecisionValueNBV,
 )
+from preserve.ai.adapters import build_contextual_service
 from preserve.ai.contracts import Report, Request
-from preserve.ai.providers import provider_from_env
-from preserve.ai.service import ContextualService
 from preserve.interfaces import (
     AccessDebtAssessment,
     CameraViewCandidate,
@@ -409,13 +408,29 @@ def repair_schedule(
 
 
 @mcp.tool
-async def evaluate_construction(request_json: str, timeout_s: float = 60.0) -> Report:
+async def evaluate_construction(
+    request_json: str,
+    timeout_s: float = 60.0,
+    capture_config_json: str | None = None,
+    calibration_json: str | None = None,
+) -> Report:
     """Evaluate supplied construction evidence and return a decision report for human review."""
     _validate_json_size(request_json, "request_json")
     request = Request.model_validate_json(request_json)
-    service = ContextualService(
+    capture_config = (
+        _parse_model(capture_config_json, Geo3DPerceptionConfig, "capture_config_json")
+        if capture_config_json is not None
+        else None
+    )
+    calibration = (
+        _parse_model(calibration_json, CalibrationEvidence, "calibration_json")
+        if calibration_json is not None
+        else None
+    )
+    service = build_contextual_service(
         Path(os.getenv("PRESERVE_TRACE_DIR", "contextual-traces")),
-        provider=provider_from_env(),
+        capture_config=capture_config,
+        calibration=calibration,
     )
     cancelled = Event()
     try:
