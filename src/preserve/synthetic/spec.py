@@ -275,8 +275,9 @@ def compute_camera_matrices(
     r_mat = w2c[:3, :3]
     t_vec = w2c[:3, 3:4]
     floor_to_pixel = k_mat @ np.hstack((r_mat[:, :2], t_vec))
-    pixel_to_floor = np.linalg.inv(floor_to_pixel)
-    pixel_to_floor = np.asarray(pixel_to_floor / pixel_to_floor[2, 2], dtype=np.float64)
+    inverse = np.linalg.inv(floor_to_pixel)
+    pixel_to_floor: NDArray[np.float64] = np.empty((3, 3), dtype=np.float64)
+    pixel_to_floor[:, :] = inverse / inverse[2, 2]
     return w2c, c2w, pixel_to_floor
 
 
