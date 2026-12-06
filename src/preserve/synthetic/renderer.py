@@ -50,6 +50,51 @@ def _ray_box_intersect(
     return t_hit, normals
 
 
+def render_gt_depth_and_segmentation(
+    spec: SceneStateSpec,
+    scene_dir: Path,
+) -> None:
+    """Compute exact pixel-aligned 16-bit GT depth, semantic segmentation, and topdown schematic."""
+    scene_dir.mkdir(parents=True, exist_ok=True)
+    w, h = spec.camera.width_px, spec.camera.height_px
+    _, c2w, _ = compute_camera_matrices(spec.camera)
+
+    u_grid, v_grid = np.meshgrid(np.arange(w, dtype=np.float64), np.arange(h, dtype=np.float64))
+    x_cam = (u_grid - spec.camera.cx) / spec.camera.fx
+    y_cam = (v_grid - spec.camera.cy) / spec.camera.fy
+    dirs_cam = np.stack((x_cam, y_cam, np.ones_like(x_cam)), axis=-1)
+    dirs_cam /= np.linalg.norm(dirs_cam, axis=-1, keepdims=True)
+
+    rot_c2w = c2w[:3, :3]
+    dirs_world = dirs_cam.reshape(-1, 3) @ rot_c2w.T
+    cam_pos = np.asarray(spec.camera.position_m, dtype=np.float64)
+    origins = np.broadcast_to(cam_pos, dirs_world.shape)
+
+    n_rays = dirs_world.shape[0]
+    best_t = np.full(n_rays, np.inf, dtype=np.float64)
+    best_sem = np.zeros(n_rays, dtype=np.uint8)
+
+    for obj in spec.objects:
+        bmin = np.asarray(obj.bounds_min_m, dtype=np.float64)
+        bmax = np.asarray(obj.bounds_max_m, dtype=np.float64)
+        t_hit, _ = _ray_box_intersect(origins, dirs_world, bmin, bmax)
+        closer = t_hit < best_t
+        if np.any(closer):
+            best_t[closer] = t_hit[closer]
+            best_sem[closer] = obj.semantic_id
+
+    hit_any = np.isfinite(best_t)
+    forward_world = rot_c2w[:, 2]
+    cos_theta = dirs_world @ forward_world
+    z_depth_m = np.where(hit_any, best_t * cos_theta, 0.0)
+    depth_u16 = np.clip(z_depth_m * DEPTH_UNITS_PER_M, 0, 65535).astype(np.uint16).reshape(h, w)
+    seg_u8 = best_sem.reshape(h, w)
+
+    Image.fromarray(depth_u16).save(scene_dir / "depth.png", format="PNG")
+    Image.fromarray(seg_u8, mode="L").save(scene_dir / "segmentation.png", format="PNG")
+    render_topdown_schematic(spec, scene_dir / "topdown.png")
+
+
 def render_scene_software(
     spec: SceneStateSpec,
     scene_dir: Path,

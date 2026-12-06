@@ -97,8 +97,8 @@ class CameraSpec(BaseModel):
     position_m: Vec3
     target_m: Vec3
     up_m: Vec3 = (0.0, 0.0, 1.0)
-    width_px: int = 640
-    height_px: int = 480
+    width_px: int = 1280
+    height_px: int = 720
     fov_horizontal_deg: float = 65.0
 
     @property
@@ -111,11 +111,11 @@ class CameraSpec(BaseModel):
 
     @property
     def cx(self) -> float:
-        return (self.width_px - 1) / 2.0
+        return self.width_px / 2.0
 
     @property
     def cy(self) -> float:
-        return (self.height_px - 1) / 2.0
+        return self.height_px / 2.0
 
     @property
     def fov_vertical_deg(self) -> float:
@@ -132,6 +132,8 @@ class SceneStateSpec(BaseModel):
     state_id: SceneStateId
     description: str
     camera: CameraSpec
+    overview_camera: CameraSpec | None = None
+    smartphone_camera: CameraSpec | None = None
     objects: tuple[BoxObjectSpec, ...]
     expected_accessible: bool | None
     uncertainty_status: Literal["resolved", "occluded_unknown"]
@@ -216,6 +218,9 @@ class SceneArtifacts(BaseModel):
     depth_map: str
     segmentation_mask: str
     topdown_schematic: str
+    overview_image: str | None = None
+    smartphone_image: str | None = None
+    blend_file: str | None = None
     depth_units_per_m: int = 5000
     segmentation_legend: dict[str, int]
 
@@ -230,6 +235,17 @@ class SceneManifest(BaseModel):
     scenario_id: str
     coordinate_frame: str = COORDINATE_FRAME
     render_backend: str
+    render_device: str = "CPU"
+    render_time_s: float | None = None
+    data_provenance: dict[str, str] = Field(
+        default_factory=lambda: {
+            "rgb_image": "synthetic_rendered_observation",
+            "geometry": "ground_truth_parametric_spec",
+            "depth_map": "ground_truth_raycast_z_depth",
+            "segmentation_mask": "ground_truth_semantic_ids",
+            "neural_predictions": "none",
+        }
+    )
     camera_intrinsics: CameraIntrinsicsSpec
     camera_extrinsics: CameraExtrinsics
     objects: tuple[PlacedObjectRecord, ...]
@@ -383,17 +399,23 @@ def build_scenario_family() -> tuple[SceneStateSpec, ...]:
         target_m=(4.1, 3.1, 0.5),
         fov_horizontal_deg=66.0,
     )
+    smartphone_overview = CameraSpec(
+        camera_id="cam_smartphone_site",
+        position_m=(0.15, 1.05, 1.65),
+        target_m=(3.9, 3.2, 0.85),
+        fov_horizontal_deg=68.0,
+    )
     occluded_upper = CameraSpec(
         camera_id="cam_corridor_occluded",
-        position_m=(0.6, 5.2, 2.1),
-        target_m=(4.2, 2.8, 0.7),
-        fov_horizontal_deg=68.0,
+        position_m=(0.6, 5.2, 1.65),
+        target_m=(4.2, 2.8, 0.85),
+        fov_horizontal_deg=64.0,
     )
     lower_corridor_resolve = CameraSpec(
         camera_id="cam_lower_corridor_resolve",
-        position_m=(1.2, 0.65, 2.0),
-        target_m=(4.8, 1.05, 0.8),
-        fov_horizontal_deg=65.0,
+        position_m=(1.2, 0.65, 1.65),
+        target_m=(4.8, 1.05, 0.9),
+        fov_horizontal_deg=64.0,
     )
 
     return (
@@ -402,6 +424,8 @@ def build_scenario_family() -> tuple[SceneStateSpec, ...]:
             state_id=SceneStateId.BASELINE_ACCESSIBLE,
             description="Baseline unfinished interior with both upper and lower corridors clear.",
             camera=elevated_overview,
+            overview_camera=elevated_overview,
+            smartphone_camera=smartphone_overview,
             objects=base,
             expected_accessible=True,
             uncertainty_status="resolved",
@@ -416,6 +440,8 @@ def build_scenario_family() -> tuple[SceneStateSpec, ...]:
                 "Partition Wall A installed in upper corridor; lower corridor remains clear."
             ),
             camera=elevated_overview,
+            overview_camera=elevated_overview,
+            smartphone_camera=smartphone_overview,
             objects=(*base, _wall_a()),
             expected_accessible=True,
             uncertainty_status="resolved",
@@ -430,6 +456,8 @@ def build_scenario_family() -> tuple[SceneStateSpec, ...]:
                 "Partition Wall B installed in lower corridor; upper corridor remains clear."
             ),
             camera=elevated_overview,
+            overview_camera=elevated_overview,
+            smartphone_camera=smartphone_overview,
             objects=(*base, _wall_b()),
             expected_accessible=True,
             uncertainty_status="resolved",
@@ -444,6 +472,8 @@ def build_scenario_family() -> tuple[SceneStateSpec, ...]:
                 "Both Wall A and Wall B installed, collectively blocking all delivery routes."
             ),
             camera=elevated_overview,
+            overview_camera=elevated_overview,
+            smartphone_camera=smartphone_overview,
             objects=(*base, _wall_a(), _wall_b()),
             expected_accessible=False,
             uncertainty_status="resolved",
@@ -462,6 +492,8 @@ def build_scenario_family() -> tuple[SceneStateSpec, ...]:
                 "the lower corridor."
             ),
             camera=occluded_upper,
+            overview_camera=elevated_overview,
+            smartphone_camera=occluded_upper,
             objects=(*base, _wall_a(), _wall_b()),
             expected_accessible=None,
             uncertainty_status="occluded_unknown",
@@ -481,6 +513,8 @@ def build_scenario_family() -> tuple[SceneStateSpec, ...]:
                 "resolving uncertainty."
             ),
             camera=lower_corridor_resolve,
+            overview_camera=elevated_overview,
+            smartphone_camera=lower_corridor_resolve,
             objects=(*base, _wall_a(), _wall_b()),
             expected_accessible=False,
             uncertainty_status="resolved",

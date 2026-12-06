@@ -3,26 +3,35 @@
   "scenario_family_id": "two_corridor_switchgear",
   "scenario_id": "two_corridor_switchgear__wall_a_and_b_blocked",
   "coordinate_frame": "site_z_up_right_handed_si_m",
-  "render_backend": "python_software_3d",
+  "render_backend": "blender",
+  "render_device": "CPU",
+  "render_time_s": 39.325,
+  "data_provenance": {
+    "rgb_image": "synthetic_rendered_observation",
+    "geometry": "ground_truth_parametric_spec",
+    "depth_map": "ground_truth_raycast_z_depth",
+    "segmentation_mask": "ground_truth_semantic_ids",
+    "neural_predictions": "none"
+  },
   "camera_intrinsics": {
-    "width_px": 640,
-    "height_px": 480,
-    "fx": 492.756788,
-    "fy": 492.756788,
-    "cx": 319.5,
-    "cy": 239.5,
+    "width_px": 1280,
+    "height_px": 720,
+    "fx": 985.513577,
+    "fy": 985.513577,
+    "cx": 640.0,
+    "cy": 360.0,
     "fov_horizontal_deg": 66.0,
-    "fov_vertical_deg": 51.937323,
+    "fov_vertical_deg": 40.133665,
     "matrix": [
       [
-        492.7567884206665,
+        985.513576841333,
         0.0,
-        319.5
+        640.0
       ],
       [
         0.0,
-        492.7567884206665,
-        239.5
+        985.513576841333,
+        360.0
       ],
       [
         0.0,
@@ -109,18 +118,18 @@
     ],
     "pixel_to_floor_homography": [
       [
-        0.0358139066750027,
-        -0.03626844362037994,
-        12.006123740173596
+        0.011629930500686165,
+        -0.011777533305727847,
+        6.384394761201042
       ],
       [
-        -0.04542251578293025,
-        -0.029799937129128578,
-        32.868173481806124
+        -0.014750155756967816,
+        -0.009677000637813167,
+        20.2098989449834
       ],
       [
-        1.956354642546259e-19,
-        0.009071093083928864,
+        7.412377815129663e-21,
+        0.0029456764683251264,
         1.0
       ]
     ]
@@ -823,6 +832,9 @@
     "depth_map": "depth.png",
     "segmentation_mask": "segmentation.png",
     "topdown_schematic": "topdown.png",
+    "overview_image": "overview.png",
+    "smartphone_image": "smartphone_view.png",
+    "blend_file": "scene.blend",
     "depth_units_per_m": 5000,
     "segmentation_legend": {
       "background": 0,
