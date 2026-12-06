@@ -51,6 +51,11 @@ def build_manifest(
     spec: SceneStateSpec,
     *,
     render_backend: str,
+    render_device: str = "CPU",
+    render_time_s: float | None = None,
+    overview_image: str | None = None,
+    smartphone_image: str | None = None,
+    blend_file: str | None = None,
     depth_units_per_m: int = 5000,
 ) -> SceneManifest:
     """Build a validated SceneManifest from a SceneStateSpec."""
@@ -88,6 +93,8 @@ def build_manifest(
         scenario_family_id=spec.scenario_family_id,
         scenario_id=spec.scenario_id,
         render_backend=render_backend,
+        render_device=render_device,
+        render_time_s=render_time_s,
         camera_intrinsics=CameraIntrinsicsSpec(
             width_px=spec.camera.width_px,
             height_px=spec.camera.height_px,
@@ -125,6 +132,9 @@ def build_manifest(
             depth_map="depth.png",
             segmentation_mask="segmentation.png",
             topdown_schematic="topdown.png",
+            overview_image=overview_image,
+            smartphone_image=smartphone_image,
+            blend_file=blend_file,
             depth_units_per_m=depth_units_per_m,
             segmentation_legend=dict(SEGMENTATION_LEGEND),
         ),

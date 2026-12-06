@@ -22,11 +22,19 @@ All 6 states share the same unfinished concrete interior (`8.0 m x 6.0 m`, right
 ## Per-Scene Outputs
 
 Each scene directory (`assets/synthetic_scenes/<state_id>/`) contains:
-- `rgb.png` — `640x480` shaded perspective RGB image
-- `depth.png` — `640x480` 16-bit OpenCV metric Z-depth (`5000` units/m)
-- `segmentation.png` — `640x480` single-channel semantic class ID mask
+- `rgb.png` — `1280x720` photorealistic Blender Cycles RGB render (48 samples + OpenImageDenoise)
+- `depth.png` — `1280x720` pixel-aligned 16-bit OpenCV metric Z-depth (`5000` units/m)
+- `segmentation.png` — `1280x720` pixel-aligned single-channel semantic class ID mask
 - `topdown.png` — `800x620` annotated top-down metric schematic with camera FOV & occlusion overlay
-- `manifest.json` — machine-readable manifest (camera intrinsics/extrinsics, pixel-to-floor homography, placed objects, obstacles, scene state, and artifact paths)
+- `overview.png` — `1280x720` engineering overview camera render
+- `smartphone_view.png` — `1280x720` human-height (`z = 1.65 m`) smartphone-perspective render
+- `scene.blend` — reproducible Blender 5.2.3 scene file
+- `manifest.json` — machine-readable manifest (camera intrinsics/extrinsics, pixel-to-floor homography, placed objects, obstacles, scene state, provenance, and artifact paths)
+
+Root presentation assets under `assets/synthetic_scenes/`:
+- `comparison_4panel.png` — 4-panel collective-blocking comparison (`baseline_accessible`, `wall_a_only`, `wall_b_only`, `wall_a_and_b_blocked`)
+- `comparison_occlusion_2panel.png` — 2-panel occlusion vs. additional-view resolution (`occluded_view_unknown` vs. `resolved_additional_view`)
+- `contact_sheet_6states.png` — 6-state contact sheet
 
 ## Reproducible Generation
 

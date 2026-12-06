@@ -54,12 +54,14 @@ def test_generate_and_load_scenes_in_tmp_path(tmp_path: Path) -> None:
         assert loaded == scene.manifest
 
         with Image.open(scene.rgb_path) as rgb_img:
-            assert rgb_img.size == (640, 480)
+            assert rgb_img.size == (1280, 720)
         with Image.open(scene.depth_path) as depth_img:
-            assert depth_img.size == (640, 480)
+            assert depth_img.size == (1280, 720)
             depth_arr = np.asarray(depth_img)
             assert depth_arr.dtype == np.uint16
             assert int(depth_arr.max()) > 0
+        with Image.open(scene.segmentation_path) as seg_img:
+            assert seg_img.size == (1280, 720)
 
     # Verify physical occlusion in 3D: wall_b (semantic_id=7) is occluded in occluded_view_unknown
     # and directly visible in resolved_additional_view.
@@ -78,6 +80,20 @@ def test_committed_synthetic_scenes_present() -> None:
     repo_scenes = Path(__file__).resolve().parents[1] / "assets" / "synthetic_scenes"
     scenes = discover_scenes(repo_scenes)
     assert len(scenes) == 6
+    for scene in scenes:
+        assert scene.manifest.render_backend == "blender"
+        with Image.open(scene.rgb_path) as rgb_img:
+            assert rgb_img.size == (1280, 720)
+        assert (scene.scene_dir / "overview.png").is_file()
+        assert (scene.scene_dir / "smartphone_view.png").is_file()
+        assert (scene.scene_dir / "scene.blend").is_file()
+
+    for asset_name in (
+        "comparison_4panel.png",
+        "comparison_occlusion_2panel.png",
+        "contact_sheet_6states.png",
+    ):
+        assert (repo_scenes / asset_name).is_file()
 
 
 def test_explicit_blender_backend_without_binary_raises(
