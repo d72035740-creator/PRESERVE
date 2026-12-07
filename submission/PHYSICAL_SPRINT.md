@@ -69,6 +69,16 @@ python -m benchmarks.decision_intelligence.eval --output sprint-run/evidence/leg
 
 To reproduce the exact-query ranking comparison, install the README dependencies in an isolated checkout of `e637201e01b92412857de6d4ef418302f6378ba0`. Pass that environment's Python as `--base-python` to `python -m benchmarks.grand_challenge.rank_replay` with the physical trace as `--trace` and a JSON path as `--output`.
 
+## Recorded results
+
+| Evaluation | Result |
+| --- | --- |
+| Motorcycle physical replay | 13 successful MCP calls across two processes. Floor revision 2 supported an independently verified path with a 6.97 mm modeled clearance lower bound. |
+| Playtable new scene | 6 successful MCP calls and a verified repair, with a 3.06 mm modeled clearance lower bound. Fixed-schedule ablation escalated as solver-infeasible. |
+| Geometric view search | On the same Motorcycle request, median MCP call time dropped from 25.31 s to 4.05 s across three sequential calls per version. The new top view included missing endpoint support. Timings are descriptive for this Cloud run. |
+| Availability-aware acquisition | 60/96 cases resolved and 15.18 mean total loss, compared with 37/96 and 17.69 when ranking with perfect capture assumed. The synthetic oracle applied the same capture outcomes to every policy. |
+| Regression benchmarks | PreserveBench-30 retained 30/30 verdicts, 12/12 expected cut sets and 6/6 verified repairs. The six existing held-out synthetic fixtures retained 6/6 verdicts and 3/3 verified repairs. |
+
 ## Judge-facing limitations
 
 - The site observations are public, people-free stereo images of static indoor scenes. The schedules and 22 mm scale payload are synthetic. The archives are new to this repository's evaluation. Playtable is a separate scene using the same method and thresholds. Its route uses a visible floor strip, so this is a new-scene case study rather than a blind collection or representative construction-site sample.
