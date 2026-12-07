@@ -205,10 +205,11 @@ def _build_detailed_switchgear(
     part("top_hood", (0.0, 0.0, 2.18), (2.34, 1.04, 0.04), mats["switchgear_dark"], 0.004)
 
 
-def _build_archviz_scene(samples: int = 24, *, hide_ceiling: bool = False) -> None:
+def _build_archviz_scene(samples: int, *, hide_ceiling: bool, denoise: bool) -> None:
     clear_scene()
     configure_cycles(samples=samples)
     scene = bpy.context.scene
+    scene.cycles.use_denoising = denoise
     scene.cycles.adaptive_threshold = 0.01
     scene.cycles.max_bounces = 8
     scene.cycles.diffuse_bounces = 4
@@ -513,26 +514,27 @@ def main() -> None:
     parser.add_argument(
         "--output", type=Path, default=REPO_ROOT / "industrial_testbed/presentation"
     )
+    parser.add_argument("--no-denoise", action="store_true", help="For Blender without OIDN.")
     args = parser.parse_args(argv)
 
     pres_dir = args.output.resolve()
     pres_dir.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "preview":
-        _build_archviz_scene(samples=24, hide_ceiling=False)
+        _build_archviz_scene(samples=24, hide_ceiling=False, denoise=not args.no_denoise)
         _aim_and_render(
             (0.55, 4.1, 1.62), (7.8, 8.2, 1.25), 72.0, 960, 540, pres_dir / "_preview_hero.png"
         )
-        _build_archviz_scene(samples=20, hide_ceiling=True)
+        _build_archviz_scene(samples=20, hide_ceiling=True, denoise=not args.no_denoise)
         _aim_and_render(
             (12.0, -10.5, 19.5), (12.0, 8.0, 0.5), 48.0, 960, 540, pres_dir / "_preview_cutaway.png"
         )
     else:
-        _build_archviz_scene(samples=96, hide_ceiling=False)
+        _build_archviz_scene(samples=96, hide_ceiling=False, denoise=not args.no_denoise)
         _aim_and_render(
             (0.55, 4.1, 1.62), (7.8, 8.2, 1.25), 72.0, 2560, 1440, pres_dir / "asset_a_hero.png"
         )
-        _build_archviz_scene(samples=72, hide_ceiling=True)
+        _build_archviz_scene(samples=72, hide_ceiling=True, denoise=not args.no_denoise)
         _aim_and_render(
             (12.0, -10.5, 19.5),
             (12.0, 8.0, 0.5),

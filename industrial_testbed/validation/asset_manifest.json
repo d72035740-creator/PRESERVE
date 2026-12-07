@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at_utc": "2026-12-07T17:25:24.716456+00:00",
+  "generated_at_utc": "2026-12-07T17:29:28.297768+00:00",
   "testbed_id": "industrial_datacenter_switchgear_v1",
   "asset_attribution": {
     "geometry": "100% procedural Blender Python (bpy) generation by PRESERVE engineering.",
@@ -17,8 +17,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 2392,
-      "sha256": "ee47f01ef2df97c3d8aeb33e631d6af6573daa9dd8298eb880fa8149637159fe"
+      "size_bytes": 2493,
+      "sha256": "0a97eccdba46ec6d550c55103ba76b504aeaba98316919c7c9c2779f4c9af1bf"
     },
     {
       "path": "blender/scene_01_baseline.blend",
@@ -1557,8 +1557,8 @@
     },
     {
       "path": "scripts/render_archviz_assets.py",
-      "size_bytes": 19825,
-      "sha256": "2c7f692282130bf8485c1e06962eca16816576329164b4c08331f36440cf29c1"
+      "size_bytes": 20079,
+      "sha256": "b7d6618cf94ad16fab06fc47a7c3846f0da1adbd2a3a86559510f025dcde36b4"
     },
     {
       "path": "scripts/render_hero_and_cutaway.py",

@@ -20,9 +20,9 @@ The command renders the independent pre-delivery survey, stages allowlisted nati
 - `presentation/` preserves Antigravity's A–G originals from `b51fec27` for archival provenance. For the reconciled demo, use the generated A–G release files. The release labels A/B as illustrative, derives its trajectories from exact verified poses, and binds its schedule and clearance overlays to the decision certificate.
 - `validation/asset_manifest.json` inventories the checked-in artifacts. The original supplier validation report and trajectory in that directory are historical. The reconciled run produces current predictions, protocol traces and independent verification.
 
-Regenerate architectural illustrations independently with:
+Regenerate architectural illustrations independently with the optional `--no-denoise` flag on Blender builds without OpenImageDenoise:
 
 ```sh
-blender --background --python industrial_testbed/scripts/render_archviz_assets.py
+blender --background --python industrial_testbed/scripts/render_archviz_assets.py -- --output /tmp/archviz
 python -m industrial_testbed.scripts.generate_manifest
 ```
