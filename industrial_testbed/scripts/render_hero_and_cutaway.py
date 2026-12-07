@@ -1,4 +1,4 @@
-"""Render high-resolution judge-facing Blender Cycles assets (Asset A Hero, Asset B Cutaway, Asset G frames).
+"""Render high-res judge-facing Blender Cycles assets (Asset A Hero, Asset B Cutaway).
 
 Run inside Blender headless mode:
     blender --background --python industrial_testbed/scripts/render_hero_and_cutaway.py
@@ -6,7 +6,6 @@ Run inside Blender headless mode:
 
 from __future__ import annotations
 
-import json
 import math
 import sys
 from pathlib import Path
@@ -22,8 +21,17 @@ from industrial_testbed.scripts.build_blender_env import build_scene_for_config 
 from industrial_testbed.scripts.scene_spec import CameraViewpoint, build_scenarios  # noqa: E402
 
 
-def _aim_camera(cam_obj: bpy.types.Object, pos: tuple[float, float, float], target: tuple[float, float, float], fov_deg: float, w: int, h: int) -> None:
-    cam_spec = CameraViewpoint("pres_cam", "presentation", pos, target, width_px=w, height_px=h, fov_horizontal_deg=fov_deg)
+def _aim_camera(
+    cam_obj: bpy.types.Object,
+    pos: tuple[float, float, float],
+    target: tuple[float, float, float],
+    fov_deg: float,
+    w: int,
+    h: int,
+) -> None:
+    cam_spec = CameraViewpoint(
+        "pres_cam", "presentation", pos, target, width_px=w, height_px=h, fov_horizontal_deg=fov_deg
+    )
     _, c2w, _ = cam_spec.compute_matrices()
     cv_to_bl = mathutils.Matrix(((1, 0, 0, 0), (0, -1, 0, 0), (0, 0, -1, 0), (0, 0, 0, 1)))
     cam_obj.matrix_world = mathutils.Matrix(c2w) @ cv_to_bl
@@ -42,7 +50,7 @@ def main() -> None:
     pres_dir.mkdir(parents=True, exist_ok=True)
 
     sc_base = next(s for s in build_scenarios() if s.scene_id == "scene_01_baseline")
-    build_scene_for_config(sc_base, samples=56)
+    build_scene_for_config(sc_base, samples=56, include_switchgear=True)
 
     cam_data = bpy.data.cameras.new("PresentationCam")
     cam_data.clip_start = 0.1

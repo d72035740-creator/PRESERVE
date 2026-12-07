@@ -48,9 +48,10 @@
       "bit_depth": 8
     },
     "depth_map": {
-      "primary_format": "16-bit lossless PNG (metric Z-depth in camera optical frame, units = 1/5000 m = 0.2 mm, 0 = invalid/sky)",
-      "float_format": "EXR 32-bit float (metric Z-depth in metres, when OpenEXR/Blender output is present)",
-      "depth_units_per_m": 5000,
+      "primary_format": "NPY 32-bit float (IEEE 754 float32 optical-axis metric Z-depth in metres, 0/nonfinite = invalid/sky, no range clipping, compatible with preserve.perception.rgbd.decode_optical_depth)",
+      "float_format": "EXR 32-bit float (metric Z-depth in metres, regenerated locally)",
+      "preview_format": "16-bit lossless PNG (2000 units/m = 0.5 mm up to 32.767 m)",
+      "depth_units_per_m": 2000,
       "depth_convention": "optical_axis_z_m"
     },
     "semantic_segmentation": {

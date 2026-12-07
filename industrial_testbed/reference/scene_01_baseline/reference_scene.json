@@ -1,6 +1,6 @@
 {
   "scene_id": "scene_01_baseline",
-  "title": "Baseline \u2014 Both Corridors Clear",
+  "title": "Baseline - Both Corridors Clear",
   "wall_a_installed": false,
   "wall_b_installed": false,
   "expected_outcome": "FEASIBLE_UNDER_MODEL",
@@ -37,8 +37,7 @@
     "16": "staging_pallet_sw_1",
     "17": "staging_pallet_sw_2",
     "18": "staging_east_transformer",
-    "19": "ofci_switchgear_sub108",
-    "20": "delivery_pad_goal"
+    "19": "delivery_pad_goal"
   },
   "objects": [
     {
@@ -654,40 +653,6 @@
       ]
     },
     {
-      "object_id": "ofci_switchgear_sub108",
-      "category": "equipment",
-      "center_m": [
-        2.5,
-        8.0,
-        1.1
-      ],
-      "size_m": [
-        2.4,
-        1.2,
-        2.2
-      ],
-      "semantic_id": 4,
-      "is_obstacle": false,
-      "footprint_polygon_m": [
-        [
-          1.3,
-          7.4
-        ],
-        [
-          3.7,
-          7.4
-        ],
-        [
-          3.7,
-          8.6
-        ],
-        [
-          1.3,
-          8.6
-        ]
-      ]
-    },
-    {
       "object_id": "delivery_pad_goal",
       "category": "goal_marker",
       "center_m": [
@@ -725,11 +690,53 @@
   "reference_masks": {
     "cam_01_delivery_entrance": {
       "semantic_png": "cam_01_delivery_entrance/segmentation_semantic.png",
-      "semantic_sha256": "7ec74d114320fa2297490e1f6ce45460174fac25dd0e52ce46448cd5a927b881",
+      "semantic_sha256": "32e8b77594b9f45ad03ae4f561560ba4e52d4f9a99283a83c02e828b0257aa82",
       "instance_png": "cam_01_delivery_entrance/segmentation_instance.png",
-      "instance_sha256": "2cdf9ad92c861b64bc0d05fb6fd25acfebe1e2e9db294296c4d02e0f569c5667"
+      "instance_sha256": "18c4b5940520b290b21ca447df10377d15f91120a9f2af6069978586fadeab6a"
+    },
+    "cam_07_turning_region": {
+      "semantic_png": "cam_07_turning_region/segmentation_semantic.png",
+      "semantic_sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88",
+      "instance_png": "cam_07_turning_region/segmentation_instance.png",
+      "instance_sha256": "b10f6f443cc91087f7eb35b5dbbfdbc95b2eaa436e16b841a76d8fa29cc018af"
+    },
+    "cam_04_occluded_viewpoint": {
+      "semantic_png": "cam_04_occluded_viewpoint/segmentation_semantic.png",
+      "semantic_sha256": "4fb4a84aaf9acf0f301203b0e5bfcb93ca76795eecf868e50b3215d2eda588c3",
+      "instance_png": "cam_04_occluded_viewpoint/segmentation_instance.png",
+      "instance_sha256": "fd2ee62f8865ef5ee444bc90ee22ac349a46d7605800d0b343813b1ec96d9edd"
+    },
+    "cam_02_corridor_a_inspection": {
+      "semantic_png": "cam_02_corridor_a_inspection/segmentation_semantic.png",
+      "semantic_sha256": "e140b108e57c6f76a3d21c9f5aabf59bff994131c6829e980f004722452ef58c",
+      "instance_png": "cam_02_corridor_a_inspection/segmentation_instance.png",
+      "instance_sha256": "990be57bd5d509f7f77edbe57b2e6e4c3b1cb58c7fe2fb47f2f4545740c6136b"
+    },
+    "cam_10_west_apron_south": {
+      "semantic_png": "cam_10_west_apron_south/segmentation_semantic.png",
+      "semantic_sha256": "82476bbabbcd504077c2327436fa6070e9ef048715e6081630722c6d10d2b5c0",
+      "instance_png": "cam_10_west_apron_south/segmentation_instance.png",
+      "instance_sha256": "da7343699e07803c31859f159a8a11103e534213c5c6784728899a0bda7a5a37"
+    },
+    "cam_03_corridor_b_inspection": {
+      "semantic_png": "cam_03_corridor_b_inspection/segmentation_semantic.png",
+      "semantic_sha256": "7bde0e3ff434c907aba2ef2e6fc2d375b792b48f61fc6d4ae2c12272403a2776",
+      "instance_png": "cam_03_corridor_b_inspection/segmentation_instance.png",
+      "instance_sha256": "04ca0b6c8ecbe8331af439b8289e7580efcad2dea67515639e421e6d31b3f211"
+    },
+    "cam_09_corridor_b_east": {
+      "semantic_png": "cam_09_corridor_b_east/segmentation_semantic.png",
+      "semantic_sha256": "9ffcc3ccf7e7e0cc9a86671b26c0da68a357a817213a2847f710c08079e10410",
+      "instance_png": "cam_09_corridor_b_east/segmentation_instance.png",
+      "instance_sha256": "381957201dfbc72b6524b213d3649b4539700e6606e7f7bb37e61868aff27a84"
+    },
+    "cam_06_mechanical_room_entrance": {
+      "semantic_png": "cam_06_mechanical_room_entrance/segmentation_semantic.png",
+      "semantic_sha256": "292a77f4bd7ff938fc4c3fa0afae223465b568045c558ac1224490bfb18302b7",
+      "instance_png": "cam_06_mechanical_room_entrance/segmentation_instance.png",
+      "instance_sha256": "9bb2a668f5b121a9b9c00955fbb6d50d12c1b0d5faf741196c64d5404d1d2c79"
     }
   },
-  "render_time_s": 32.325,
+  "render_time_s": 96.901,
   "render_device": "CPU:Ryzen7"
 }

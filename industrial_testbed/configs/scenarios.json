@@ -25,14 +25,14 @@
       "camera_id": "cam_01_delivery_entrance",
       "role": "Equipment delivery entrance (superintendent smartphone)",
       "position_m": [
-        0.55,
-        4.4,
-        1.68
+        -1.2,
+        8.0,
+        1.72
       ],
       "target_m": [
-        7.5,
-        8.2,
-        1.15
+        3.8,
+        8.0,
+        0.2
       ],
       "up_m": [
         0.0,
@@ -41,7 +41,7 @@
       ],
       "width_px": 1280,
       "height_px": 720,
-      "fov_horizontal_deg": 74.0,
+      "fov_horizontal_deg": 78.0,
       "sensor_noise_sigma": 0.006,
       "exposure_ev": 0.0,
       "motion_blur_shutter": 0.0
@@ -130,9 +130,9 @@
         1.62
       ],
       "target_m": [
-        13.2,
-        3.0,
-        1.2
+        11.5,
+        4.2,
+        1.35
       ],
       "up_m": [
         0.0,
@@ -141,7 +141,7 @@
       ],
       "width_px": 1280,
       "height_px": 720,
-      "fov_horizontal_deg": 70.0,
+      "fov_horizontal_deg": 76.0,
       "sensor_noise_sigma": 0.007,
       "exposure_ev": 0.05,
       "motion_blur_shutter": 0.0
@@ -150,14 +150,14 @@
       "camera_id": "cam_06_mechanical_room_entrance",
       "role": "East switchgear / mechanical room entrance",
       "position_m": [
-        16.5,
+        23.4,
         11.2,
-        1.65
+        1.72
       ],
       "target_m": [
-        20.2,
-        7.8,
-        1.0
+        19.2,
+        7.6,
+        0.15
       ],
       "up_m": [
         0.0,
@@ -166,7 +166,7 @@
       ],
       "width_px": 1280,
       "height_px": 720,
-      "fov_horizontal_deg": 72.0,
+      "fov_horizontal_deg": 78.0,
       "sensor_noise_sigma": 0.006,
       "exposure_ev": 0.0,
       "motion_blur_shutter": 0.0
@@ -195,16 +195,124 @@
       "sensor_noise_sigma": 0.006,
       "exposure_ev": 0.0,
       "motion_blur_shutter": 0.0
+    },
+    "cam_08_corridor_a_east": {
+      "camera_id": "cam_08_corridor_a_east",
+      "role": "Corridor A east exit inspection",
+      "position_m": [
+        12.2,
+        12.75,
+        1.62
+      ],
+      "target_m": [
+        19.5,
+        9.5,
+        1.1
+      ],
+      "up_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_px": 1280,
+      "height_px": 720,
+      "fov_horizontal_deg": 74.0,
+      "sensor_noise_sigma": 0.006,
+      "exposure_ev": 0.0,
+      "motion_blur_shutter": 0.0
+    },
+    "cam_09_corridor_b_east": {
+      "camera_id": "cam_09_corridor_b_east",
+      "role": "Corridor B east exit inspection",
+      "position_m": [
+        12.2,
+        3.25,
+        1.62
+      ],
+      "target_m": [
+        19.5,
+        6.5,
+        1.1
+      ],
+      "up_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_px": 1280,
+      "height_px": 720,
+      "fov_horizontal_deg": 74.0,
+      "sensor_noise_sigma": 0.006,
+      "exposure_ev": 0.0,
+      "motion_blur_shutter": 0.0
+    },
+    "cam_10_west_apron_south": {
+      "camera_id": "cam_10_west_apron_south",
+      "role": "West turning apron looking into Corridor B",
+      "position_m": [
+        4.5,
+        3.5,
+        1.68
+      ],
+      "target_m": [
+        11.5,
+        4.2,
+        1.35
+      ],
+      "up_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_px": 1280,
+      "height_px": 720,
+      "fov_horizontal_deg": 76.0,
+      "sensor_noise_sigma": 0.006,
+      "exposure_ev": 0.0,
+      "motion_blur_shutter": 0.0
+    },
+    "cam_11_west_apron_north": {
+      "camera_id": "cam_11_west_apron_north",
+      "role": "West turning apron looking into Corridor A",
+      "position_m": [
+        2.5,
+        10.2,
+        1.68
+      ],
+      "target_m": [
+        10.5,
+        12.8,
+        1.0
+      ],
+      "up_m": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_px": 1280,
+      "height_px": 720,
+      "fov_horizontal_deg": 74.0,
+      "sensor_noise_sigma": 0.006,
+      "exposure_ev": 0.0,
+      "motion_blur_shutter": 0.0
     }
   },
   "scenarios": [
     {
       "scene_id": "scene_01_baseline",
-      "title": "Baseline \u2014 Both Corridors Clear",
+      "title": "Baseline - Both Corridors Clear",
       "wall_a_installed": false,
       "wall_b_installed": false,
-      "primary_camera_id": "cam_01_delivery_entrance",
-      "secondary_camera_id": null,
+      "camera_ids": [
+        "cam_01_delivery_entrance",
+        "cam_07_turning_region",
+        "cam_04_occluded_viewpoint",
+        "cam_02_corridor_a_inspection",
+        "cam_10_west_apron_south",
+        "cam_03_corridor_b_inspection",
+        "cam_09_corridor_b_east",
+        "cam_06_mechanical_room_entrance"
+      ],
       "expected_outcome": "FEASIBLE_UNDER_MODEL",
       "uncertainty_status": "resolved",
       "switchgear_pose": [
@@ -215,11 +323,18 @@
     },
     {
       "scene_id": "scene_02_wall_a_only",
-      "title": "Wall A Installed \u2014 Corridor B Navigable",
+      "title": "Wall A Installed - Corridor B Navigable",
       "wall_a_installed": true,
       "wall_b_installed": false,
-      "primary_camera_id": "cam_02_corridor_a_inspection",
-      "secondary_camera_id": null,
+      "camera_ids": [
+        "cam_01_delivery_entrance",
+        "cam_07_turning_region",
+        "cam_02_corridor_a_inspection",
+        "cam_10_west_apron_south",
+        "cam_03_corridor_b_inspection",
+        "cam_09_corridor_b_east",
+        "cam_06_mechanical_room_entrance"
+      ],
       "expected_outcome": "FEASIBLE_UNDER_MODEL",
       "uncertainty_status": "resolved",
       "switchgear_pose": [
@@ -230,11 +345,18 @@
     },
     {
       "scene_id": "scene_03_wall_b_only",
-      "title": "Wall B Installed \u2014 Corridor A Navigable",
+      "title": "Wall B Installed - Corridor A Navigable",
       "wall_a_installed": false,
       "wall_b_installed": true,
-      "primary_camera_id": "cam_03_corridor_b_inspection",
-      "secondary_camera_id": null,
+      "camera_ids": [
+        "cam_01_delivery_entrance",
+        "cam_07_turning_region",
+        "cam_03_corridor_b_inspection",
+        "cam_11_west_apron_north",
+        "cam_02_corridor_a_inspection",
+        "cam_08_corridor_a_east",
+        "cam_06_mechanical_room_entrance"
+      ],
       "expected_outcome": "FEASIBLE_UNDER_MODEL",
       "uncertainty_status": "resolved",
       "switchgear_pose": [
@@ -245,11 +367,19 @@
     },
     {
       "scene_id": "scene_04_collective_blocking",
-      "title": "Collective Blocking \u2014 Both Walls Installed",
+      "title": "Collective Blocking - Both Walls Installed",
       "wall_a_installed": true,
       "wall_b_installed": true,
-      "primary_camera_id": "cam_07_turning_region",
-      "secondary_camera_id": null,
+      "camera_ids": [
+        "cam_01_delivery_entrance",
+        "cam_07_turning_region",
+        "cam_04_occluded_viewpoint",
+        "cam_11_west_apron_north",
+        "cam_02_corridor_a_inspection",
+        "cam_10_west_apron_south",
+        "cam_03_corridor_b_inspection",
+        "cam_06_mechanical_room_entrance"
+      ],
       "expected_outcome": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
       "uncertainty_status": "resolved",
       "switchgear_pose": [
@@ -260,11 +390,15 @@
     },
     {
       "scene_id": "scene_05_occluded_observation",
-      "title": "Occluded Observation \u2014 Corridor B Unresolved",
+      "title": "Occluded Observation - Corridor B Unresolved",
       "wall_a_installed": true,
       "wall_b_installed": true,
-      "primary_camera_id": "cam_04_occluded_viewpoint",
-      "secondary_camera_id": null,
+      "camera_ids": [
+        "cam_01_delivery_entrance",
+        "cam_07_turning_region",
+        "cam_04_occluded_viewpoint",
+        "cam_06_mechanical_room_entrance"
+      ],
       "expected_outcome": "UNKNOWN",
       "uncertainty_status": "occluded_unknown",
       "switchgear_pose": [
@@ -275,11 +409,16 @@
     },
     {
       "scene_id": "scene_06_resolving_observation",
-      "title": "Resolving Observation \u2014 Evidence Fusion Reassessment",
+      "title": "Resolving Observation - Evidence Fusion Reassessment",
       "wall_a_installed": true,
       "wall_b_installed": true,
-      "primary_camera_id": "cam_04_occluded_viewpoint",
-      "secondary_camera_id": "cam_05_resolving_viewpoint",
+      "camera_ids": [
+        "cam_01_delivery_entrance",
+        "cam_07_turning_region",
+        "cam_04_occluded_viewpoint",
+        "cam_06_mechanical_room_entrance",
+        "cam_05_resolving_viewpoint"
+      ],
       "expected_outcome": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
       "uncertainty_status": "resolved",
       "switchgear_pose": [
@@ -290,11 +429,18 @@
     },
     {
       "scene_id": "scene_07_verified_schedule_repair",
-      "title": "Verified Schedule Repair \u2014 Wall B Deferred After Delivery",
+      "title": "Verified Schedule Repair - Wall B Deferred After Delivery",
       "wall_a_installed": true,
       "wall_b_installed": false,
-      "primary_camera_id": "cam_06_mechanical_room_entrance",
-      "secondary_camera_id": null,
+      "camera_ids": [
+        "cam_01_delivery_entrance",
+        "cam_07_turning_region",
+        "cam_02_corridor_a_inspection",
+        "cam_10_west_apron_south",
+        "cam_03_corridor_b_inspection",
+        "cam_09_corridor_b_east",
+        "cam_06_mechanical_room_entrance"
+      ],
       "expected_outcome": "FEASIBLE_UNDER_MODEL",
       "uncertainty_status": "resolved",
       "switchgear_pose": [

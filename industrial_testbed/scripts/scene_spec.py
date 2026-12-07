@@ -66,8 +66,7 @@ class BoxObject:
         s = math.sin(self.yaw_rad)
         corners = ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))
         return tuple(
-            (round(cx + dx * c - dy * s, 6), round(cy + dx * s + dy * c, 6))
-            for dx, dy in corners
+            (round(cx + dx * c - dy * s, 6), round(cy + dx * s + dy * c, 6)) for dx, dy in corners
         )
 
 
@@ -147,10 +146,7 @@ class CameraViewpoint:
             [w2c[1][0], w2c[1][1], w2c[1][3]],
             [w2c[2][0], w2c[2][1], w2c[2][3]],
         ]
-        h_f2p = [
-            [sum(k[i][l] * m[l][j] for l in range(3)) for j in range(3)]
-            for i in range(3)
-        ]
+        h_f2p = [[sum(k[i][t] * m[t][j] for t in range(3)) for j in range(3)] for i in range(3)]
         h_p2f = _invert_3x3(h_f2p)
         scale = h_p2f[2][2]
         h_p2f = [[h_p2f[i][j] / scale for j in range(3)] for i in range(3)]
@@ -175,30 +171,184 @@ def _invert_3x3(m: list[list[float]]) -> list[list[float]]:
 def build_static_objects() -> tuple[BoxObject, ...]:
     """Static hyperscale data center structure, columns, staging, and equipment."""
     objs: list[BoxObject] = [
-        BoxObject("floor_slab", "floor", "Unfinished concrete floor slab", (12.0, 8.0, -0.10), (24.0, 16.0, 0.20), 1, False),
-        BoxObject("central_core", "structural_core", "Central Electrical/Mechanical Core", (11.75, 8.0, 2.25), (7.5, 5.5, 4.5), 2, True),
+        BoxObject(
+            "floor_slab",
+            "floor",
+            "Unfinished concrete floor slab",
+            (12.0, 8.0, -0.10),
+            (24.0, 16.0, 0.20),
+            1,
+            False,
+        ),
+        BoxObject(
+            "central_core",
+            "structural_core",
+            "Central Electrical/Mechanical Core",
+            (11.75, 8.0, 2.25),
+            (7.5, 5.5, 4.5),
+            2,
+            True,
+        ),
         # Perimeter walls
-        BoxObject("perimeter_north", "perimeter_wall", "North Concrete Perimeter Wall", (12.0, 15.875, 2.25), (24.0, 0.25, 4.5), 3, True),
-        BoxObject("perimeter_south", "perimeter_wall", "South Concrete Perimeter Wall", (12.0, 0.125, 2.25), (24.0, 0.25, 4.5), 3, True),
-        BoxObject("perimeter_east", "perimeter_wall", "East Concrete Perimeter Wall", (23.875, 8.0, 2.25), (0.25, 16.0, 4.5), 3, True),
-        BoxObject("perimeter_west_south", "perimeter_wall", "West Wall South Wing", (0.125, 2.875, 2.25), (0.25, 5.75, 4.5), 3, True),
-        BoxObject("perimeter_west_north", "perimeter_wall", "West Wall North Wing", (0.125, 13.125, 2.25), (0.25, 5.75, 4.5), 3, True),
+        BoxObject(
+            "perimeter_north",
+            "perimeter_wall",
+            "North Concrete Perimeter Wall",
+            (12.0, 15.875, 2.25),
+            (24.0, 0.25, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_south",
+            "perimeter_wall",
+            "South Concrete Perimeter Wall",
+            (12.0, 0.125, 2.25),
+            (24.0, 0.25, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_east",
+            "perimeter_wall",
+            "East Concrete Perimeter Wall",
+            (23.875, 8.0, 2.25),
+            (0.25, 16.0, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_west_south",
+            "perimeter_wall",
+            "West Wall South Wing",
+            (0.125, 2.875, 2.25),
+            (0.25, 5.75, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_west_north",
+            "perimeter_wall",
+            "West Wall North Wing",
+            (0.125, 13.125, 2.25),
+            (0.25, 5.75, 4.5),
+            3,
+            True,
+        ),
         # Structural concrete columns (0.5m x 0.5m) on 6m grid
-        BoxObject("col_6_1", "column", "Concrete Column C1-S", (6.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_12_1", "column", "Concrete Column C2-S", (12.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_18_1", "column", "Concrete Column C3-S", (18.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_6_15", "column", "Concrete Column C1-N", (6.0, 15.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_12_15", "column", "Concrete Column C2-N", (12.0, 15.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_18_15", "column", "Concrete Column C3-N", (18.0, 15.0, 2.25), (0.5, 0.5, 4.5), 2, True),
+        BoxObject(
+            "col_6_1", "column", "Concrete Column C1-S", (6.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True
+        ),
+        BoxObject(
+            "col_12_1",
+            "column",
+            "Concrete Column C2-S",
+            (12.0, 1.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_18_1",
+            "column",
+            "Concrete Column C3-S",
+            (18.0, 1.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_6_15",
+            "column",
+            "Concrete Column C1-N",
+            (6.0, 15.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_12_15",
+            "column",
+            "Concrete Column C2-N",
+            (12.0, 15.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_18_15",
+            "column",
+            "Concrete Column C3-N",
+            (18.0, 15.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
         # Realistic staging pallets (positioned outside main rigging swept paths)
-        BoxObject("staging_pallet_nw_1", "staging", "Drywall & Conduit Pallet NW-1", (2.2, 13.6, 0.65), (1.4, 1.2, 1.3), 9, True),
-        BoxObject("staging_pallet_nw_2", "staging", "Cable Reel Pallet NW-2", (4.0, 13.8, 0.55), (1.2, 1.1, 1.1), 9, True),
-        BoxObject("staging_pallet_sw_1", "staging", "Electrical Supply Pallet SW-1", (2.4, 2.2, 0.65), (1.4, 1.2, 1.3), 9, True),
-        BoxObject("staging_pallet_sw_2", "staging", "Tool & Framing Rack SW-2", (4.3, 2.0, 0.70), (1.3, 1.0, 1.4), 9, True),
-        BoxObject("staging_east_transformer", "staging", "Pre-staged Auxiliary Transformer", (21.5, 13.2, 0.90), (1.8, 1.4, 1.8), 9, True),
+        BoxObject(
+            "staging_pallet_nw_1",
+            "staging",
+            "Drywall & Conduit Pallet NW-1",
+            (2.2, 13.6, 0.65),
+            (1.4, 1.2, 1.3),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_pallet_nw_2",
+            "staging",
+            "Cable Reel Pallet NW-2",
+            (4.0, 13.8, 0.55),
+            (1.2, 1.1, 1.1),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_pallet_sw_1",
+            "staging",
+            "Electrical Supply Pallet SW-1",
+            (2.4, 2.2, 0.65),
+            (1.4, 1.2, 1.3),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_pallet_sw_2",
+            "staging",
+            "Tool & Framing Rack SW-2",
+            (4.3, 2.0, 0.70),
+            (1.3, 1.0, 1.4),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_east_transformer",
+            "staging",
+            "Pre-staged Auxiliary Transformer",
+            (21.5, 13.2, 0.90),
+            (1.8, 1.4, 1.8),
+            9,
+            True,
+        ),
         # Equipment & Goal Pad
-        BoxObject("ofci_switchgear_sub108", "equipment", "OFCI Main Switchgear Assembly (SUB-108)", (2.5, 8.0, 1.10), (2.4, 1.2, 2.2), 4, False),
-        BoxObject("delivery_pad_goal", "goal_marker", "Switchgear Housekeeping Pad", (20.0, 8.0, 0.04), (2.6, 1.4, 0.08), 5, False),
+        BoxObject(
+            "ofci_switchgear_sub108",
+            "equipment",
+            "OFCI Main Switchgear Assembly (SUB-108)",
+            (2.5, 8.0, 1.10),
+            (2.4, 1.2, 2.2),
+            4,
+            False,
+        ),
+        BoxObject(
+            "delivery_pad_goal",
+            "goal_marker",
+            "Switchgear Housekeeping Pad",
+            (20.0, 8.0, 0.04),
+            (2.6, 1.4, 0.08),
+            5,
+            False,
+        ),
     ]
     return tuple(objs)
 
@@ -234,9 +384,9 @@ def build_cameras() -> dict[str, CameraViewpoint]:
         "cam_01_delivery_entrance": CameraViewpoint(
             camera_id="cam_01_delivery_entrance",
             role="Equipment delivery entrance (superintendent smartphone)",
-            position_m=(0.55, 4.4, 1.68),
-            target_m=(7.5, 8.2, 1.15),
-            fov_horizontal_deg=74.0,
+            position_m=(-1.2, 8.0, 1.72),
+            target_m=(3.8, 8.0, 0.2),
+            fov_horizontal_deg=78.0,
         ),
         "cam_02_corridor_a_inspection": CameraViewpoint(
             camera_id="cam_02_corridor_a_inspection",
@@ -254,7 +404,7 @@ def build_cameras() -> dict[str, CameraViewpoint]:
         ),
         "cam_04_occluded_viewpoint": CameraViewpoint(
             camera_id="cam_04_occluded_viewpoint",
-            role="Occluded decision-relevant viewpoint (sees Wall A; Wall B occluded by core & staging)",
+            role="Occluded viewpoint (sees Wall A; Wall B occluded by core & staging)",
             position_m=(5.6, 12.4, 1.65),
             target_m=(12.2, 11.4, 1.15),
             fov_horizontal_deg=70.0,
@@ -265,23 +415,51 @@ def build_cameras() -> dict[str, CameraViewpoint]:
             camera_id="cam_05_resolving_viewpoint",
             role="Resolving viewpoint (inspects Corridor B to resolve UNKNOWN)",
             position_m=(6.2, 3.5, 1.62),
-            target_m=(13.2, 3.0, 1.20),
-            fov_horizontal_deg=70.0,
+            target_m=(11.5, 4.2, 1.35),
+            fov_horizontal_deg=76.0,
             sensor_noise_sigma=0.007,
             exposure_ev=0.05,
         ),
         "cam_06_mechanical_room_entrance": CameraViewpoint(
             camera_id="cam_06_mechanical_room_entrance",
             role="East switchgear / mechanical room entrance",
-            position_m=(16.5, 11.2, 1.65),
-            target_m=(20.2, 7.8, 1.0),
-            fov_horizontal_deg=72.0,
+            position_m=(23.4, 11.2, 1.72),
+            target_m=(19.2, 7.6, 0.15),
+            fov_horizontal_deg=78.0,
         ),
         "cam_07_turning_region": CameraViewpoint(
             camera_id="cam_07_turning_region",
             role="Equipment turning region overview",
             position_m=(5.2, 5.8, 1.68),
             target_m=(9.5, 9.8, 1.1),
+            fov_horizontal_deg=74.0,
+        ),
+        "cam_08_corridor_a_east": CameraViewpoint(
+            camera_id="cam_08_corridor_a_east",
+            role="Corridor A east exit inspection",
+            position_m=(12.2, 12.75, 1.62),
+            target_m=(19.5, 9.5, 1.1),
+            fov_horizontal_deg=74.0,
+        ),
+        "cam_09_corridor_b_east": CameraViewpoint(
+            camera_id="cam_09_corridor_b_east",
+            role="Corridor B east exit inspection",
+            position_m=(12.2, 3.25, 1.62),
+            target_m=(19.5, 6.5, 1.1),
+            fov_horizontal_deg=74.0,
+        ),
+        "cam_10_west_apron_south": CameraViewpoint(
+            camera_id="cam_10_west_apron_south",
+            role="West turning apron looking into Corridor B",
+            position_m=(4.5, 3.5, 1.68),
+            target_m=(11.5, 4.2, 1.35),
+            fov_horizontal_deg=76.0,
+        ),
+        "cam_11_west_apron_north": CameraViewpoint(
+            camera_id="cam_11_west_apron_north",
+            role="West turning apron looking into Corridor A",
+            position_m=(2.5, 10.2, 1.68),
+            target_m=(10.5, 12.8, 1.0),
             fov_horizontal_deg=74.0,
         ),
     }
@@ -293,8 +471,7 @@ class ScenarioConfig:
     title: str
     wall_a_installed: bool
     wall_b_installed: bool
-    primary_camera_id: str
-    secondary_camera_id: str | None
+    camera_ids: tuple[str, ...]
     expected_outcome: str
     uncertainty_status: str
     switchgear_pose: tuple[float, float, float] = SWITCHGEAR_START
@@ -304,71 +481,117 @@ def build_scenarios() -> tuple[ScenarioConfig, ...]:
     return (
         ScenarioConfig(
             scene_id="scene_01_baseline",
-            title="Baseline — Both Corridors Clear",
+            title="Baseline - Both Corridors Clear",
             wall_a_installed=False,
             wall_b_installed=False,
-            primary_camera_id="cam_01_delivery_entrance",
-            secondary_camera_id=None,
+            camera_ids=(
+                "cam_01_delivery_entrance",
+                "cam_07_turning_region",
+                "cam_04_occluded_viewpoint",
+                "cam_02_corridor_a_inspection",
+                "cam_10_west_apron_south",
+                "cam_03_corridor_b_inspection",
+                "cam_09_corridor_b_east",
+                "cam_06_mechanical_room_entrance",
+            ),
             expected_outcome="FEASIBLE_UNDER_MODEL",
             uncertainty_status="resolved",
         ),
         ScenarioConfig(
             scene_id="scene_02_wall_a_only",
-            title="Wall A Installed — Corridor B Navigable",
+            title="Wall A Installed - Corridor B Navigable",
             wall_a_installed=True,
             wall_b_installed=False,
-            primary_camera_id="cam_02_corridor_a_inspection",
-            secondary_camera_id=None,
+            camera_ids=(
+                "cam_01_delivery_entrance",
+                "cam_07_turning_region",
+                "cam_02_corridor_a_inspection",
+                "cam_10_west_apron_south",
+                "cam_03_corridor_b_inspection",
+                "cam_09_corridor_b_east",
+                "cam_06_mechanical_room_entrance",
+            ),
             expected_outcome="FEASIBLE_UNDER_MODEL",
             uncertainty_status="resolved",
         ),
         ScenarioConfig(
             scene_id="scene_03_wall_b_only",
-            title="Wall B Installed — Corridor A Navigable",
+            title="Wall B Installed - Corridor A Navigable",
             wall_a_installed=False,
             wall_b_installed=True,
-            primary_camera_id="cam_03_corridor_b_inspection",
-            secondary_camera_id=None,
+            camera_ids=(
+                "cam_01_delivery_entrance",
+                "cam_07_turning_region",
+                "cam_03_corridor_b_inspection",
+                "cam_11_west_apron_north",
+                "cam_02_corridor_a_inspection",
+                "cam_08_corridor_a_east",
+                "cam_06_mechanical_room_entrance",
+            ),
             expected_outcome="FEASIBLE_UNDER_MODEL",
             uncertainty_status="resolved",
         ),
         ScenarioConfig(
             scene_id="scene_04_collective_blocking",
-            title="Collective Blocking — Both Walls Installed",
+            title="Collective Blocking - Both Walls Installed",
             wall_a_installed=True,
             wall_b_installed=True,
-            primary_camera_id="cam_07_turning_region",
-            secondary_camera_id=None,
+            camera_ids=(
+                "cam_01_delivery_entrance",
+                "cam_07_turning_region",
+                "cam_04_occluded_viewpoint",
+                "cam_11_west_apron_north",
+                "cam_02_corridor_a_inspection",
+                "cam_10_west_apron_south",
+                "cam_03_corridor_b_inspection",
+                "cam_06_mechanical_room_entrance",
+            ),
             expected_outcome="CERTIFIED_INFEASIBLE_UNDER_MODEL",
             uncertainty_status="resolved",
         ),
         ScenarioConfig(
             scene_id="scene_05_occluded_observation",
-            title="Occluded Observation — Corridor B Unresolved",
+            title="Occluded Observation - Corridor B Unresolved",
             wall_a_installed=True,
             wall_b_installed=True,
-            primary_camera_id="cam_04_occluded_viewpoint",
-            secondary_camera_id=None,
+            camera_ids=(
+                "cam_01_delivery_entrance",
+                "cam_07_turning_region",
+                "cam_04_occluded_viewpoint",
+                "cam_06_mechanical_room_entrance",
+            ),
             expected_outcome="UNKNOWN",
             uncertainty_status="occluded_unknown",
         ),
         ScenarioConfig(
             scene_id="scene_06_resolving_observation",
-            title="Resolving Observation — Evidence Fusion Reassessment",
+            title="Resolving Observation - Evidence Fusion Reassessment",
             wall_a_installed=True,
             wall_b_installed=True,
-            primary_camera_id="cam_04_occluded_viewpoint",
-            secondary_camera_id="cam_05_resolving_viewpoint",
+            camera_ids=(
+                "cam_01_delivery_entrance",
+                "cam_07_turning_region",
+                "cam_04_occluded_viewpoint",
+                "cam_06_mechanical_room_entrance",
+                "cam_05_resolving_viewpoint",
+            ),
             expected_outcome="CERTIFIED_INFEASIBLE_UNDER_MODEL",
             uncertainty_status="resolved",
         ),
         ScenarioConfig(
             scene_id="scene_07_verified_schedule_repair",
-            title="Verified Schedule Repair — Wall B Deferred After Delivery",
+            title="Verified Schedule Repair - Wall B Deferred After Delivery",
             wall_a_installed=True,
             wall_b_installed=False,
-            primary_camera_id="cam_06_mechanical_room_entrance",
-            secondary_camera_id=None,
+            camera_ids=(
+                "cam_01_delivery_entrance",
+                "cam_07_turning_region",
+                "cam_02_corridor_a_inspection",
+                "cam_10_west_apron_south",
+                "cam_03_corridor_b_inspection",
+                "cam_09_corridor_b_east",
+                "cam_06_mechanical_room_entrance",
+            ),
             expected_outcome="FEASIBLE_UNDER_MODEL",
             uncertainty_status="resolved",
         ),
