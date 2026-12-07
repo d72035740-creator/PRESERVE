@@ -13,10 +13,10 @@ industrial_testbed/run_integration.sh /path/to/depth-anything-v2-small.onnx /tmp
 Set `PRESERVE_PYTHON=.venv/bin/python` if needed. Open the command center with:
 
 ```sh
-PRESERVE_INDUSTRIAL_REPORT=/tmp/preserve-p0/evidence/industrial-report.json \
+PYTHONPATH=. PRESERVE_INDUSTRIAL_REPORT=/tmp/preserve-p0/evidence/industrial-report.json \
 PRESERVE_INDUSTRIAL_OBSERVATIONS=/tmp/preserve-p0/observations \
 PRESERVE_INDUSTRIAL_ARCHVIZ=/tmp/preserve-p0/evidence/presentation/asset_a_hero.png \
-streamlit run ui/app.py
+streamlit run ui/app.py --browser.gatherUsageStats false
 ```
 
 ## Isolation and model boundaries
