@@ -44,13 +44,14 @@ def test_full_10_step_mcp_client_workflow(tmp_path: Path, monkeypatch: pytest.Mo
 
     async def _run() -> None:
         async with Client(mcp) as client:
-            # 1. Discover all 16 tools.
+            # 1. Discover the unified tool surface.
             tools = await client.list_tools()
             tool_names = {t.name for t in tools}
-            assert len(tool_names) == 16
+            assert len(tool_names) == 17
             assert {
                 "create_project",
                 "ingest_site_observation",
+                "ingest_registered_depth",
                 "reconstruct_neural_scene",
                 "inspect_world",
                 "check_equipment_reachability",

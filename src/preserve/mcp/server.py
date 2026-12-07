@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+from dataclasses import asdict
 from datetime import timedelta
 from pathlib import Path
 from threading import Event
@@ -15,6 +16,7 @@ from preserve.active_perception import (
     CounterfactualNBVReport,
     DecisionValueNBV,
 )
+from preserve.active_perception.acquisition import AcquisitionOption
 from preserve.ai.adapters import build_contextual_service
 from preserve.ai.contracts import Report, Request
 from preserve.interfaces import (
@@ -26,6 +28,7 @@ from preserve.interfaces import (
 )
 from preserve.optimization import (
     CpSatScheduleOptimizer,
+    PhysicalOptimality,
     ReplayScheduleVerifier,
     Settings,
 )
@@ -56,6 +59,7 @@ from preserve.world_model.fusion import ConservativeFusion, FusionConfig
 from preserve.world_model.grid import GridSpec
 from preserve.world_model.scene import SCENE_PREFIX, StaticScene
 
+from .physical import ingest_registered_depth
 from .store import ProjectRecord, ProjectStore, SafePathPolicy, validate_safe_id
 
 MAX_JSON_BYTES = 50_000_000
@@ -76,6 +80,7 @@ _MITIGATIONS_ADAPTER: TypeAdapter[tuple[MitigationOption, ...]] = TypeAdapter(
 )
 
 mcp = FastMCP("PRESERVE unified engineering server")
+mcp.tool(ingest_registered_depth)
 
 
 class IngestSiteObservationResult(Contract):
@@ -105,6 +110,8 @@ class RepairScheduleToolResult(Contract):
     outcome: RepairOutcome
     telemetry: ToolTelemetry
     approval: Literal["pending", "not_requested"] = "not_requested"
+    objective: dict[str, int] | None = None
+    optimality: PhysicalOptimality = PhysicalOptimality.NOT_ESTABLISHED
 
 
 class RankViewsToolResult(Contract):
@@ -389,7 +396,7 @@ def repair_schedule(
             model_id=model_id,
         )
         optimizer = CpSatScheduleOptimizer(schedule_verifier, settings)
-        outcome = optimizer.repair(
+        run = optimizer.repair_with_trace(
             initial,
             baseline,
             operations,
@@ -397,6 +404,8 @@ def repair_schedule(
             mitigations,
             timeout_s=timeout_s,
         )
+        outcome = run.outcome
+        objective = run.iterations[-1].objective if outcome.plan and run.iterations else None
         approval: Literal["pending", "not_requested"] = (
             "pending" if outcome.status is RepairStatus.VERIFIED_REPAIR else "not_requested"
         )
@@ -404,6 +413,8 @@ def repair_schedule(
         outcome=outcome,
         telemetry=timer.telemetry,
         approval=approval,
+        objective=asdict(objective) if objective is not None else None,
+        optimality=run.physical_optimality,
     )
 
 
@@ -467,6 +478,8 @@ def rank_counterfactual_views(
     schedule_json: str,
     operations_json: str,
     mitigations_json: str = "[]",
+    settings_json: str | None = None,
+    available_views_json: str | None = None,
 ) -> CounterfactualViewsToolResult:
     """Rank viewpoints by counterfactual FREE/OCCUPIED scheduling consequences."""
     with ToolTimer("rank_counterfactual_views") as timer:
@@ -478,8 +491,20 @@ def rank_counterfactual_views(
             raise ValueError("operations_json must contain at least one EquipmentOperation")
         _validate_json_size(mitigations_json, "mitigations_json")
         mitigations = _MITIGATIONS_ADAPTER.validate_json(mitigations_json)
+        settings = _parse_model(settings_json, Settings, "settings_json") if settings_json else None
+        offers = None
+        if available_views_json is not None:
+            _validate_json_size(available_views_json, "available_views_json")
+            offers = TypeAdapter(tuple[AcquisitionOption, ...]).validate_json(available_views_json)
+            if len(offers) > 64 or len({v.candidate.candidate_id for v in offers}) != len(offers):
+                raise ValueError("provide at most 64 available views with unique identifiers")
         report = CounterfactualDVNBV().analyze(
-            initial, schedule, operations, mitigations=mitigations
+            initial,
+            schedule,
+            operations,
+            mitigations=mitigations,
+            settings=settings,
+            available_views=offers,
         )
     return CounterfactualViewsToolResult(report=report, telemetry=timer.telemetry)
 

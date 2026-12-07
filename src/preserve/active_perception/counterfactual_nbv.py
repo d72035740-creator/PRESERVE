@@ -38,6 +38,7 @@ from preserve.world_model.fusion import ConservativeFusion, FusionConfig
 from preserve.world_model.grid import GridSpec
 from preserve.world_model.scene import SCENE_PREFIX, StaticScene, scene_assumption
 
+from .acquisition import AcquisitionOption, net_acquisition_value
 from .dv_nbv import DecisionValueNBV, NBVConfig, _wrap_angle
 from .requests import EvidenceRequest, requests_for_world
 
@@ -77,6 +78,7 @@ class RankedObservationRequest(Contract):
     affected_deliveries: int = 0
     is_human_safe_location: bool = False
     capture_effort: Nonnegative = 0.0
+    usable_probability: float = 1.0
     full_cluster_visibility: bool = False
     net_decision_value: float = 0.0
     evidence_request: EvidenceRequest | None = None
@@ -351,6 +353,7 @@ class CounterfactualDVNBV:
         mitigations: tuple[MitigationOption, ...] = (),
         settings: Settings | None = None,
         human_safe_positions: tuple[MetricPoint, ...] = (),
+        available_views: tuple[AcquisitionOption, ...] | None = None,
     ) -> CounterfactualNBVReport:
         """Rank viewpoints by counterfactual scheduling consequence and visibility."""
         spec = GridSpec.from_grid(initial.occupancy)
@@ -554,18 +557,35 @@ class CounterfactualDVNBV:
                 )
             )
 
-        all_candidates = [(cand, False) for cand in geom_candidates] + safe_extra
+        all_candidates = (
+            [(option.candidate, option.human_declared_safe, option) for option in available_views]
+            if available_views is not None
+            else [
+                (cand, safe, None)
+                for cand, safe in ([(cand, False) for cand in geom_candidates] + safe_extra)
+            ]
+        )
         reqs = requests_for_world(initial)
         scored_requests: list[tuple[tuple[float, bool, float], RankedObservationRequest]] = []
         consequences_by_value = {
             c.cluster_id: c.posterior_decision_risk - c.prior_decision_risk for c in consequences
         }
-        for cand, is_safe in all_candidates:
+        for cand, is_safe, option in all_candidates:
+            if cand.frame_id != spec.frame_id:
+                raise ValueError("available viewpoint must use the same metric frame")
+            if any(
+                obs.covers(Point(cand.floor_position.x_m, cand.floor_position.y_m))
+                for obs in occupied
+            ):
+                continue
             dist = hypot(
                 cand.target_on_floor.x_m - cand.floor_position.x_m,
                 cand.target_on_floor.y_m - cand.floor_position.y_m,
             )
-            effort = self.config.capture_cost_per_m * dist
+            effort = (
+                self.config.capture_cost_per_m * dist if option is None else option.acquisition_cost
+            )
+            reliability = 1.0 if option is None else option.usable_probability
             fully_visible = tuple(cluster for cluster in clusters if visible(cand, cluster))
             nearest_cl = min(
                 (
@@ -582,9 +602,10 @@ class CounterfactualDVNBV:
                 for cluster in fully_visible or clusters
             )[1]
             cons = consequence_by_cluster[nearest_cl.cluster_id]
-            net_value = (
+            perfect_value = (
                 cons.prior_decision_risk - cons.posterior_decision_risk if fully_visible else 0.0
-            ) - effort
+            )
+            net_value = net_acquisition_value(perfect_value, reliability, effort)
             matched_req = next(
                 (
                     req
@@ -607,6 +628,7 @@ class CounterfactualDVNBV:
                         affected_deliveries=cons.affected_deliveries,
                         is_human_safe_location=is_safe,
                         capture_effort=effort,
+                        usable_probability=reliability,
                         full_cluster_visibility=bool(fully_visible),
                         net_decision_value=net_value,
                         evidence_request=matched_req,
@@ -655,6 +677,8 @@ class CounterfactualDVNBV:
                 f"cost: {self.config.capture_cost_per_m:g} units per metre of target range.",
                 "Full cluster coverage assumes line of sight to every cell centre and ideal "
                 "observation. Scores are scenario sensitivities, with no calibration claim.",
+                "Available-view options use supplied capture cost and usable-evidence probability. "
+                "An unusable acquisition preserves the prior decision loss.",
             ),
             detail=(
                 f"Ranked {len(selected)} diverse viewpoint(s) across {len(clusters)} "
