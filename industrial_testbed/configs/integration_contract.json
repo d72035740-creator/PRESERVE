@@ -1,0 +1,125 @@
+{
+  "contract_version": "1.0.0",
+  "testbed_id": "industrial_datacenter_switchgear_v1",
+  "scenario_family_id": "hyperscale_dc_two_corridor_switchgear",
+  "synthetic_record_notice": "All project records, observations, and schedules in this testbed are synthetic demonstration data for Kaya AI Grand Challenge 2026 Track 02.",
+  "directory_structure": {
+    "root": "industrial_testbed",
+    "blender": "industrial_testbed/blender",
+    "configs": "industrial_testbed/configs",
+    "scripts": "industrial_testbed/scripts",
+    "observations": "industrial_testbed/observations",
+    "reference": "industrial_testbed/reference",
+    "project_context": "industrial_testbed/project_context",
+    "presentation": "industrial_testbed/presentation",
+    "validation": "industrial_testbed/validation"
+  },
+  "coordinate_systems": {
+    "site_frame_id": "site",
+    "site_convention": "right_handed_z_up_si_m",
+    "floor_plane_z_m": 0.0,
+    "site_bounds_m": {
+      "x_min": 0.0,
+      "x_max": 24.0,
+      "y_min": 0.0,
+      "y_max": 16.0,
+      "z_min": 0.0,
+      "z_max": 4.5
+    },
+    "camera_optical_frame": "opencv_pinhole (+X right, +Y down, +Z forward)",
+    "se2_pose_convention": "center (x_m, y_m) in site frame, yaw_rad in [-pi, pi) counter-clockwise from +X"
+  },
+  "units": {
+    "length": "metres (m)",
+    "angle": "radians (rad)",
+    "time": "integer seconds (s) relative to project epoch 2026-12-01T07:00:00Z (1 day = 86400 s)"
+  },
+  "camera_conventions": {
+    "intrinsics_matrix_K": "3x3 row-major [[fx, 0, cx], [0, fy, cy], [0, 0, 1]] in pixels",
+    "world_to_camera": "4x4 row-major rigid transform mapping homogeneous site points [X, Y, Z, 1]^T to OpenCV camera frame",
+    "camera_to_world": "4x4 row-major inverse of world_to_camera",
+    "pixel_to_floor_homography": "3x3 row-major homography H mapping [u, v, 1]^T to floor plane z=0 homogeneous [X, Y, W]^T, normalized H[2,2]=1.0"
+  },
+  "sensor_encodings": {
+    "rgb_image": {
+      "format": "PNG",
+      "color_space": "sRGB",
+      "channels": 3,
+      "bit_depth": 8
+    },
+    "depth_map": {
+      "primary_format": "16-bit lossless PNG (metric Z-depth in camera optical frame, units = 1/5000 m = 0.2 mm, 0 = invalid/sky)",
+      "float_format": "EXR 32-bit float (metric Z-depth in metres, when OpenEXR/Blender output is present)",
+      "depth_units_per_m": 5000,
+      "depth_convention": "optical_axis_z_m"
+    },
+    "semantic_segmentation": {
+      "format": "single-channel 8-bit lossless PNG",
+      "class_ids": {
+        "0": "background_or_sky",
+        "1": "floor_slab",
+        "2": "structural_core_and_columns",
+        "3": "perimeter_wall",
+        "4": "equipment_switchgear",
+        "5": "installation_pad_goal",
+        "6": "partition_wall_a",
+        "7": "partition_wall_b",
+        "8": "mep_infrastructure (cable_trays, conduits, hvac_ducts, beams)",
+        "9": "staging_materials_and_pallets",
+        "10": "industrial_door_and_bollards"
+      }
+    },
+    "instance_segmentation": {
+      "format": "single-channel 16-bit lossless PNG",
+      "mapping": "integer instance_id matching instance_legend in observation metadata JSON"
+    }
+  },
+  "equipment_footprint": {
+    "equipment_id": "ofci_switchgear_sub108",
+    "dimensions_m": {
+      "length_x": 2.4,
+      "width_y": 1.2,
+      "height_z": 2.2
+    },
+    "local_polygon_m": [
+      [-1.2, -0.6],
+      [1.2, -0.6],
+      [1.2, 0.6],
+      [-1.2, 0.6]
+    ],
+    "start_pose_se2": {
+      "x_m": 2.5,
+      "y_m": 8.0,
+      "yaw_rad": 0.0
+    },
+    "goal_pose_se2": {
+      "x_m": 20.0,
+      "y_m": 8.0,
+      "yaw_rad": 0.0
+    }
+  },
+  "activity_geometry_ids": {
+    "wall_a": {
+      "activity_id": "act_wall_a",
+      "obstacle_id": "wall_a",
+      "corridor": "corridor_a_north",
+      "effect": "ADD"
+    },
+    "wall_b": {
+      "activity_id": "act_wall_b",
+      "obstacle_id": "wall_b",
+      "corridor": "corridor_b_south",
+      "effect": "ADD"
+    },
+    "delivery": {
+      "activity_id": "act_deliver_switchgear",
+      "operation_id": "op_deliver_ofci_switchgear_sub108",
+      "effect": "NONE"
+    }
+  },
+  "ground_truth_isolation": {
+    "rule": "Production perception consumes ONLY files under industrial_testbed/observations/ (RGB PNG, camera intrinsics/extrinsics, calibration metadata, and explicitly labeled synthetic depth if evaluating idealized depth). Ground-truth obstacle polygons, semantic/instance masks, and full-scene occupancy reside strictly under industrial_testbed/reference/ and must never be read by production perception.",
+    "observations_dir": "industrial_testbed/observations/<scene_id>/<camera_id>/",
+    "reference_dir": "industrial_testbed/reference/<scene_id>/"
+  }
+}
