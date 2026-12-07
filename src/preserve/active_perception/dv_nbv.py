@@ -17,6 +17,7 @@ from preserve.interfaces import (
     RepairOutcome,
     ScheduleOptimizer,
 )
+from preserve.planning.geometry import footprint_at, polygon
 from preserve.schemas import (
     EquipmentOperation,
     MetricPoint,
@@ -74,6 +75,7 @@ class _CellInfo:
     blocked_by_obstacle: bool
     weight: float
     is_bottleneck: bool
+    touches_endpoint: bool
     request_reasons: tuple[str, ...]
 
 
@@ -123,7 +125,7 @@ class DecisionValueNBV(ActivePerception):
 
         unknown_coords = {(c.row, c.col) for c in unknown_cells}
         half_fov = 0.5 * self.config.fov_rad
-        scored: list[tuple[float, CameraViewCandidate]] = []
+        scored: list[tuple[tuple[bool, float], CameraViewCandidate]] = []
 
         # Evaluate each valid standpoint aimed at each decision-relevant UNKNOWN target.
         # To keep runtime bounded on large grids, focus targets on the top-weighted UNKNOWN cells.
@@ -131,46 +133,44 @@ class DecisionValueNBV(ActivePerception):
 
         for vp in standpoints:
             vx, vy = vp.center
-            best_for_vp: tuple[float, CameraViewCandidate] | None = None
-            for target in ranked_targets:
-                if target.row == vp.row and target.col == vp.col:
+            best_for_vp: tuple[tuple[bool, float], CameraViewCandidate] | None = None
+            visible: dict[tuple[int, int], tuple[_CellInfo, float, float]] = {}
+            for cell in unknown_cells:
+                ux, uy = cell.center
+                distance = hypot(ux - vx, uy - vy)
+                if (
+                    (cell.row, cell.col) == (vp.row, vp.col)
+                    or not self.config.min_range_m <= distance <= self.config.max_range_m
+                    or self._line_blocked(vx, vy, ux, uy, occupied_boxes)
+                ):
                     continue
-                tx, ty = target.center
-                dist = hypot(tx - vx, ty - vy)
-                if dist < self.config.min_range_m or dist > self.config.max_range_m:
-                    continue
-                if self._line_blocked(vx, vy, tx, ty, occupied_boxes):
-                    continue
+                intervening = self._count_intervening_unknown(vp, cell, unknown_coords, spec)
+                range_factor = exp(-0.5 * (distance / self.config.max_range_m) ** 2)
+                visible[cell.row, cell.col] = (
+                    cell,
+                    atan2(uy - vy, ux - vx),
+                    cell.weight * 0.7**intervening * range_factor,
+                )
 
-                aim_yaw = atan2(ty - vy, tx - vx)
+            for target in ranked_targets:
+                aim = visible.get((target.row, target.col))
+                if aim is None:
+                    continue
+                aim_yaw = aim[1]
                 gain = 0.0
                 visible_count = 0
                 bottleneck_count = 0
+                sees_endpoint = False
                 reasons: set[str] = set()
-
-                for u in unknown_cells:
-                    ux, uy = u.center
-                    udist = hypot(ux - vx, uy - vy)
-                    if udist < self.config.min_range_m or udist > self.config.max_range_m:
-                        continue
-                    bearing = atan2(uy - vy, ux - vx)
+                for cell, bearing, base_gain in visible.values():
                     off_axis = abs(_wrap_angle(bearing - aim_yaw))
                     if off_axis > half_fov:
                         continue
-                    if self._line_blocked(vx, vy, ux, uy, occupied_boxes):
-                        continue
-
-                    intervening_unknown = self._count_intervening_unknown(
-                        vp, u, unknown_coords, spec
-                    )
-                    los_factor = 0.7**intervening_unknown
-                    range_factor = exp(-0.5 * (udist / self.config.max_range_m) ** 2)
-                    angular_factor = exp(-0.5 * (off_axis / half_fov) ** 2)
-                    gain += u.weight * los_factor * range_factor * angular_factor
+                    gain += base_gain * exp(-0.5 * (off_axis / half_fov) ** 2)
                     visible_count += 1
-                    if u.is_bottleneck:
-                        bottleneck_count += 1
-                    reasons.update(u.request_reasons)
+                    bottleneck_count += cell.is_bottleneck
+                    sees_endpoint |= cell.touches_endpoint
+                    reasons.update(cell.request_reasons)
 
                 if gain <= 0.0:
                     continue
@@ -185,8 +185,8 @@ class DecisionValueNBV(ActivePerception):
                 )
                 rationale = (
                     f"Verdict={result.reason.value}; observes {visible_count} UNKNOWN cell(s) "
-                    f"({bottleneck_count} bottleneck) for operation "
-                    f"{query.operation.operation_id}; standpoint={vp.state.value}; "
+                    f"({bottleneck_count} bottleneck; endpoint support={sees_endpoint}) "
+                    f"for operation {query.operation.operation_id}; standpoint={vp.state.value}; "
                     f"target=({ptx:.2f},{pty:.2f}); {reason_summary}."
                 )
                 candidate = CameraViewCandidate(
@@ -198,13 +198,15 @@ class DecisionValueNBV(ActivePerception):
                     visibility_score=gain,
                     rationale=rationale,
                 )
-                if best_for_vp is None or gain > best_for_vp[0]:
-                    best_for_vp = (gain, candidate)
+                # Seeing required start/goal support outranks unrelated coverage.
+                priority = (sees_endpoint, gain)
+                if best_for_vp is None or priority > best_for_vp[0]:
+                    best_for_vp = (priority, candidate)
 
             if best_for_vp is not None:
                 scored.append(best_for_vp)
 
-        scored.sort(key=lambda item: (-item[0], item[1].candidate_id))
+        scored.sort(key=lambda item: (-item[0][0], -item[0][1], item[1].candidate_id))
         return tuple(cand for _, cand in scored[: self.config.max_candidates])
 
     @staticmethod
@@ -279,6 +281,10 @@ class DecisionValueNBV(ActivePerception):
                 if state is OccupancyState.OCCUPIED:
                     occupied_coords.add((r, c))
 
+        endpoint_bodies = (
+            footprint_at(polygon(op.equipment.footprint), op.start),
+            footprint_at(polygon(op.equipment.footprint), op.goal),
+        )
         classified: list[_CellInfo] = []
         for row, row_cells in enumerate(cells):
             for col, state in enumerate(row_cells):
@@ -332,6 +338,7 @@ class DecisionValueNBV(ActivePerception):
                         blocked_by_obstacle=blocked,
                         weight=weight,
                         is_bottleneck=is_bottleneck,
+                        touches_endpoint=any(body.intersects(cell_box) for body in endpoint_bodies),
                         request_reasons=tuple(dict.fromkeys(req_reasons)),
                     )
                 )

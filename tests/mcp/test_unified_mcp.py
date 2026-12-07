@@ -106,12 +106,15 @@ def _synthetic_observation() -> SpatialObservation:
     )
 
 
-def test_all_five_tools_registered_on_fastmcp() -> None:
+def test_unified_tools_registered_on_fastmcp() -> None:
     tools = asyncio.run(mcp.list_tools())
     names = {tool.name for tool in tools}
     assert names == {
         "create_project",
         "ingest_site_observation",
+        "ingest_registered_depth",
+        "ingest_project_context",
+        "certify_project_decision",
         "reconstruct_neural_scene",
         "inspect_world",
         "check_equipment_reachability",

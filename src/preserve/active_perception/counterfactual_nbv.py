@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from hashlib import sha256
 from math import atan2, exp, hypot, isfinite
+from typing import TYPE_CHECKING
 
 from shapely.geometry import Point, Polygon, box
 
@@ -38,8 +39,12 @@ from preserve.world_model.fusion import ConservativeFusion, FusionConfig
 from preserve.world_model.grid import GridSpec
 from preserve.world_model.scene import SCENE_PREFIX, StaticScene, scene_assumption
 
+from .acquisition import AcquisitionOption, net_acquisition_value
 from .dv_nbv import DecisionValueNBV, NBVConfig, _wrap_angle
 from .requests import EvidenceRequest, requests_for_world
+
+if TYPE_CHECKING:
+    from preserve.perception.depth_advisory import DepthAdvisory
 
 
 class UnknownBottleneckCluster(Contract):
@@ -77,6 +82,7 @@ class RankedObservationRequest(Contract):
     affected_deliveries: int = 0
     is_human_safe_location: bool = False
     capture_effort: Nonnegative = 0.0
+    usable_probability: float = 1.0
     full_cluster_visibility: bool = False
     net_decision_value: float = 0.0
     evidence_request: EvidenceRequest | None = None
@@ -351,6 +357,8 @@ class CounterfactualDVNBV:
         mitigations: tuple[MitigationOption, ...] = (),
         settings: Settings | None = None,
         human_safe_positions: tuple[MetricPoint, ...] = (),
+        available_views: tuple[AcquisitionOption, ...] | None = None,
+        neural_advisory: DepthAdvisory | None = None,
     ) -> CounterfactualNBVReport:
         """Rank viewpoints by counterfactual scheduling consequence and visibility."""
         spec = GridSpec.from_grid(initial.occupancy)
@@ -433,8 +441,22 @@ class CounterfactualDVNBV:
             model_id="holonomic-se2-v1",
             operation_timeout_s=self.config.planning_timeout_s,
         )
+        supported_priors: dict[tuple[int, int], float] = {}
+        if (
+            neural_advisory is not None
+            and neural_advisory.usable
+            and neural_advisory.grid == spec
+            and neural_advisory.observation_id in initial.observation_ids
+            and any(ref.sha256 == neural_advisory.rgb_sha256 for ref in initial.evidence)
+        ):
+            supported_priors = {
+                (cell.row, cell.column): min(0.75, max(0.25, cell.clear_score))
+                for cell in neural_advisory.cells
+            }
         for cluster in clusters:
             cset = set(cluster.cells)
+            default_prior = self.config.assumed_free_probability
+            p_free = sum(supported_priors.get(cell, default_prior) for cell in cset) / len(cset)
             w_free = _counterfactual_world(
                 initial, cset, OccupancyState.FREE, f"{cluster.cluster_id}-free"
             )
@@ -473,7 +495,7 @@ class CounterfactualDVNBV:
                 obj_occ,
                 free_plan is not None and verifies(w_occ, free_plan.candidate),
                 occ_plan is not None and verifies(w_free, occ_plan.candidate),
-                self.config.assumed_free_probability,
+                p_free,
                 self.config.defer_decision_cost,
             )
             cons = CounterfactualConsequence(
@@ -554,18 +576,35 @@ class CounterfactualDVNBV:
                 )
             )
 
-        all_candidates = [(cand, False) for cand in geom_candidates] + safe_extra
+        all_candidates = (
+            [(option.candidate, option.human_declared_safe, option) for option in available_views]
+            if available_views is not None
+            else [
+                (cand, safe, None)
+                for cand, safe in ([(cand, False) for cand in geom_candidates] + safe_extra)
+            ]
+        )
         reqs = requests_for_world(initial)
         scored_requests: list[tuple[tuple[float, bool, float], RankedObservationRequest]] = []
         consequences_by_value = {
             c.cluster_id: c.posterior_decision_risk - c.prior_decision_risk for c in consequences
         }
-        for cand, is_safe in all_candidates:
+        for cand, is_safe, option in all_candidates:
+            if cand.frame_id != spec.frame_id:
+                raise ValueError("available viewpoint must use the same metric frame")
+            if any(
+                obs.covers(Point(cand.floor_position.x_m, cand.floor_position.y_m))
+                for obs in occupied
+            ):
+                continue
             dist = hypot(
                 cand.target_on_floor.x_m - cand.floor_position.x_m,
                 cand.target_on_floor.y_m - cand.floor_position.y_m,
             )
-            effort = self.config.capture_cost_per_m * dist
+            effort = (
+                self.config.capture_cost_per_m * dist if option is None else option.acquisition_cost
+            )
+            reliability = 1.0 if option is None else option.usable_probability
             fully_visible = tuple(cluster for cluster in clusters if visible(cand, cluster))
             nearest_cl = min(
                 (
@@ -582,9 +621,10 @@ class CounterfactualDVNBV:
                 for cluster in fully_visible or clusters
             )[1]
             cons = consequence_by_cluster[nearest_cl.cluster_id]
-            net_value = (
+            perfect_value = (
                 cons.prior_decision_risk - cons.posterior_decision_risk if fully_visible else 0.0
-            ) - effort
+            )
+            net_value = net_acquisition_value(perfect_value, reliability, effort)
             matched_req = next(
                 (
                     req
@@ -607,6 +647,7 @@ class CounterfactualDVNBV:
                         affected_deliveries=cons.affected_deliveries,
                         is_human_safe_location=is_safe,
                         capture_effort=effort,
+                        usable_probability=reliability,
                         full_cluster_visibility=bool(fully_visible),
                         net_decision_value=net_value,
                         evidence_request=matched_req,
@@ -647,6 +688,7 @@ class CounterfactualDVNBV:
             ranked_requests=tuple(selected),
             has_useful_viewpoint=any(req.net_decision_value > 0 for req in selected),
             decision_model_assumptions=(
+                f"Aligned neural prior supported {len(supported_priors)} raster cells.",
                 f"Illustrative all-FREE prior: {self.config.assumed_free_probability:g}; "
                 "the other outcome sets the entire cluster OCCUPIED. Mixed states are omitted.",
                 "A plan can be committed only where independently verified. The action menu "
@@ -655,6 +697,8 @@ class CounterfactualDVNBV:
                 f"cost: {self.config.capture_cost_per_m:g} units per metre of target range.",
                 "Full cluster coverage assumes line of sight to every cell centre and ideal "
                 "observation. Scores are scenario sensitivities, with no calibration claim.",
+                "Available-view options use supplied capture cost and usable-evidence probability. "
+                "An unusable acquisition preserves the prior decision loss.",
             ),
             detail=(
                 f"Ranked {len(selected)} diverse viewpoint(s) across {len(clusters)} "
