@@ -47,7 +47,8 @@ def build_manifest(
             "materials": (
                 "100% procedural Cycles Principled BSDF shader graphs (no external textures)."
             ),
-            "external_assets": "none",
+            "external_assets": "none for scene geometry and materials",
+            "typography": "Lato when available, or DejaVu Sans for regenerated overlays.",
         },
         "file_count": len(entries),
         "files": entries,

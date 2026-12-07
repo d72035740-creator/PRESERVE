@@ -1,5 +1,7 @@
 # Industrial integration and submission evidence
 
+The [P0 reconciliation](INDUSTRIAL_P0.md) supersedes this historical release report.
+
 The verified competition fallback is commit `32c3452`. The industrial integration imports
 Antigravity commits `b290764` and `941812b` and keeps the original [physical replay](PHYSICAL_SPRINT.md)
 and [Amber-compatible archive replay](AMBER_FINAL.md) available.

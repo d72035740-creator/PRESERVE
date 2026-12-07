@@ -35,11 +35,11 @@ from preserve.schemas import ReachabilityResult
 
 FONT_BOLD = "/usr/share/fonts/truetype/lato/Lato-Bold.ttf"
 FONT_SEMI = "/usr/share/fonts/truetype/lato/Lato-Semibold.ttf"
-FONT_REG = "/usr/share/fonts/truetype/lato/Lato-Regular.ttf"
 
 
 def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(path, size=size)
+    fallback = "DejaVuSans-Bold.ttf" if path == FONT_BOLD else "DejaVuSans.ttf"
+    return ImageFont.truetype(path if Path(path).is_file() else fallback, size=size)
 
 
 def _draw_text(
@@ -88,19 +88,6 @@ def _draw_pill_label(
         width=2,
     )
     draw.text((x + pad_x, y + pad_y - 2), text, font=font, fill=text_rgb)
-
-
-def _denoise_presentation_render(path: Path) -> None:
-    """Apply gentle non-local means denoising to presentation Cycles renders."""
-    if not path.is_file():
-        return
-    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
-    if img is None:
-        return
-    clean = cv2.fastNlMeansDenoisingColored(
-        img, None, h=3.5, hColor=3.5, templateWindowSize=7, searchWindowSize=21
-    )
-    cv2.imwrite(str(path), clean)
 
 
 def verified_payload(result: ReachabilityResult) -> dict[str, Any]:

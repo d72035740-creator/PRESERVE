@@ -1,11 +1,12 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at_utc": "2026-12-07T17:20:31.467862+00:00",
+  "generated_at_utc": "2026-12-07T17:25:24.716456+00:00",
   "testbed_id": "industrial_datacenter_switchgear_v1",
   "asset_attribution": {
     "geometry": "100% procedural Blender Python (bpy) generation by PRESERVE engineering.",
     "materials": "100% procedural Cycles Principled BSDF shader graphs (no external textures).",
-    "external_assets": "none"
+    "external_assets": "none for scene geometry and materials",
+    "typography": "Lato when available, or DejaVu Sans for regenerated overlays."
   },
   "file_count": 317,
   "files": [
@@ -16,8 +17,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 2395,
-      "sha256": "86cd6fa3cc71cb76af710baeb3ddfd71f1d3d776141304e0e04d4dc09fbfb4bc"
+      "size_bytes": 2392,
+      "sha256": "ee47f01ef2df97c3d8aeb33e631d6af6573daa9dd8298eb880fa8149637159fe"
     },
     {
       "path": "blender/scene_01_baseline.blend",
@@ -1036,8 +1037,8 @@
     },
     {
       "path": "project_context/sensor_plan.json",
-      "size_bytes": 2576,
-      "sha256": "d4a5e7297930ff6660299784e656e46686417ea57da1d0f87fe615677f22e18f"
+      "size_bytes": 2566,
+      "sha256": "5bbd63852708693a2f19942c93ffa23a6102499bbc567752356bda5c7d1fb018"
     },
     {
       "path": "reference/scene_01_baseline/cam_01_delivery_entrance/segmentation_instance.png",
@@ -1546,13 +1547,13 @@
     },
     {
       "path": "scripts/generate_manifest.py",
-      "size_bytes": 2536,
-      "sha256": "aa48a7f54c3d1701f0877a4b95d874a984334b4d0b89acc1f5aaae864aa9e03f"
+      "size_bytes": 2660,
+      "sha256": "1a814f1f3646444224bde30212b51367439b3b01c077cf1d2baf13049e235c55"
     },
     {
       "path": "scripts/generate_presentation.py",
-      "size_bytes": 29427,
-      "sha256": "93a1aa081912cf6a871231b4c34667c6a25ed18e845166013b71a7a6c2b8695a"
+      "size_bytes": 29055,
+      "sha256": "0c8d2163d191842f152dda9411bd5c1b4628bede816c9158f962f300c801e014"
     },
     {
       "path": "scripts/render_archviz_assets.py",

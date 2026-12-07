@@ -4,7 +4,7 @@ The native camera recordings, PO-4412, SUB-108 and construction plans are synthe
 
 ## Reproduce the reconciled run
 
-Install PRESERVE and the pinned CPU ONNX checkpoint described in the [submission](../submission/INDUSTRIAL.md). With Blender, FFmpeg and Lato available, run:
+Install PRESERVE and the pinned CPU ONNX checkpoint described in the [submission](../submission/INDUSTRIAL_P0.md). With Blender and FFmpeg available, run:
 
 ```sh
 PRESERVE_PYTHON=.venv/bin/python industrial_testbed/run_integration.sh /path/to/model.onnx /tmp/preserve-industrial

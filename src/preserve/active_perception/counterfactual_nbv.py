@@ -583,7 +583,12 @@ class CounterfactualDVNBV:
             )
 
         all_candidates = (
-            [(option.candidate, option.human_declared_safe, option) for option in available_views]
+            [
+                (option.candidate, option.human_declared_safe, option)
+                for option in sorted(
+                    available_views, key=lambda offer: offer.candidate.candidate_id
+                )
+            ]
             if available_views is not None
             else [
                 (cand, safe, None)

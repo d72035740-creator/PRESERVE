@@ -33,7 +33,7 @@ python -m mypy
 
 ## Competition release
 
-The [industrial submission guide](submission/INDUSTRIAL.md) is the entry point for the
+The [industrial submission guide](submission/INDUSTRIAL_P0.md) is the entry point for the
 Antigravity testbed integration, measured evidence, command center and one-command reproduction.
 
 

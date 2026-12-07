@@ -114,7 +114,7 @@ async def replay_sensor_plan(
 
     before, initial = frames["conditional_flat_projection"]
     capture_scene = active["additional"]
-    names = [active["decision_camera"], *active["controls"]]
+    names = active["offered_cameras"]
     offers = json.dumps(
         [
             offer(read_metadata(native, capture_scene, name)[0]).model_dump(mode="json")

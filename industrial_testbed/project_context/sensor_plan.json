@@ -72,10 +72,10 @@
     "initial": "scene_05_occluded_observation",
     "additional": "scene_06_resolving_observation",
     "scene_version": "industrial-active-walls",
-    "controls": [
-      "cam_04_occluded_viewpoint"
-    ],
-    "decision_camera": "cam_05_resolving_viewpoint"
+    "offered_cameras": [
+      "cam_04_occluded_viewpoint",
+      "cam_05_resolving_viewpoint"
+    ]
   },
   "support_scope": "No equipment transition over the 0.08 m housekeeping pad is established. Strict mode requires slab-height support. The conditional flat-support replay is diagnostic only."
 }
