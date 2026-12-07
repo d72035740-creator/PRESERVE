@@ -225,14 +225,14 @@ def _seams(
 ) -> None:
     for r, c in indices:
         a = patches[r, c]
-        for k in ((r + 1, c), (r, c + 1)):
+        x0, y0, x1, y1 = grid.bounds(r, c)
+        for k in ((r + 1, c - 1), (r + 1, c), (r + 1, c + 1), (r, c + 1)):
             if k not in indices:
                 continue
             b = patches[k]
-            x0, y0, x1, y1 = grid.bounds(r, c)
-            corners = (x0, y1, x1, y1) if k[0] != r else (x1, y0, x1, y1)
-            # The signed affine difference is extremal at the seam endpoints.
-            p, q, u, v = corners
+            bx0, by0, bx1, by1 = grid.bounds(*k)
+            # A contact can cross at a corner. Check both edge endpoints or that one vertex.
+            p, q, u, v = max(x0, bx0), max(y0, by0), min(x1, bx1), min(y1, by1)
             for x, y in ((p, q), (u, v)):
                 al, ah = _patch_bounds(grid, a, (x, y, x, y))
                 bl, bh = _patch_bounds(grid, b, (x, y, x, y))

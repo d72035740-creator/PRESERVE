@@ -183,3 +183,22 @@ def test_long_continuous_grade_uses_local_support_span():
     )
     result = verify_transport(query, path, survey.model_copy(update={"cells": cells}), rating)
     assert result.verdict == "FEASIBLE_UNDER_MODEL"
+
+
+def test_corner_continuity_checks_direct_diagonal_jump():
+    from preserve.transport.verify import _seams
+
+    _, _, survey, rating = case()
+    patches = {}
+    for r in (2, 3):
+        for c in (2, 3):
+            patches[r, c] = SupportCell(
+                row=r,
+                column=c,
+                surface=Elevation(center_z_m=0.02 * (r + c - 4), z_error_m=0),
+                evidence=(ref("diagonal-survey"),),
+            )
+    issues = set()
+    _seams(survey.grid, set(patches), patches, rating, issues)
+    # Each edge differs by 20 mm, but one direct diagonal jump differs by 40 mm.
+    assert "Continuity across a swept cell seam is unverified." in issues
