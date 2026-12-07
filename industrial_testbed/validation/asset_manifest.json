@@ -1,13 +1,13 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at_utc": "2026-12-07T16:26:35.773666+00:00",
+  "generated_at_utc": "2026-12-07T16:55:37.105223+00:00",
   "testbed_id": "industrial_datacenter_switchgear_v1",
   "asset_attribution": {
     "geometry": "100% procedural Blender Python (bpy) generation by PRESERVE engineering.",
     "materials": "100% procedural Cycles Principled BSDF shader graphs (no external textures).",
     "external_assets": "none"
   },
-  "file_count": 344,
+  "file_count": 345,
   "files": [
     {
       "path": ".gitignore",
@@ -1146,43 +1146,43 @@
     },
     {
       "path": "presentation/asset_a_hero.png",
-      "size_bytes": 7445035,
-      "sha256": "49ad7edde698d95281bb4b6aa48e9bc089b0ec49fcb2a183fef57c39bb2ee07e"
+      "size_bytes": 3529886,
+      "sha256": "c332e10547e1674eeb15310ddcba1653ba7410fbc05860965c18ebe04d392ec5"
     },
     {
       "path": "presentation/asset_b_cutaway_annotated.png",
-      "size_bytes": 3195927,
-      "sha256": "379294a48354ab06a01c5373fcacfa35c9855777810f56738558814a9d8b863d"
+      "size_bytes": 673127,
+      "sha256": "52ec258203bdd4565826db5b594200a9ce2a6a5262768b3e65d779f8184c7392"
     },
     {
       "path": "presentation/asset_b_cutaway_raw.png",
-      "size_bytes": 2932827,
-      "sha256": "a37233ccf002d4970554b354942010641163c71981755a89e8ab6ea7b182b59d"
+      "size_bytes": 615802,
+      "sha256": "b0765ada129cde8d99667ce5c65ba1ff790cdb9b7d55db212d2743a61a95ab47"
     },
     {
       "path": "presentation/asset_c_collective_blocking.png",
-      "size_bytes": 253909,
-      "sha256": "28482a5746bf125c7d582fc8d85c410918b5f1f0f2a112408b90e9550cd08be4"
+      "size_bytes": 268659,
+      "sha256": "d5c9b09c753c464d1336e8d4cdd3c25a1fc56471c4076297b3e2d5a3598024a7"
     },
     {
       "path": "presentation/asset_d_active_perception.png",
-      "size_bytes": 1332893,
-      "sha256": "b389806a462ffff2cb81b4d5a970d4a5d6962fd4ed0c00370010a5bfcbad6eb8"
+      "size_bytes": 1100608,
+      "sha256": "f8ed1664d8d673adf86be50453b97dd1c2e210a39d3099e57f2ebe780b55fb3e"
     },
     {
       "path": "presentation/asset_e_schedule_repair.png",
-      "size_bytes": 145418,
-      "sha256": "e7318a977966ac8fa927c048b04e1796cdec867e367ec9c322072ce6977850f2"
+      "size_bytes": 137364,
+      "sha256": "2a48aeb666edbef9c2203526828e86b420ad0e8cbc83477cb875d4714dd84ae6"
     },
     {
       "path": "presentation/asset_f_swept_verification.mp4",
-      "size_bytes": 39118,
-      "sha256": "ccfa62aef1f457d3607c66c1a7ec9ee8f6886f58ae9452389872cf43bc138fc7"
+      "size_bytes": 37705,
+      "sha256": "a14d7cabc5b66a1d122c7be615369acec95f588644aa3b246fbd0430ab8640be"
     },
     {
       "path": "presentation/asset_g_cinematic_demo.mp4",
-      "size_bytes": 1070061,
-      "sha256": "176488a9225fe01241942cad8e16bc18328c5fef4dd306e6d353cecd979daebf"
+      "size_bytes": 816708,
+      "sha256": "94bd368d100587cda7ea9487f02f526f2ffa09d0f4e1d742de9c39cc5bde78c2"
     },
     {
       "path": "project_context/project_context.json",
@@ -1696,8 +1696,13 @@
     },
     {
       "path": "scripts/generate_presentation.py",
-      "size_bytes": 21921,
-      "sha256": "0df858d4ed437c2b5066f932e752de387a1a16fded300b52b7063c7173c820e5"
+      "size_bytes": 26795,
+      "sha256": "acb755df0266d2401bc22ac64705b780e1c13d019a68fc65fe2910029efecd5a"
+    },
+    {
+      "path": "scripts/render_archviz_assets.py",
+      "size_bytes": 19737,
+      "sha256": "0a89e5cc918252cdf7a4c286370ad456537176ff8f064845dabcc5755865ebca"
     },
     {
       "path": "scripts/render_hero_and_cutaway.py",
