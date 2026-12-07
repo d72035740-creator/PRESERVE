@@ -18,7 +18,9 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def build_manifest(root: Path, presentation: Path | None = None) -> dict[str, Any]:
+def build_manifest(
+    root: Path, presentation: Path | None = None, output: Path | None = None
+) -> dict[str, Any]:
     entries: list[dict[str, Any]] = []
     for p in sorted(root.rglob("*")):
         if not p.is_file():
@@ -56,7 +58,7 @@ def build_manifest(root: Path, presentation: Path | None = None) -> dict[str, An
             for p in sorted(presentation.iterdir())
             if p.is_file()
         ]
-    out = root / "validation" / "asset_manifest.json"
+    out = output or root / "validation" / "asset_manifest.json"
     out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -65,6 +67,7 @@ if __name__ == "__main__":
     root_dir = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--presentation", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    m = build_manifest(root_dir, args.presentation)
+    m = build_manifest(root_dir, args.presentation, args.output)
     print(f"Wrote asset_manifest.json with {m['file_count']} files")

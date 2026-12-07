@@ -27,9 +27,10 @@ from industrial_testbed.scripts.scene_spec import (
     wall_a_object,
     wall_b_object,
 )
+from preserve.industrial.evidence import bound_context
 from preserve.planning.verifier import trajectory_evidence
 from preserve.project.certificate import SealedCertificate
-from preserve.project.context import ProjectContext, canonical_sha
+from preserve.project.context import canonical_sha
 from preserve.schemas import ReachabilityResult
 
 FONT_BOLD = "/usr/share/fonts/truetype/lato/Lato-Bold.ttf"
@@ -158,15 +159,7 @@ def presentation_evidence(report: dict[str, Any]) -> dict[str, Any]:
         ]
     ):
         raise ValueError("replayed trajectory differs from certificate")
-    matching_context = next(
-        entry["arguments"]["context_json"]
-        for entry in report["trace"]
-        if entry["tool"] == "certify_project_decision"
-        and entry["response"]["certificate_sha256"] == envelope.certificate_sha256
-    )
-    source = ProjectContext.model_validate_json(matching_context)
-    if canonical_sha(source) != cert.context_sha256:
-        raise ValueError("original schedule context digest mismatch")
+    source = bound_context(report, envelope)
     original = {row.activity.activity_id: row for row in source.schedule.activities}
     rows = []
     for row in cert.independent_verification.schedule.activities:

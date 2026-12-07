@@ -201,3 +201,17 @@ def test_presentation_rejects_changed_verified_waypoint():
                 update={"trajectory": path.model_copy(update={"poses": (start, moved)})}
             )
         )
+
+
+def test_metadata_only_camera_offer_round_trip(tmp_path):
+    from preserve.active_perception.acquisition import AcquisitionOption
+    from preserve.industrial.observations import read_metadata
+    from preserve.industrial.offers import offer
+
+    source = ROOT / "observations" / SCENE / CAM / "observation_metadata.json"
+    camera = tmp_path / SCENE / CAM
+    camera.mkdir(parents=True)
+    (camera / source.name).write_bytes(source.read_bytes())
+    meta, _ = read_metadata(tmp_path, SCENE, CAM)
+    option = offer(meta)
+    assert AcquisitionOption.model_validate_json(option.model_dump_json()) == option

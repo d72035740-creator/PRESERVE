@@ -7,6 +7,7 @@ from typing import Any
 
 import streamlit as st
 
+from preserve.industrial.evidence import bound_context
 from preserve.industrial.observations import observation_folder, sha
 from preserve.project.certificate import SealedCertificate
 from preserve.project.context import canonical_sha
@@ -35,6 +36,7 @@ def render_industrial() -> None:
         first = _certificate(episode["before"]).certificate
         final_envelope = _certificate(episode["after"])
         final = final_envelope.certificate
+        source_schedule = bound_context(data, final_envelope).schedule
     except (OSError, ValueError, KeyError) as exc:
         st.error(f"Unable to load the measured industrial run: {exc}")
         return
@@ -62,10 +64,7 @@ def render_industrial() -> None:
     schedule = final.independent_verification
     if final.approval == "pending" and schedule is not None:
         st.success("Independent verification passed. Human approval is pending.")
-        original = {
-            item["activity"]["activity_id"]: item["start_s"]
-            for item in data["project"]["schedule"]["activities"]
-        }
+        original = {item.activity.activity_id: item.start_s for item in source_schedule.activities}
         st.table(
             [
                 {

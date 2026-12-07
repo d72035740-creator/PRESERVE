@@ -27,3 +27,9 @@ fi
     "$destination/evidence/industrial-report.json" "$destination/evidence/independent-audit.json"
 "$python_exec" -m industrial_testbed.scripts.generate_presentation \
     "$destination/evidence/industrial-report.json" "$destination/evidence"
+"$python_exec" -m benchmarks.grand_challenge.verify_native_candidate \
+    "$destination/evidence/industrial-report.json" "$destination/evidence/protocol.jsonl" \
+    "$destination/evidence/native-candidate-verification.json"
+"$python_exec" -m industrial_testbed.scripts.generate_manifest \
+    --presentation "$destination/evidence/presentation" \
+    --output "$destination/evidence/asset-manifest.json"

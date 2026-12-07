@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at_utc": "2026-12-07T17:17:30.987219+00:00",
+  "generated_at_utc": "2026-12-07T17:20:31.467862+00:00",
   "testbed_id": "industrial_datacenter_switchgear_v1",
   "asset_attribution": {
     "geometry": "100% procedural Blender Python (bpy) generation by PRESERVE engineering.",
@@ -1536,8 +1536,8 @@
     },
     {
       "path": "run_integration.sh",
-      "size_bytes": 1261,
-      "sha256": "49754961f2b4849b9c8c501d20690ddd340b227fd1b57969feb932aabf16b530"
+      "size_bytes": 1667,
+      "sha256": "040dc54fe979ce0181336323cb1bf17991b5efe51a7d915761234d5b2dbf1e36"
     },
     {
       "path": "scripts/build_blender_env.py",
@@ -1546,13 +1546,13 @@
     },
     {
       "path": "scripts/generate_manifest.py",
-      "size_bytes": 2432,
-      "sha256": "ff01468e7500e1b3ced6fa70bc910e653503841cac8cf19fa2b7642d67d1aa84"
+      "size_bytes": 2536,
+      "sha256": "aa48a7f54c3d1701f0877a4b95d874a984334b4d0b89acc1f5aaae864aa9e03f"
     },
     {
       "path": "scripts/generate_presentation.py",
-      "size_bytes": 29785,
-      "sha256": "a8087255956c1d16301fa56e014b567b29cb96586adfabc80ab87351156c3ea5"
+      "size_bytes": 29427,
+      "sha256": "93a1aa081912cf6a871231b4c34667c6a25ed18e845166013b71a7a6c2b8695a"
     },
     {
       "path": "scripts/render_archviz_assets.py",
