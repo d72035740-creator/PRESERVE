@@ -1,4 +1,4 @@
-"""Render high-resolution Cycles assets: hero, cutaway and animation frames.
+"""Render high-res judge-facing Blender Cycles assets (Asset A Hero, Asset B Cutaway).
 
 Run inside Blender headless mode:
     blender --background --python industrial_testbed/scripts/render_hero_and_cutaway.py
@@ -50,7 +50,7 @@ def main() -> None:
     pres_dir.mkdir(parents=True, exist_ok=True)
 
     sc_base = next(s for s in build_scenarios() if s.scene_id == "scene_01_baseline")
-    build_scene_for_config(sc_base, samples=56)
+    build_scene_for_config(sc_base, samples=56, include_switchgear=True)
 
     cam_data = bpy.data.cameras.new("PresentationCam")
     cam_data.clip_start = 0.1

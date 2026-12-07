@@ -1,0 +1,124 @@
+{
+  "observation_id": "scene_07_verified_schedule_repair__cam_02_corridor_a_inspection",
+  "scene_id": "scene_07_verified_schedule_repair",
+  "camera_id": "cam_02_corridor_a_inspection",
+  "captured_at_utc": "2026-12-01T11:00:00+00:00",
+  "synthetic_notice": "Synthetic Blender Cycles observation (not a physical site photograph).",
+  "depth_provenance": "idealized_synthetic_raycast_z_depth",
+  "coordinate_frame": "site_z_up_right_handed_si_m",
+  "camera_optical_frame": "opencv_pinhole (+X right, +Y down, +Z forward)",
+  "units": {
+    "length": "m",
+    "depth": "m (float32 NPY primary; PNG uint16 = 2000 units/m)"
+  },
+  "resolution_px": {
+    "width": 1280,
+    "height": 720
+  },
+  "intrinsics_matrix_K": [
+    [
+      914.0147243149534,
+      0.0,
+      640.0
+    ],
+    [
+      0.0,
+      914.0147243149534,
+      360.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      12.75
+    ],
+    [
+      -0.0492734095069488,
+      -0.0,
+      -0.9987853278435564,
+      1.9629460976552031
+    ],
+    [
+      0.9987853278435564,
+      0.0,
+      -0.0492734095069488,
+      -6.911674371503638
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_world": [
+    [
+      0.0,
+      -0.0492734095069488,
+      0.9987853278435564,
+      7.0
+    ],
+    [
+      -1.0,
+      -0.0,
+      0.0,
+      12.75
+    ],
+    [
+      0.0,
+      -0.9987853278435564,
+      -0.0492734095069488,
+      1.62
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "pixel_to_floor_homography": [
+    [
+      0.0,
+      -0.021974883657133047,
+      2.2066249694230584
+    ],
+    [
+      0.005150606005301564,
+      -0.04048793751350365,
+      9.453612156606999
+    ],
+    [
+      0.0,
+      -0.0031755245108630314,
+      1.0
+    ]
+  ],
+  "perturbation_params": {
+    "sensor_noise_sigma": 0.006,
+    "exposure_ev": 0.0,
+    "motion_blur_shutter": 0.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "e021b3466806e9de97cdfd2cfe7e43afc165725b09a2512b81520b752d750085"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "21f4e4d90d9327436a859ddaf0f1d830891c1879e35253a1aea4879da466b5ec"
+    },
+    "depth_png": {
+      "path": "depth.png",
+      "sha256": "be4964d3c7ca5d1c30598e65b8f15b58bad4cc20baa8bb789a9219835e1d0516"
+    },
+    "depth_exr": null
+  }
+}

@@ -1,8 +1,7 @@
-"""Generate judge-facing presentation assets (Assets B overlay, C, D, E, F, G).
+"""Generate judge-facing presentation assets (Assets B-G) with modern Lato typography.
 
 Uses actual PRESERVE validation outputs (`validation_report.json`, `verified_trajectory.json`)
-and Blender Cycles renders (`observations/`, `asset_a_hero.png`, `asset_b_cutaway_raw.png`).
-Pure OpenCV + NumPy (no matplotlib dependency).
+and real `LatticeMotionPlanner` trajectories for all feasible scenarios in Asset C.
 """
 
 from __future__ import annotations
@@ -15,6 +14,7 @@ from typing import Any
 
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 from industrial_testbed.scripts.scene_spec import (
     SITE_LENGTH_M,
@@ -26,6 +26,107 @@ from industrial_testbed.scripts.scene_spec import (
     wall_a_object,
     wall_b_object,
 )
+from industrial_testbed.scripts.validate_testbed import (
+    MODEL_ID,
+    build_base_world,
+    build_operation,
+    poly,
+)
+from preserve.interfaces import MotionQuery
+from preserve.planning import LatticeMotionPlanner
+from preserve.schemas import WorldObstacle
+
+FONT_BOLD = "/usr/share/fonts/truetype/lato/Lato-Bold.ttf"
+FONT_SEMI = "/usr/share/fonts/truetype/lato/Lato-Semibold.ttf"
+FONT_REG = "/usr/share/fonts/truetype/lato/Lato-Regular.ttf"
+
+
+def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(path, size=size)
+
+
+def _draw_text(
+    bgr: np.ndarray,
+    text: str,
+    xy: tuple[int, int],
+    *,
+    size: int = 20,
+    color_rgb: tuple[int, int, int] = (248, 250, 252),
+    font_path: str = FONT_BOLD,
+    anchor: str = "la",
+) -> None:
+    pil_img = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+    draw = ImageDraw.Draw(pil_img)
+    draw.text(xy, text, font=_font(font_path, size), fill=color_rgb, anchor=anchor)
+    bgr[:, :] = cv2.cvtColor(np.asarray(pil_img), cv2.COLOR_RGB2BGR)
+
+
+def _measure_text(text: str, size: int, font_path: str = FONT_BOLD) -> tuple[int, int]:
+    dummy = Image.new("RGB", (10, 10))
+    draw = ImageDraw.Draw(dummy)
+    bbox = draw.textbbox((0, 0), text, font=_font(font_path, size))
+    return int(bbox[2] - bbox[0]), int(bbox[3] - bbox[1])
+
+
+def _draw_pill_label(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    xy: tuple[int, int],
+    *,
+    font: ImageFont.FreeTypeFont,
+    bg_rgb: tuple[int, int, int],
+    border_rgb: tuple[int, int, int],
+    text_rgb: tuple[int, int, int] = (248, 250, 252),
+    pad_x: int = 12,
+    pad_y: int = 6,
+) -> None:
+    bbox = draw.textbbox((0, 0), text, font=font)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    x, y = xy
+    draw.rounded_rectangle(
+        [x, y, x + tw + pad_x * 2, y + th + pad_y * 2],
+        radius=6,
+        fill=bg_rgb,
+        outline=border_rgb,
+        width=2,
+    )
+    draw.text((x + pad_x, y + pad_y - 2), text, font=font, fill=text_rgb)
+
+
+def _denoise_presentation_render(path: Path) -> None:
+    """Apply gentle non-local means denoising to presentation Cycles renders."""
+    if not path.is_file():
+        return
+    img = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    if img is None:
+        return
+    clean = cv2.fastNlMeansDenoisingColored(
+        img, None, h=3.5, hColor=3.5, templateWindowSize=7, searchWindowSize=21
+    )
+    cv2.imwrite(str(path), clean)
+
+
+def _compute_corridor_a_trajectory() -> list[dict[str, float]]:
+    """Compute actual verified SE(2) trajectory through Corridor A when Wall B is installed."""
+    planner = LatticeMotionPlanner()
+    op = build_operation()
+    bw = build_base_world()
+    wb = wall_b_object()
+    world_b = bw.model_copy(
+        update={
+            "world_id": "pres-wall-b-only",
+            "obstacles": (
+                *bw.obstacles,
+                WorldObstacle(obstacle_id="wall_b", footprint=poly(wb.footprint_polygon_m)),
+            ),
+        }
+    )
+    res = planner.assess(MotionQuery(world=world_b, operation=op, model_id=MODEL_ID), timeout_s=5)
+    assert res.trajectory is not None
+    return [
+        {"x_m": p.position.x_m, "y_m": p.position.y_m, "yaw_rad": p.yaw_rad}
+        for p in res.trajectory.poses
+    ]
 
 
 def _render_plan_canvas(
@@ -38,10 +139,10 @@ def _render_plan_canvas(
     pose_idx: int | None = None,
     title: str = "",
     badge: str = "",
-    badge_bgr: tuple[int, int, int] = (74, 163, 22),
+    badge_rgb: tuple[int, int, int] = (22, 163, 74),
 ) -> np.ndarray:
-    canvas = np.full((height, width, 3), (42, 23, 15), dtype=np.uint8)
-    pad_l, pad_r, pad_t, pad_b = 45, 25, 52, 32
+    canvas = np.full((height, width, 3), (38, 22, 14), dtype=np.uint8)
+    pad_l, pad_r, pad_t, pad_b = 46, 28, 56, 36
     avail_w = width - pad_l - pad_r
     avail_h = height - pad_t - pad_b
     scale = min(avail_w / SITE_LENGTH_M, avail_h / SITE_WIDTH_M)
@@ -51,15 +152,11 @@ def _render_plan_canvas(
     def to_px(x_m: float, y_m: float) -> tuple[int, int]:
         return int(round(ox + x_m * scale)), int(round(oy + (SITE_WIDTH_M - y_m) * scale))
 
-    # Floor background
-    p0 = to_px(0.0, SITE_WIDTH_M)
-    p1 = to_px(SITE_LENGTH_M, 0.0)
-    cv2.rectangle(canvas, p0, p1, (59, 41, 30), -1)
-
+    cv2.rectangle(canvas, to_px(0.0, SITE_WIDTH_M), to_px(SITE_LENGTH_M, 0.0), (54, 37, 26), -1)
     for gx in range(0, 25, 4):
-        cv2.line(canvas, to_px(gx, 0.0), to_px(gx, SITE_WIDTH_M), (78, 56, 44), 1)
+        cv2.line(canvas, to_px(gx, 0.0), to_px(gx, SITE_WIDTH_M), (72, 52, 38), 1)
     for gy in range(0, 17, 4):
-        cv2.line(canvas, to_px(0.0, gy), to_px(SITE_LENGTH_M, gy), (78, 56, 44), 1)
+        cv2.line(canvas, to_px(0.0, gy), to_px(SITE_LENGTH_M, gy), (72, 52, 38), 1)
 
     for obj in build_static_objects():
         if obj.category == "floor":
@@ -76,24 +173,14 @@ def _render_plan_canvas(
         elif obj.object_id == "delivery_pad_goal":
             cv2.rectangle(canvas, tl, br, (45, 83, 20), -1)
             cv2.rectangle(canvas, tl, br, (94, 197, 34), 2)
-            gx, gy = to_px(cx - 0.9, cy - 0.2)
-            cv2.putText(
-                canvas,
-                "GOAL",
-                (gx, gy),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.42,
-                (172, 239, 134),
-                1,
-                cv2.LINE_AA,
-            )
         elif obj.category == "staging":
-            cv2.rectangle(canvas, tl, br, (9, 83, 180), -1)
-            cv2.rectangle(canvas, tl, br, (11, 158, 245), 1)
+            cv2.rectangle(canvas, tl, br, (75, 65, 58), -1)
+            cv2.rectangle(canvas, tl, br, (130, 115, 102), 1)
         else:
-            cv2.rectangle(canvas, tl, br, (105, 85, 71), -1)
-            cv2.rectangle(canvas, tl, br, (184, 163, 148), 1)
+            cv2.rectangle(canvas, tl, br, (98, 80, 68), -1)
+            cv2.rectangle(canvas, tl, br, (168, 148, 134), 1)
 
+    # Distinct Wall A (Amber) and Wall B (Crimson)
     if wall_a:
         wa = wall_a_object()
         cx, cy, _ = wa.center_m
@@ -102,20 +189,16 @@ def _render_plan_canvas(
             canvas,
             to_px(cx - sx / 2, cy + sy / 2),
             to_px(cx + sx / 2, cy - sy / 2),
-            (68, 68, 239),
+            (11, 158, 245),
             -1,
         )
-        cv2.putText(
+        cv2.rectangle(
             canvas,
-            "Wall A",
-            to_px(cx + 0.4, cy),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.45,
-            (165, 165, 252),
+            to_px(cx - sx / 2, cy + sy / 2),
+            to_px(cx + sx / 2, cy - sy / 2),
+            (199, 243, 254),
             1,
-            cv2.LINE_AA,
         )
-
     if wall_b:
         wb = wall_b_object()
         cx, cy, _ = wb.center_m
@@ -127,15 +210,12 @@ def _render_plan_canvas(
             (68, 68, 239),
             -1,
         )
-        cv2.putText(
+        cv2.rectangle(
             canvas,
-            "Wall B",
-            to_px(cx + 0.4, cy),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.45,
-            (165, 165, 252),
+            to_px(cx - sx / 2, cy + sy / 2),
+            to_px(cx + sx / 2, cy - sy / 2),
+            (226, 226, 254),
             1,
-            cv2.LINE_AA,
         )
 
     if trajectory:
@@ -152,7 +232,7 @@ def _render_plan_canvas(
                 dtype=np.int32,
             )
             cv2.fillPoly(overlay, [pts], (94, 197, 34))
-        cv2.addWeighted(overlay, 0.16, canvas, 0.84, 0, canvas)
+        cv2.addWeighted(overlay, 0.18, canvas, 0.82, 0, canvas)
 
         line_pts = np.array([to_px(p["x_m"], p["y_m"]) for p in trajectory[:limit]], dtype=np.int32)
         if len(line_pts) >= 2:
@@ -171,64 +251,62 @@ def _render_plan_canvas(
             cv2.fillPoly(canvas, [pts], (248, 189, 56))
             cv2.polylines(canvas, [pts], True, (255, 255, 255), 2, cv2.LINE_AA)
 
-    cv2.putText(
-        canvas,
-        "CENTRAL CORE",
-        to_px(9.3, 8.0),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.48,
-        (225, 213, 203),
-        1,
-        cv2.LINE_AA,
-    )
-    cv2.putText(
-        canvas,
+    # Crisp PIL typography overlay
+    pil_img = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))
+    draw = ImageDraw.Draw(pil_img)
+    f_title = _font(FONT_BOLD, 20)
+    f_sub = _font(FONT_SEMI, 13)
+    f_badge = _font(FONT_BOLD, 13)
+
+    draw.text(to_px(11.75, 8.0), "CENTRAL CORE", font=f_sub, fill=(203, 213, 225), anchor="mm")
+    draw.text(
+        to_px(11.75, 13.0),
         "Corridor A (North)",
-        to_px(9.2, 13.0),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.42,
-        (184, 163, 148),
-        1,
-        cv2.LINE_AA,
+        font=f_sub,
+        fill=(148, 163, 184),
+        anchor="mm",
     )
-    cv2.putText(
-        canvas,
+    draw.text(
+        to_px(11.75, 3.0),
         "Corridor B (South)",
-        to_px(9.2, 3.0),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.42,
-        (184, 163, 148),
-        1,
-        cv2.LINE_AA,
+        font=f_sub,
+        fill=(148, 163, 184),
+        anchor="mm",
     )
+    draw.text(
+        to_px(20.0, 8.0), "GOAL PAD", font=_font(FONT_BOLD, 11), fill=(134, 239, 172), anchor="mm"
+    )
+    if trajectory is None or pose_idx is None:
+        draw.text(
+            to_px(2.5, 8.0), "SUB-108", font=_font(FONT_BOLD, 11), fill=(15, 23, 42), anchor="mm"
+        )
+    if wall_a:
+        draw.text(
+            to_px(12.3, 13.5),
+            "WALL A",
+            font=_font(FONT_BOLD, 12),
+            fill=(252, 211, 77),
+            anchor="lm",
+        )
+    if wall_b:
+        draw.text(
+            to_px(13.3, 2.5),
+            "WALL B",
+            font=_font(FONT_BOLD, 12),
+            fill=(252, 165, 165),
+            anchor="lm",
+        )
 
     if title:
-        cv2.putText(
-            canvas,
-            title,
-            (pad_l, 30),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.60,
-            (250, 248, 245),
-            2,
-            cv2.LINE_AA,
-        )
+        draw.text((pad_l, 16), title, font=f_title, fill=(248, 250, 252))
     if badge:
-        (bw, bh), _ = cv2.getTextSize(badge, cv2.FONT_HERSHEY_SIMPLEX, 0.48, 2)
-        bx1 = width - pad_r - 8
-        bx0 = bx1 - bw - 16
-        cv2.rectangle(canvas, (bx0, 10), (bx1, 38), badge_bgr, -1)
-        cv2.putText(
-            canvas,
-            badge,
-            (bx0 + 8, 30),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.48,
-            (255, 255, 255),
-            2,
-            cv2.LINE_AA,
-        )
-    return canvas
+        bw, bh = _measure_text(badge, 13, FONT_BOLD)
+        bx1 = width - pad_r
+        bx0 = bx1 - bw - 22
+        draw.rounded_rectangle([bx0, 14, bx1, 42], radius=6, fill=badge_rgb)
+        draw.text((bx0 + 11, 28), badge, font=f_badge, fill=(255, 255, 255), anchor="lm")
+
+    return cv2.cvtColor(np.asarray(pil_img), cv2.COLOR_RGB2BGR)
 
 
 def generate_asset_b_overlay(pres_dir: Path) -> None:
@@ -240,11 +318,11 @@ def generate_asset_b_overlay(pres_dir: Path) -> None:
     cam = CameraViewpoint(
         "cutaway",
         "cutaway",
-        (12.0, -5.5, 16.5),
-        (12.0, 8.0, 0.8),
+        (12.0, -10.5, 19.5),
+        (12.0, 8.0, 0.5),
         width_px=w,
         height_px=h,
-        fov_horizontal_deg=54.0,
+        fov_horizontal_deg=48.0,
     )
     w2c, _, _ = cam.compute_matrices()
     k = np.asarray(cam.intrinsics_matrix(), dtype=np.float64)
@@ -255,81 +333,103 @@ def generate_asset_b_overlay(pres_dir: Path) -> None:
         px = k @ pt[:3]
         return int(round(px[0] / px[2])), int(round(px[1] / px[2]))
 
-    labels = [
-        ("EQUIPMENT ENTRANCE", (0.5, 8.0, 2.8), (248, 189, 56)),
-        ("OFCI SWITCHGEAR (2.4x1.2x2.2m)", (2.5, 8.0, 2.4), (248, 189, 56)),
-        ("CORRIDOR A (NORTH)", (11.75, 13.0, 2.0), (21, 204, 250)),
-        ("PLANNED WALL A", (11.675, 13.25, 3.8), (113, 113, 248)),
-        ("CENTRAL CORE", (11.75, 8.0, 4.6), (225, 213, 203)),
-        ("CORRIDOR B (SOUTH)", (11.75, 3.0, 2.0), (21, 204, 250)),
-        ("PLANNED WALL B", (12.675, 2.75, 3.8), (113, 113, 248)),
-        ("INSTALLATION PAD (GOAL)", (20.0, 8.0, 1.5), (128, 222, 74)),
+    pil_img = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+    draw = ImageDraw.Draw(pil_img)
+
+    # Project planned Wall A (Amber) and Wall B (Crimson) footprints on the cutaway
+    for poly_pts, line_col, _label_txt, _lx_off in (
+        (
+            ((11.5, 10.75, 0.05), (11.85, 10.75, 0.05), (11.85, 15.75, 0.05), (11.5, 15.75, 0.05)),
+            (245, 158, 11),
+            "PLANNED WALL A (DAY 2)",
+            -120,
+        ),
+        (
+            ((12.5, 0.25, 0.05), (12.85, 0.25, 0.05), (12.85, 5.25, 0.05), (12.5, 5.25, 0.05)),
+            (239, 68, 68),
+            "PLANNED WALL B (DAY 3)",
+            -120,
+        ),
+    ):
+        scr = [proj(*p) for p in poly_pts]
+        draw.polygon(scr, outline=line_col, width=4)
+
+    # Project Corridor A & B routing guide lines
+    corr_a_pts = [
+        proj(p[0], p[1], 0.08)
+        for p in ((3.8, 8.0), (6.5, 8.0), (6.5, 12.8), (17.5, 12.8), (17.5, 8.0), (19.0, 8.0))
     ]
-    for text, xyz, bgr in labels:
+    corr_b_pts = [
+        proj(p[0], p[1], 0.08)
+        for p in ((3.8, 8.0), (6.5, 8.0), (6.5, 3.2), (17.5, 3.2), (17.5, 8.0), (19.0, 8.0))
+    ]
+    draw.line(corr_a_pts, fill=(56, 189, 248), width=4)
+    draw.line(corr_b_pts, fill=(34, 197, 94), width=4)
+
+    f_lbl = _font(FONT_BOLD, 18)
+    callouts = [
+        ("EQUIPMENT ENTRANCE", (0.4, 8.0, 2.2), (15, 23, 42), (56, 189, 248)),
+        ("OFCI SWITCHGEAR (2.4 x 1.2 x 2.2 m)", (2.5, 8.0, 2.3), (15, 23, 42), (56, 189, 248)),
+        ("CORRIDOR A (NORTH)", (9.2, 13.0, 0.2), (15, 23, 42), (56, 189, 248)),
+        ("PLANNED WALL A (DAY 2)", (11.675, 13.25, 2.1), (69, 26, 3), (245, 158, 11)),
+        ("CENTRAL CORE", (11.75, 8.0, 2.65), (15, 23, 42), (148, 163, 184)),
+        ("CORRIDOR B (SOUTH)", (9.2, 3.0, 0.2), (15, 23, 42), (34, 197, 94)),
+        ("PLANNED WALL B (DAY 3)", (12.675, 2.75, 2.1), (69, 10, 10), (239, 68, 68)),
+        ("INSTALLATION PAD (GOAL)", (20.0, 8.0, 0.4), (6, 78, 59), (34, 197, 94)),
+    ]
+    for text, xyz, bg_rgb, border_rgb in callouts:
         u, v = proj(*xyz)
-        (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.56, 2)
-        u_txt = max(16, min(w - tw - 20, u - tw // 2))
-        v_txt = max(th + 24, min(h - 16, v))
-        cv2.circle(img, (max(8, min(w - 8, u)), max(8, min(h - 8, v))), 6, bgr, -1)
-        cv2.rectangle(
-            img, (u_txt - 6, v_txt - th - 16), (u_txt + tw + 8, v_txt - 4), (42, 23, 15), -1
-        )
-        cv2.rectangle(img, (u_txt - 6, v_txt - th - 16), (u_txt + tw + 8, v_txt - 4), bgr, 1)
-        cv2.putText(
-            img,
-            text,
-            (u_txt, v_txt - 8),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.56,
-            (250, 248, 245),
-            2,
-            cv2.LINE_AA,
-        )
+        tw, th = _measure_text(text, 18, FONT_BOLD)
+        px = max(20, min(w - tw - 48, u - tw // 2))
+        py = max(72, min(h - th - 28, v - th - 22))
+        draw.ellipse([u - 6, v - 6, u + 6, v + 6], fill=border_rgb)
+        _draw_pill_label(draw, text, (px, py), font=f_lbl, bg_rgb=bg_rgb, border_rgb=border_rgb)
 
-    cv2.putText(
-        img,
-        "PRESERVE INDUSTRIAL DIGITAL TWIN - ARCHITECTURAL CUTAWAY (SYNTHETIC)",
-        (36, 48),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.85,
-        (250, 248, 245),
-        2,
-        cv2.LINE_AA,
+    draw.rectangle([0, 0, w, 60], fill=(15, 23, 42))
+    draw.text(
+        (32, 30),
+        "PRESERVE INDUSTRIAL DIGITAL TWIN  |  ARCHITECTURAL CUTAWAY (SYNTHETIC)",
+        font=_font(FONT_BOLD, 24),
+        fill=(248, 250, 252),
+        anchor="lm",
     )
-    cv2.imwrite(str(pres_dir / "asset_b_cutaway_annotated.png"), img)
+    out = cv2.cvtColor(np.asarray(pil_img), cv2.COLOR_RGB2BGR)
+    cv2.imwrite(str(pres_dir / "asset_b_cutaway_annotated.png"), out)
 
 
-def generate_asset_c_collective_blocking(root_dir: Path, traj: list[dict[str, float]]) -> None:
-    pw, ph = 800, 520
+def generate_asset_c_collective_blocking(
+    root_dir: Path, traj_b: list[dict[str, float]], traj_a: list[dict[str, float]]
+) -> None:
+    pw, ph = 840, 540
     p1 = _render_plan_canvas(
         pw,
         ph,
         wall_a=False,
         wall_b=False,
-        trajectory=traj,
-        title="Scene 01 - Baseline",
-        badge="FEASIBLE",
-        badge_bgr=(58, 163, 22),
+        trajectory=traj_b,
+        title="Scene 01 — Baseline (Both Corridors Clear)",
+        badge="VERIFIED FEASIBLE",
+        badge_rgb=(22, 163, 74),
     )
     p2 = _render_plan_canvas(
         pw,
         ph,
         wall_a=True,
         wall_b=False,
-        trajectory=traj,
-        title="Scene 02 - Wall A Only",
-        badge="FEASIBLE",
-        badge_bgr=(58, 163, 22),
+        trajectory=traj_b,
+        title="Scene 02 — Wall A Only (Corridor B Verified)",
+        badge="VERIFIED FEASIBLE",
+        badge_rgb=(22, 163, 74),
     )
     p3 = _render_plan_canvas(
         pw,
         ph,
         wall_a=False,
         wall_b=True,
-        trajectory=None,
-        title="Scene 03 - Wall B Only",
-        badge="FEASIBLE (CORR A)",
-        badge_bgr=(58, 163, 22),
+        trajectory=traj_a,
+        title="Scene 03 — Wall B Only (Corridor A Verified)",
+        badge="VERIFIED FEASIBLE",
+        badge_rgb=(22, 163, 74),
     )
     p4 = _render_plan_canvas(
         pw,
@@ -337,110 +437,93 @@ def generate_asset_c_collective_blocking(root_dir: Path, traj: list[dict[str, fl
         wall_a=True,
         wall_b=True,
         trajectory=None,
-        title="Scene 04 - Both Walls",
-        badge="INFEASIBLE",
-        badge_bgr=(38, 38, 220),
+        title="Scene 04 — Collective Blocking (Wall A + Wall B)",
+        badge="CERTIFIED INFEASIBLE",
+        badge_rgb=(220, 38, 38),
     )
 
     grid = np.vstack((np.hstack((p1, p2)), np.hstack((p3, p4))))
-    header = np.full((64, grid.shape[1], 3), (30, 16, 10), dtype=np.uint8)
-    cv2.putText(
+    header = np.full((72, grid.shape[1], 3), (30, 16, 10), dtype=np.uint8)
+    _draw_text(
         header,
-        "PRESERVE - Physical Access Debt: Collective Blocking Comparison (24m x 16m)",
-        (32, 42),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.85,
-        (250, 248, 245),
-        2,
-        cv2.LINE_AA,
+        "PRESERVE  |  Physical Access Debt: Collective Blocking Comparison (24m x 16m)",
+        (36, 36),
+        size=26,
+        anchor="lm",
     )
-    out = np.vstack((header, grid))
-    cv2.imwrite(str(root_dir / "presentation" / "asset_c_collective_blocking.png"), out)
+    cv2.imwrite(
+        str(root_dir / "presentation" / "asset_c_collective_blocking.png"),
+        np.vstack((header, grid)),
+    )
 
 
 def generate_asset_d_active_perception(root_dir: Path) -> None:
-    img5 = cv2.imread(
-        str(
-            root_dir
-            / "observations"
-            / "scene_05_occluded_observation"
-            / "cam_04_occluded_viewpoint"
-            / "rgb.png"
-        )
+    p5 = (
+        root_dir
+        / "observations"
+        / "scene_05_occluded_observation"
+        / "cam_04_occluded_viewpoint"
+        / "rgb.png"
     )
-    img6 = cv2.imread(
-        str(
-            root_dir
-            / "observations"
-            / "scene_06_resolving_observation"
-            / "cam_05_resolving_viewpoint"
-            / "rgb.png"
-        )
+    p6 = (
+        root_dir
+        / "observations"
+        / "scene_06_resolving_observation"
+        / "cam_05_resolving_viewpoint"
+        / "rgb.png"
     )
+    img5 = cv2.imread(str(p5))
+    img6 = cv2.imread(str(p6))
     if img5 is None or img6 is None:
         return
-    w, h = 760, 428
+    img5 = cv2.fastNlMeansDenoisingColored(
+        img5, None, h=3.0, hColor=3.0, templateWindowSize=7, searchWindowSize=21
+    )
+    img6 = cv2.fastNlMeansDenoisingColored(
+        img6, None, h=3.0, hColor=3.0, templateWindowSize=7, searchWindowSize=21
+    )
+
+    w, h = 800, 450
     r5 = cv2.resize(img5, (w, h))
     r6 = cv2.resize(img6, (w, h))
 
-    cv2.rectangle(r5, (14, h - 78), (520, h - 14), (15, 53, 120), -1)
-    cv2.putText(
-        r5,
-        "Scene 05 (cam_04): Wall A visible; Corridor B occluded",
-        (24, h - 50),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.52,
-        (200, 243, 254),
-        1,
-        cv2.LINE_AA,
-    )
-    cv2.putText(
-        r5,
-        "Verdict: UNKNOWN (MISSING_EVIDENCE) -> Inspect Corridor B",
-        (24, h - 24),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.50,
-        (120, 220, 254),
-        1,
-        cv2.LINE_AA,
-    )
+    def annotate(
+        bgr: np.ndarray, line1: str, line2: str, bg: tuple[int, int, int], bdr: tuple[int, int, int]
+    ) -> np.ndarray:
+        pil = Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
+        dr = ImageDraw.Draw(pil)
+        dr.rounded_rectangle([16, h - 84, w - 16, h - 14], radius=8, fill=bg, outline=bdr, width=2)
+        dr.text((32, h - 68), line1, font=_font(FONT_BOLD, 17), fill=(248, 250, 252))
+        dr.text((32, h - 42), line2, font=_font(FONT_SEMI, 15), fill=(226, 232, 240))
+        return cv2.cvtColor(np.asarray(pil), cv2.COLOR_RGB2BGR)
 
-    cv2.rectangle(r6, (14, h - 78), (540, h - 14), (27, 27, 153), -1)
-    cv2.putText(
-        r6,
-        "Scene 06 (cam_05): Resolving view observes Wall B",
-        (24, h - 50),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.52,
-        (245, 250, 248),
-        1,
-        cv2.LINE_AA,
+    r5 = annotate(
+        r5,
+        "Scene 05 (cam_04): Wall A Observed; Corridor B Occluded",
+        "Verdict: UNKNOWN (MISSING_EVIDENCE)  |  cand_corridor_b_west: 94.7% coverage",
+        (69, 26, 3),
+        (245, 158, 11),
     )
-    cv2.putText(
+    r6 = annotate(
         r6,
-        "Verdict: CERTIFIED_INFEASIBLE (Access Debt Confirmed)",
-        (24, h - 24),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.50,
-        (180, 250, 200),
-        1,
-        cv2.LINE_AA,
+        "Scene 06 (cam_05): Resolving View Exposes Wall B in Corridor B",
+        "Verdict: CERTIFIED_INFEASIBLE_UNDER_MODEL  |  Physical Access Debt Confirmed",
+        (69, 10, 10),
+        (239, 68, 68),
     )
 
     body = np.hstack((r5, np.full((h, 16, 3), (30, 16, 10), dtype=np.uint8), r6))
-    header = np.full((60, body.shape[1], 3), (30, 16, 10), dtype=np.uint8)
-    cv2.putText(
+    header = np.full((68, body.shape[1], 3), (30, 16, 10), dtype=np.uint8)
+    _draw_text(
         header,
-        "PRESERVE - Evidence-Gated Active Perception (Synthetic Blender Cycles)",
-        (24, 40),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.80,
-        (250, 248, 245),
-        2,
-        cv2.LINE_AA,
+        "PRESERVE  |  Evidence-Gated Active Perception (Synthetic Blender Cycles)",
+        (28, 34),
+        size=24,
+        anchor="lm",
     )
     cv2.imwrite(
-        str(root_dir / "presentation" / "asset_d_active_perception.png"), np.vstack((header, body))
+        str(root_dir / "presentation" / "asset_d_active_perception.png"),
+        np.vstack((header, body)),
     )
 
 
@@ -449,63 +532,49 @@ def generate_asset_e_schedule_repair(root_dir: Path, report: dict[str, Any]) -> 
         (root_dir / "project_context" / "project_context.json").read_text(encoding="utf-8")
     )
     base_acts = ctx["baseline_schedule"]["activities"]
-    rep_acts = {a["activity_id"]: a for a in report["schedule_repair"]["repaired_activities"]}
+    rep_acts = {
+        a["activity_id"]: a
+        for a in report["schedule_repair_observation_only"]["repaired_activities"]
+    }
 
-    w, h = 1400, 620
-    canvas = np.full((h, w, 3), (42, 23, 15), dtype=np.uint8)
-    cv2.putText(
-        canvas,
-        "PRESERVE - CP-SAT Schedule Repair (PO-4412 / SUB-108 Synthetic)",
-        (36, 44),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.85,
-        (250, 248, 245),
-        2,
-        cv2.LINE_AA,
+    w, h = 1480, 640
+    canvas = np.full((h, w, 3), (38, 22, 14), dtype=np.uint8)
+    pil_img = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))
+    draw = ImageDraw.Draw(pil_img)
+
+    draw.text(
+        (40, 36),
+        "PRESERVE  |  CP-SAT Schedule Repair (PO-4412 / SUB-108 Synthetic Demonstration)",
+        font=_font(FONT_BOLD, 26),
+        fill=(248, 250, 252),
+        anchor="lm",
     )
 
     def draw_gantt(y_off: int, title: str, is_rep: bool) -> None:
-        cv2.rectangle(canvas, (30, y_off), (w - 30, y_off + 240), (59, 41, 30), -1)
-        cv2.putText(
-            canvas,
-            title,
-            (48, y_off + 34),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.65,
-            (240, 240, 240),
-            2,
-            cv2.LINE_AA,
+        draw.rounded_rectangle([32, y_off, w - 32, y_off + 245], radius=10, fill=(30, 41, 59))
+        draw.text(
+            (52, y_off + 28), title, font=_font(FONT_BOLD, 20), fill=(248, 250, 252), anchor="lm"
         )
-        x_start, x_end = 360, w - 70
+        x_start, x_end = 370, w - 80
         for d in range(1, 7):
             xd = int(x_start + (d - 1) / 5.5 * (x_end - x_start))
-            cv2.line(canvas, (xd, y_off + 52), (xd, y_off + 225), (85, 65, 52), 1)
-            cv2.putText(
-                canvas,
+            draw.line([(xd, y_off + 54), (xd, y_off + 224)], fill=(51, 65, 85), width=1)
+            draw.text(
+                (xd, y_off + 228),
                 f"Day {d}",
-                (xd - 16, y_off + 220),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.45,
-                (184, 163, 148),
-                1,
-                cv2.LINE_AA,
+                font=_font(FONT_SEMI, 14),
+                fill=(148, 163, 184),
+                anchor="mm",
             )
 
         rows = [
-            ("Wall A (North)", "act_wall_a", y_off + 78),
-            ("Wall B (South)", "act_wall_b", y_off + 125),
-            ("OFCI Switchgear", "act_deliver_switchgear", y_off + 172),
+            ("Wall A (North Corridor)", "act_wall_a", y_off + 82),
+            ("Wall B (South Corridor)", "act_wall_b", y_off + 128),
+            ("OFCI Switchgear (SUB-108)", "act_deliver_switchgear", y_off + 174),
         ]
         for label, aid, ry in rows:
-            cv2.putText(
-                canvas,
-                label,
-                (48, ry + 14),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.52,
-                (235, 228, 220),
-                1,
-                cv2.LINE_AA,
+            draw.text(
+                (52, ry + 11), label, font=_font(FONT_SEMI, 16), fill=(226, 232, 240), anchor="lm"
             )
             b = next(a for a in base_acts if a["activity_id"] == aid)
             s_sec = rep_acts[aid]["start_s"] if is_rep else b["start_s"]
@@ -514,31 +583,31 @@ def generate_asset_e_schedule_repair(root_dir: Path, report: dict[str, Any]) -> 
             bx0 = int(x_start + s_day / 5.5 * (x_end - x_start))
             bx1 = int(x_start + (s_day + d_day) / 5.5 * (x_end - x_start))
             if aid == "act_deliver_switchgear":
-                col = (58, 163, 22) if is_rep else (38, 38, 220)
-                txt = "VERIFIED FEASIBLE" if is_rep else "BLOCKED (CUT-SET)"
+                col = (22, 163, 74) if is_rep else (220, 38, 38)
+                txt = "VERIFIED FEASIBLE" if is_rep else "BLOCKED (CUT-SET {Wall A, Wall B})"
+            elif aid == "act_wall_a":
+                col = (245, 158, 11)
+                txt = b["day_label"]
             else:
-                col = (11, 158, 245) if (is_rep and aid == "act_wall_b") else (246, 130, 59)
-                txt = (
-                    "DEFERRED AFTER DELIVERY"
-                    if (is_rep and aid == "act_wall_b")
-                    else b["day_label"]
-                )
-            cv2.rectangle(canvas, (bx0, ry - 4), (bx1, ry + 22), col, -1)
-            cv2.rectangle(canvas, (bx0, ry - 4), (bx1, ry + 22), (255, 255, 255), 1)
-            cv2.putText(
-                canvas,
+                col = (245, 158, 11) if is_rep else (239, 68, 68)
+                txt = "DEFERRED AFTER DELIVERY" if is_rep else b["day_label"]
+            draw.rounded_rectangle(
+                [bx0, ry - 4, bx1, ry + 24], radius=5, fill=col, outline=(248, 250, 252), width=1
+            )
+            draw.text(
+                (bx1 + 14, ry + 10),
                 txt,
-                (bx1 + 12, ry + 14),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.48,
-                (250, 248, 245),
-                1,
-                cv2.LINE_AA,
+                font=_font(FONT_BOLD, 15),
+                fill=(248, 250, 252),
+                anchor="lm",
             )
 
-    draw_gantt(75, "Baseline Schedule (PO-4412) - Collective Blocking on Day 5", False)
-    draw_gantt(340, "CP-SAT Repaired Schedule - Independently Verified Feasible", True)
-    cv2.imwrite(str(root_dir / "presentation" / "asset_e_schedule_repair.png"), canvas)
+    draw_gantt(78, "Baseline Schedule (PO-4412) — Collective Blocking on Day 5", False)
+    draw_gantt(352, "CP-SAT Repaired Schedule — Verified on Observation-Derived World", True)
+    cv2.imwrite(
+        str(root_dir / "presentation" / "asset_e_schedule_repair.png"),
+        cv2.cvtColor(np.asarray(pil_img), cv2.COLOR_RGB2BGR),
+    )
 
 
 def generate_asset_f_swept_animation(root_dir: Path, traj_data: dict[str, Any]) -> None:
@@ -555,9 +624,9 @@ def generate_asset_f_swept_animation(root_dir: Path, traj_data: dict[str, Any]) 
             wall_b=False,
             trajectory=poses,
             pose_idx=i,
-            title=f"Asset F - Verified Swept-Footprint Trajectory (Pose {i + 1}/{len(poses)})",
-            badge=f"SWEPT VERIFIED | Min Clearance: {min_clr:.3f} m",
-            badge_bgr=(58, 163, 22),
+            title=f"Asset F — Verified Swept-Footprint Trajectory (Pose {i + 1}/{len(poses)})",
+            badge=f"SWEPT VERIFIED  |  Min Clearance: {min_clr:.3f} m",
+            badge_rgb=(22, 163, 74),
         )
         cv2.imwrite(str(frames_dir / f"frame_{i:04d}.png"), img)
 
@@ -591,7 +660,7 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
     pres = root_dir / "presentation"
     slides = [
         (pres / "asset_a_hero.png", 4.0),
-        (pres / "asset_b_cutaway_annotated.png", 4.0),
+        (pres / "asset_b_cutaway_annotated.png", 4.5),
         (
             root_dir
             / "observations"
@@ -622,7 +691,10 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
                 "-t",
                 str(dur),
                 "-vf",
-                "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=#0f172a,format=yuv420p",
+                (
+                    "scale=1280:720:force_original_aspect_ratio=decrease,"
+                    "pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=#0f172a,format=yuv420p"
+                ),
                 "-r",
                 "24",
                 "-c:v",
@@ -645,7 +717,10 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
                 "-i",
                 str(swept_mp4),
                 "-vf",
-                "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=#0f172a,format=yuv420p",
+                (
+                    "scale=1280:720:force_original_aspect_ratio=decrease,"
+                    "pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=#0f172a,format=yuv420p"
+                ),
                 "-r",
                 "24",
                 "-c:v",
@@ -692,20 +767,24 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1]
     pres_dir = root / "presentation"
     pres_dir.mkdir(parents=True, exist_ok=True)
+    _denoise_presentation_render(pres_dir / "asset_a_hero.png")
+    _denoise_presentation_render(pres_dir / "asset_b_cutaway_raw.png")
+
     report = json.loads(
         (root / "validation" / "validation_report.json").read_text(encoding="utf-8")
     )
-    traj_data = json.loads(
+    traj_b = json.loads(
         (root / "validation" / "verified_trajectory.json").read_text(encoding="utf-8")
     )
+    traj_a = _compute_corridor_a_trajectory()
 
     generate_asset_b_overlay(pres_dir)
-    generate_asset_c_collective_blocking(root, traj_data["poses"])
+    generate_asset_c_collective_blocking(root, traj_b["poses"], traj_a)
     generate_asset_d_active_perception(root)
     generate_asset_e_schedule_repair(root, report)
-    generate_asset_f_swept_animation(root, traj_data)
+    generate_asset_f_swept_animation(root, traj_b)
     generate_asset_g_cinematic(root)
-    print("Generated all presentation assets in", pres_dir)
+    print("Generated all upgraded presentation assets in", pres_dir)
 
 
 if __name__ == "__main__":

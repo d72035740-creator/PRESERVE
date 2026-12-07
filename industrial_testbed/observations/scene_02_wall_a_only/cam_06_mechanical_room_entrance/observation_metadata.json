@@ -1,0 +1,127 @@
+{
+  "observation_id": "scene_02_wall_a_only__cam_06_mechanical_room_entrance",
+  "scene_id": "scene_02_wall_a_only",
+  "camera_id": "cam_06_mechanical_room_entrance",
+  "captured_at_utc": "2026-12-01T19:00:00+00:00",
+  "synthetic_notice": "Synthetic Blender Cycles observation (not a physical site photograph).",
+  "depth_provenance": "idealized_synthetic_raycast_z_depth",
+  "coordinate_frame": "site_z_up_right_handed_si_m",
+  "camera_optical_frame": "opencv_pinhole (+X right, +Y down, +Z forward)",
+  "units": {
+    "length": "m",
+    "depth": "m (float32 NPY primary; PNG uint16 = 2000 units/m)"
+  },
+  "resolution_px": {
+    "width": 1280,
+    "height": 720
+  },
+  "intrinsics_matrix_K": [
+    [
+      790.334180182433,
+      0.0,
+      640.0
+    ],
+    [
+      0.0,
+      790.334180182433,
+      360.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      -0.6507913734559685,
+      0.7592566023652966,
+      0.0,
+      6.72484419237834
+    ],
+    [
+      0.2073025397147617,
+      0.17768789118408146,
+      -0.962004506410632,
+      -5.1863360595608485
+    ],
+    [
+      -0.7304082729974406,
+      -0.6260642339978062,
+      -0.27303356871571,
+      24.57309074710656
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_world": [
+    [
+      -0.6507913734559685,
+      0.2073025397147617,
+      -0.7304082729974406,
+      23.4
+    ],
+    [
+      0.7592566023652966,
+      0.17768789118408146,
+      -0.6260642339978062,
+      11.2
+    ],
+    [
+      0.0,
+      -0.962004506410632,
+      -0.27303356871571,
+      1.72
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "pixel_to_floor_homography": [
+    [
+      0.008575255164244776,
+      -0.17518416838855252,
+      26.50164105651919
+    ],
+    [
+      -0.010004464358285567,
+      -0.0848827545011361,
+      24.965546642133486
+    ],
+    [
+      1.377483013823119e-19,
+      -0.007369769819731654,
+      1.0
+    ]
+  ],
+  "perturbation_params": {
+    "sensor_noise_sigma": 0.006,
+    "exposure_ev": 0.0,
+    "motion_blur_shutter": 0.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "88edf84d5b18de9be12669e4a719f33dd7f462aa884faf21b6781c45b7ce5cb6"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "164aa371384dd4b5aea394d299aeefc089f7c475107ded557c83eed68dffa008"
+    },
+    "depth_png": {
+      "path": "depth.png",
+      "sha256": "7d5c48098bae8f4889c5a6c5c680152dd665f170e84a21b743113b4da37416b0"
+    },
+    "depth_exr": {
+      "path": "depth.exr",
+      "sha256": "173df1ca78b41992a76c781f12b14ee8dbde3d0f99fd6ba3f20e935376afc0a6"
+    }
+  }
+}

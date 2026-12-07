@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import math
+import shutil
 import struct
 import sys
 import time
@@ -38,12 +39,13 @@ from industrial_testbed.scripts.scene_spec import (  # noqa: E402
     wall_b_object,
 )
 
-DEPTH_UNITS_PER_M = 5000
+DEPTH_UNITS_PER_M = 2000
 EPOCH = datetime(2026, 12, 1, 7, 0, 0, tzinfo=UTC)
 
 
 def clear_scene() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.preferences.filepaths.save_version = 0
 
 
 def configure_cycles(samples: int = 36) -> str:
@@ -70,7 +72,7 @@ def configure_cycles(samples: int = 36) -> str:
     except Exception:
         pass
     scene.view_settings.exposure = 0.0
-    return "CPU"
+    return "CPU:Ryzen7"
 
 
 def _new_mat(name: str) -> tuple[Any, Any, Any, Any]:
@@ -280,7 +282,7 @@ def build_switchgear_assembly(
         for ly in (-0.54, 0.54):
             part(f"sg_lug_{lx}_{ly}", (lx, ly, 0.16), (0.08, 0.06, 0.08), mats["safety_yellow"])
 
-    # 3-bay NEMA 1 cabinet: x ±1.18 m, y ±0.56 m, z 0.14–2.18 m.
+    # 3-bay NEMA 1 cabinet sections (x in [-1.18, 1.18], y in [-0.56, 0.56], z in [0.14, 2.18])
     for idx, bx in enumerate((-0.78, 0.0, 0.78)):
         part(f"sg_bay_{idx}", (bx, 0.0, 1.15), (0.76, 1.10, 2.02), mats["switchgear"])
         # Front & back door panels (slightly proud, still inside [-0.6, 0.6])
@@ -412,7 +414,7 @@ def build_staging_pallet_detail(
 
 
 def build_mep_and_lighting(mats: dict[str, Any], collection: Any) -> None:
-    """Add the ceiling deck, overhead services, bollards and work lights."""
+    """Add ceiling deck, steel beams, cable trays, HVAC ducts, bollards, and work lights."""
     # Industrial corrugated/concrete ceiling slab at z = 4.55 m
     add_box(
         "ceiling_slab", (12.0, 8.0, 4.58), (24.0, 16.0, 0.16), mats["concrete"], 3, 899, collection
@@ -459,7 +461,7 @@ def build_mep_and_lighting(mats: dict[str, Any], collection: Any) -> None:
         "hvac_duct_east", (19.5, 8.0, 3.80), (6.5, 0.90, 0.55), mats["steel"], 8, 902, collection
     )
 
-    # West entrance shutter at z = 3.9 m, with guide tracks and bollards.
+    # West entrance roll-up door shutter (z = 3.9 m) + side guide tracks + bollards
     add_box(
         "rollup_door_hood", (0.20, 8.0, 4.05), (0.40, 4.6, 0.70), mats["steel"], 10, 903, collection
     )
@@ -578,7 +580,12 @@ def build_mep_and_lighting(mats: dict[str, Any], collection: Any) -> None:
         )
 
 
-def build_scene_for_config(sc: ScenarioConfig, samples: int = 36) -> dict[str, Any]:
+def build_scene_for_config(
+    sc: ScenarioConfig,
+    samples: int = 36,
+    *,
+    include_switchgear: bool = False,
+) -> dict[str, Any]:
     clear_scene()
     device_name = configure_cycles(samples=samples)
     mats = build_materials()
@@ -587,7 +594,9 @@ def build_scene_for_config(sc: ScenarioConfig, samples: int = 36) -> dict[str, A
     bpy.context.scene.collection.children.link(col)
 
     static_objs = build_static_objects()
-    all_objs: list[BoxObject] = list(static_objs)
+    all_objs: list[BoxObject] = [
+        o for o in static_objs if include_switchgear or o.object_id != "ofci_switchgear_sub108"
+    ]
     if sc.wall_a_installed:
         all_objs.append(wall_a_object())
     if sc.wall_b_installed:
@@ -691,8 +700,8 @@ def write_grayscale_png(path: Path, arr: np.ndarray) -> None:
 
 def render_rgb_and_depth(
     cam_spec: CameraViewpoint, out_dir: Path
-) -> tuple[Path, Path, Path | None]:
-    """Render RGB PNG and metric Z-depth (EXR + 16-bit PNG) in a single Cycles pass."""
+) -> tuple[Path, Path, Path, Path | None]:
+    """Render RGB PNG and metric Z-depth (float32 NPY, EXR, and 16-bit PNG)."""
     scene = bpy.context.scene
     scene.use_nodes = True
     scene.view_layers[0].use_pass_z = True
@@ -727,32 +736,44 @@ def render_rgb_and_depth(
 
     exr_files = sorted(depth_exr_dir.glob("*.exr"))
     depth_exr_final = out_dir / "depth.exr"
+    depth_npy_final = out_dir / "depth.npy"
     depth_png_final = out_dir / "depth.png"
     if exr_files:
         exr_files[0].replace(depth_exr_final)
-        _convert_exr_to_png16(depth_exr_final, depth_png_final)
+        _convert_exr_to_npy_and_png16(depth_exr_final, depth_npy_final, depth_png_final)
     for p in depth_exr_dir.glob("*"):
         p.unlink(missing_ok=True)
     depth_exr_dir.rmdir()
-    return rgb_path, depth_png_final, depth_exr_final if depth_exr_final.is_file() else None
+    return (
+        rgb_path,
+        depth_npy_final,
+        depth_png_final,
+        depth_exr_final if depth_exr_final.is_file() else None,
+    )
 
 
-def _convert_exr_to_png16(exr_path: Path, png_path: Path) -> None:
-    """Read Blender EXR Z-depth via bpy.data.images and save 16-bit PNG (5000 units/m)."""
+def _convert_exr_to_npy_and_png16(exr_path: Path, npy_path: Path, png_path: Path) -> None:
+    """Read Blender EXR Z-depth via bpy.data.images and save float32 NPY (m) + 16-bit PNG."""
     img = bpy.data.images.load(str(exr_path))
     w, h = img.size
     arr = np.asarray(img.pixels[:], dtype=np.float32).reshape((h, w, 4))[:, :, 0]
     arr = np.flipud(arr)
     bpy.data.images.remove(img)
 
-    valid = np.isfinite(arr) & (arr > 0.0) & (arr < 60.0)
+    valid = np.isfinite(arr) & (arr > 0.0) & (arr < 100.0)
+    depth_m = np.zeros((h, w), dtype=np.float32)
+    depth_m[valid] = arr[valid]
+    np.save(npy_path, depth_m)
+
     scaled = np.zeros((h, w), dtype=np.uint16)
-    scaled[valid] = np.clip(np.round(arr[valid] * DEPTH_UNITS_PER_M), 1, 65535).astype(np.uint16)
+    scaled[valid] = np.clip(np.round(depth_m[valid] * DEPTH_UNITS_PER_M), 1, 65535).astype(
+        np.uint16
+    )
     write_grayscale_png(png_path, scaled)
 
 
 def render_segmentation_masks(cam_spec: CameraViewpoint, ref_dir: Path) -> tuple[Path, Path]:
-    """Render aligned semantic (8-bit) and instance (16-bit) masks with 1-sample Cycles."""
+    """Render pixel-aligned semantic (8-bit) and instance (16-bit) masks via 1-sample Cycles."""
     scene = bpy.context.scene
     orig_samples = scene.cycles.samples
     orig_denoise = scene.cycles.use_denoising
@@ -859,17 +880,16 @@ def export_scenario_bundle(
     root_dir: Path,
     samples: int = 36,
     save_blend: bool = False,
+    render_cache: dict[tuple[bool, bool, str], tuple[Path, Path]] | None = None,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
-    info = build_scene_for_config(sc, samples=samples)
+    info = build_scene_for_config(sc, samples=samples, include_switchgear=False)
     if save_blend:
         blend_path = root_dir / "blender" / f"{sc.scene_id}.blend"
         blend_path.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
 
-    cam_ids = [sc.primary_camera_id]
-    if sc.secondary_camera_id:
-        cam_ids.append(sc.secondary_camera_id)
+    cam_ids = list(sc.camera_ids)
 
     ref_dir = root_dir / "reference" / sc.scene_id
     ref_dir.mkdir(parents=True, exist_ok=True)
@@ -877,14 +897,31 @@ def export_scenario_bundle(
     obs_records = []
     for idx, cid in enumerate(cam_ids):
         cam = cameras[cid]
-        setup_blender_camera(cam)
         obs_dir = root_dir / "observations" / sc.scene_id / cid
         obs_dir.mkdir(parents=True, exist_ok=True)
         ref_cam_dir = ref_dir / cid
         ref_cam_dir.mkdir(parents=True, exist_ok=True)
 
-        rgb_path, depth_png_path, depth_exr_path = render_rgb_and_depth(cam, obs_dir)
-        sem_path, inst_path = render_segmentation_masks(cam, ref_cam_dir)
+        cache_key = (sc.wall_a_installed, sc.wall_b_installed, cid)
+        if render_cache is not None and cache_key in render_cache:
+            src_obs, src_ref = render_cache[cache_key]
+            for fname in ("rgb.png", "depth.npy", "depth.png"):
+                if (src_obs / fname).is_file():
+                    shutil.copy2(src_obs / fname, obs_dir / fname)
+            for fname in ("segmentation_semantic.png", "segmentation_instance.png"):
+                shutil.copy2(src_ref / fname, ref_cam_dir / fname)
+            rgb_path = obs_dir / "rgb.png"
+            depth_npy_path = obs_dir / "depth.npy"
+            depth_png_path = obs_dir / "depth.png"
+            depth_exr_path = None
+        else:
+            setup_blender_camera(cam)
+            rgb_path, depth_npy_path, depth_png_path, depth_exr_path = render_rgb_and_depth(
+                cam, obs_dir
+            )
+            render_segmentation_masks(cam, ref_cam_dir)
+            if render_cache is not None:
+                render_cache[cache_key] = (obs_dir, ref_cam_dir)
 
         w2c, c2w, h_p2f = cam.compute_matrices()
         obs_id = f"{sc.scene_id}__{cid}"
@@ -899,7 +936,10 @@ def export_scenario_bundle(
             "depth_provenance": "idealized_synthetic_raycast_z_depth",
             "coordinate_frame": "site_z_up_right_handed_si_m",
             "camera_optical_frame": "opencv_pinhole (+X right, +Y down, +Z forward)",
-            "units": {"length": "m", "depth": "m (PNG uint16 = 5000 units/m)"},
+            "units": {
+                "length": "m",
+                "depth": f"m (float32 NPY primary; PNG uint16 = {DEPTH_UNITS_PER_M} units/m)",
+            },
             "resolution_px": {"width": cam.width_px, "height": cam.height_px},
             "intrinsics_matrix_K": cam.intrinsics_matrix(),
             "world_to_camera": w2c,
@@ -912,10 +952,13 @@ def export_scenario_bundle(
             },
             "files": {
                 "rgb_png": {"path": "rgb.png", "sha256": sha256_file(rgb_path)},
+                "depth_npy": {"path": "depth.npy", "sha256": sha256_file(depth_npy_path)},
                 "depth_png": {"path": "depth.png", "sha256": sha256_file(depth_png_path)},
-                "depth_exr": {"path": "depth.exr", "sha256": sha256_file(depth_exr_path)}
-                if depth_exr_path
-                else None,
+                "depth_exr": (
+                    {"path": "depth.exr", "sha256": sha256_file(depth_exr_path)}
+                    if depth_exr_path
+                    else None
+                ),
             },
         }
         (obs_dir / "observation_metadata.json").write_text(
@@ -975,10 +1018,16 @@ def main() -> None:
     scenarios = build_scenarios()
     selected = [s for s in scenarios if not args.states or s.scene_id in args.states]
     results = []
+    render_cache: dict[tuple[bool, bool, str], tuple[Path, Path]] = {}
     for sc in selected:
         save_blend = args.save_blend or (sc.scene_id == "scene_01_baseline")
         res = export_scenario_bundle(
-            sc, cameras, args.root, samples=args.samples, save_blend=save_blend
+            sc,
+            cameras,
+            args.root,
+            samples=args.samples,
+            save_blend=save_blend,
+            render_cache=render_cache,
         )
         results.append({"scene_id": sc.scene_id, "render_time_s": res["render_time_s"]})
         print(f"[RENDERED] {sc.scene_id} in {res['render_time_s']}s")

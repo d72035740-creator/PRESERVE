@@ -1,18 +1,18 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at_utc": "2026-12-07T14:50:16.595125+00:00",
+  "generated_at_utc": "2026-12-07T16:55:37.105223+00:00",
   "testbed_id": "industrial_datacenter_switchgear_v1",
   "asset_attribution": {
     "geometry": "100% procedural Blender Python (bpy) generation by PRESERVE engineering.",
     "materials": "100% procedural Cycles Principled BSDF shader graphs (no external textures).",
     "external_assets": "none"
   },
-  "file_count": 86,
+  "file_count": 345,
   "files": [
     {
       "path": ".gitignore",
-      "size_bytes": 25,
-      "sha256": "1a3eb97c893ba9c8db3e443d669f1fd68089a6cd52b4840eb53ffa4e62d9cdae"
+      "size_bytes": 34,
+      "sha256": "7c0cbc840da45fa6ada3e73d40e3177681a5bfb59edb793bcac42164f17c48a1"
     },
     {
       "path": "README.md",
@@ -21,258 +21,1168 @@
     },
     {
       "path": "blender/scene_01_baseline.blend",
-      "size_bytes": 147657,
-      "sha256": "5a365234e94141a00234748dee2ccd3454a85cd518663a1c72501d8a62e6afc6"
-    },
-    {
-      "path": "blender/scene_01_baseline.blend1",
-      "size_bytes": 143102,
-      "sha256": "06d8de3ce8c8b5f83a08636e3fc2c0d6f40de0f4cf935c58366f3e7f81a843a7"
+      "size_bytes": 129082,
+      "sha256": "b1b55a6885322caeac667c729a617cd4ea4e62a5b5c787d1f810529223798666"
     },
     {
       "path": "blender/scene_02_wall_a_only.blend",
-      "size_bytes": 150544,
-      "sha256": "62cc4d5862e47455f5679d3521b84a0eef659184d9d5e1f8406c397bb7811f9e"
+      "size_bytes": 131848,
+      "sha256": "bbbd5f141b6118c0ab3f8a9b0b73ad7a5b34bbfaf9ba5e5b0190fe00aec860eb"
     },
     {
       "path": "blender/scene_03_wall_b_only.blend",
-      "size_bytes": 150687,
-      "sha256": "7c0dff362ca611b1e6101b7c890e6d485419b9d6884c9b7de9d2a412af10139d"
+      "size_bytes": 131924,
+      "sha256": "4e8f9c65e2e2fe8af442dc583cd3fac9425972c1eff376f390fe0ba197ccd855"
     },
     {
       "path": "blender/scene_04_collective_blocking.blend",
-      "size_bytes": 152068,
-      "sha256": "21ad90460567ba8ef9e707b05871e8dbbd5f9de8e48b2a499cb46a4c94e24c45"
+      "size_bytes": 133441,
+      "sha256": "50e85872037a236a311ad1cecd590999293013fd7ba31c58490b146676b36527"
     },
     {
       "path": "blender/scene_05_occluded_observation.blend",
-      "size_bytes": 152106,
-      "sha256": "51897c36b1d1f33c908acf7476f3c314cc06a4fc60bf365e95abb68704539d85"
+      "size_bytes": 133433,
+      "sha256": "87e510c5039c4078147d5b6da1be25e8982bd985dad8c79a125d092ab28b6226"
     },
     {
       "path": "blender/scene_06_resolving_observation.blend",
-      "size_bytes": 152200,
-      "sha256": "865295010980f97a81acb9923be07c9624cb978b04b57cd67507254f250c1c4b"
-    },
-    {
-      "path": "blender/scene_06_resolving_observation.blend1",
-      "size_bytes": 152107,
-      "sha256": "ae37e149687f105493234f4b7488fcfe15bc582508c5aa83a143fdbc95c395c0"
+      "size_bytes": 133654,
+      "sha256": "6cd2603aab43c6ae50e8f6c8579145c29c584b09d4a38824cb30644b4afcfe4d"
     },
     {
       "path": "blender/scene_07_verified_schedule_repair.blend",
-      "size_bytes": 150546,
-      "sha256": "2fde196ad1a23dd7deb2027ffeed443f305405ee5015a715fcb4b30fbc615659"
+      "size_bytes": 133571,
+      "sha256": "d8e13e250bf25a54512bc1943c042ea5a2ac8b306d92fce758d5520156f33a22"
     },
     {
       "path": "configs/integration_contract.json",
-      "size_bytes": 4691,
-      "sha256": "7135061af81eef7cfd8507f20b0c927807cc1da5531b8afcd9c0980038428ff4"
+      "size_bytes": 4836,
+      "sha256": "517cd85dee50b5766e0e1bbcb03ed915e44bc3360777039372d5478681417f2c"
     },
     {
       "path": "configs/scenarios.json",
-      "size_bytes": 7534,
-      "sha256": "40fed56569d64206dca4b2768e7edb05545aaf9a369b7d94ee8190e1498e75f8"
+      "size_bytes": 10832,
+      "sha256": "9e775fb19d1b1d30a701dae6a151a93f152b5c2033d955f27804cc1fbf461a9f"
     },
     {
       "path": "observations/scene_01_baseline/cam_01_delivery_entrance/depth.exr",
       "size_bytes": 14757864,
-      "sha256": "12219b9577b858786dddbfc2cadf6af7eb273661ae7a4dd436940cd99573c362"
+      "sha256": "91eda05bd0fc8a40046ba00802e3bf491610e5d6055f7a8895a99f8fdf523df4"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_01_delivery_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "eba950a496f3011d3ff400a09fa365a0266e8efa07e01c64f730663a35f0bd65"
     },
     {
       "path": "observations/scene_01_baseline/cam_01_delivery_entrance/depth.png",
-      "size_bytes": 820058,
-      "sha256": "97063adec1e882fc2202e6f8c0c61581026db32df9ce49e2825f6e4b6b678b4e"
+      "size_bytes": 17270,
+      "sha256": "6b9167b102e5cc315642e79339abce6617720b44692b2be54bb7ab2989916e5e"
     },
     {
       "path": "observations/scene_01_baseline/cam_01_delivery_entrance/observation_metadata.json",
-      "size_bytes": 2489,
-      "sha256": "44c7c5e8e084d48dff46278e3d3643b61cff35cfa0f7182ce879087a23cecc59"
+      "size_bytes": 2461,
+      "sha256": "91f20d770d3a662f9e2fd1b9bac9564b155eccf94673cc41ba863414fc0e09d7"
     },
     {
       "path": "observations/scene_01_baseline/cam_01_delivery_entrance/rgb.png",
-      "size_bytes": 1954289,
-      "sha256": "4e980eb04d619b0ca7829d14fbf877765a8348602fbb45d02925064060f39fb1"
+      "size_bytes": 1973972,
+      "sha256": "aa88eb4a151b976b7dddbf6b63a7b73d240ff41c9180c14c7ef825f1774aac49"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_02_corridor_a_inspection/depth.exr",
+      "size_bytes": 14757864,
+      "sha256": "eb12d1c9396e19d801fe1bfb7b7140f0d370ac0e289bb00442480aacc2453fd7"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_02_corridor_a_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "0b0540abf536e91f8d668decf6e279e346d166965fa86a352dffb28445814155"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_02_corridor_a_inspection/depth.png",
+      "size_bytes": 30120,
+      "sha256": "0c0fdeb03a182ab1c62eb1e760d0ba01b94427750736c22e61dab0d7c78be213"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_02_corridor_a_inspection/observation_metadata.json",
+      "size_bytes": 2472,
+      "sha256": "3955e048f65e720124bcf4b222dd8b9db58cf309a64f9d4f3c949afaa0f835e7"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_02_corridor_a_inspection/rgb.png",
+      "size_bytes": 1917623,
+      "sha256": "e9fad9a1ea37e06e2f740aafd80a01b3318c07dd6aec94f0008d186eb195a072"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_03_corridor_b_inspection/depth.exr",
+      "size_bytes": 14757864,
+      "sha256": "06112a9516455c4381aee293593d250e7f7fe4b7e23a1d50046efd3c839d9db4"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_03_corridor_b_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "126241ef34a9d0938bc0193ebcdf7649766fc19616f1f130d4c2a72883568bab"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_03_corridor_b_inspection/depth.png",
+      "size_bytes": 25847,
+      "sha256": "75ec56ca72885c5bf26cb27e4035fbf58977123c8f2d0f85ec9f0f0f61a9cfae"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_03_corridor_b_inspection/observation_metadata.json",
+      "size_bytes": 2475,
+      "sha256": "cad17671d7917fe23fd7d7781f066c1a98640af6791fc2bc8ce3ce4d417bf1f8"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_03_corridor_b_inspection/rgb.png",
+      "size_bytes": 1892138,
+      "sha256": "c8e2b602e1407965ea3a5c1550aaf6c2ad3da24e3b7dfe6f5456a0387a3a73d8"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_04_occluded_viewpoint/depth.exr",
+      "size_bytes": 14757864,
+      "sha256": "75da9878fa1d03acbf32d2211775b436f42c165ff1cf874fce158df53c752573"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_04_occluded_viewpoint/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "a1ab65d036e014f5ed3b1aeed61708d28c1f990515f3667804c05af37bfe1f20"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_04_occluded_viewpoint/depth.png",
+      "size_bytes": 410736,
+      "sha256": "122aa02822bd8855042678749714ca739bd240ddc09153d110f6312f2280a85b"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_04_occluded_viewpoint/observation_metadata.json",
+      "size_bytes": 2631,
+      "sha256": "3f0208720d5239191ed66c0abdd49f3ed042f500044527564fe22f7b3811a035"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_04_occluded_viewpoint/rgb.png",
+      "size_bytes": 1916195,
+      "sha256": "a5145d1e534918484806f8d1bed60a00958c7b0eecbfbf130b0d7888e5f67357"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_06_mechanical_room_entrance/depth.exr",
+      "size_bytes": 14757864,
+      "sha256": "b7f617f3104ace1f8e295cae3cc5a363542b62e013abfdcd1b52f622d8f06aac"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_06_mechanical_room_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "caaced4247f6de2b50307fb7f8db48154b95b2d4a4c3c12791b1161785a528ec"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_06_mechanical_room_entrance/depth.png",
+      "size_bytes": 617024,
+      "sha256": "62fe3f58cc94c2c5ffbdb9756be9bcb51dce3e1be3306ab9a2a463c325616846"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_06_mechanical_room_entrance/observation_metadata.json",
+      "size_bytes": 2636,
+      "sha256": "834028c8e4a0e7928d700b4e63f93d104fcec204756b9afd269d3408703b9223"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_06_mechanical_room_entrance/rgb.png",
+      "size_bytes": 2114211,
+      "sha256": "0d92dad7e1a5883827922e4e3239326892c51512192cc801d2bea31e0f5d9f7f"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_07_turning_region/depth.exr",
+      "size_bytes": 14757864,
+      "sha256": "8c74a73297cb47c4c58ddbd453745c9fdebc2024195beb6bb63618fe1807b178"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_07_turning_region/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "36be5a93fe30feec079c801dca665e037790c36c0ca442037389915eb2f470b9"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_07_turning_region/depth.png",
+      "size_bytes": 543217,
+      "sha256": "5a4ef8062cc17833fb573a1f5f68d61221173938fb7c1283b16d03aee94645a6"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_07_turning_region/observation_metadata.json",
+      "size_bytes": 2611,
+      "sha256": "cc1b966edb06b121940258c6b229296a6ffc76506e6291586fde2ad5b0e3a523"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_07_turning_region/rgb.png",
+      "size_bytes": 1956651,
+      "sha256": "60a9f05c20ed2acaf3c855e5294e85b75cc3e5d70887c089134fe44d935c2be7"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_09_corridor_b_east/depth.exr",
+      "size_bytes": 14757864,
+      "sha256": "59cfd365ec9d4181c481f9c5dec59389c4d5fc7cb9b8043b507a5776c27ac613"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_09_corridor_b_east/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "1795df9839742ea4448c00fadc65e098213d587a342e7507de5c81b3b496f715"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_09_corridor_b_east/depth.png",
+      "size_bytes": 443122,
+      "sha256": "dfd2b5fbb0e129124fbfea410dcf0b2eef58469fe2d39f67701532508a0c33ed"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_09_corridor_b_east/observation_metadata.json",
+      "size_bytes": 2643,
+      "sha256": "d3c429541f586ec3c29853ba7f211ff83c8c0e26e8cb7cade86e3a4393e3fe6c"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_09_corridor_b_east/rgb.png",
+      "size_bytes": 1917923,
+      "sha256": "752a77374f92d7521509f1c2c7123eed446c53680cd98f96e592eebe22f28a8b"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_10_west_apron_south/depth.exr",
+      "size_bytes": 14757864,
+      "sha256": "4e2242fbf61f5b12b593061de6061a27fb3d0b1919980c801e84726a2f9f7ef1"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_10_west_apron_south/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "0b29439f95c9cd03c7cb7d7d5df513df2fe776f57f2b62314268143cec17e0e6"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_10_west_apron_south/depth.png",
+      "size_bytes": 310017,
+      "sha256": "e5c90704bfbac9c568c627ac64e938fa704ebd179be8fc0aa5e6623b13188e3a"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_10_west_apron_south/observation_metadata.json",
+      "size_bytes": 2622,
+      "sha256": "ae5c8cc378b581cdd258d89a166c55187b6a234ae07d7cc81a6193921e7b3500"
+    },
+    {
+      "path": "observations/scene_01_baseline/cam_10_west_apron_south/rgb.png",
+      "size_bytes": 1969858,
+      "sha256": "8b778835ce6cce14c8fdbc4573597451f47316229fd8c53798cb86a388ff6f65"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_01_delivery_entrance/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "071d7e6ca1b72d7f50df08a9ee26940e7308783e2574386f32ca2881f286d018"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_01_delivery_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "87ec10b0c16c2bed40513c587d21c640437f0897775b9dce1b8995a04b29e0f1"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_01_delivery_entrance/depth.png",
+      "size_bytes": 13703,
+      "sha256": "30778417a9b9f9d5d41aad37e8e01efee81f17241adb2c0a8ad7a30b2a7d51d0"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_01_delivery_entrance/observation_metadata.json",
+      "size_bytes": 2467,
+      "sha256": "a355d5a040ee8d19d54aeef0a152412d85e4f49c83af6e2846f11d312f682841"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_01_delivery_entrance/rgb.png",
+      "size_bytes": 1969635,
+      "sha256": "288aa119874131c072e8794da6a77a5ca1b6e9b568181a4f3a1270873f34ec6f"
     },
     {
       "path": "observations/scene_02_wall_a_only/cam_02_corridor_a_inspection/depth.exr",
       "size_bytes": 14757867,
-      "sha256": "61dfc6d1395b3d10c05bd36aba7465602fd9b301ed617d38280d58ae39048d4a"
+      "sha256": "e998512adb069d3cf44a746a1a074a03c67f77d399d82601f24d9b0dcae644c6"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_02_corridor_a_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "21f4e4d90d9327436a859ddaf0f1d830891c1879e35253a1aea4879da466b5ec"
     },
     {
       "path": "observations/scene_02_wall_a_only/cam_02_corridor_a_inspection/depth.png",
-      "size_bytes": 12586,
-      "sha256": "165eb835d78f180626a7d6bd8b0700369ad047628125c5a46c09f729a9ebbe1a"
+      "size_bytes": 12350,
+      "sha256": "be4964d3c7ca5d1c30598e65b8f15b58bad4cc20baa8bb789a9219835e1d0516"
     },
     {
       "path": "observations/scene_02_wall_a_only/cam_02_corridor_a_inspection/observation_metadata.json",
-      "size_bytes": 2321,
-      "sha256": "b88ed9fea5565d4a01e211606420b466bf33e03d0fd9510cd49820343cf3e277"
+      "size_bytes": 2478,
+      "sha256": "62026da1270f28e4321ff81093e079c8ae7ea431a2cdbbdb17529183304cb598"
     },
     {
       "path": "observations/scene_02_wall_a_only/cam_02_corridor_a_inspection/rgb.png",
-      "size_bytes": 1552897,
-      "sha256": "52cfd46b42f914c428c888364a85b236e6bcef9db40085ee90898b2466d44524"
+      "size_bytes": 1712623,
+      "sha256": "e021b3466806e9de97cdfd2cfe7e43afc165725b09a2512b81520b752d750085"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_03_corridor_b_inspection/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "182756241161bbafc81cb83d7c7a27b0fef5047acc3d138301142393a9c28a33"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_03_corridor_b_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "126241ef34a9d0938bc0193ebcdf7649766fc19616f1f130d4c2a72883568bab"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_03_corridor_b_inspection/depth.png",
+      "size_bytes": 25847,
+      "sha256": "75ec56ca72885c5bf26cb27e4035fbf58977123c8f2d0f85ec9f0f0f61a9cfae"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_03_corridor_b_inspection/observation_metadata.json",
+      "size_bytes": 2481,
+      "sha256": "232556ae0ac3630ad20c3e98c9a60707d7c760c4ecf83cb0fe5ec343994bf645"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_03_corridor_b_inspection/rgb.png",
+      "size_bytes": 1893001,
+      "sha256": "5e6b919fe79a845ccc5074e6345e482e52d907917b30c9ba720c7efc184e44ab"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_06_mechanical_room_entrance/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "173df1ca78b41992a76c781f12b14ee8dbde3d0f99fd6ba3f20e935376afc0a6"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_06_mechanical_room_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "164aa371384dd4b5aea394d299aeefc089f7c475107ded557c83eed68dffa008"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_06_mechanical_room_entrance/depth.png",
+      "size_bytes": 617298,
+      "sha256": "7d5c48098bae8f4889c5a6c5c680152dd665f170e84a21b743113b4da37416b0"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_06_mechanical_room_entrance/observation_metadata.json",
+      "size_bytes": 2642,
+      "sha256": "8353031899d14454dc6f9053af29c4cc743a1c9fc9c2586242d06b68c1ad2a8d"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_06_mechanical_room_entrance/rgb.png",
+      "size_bytes": 2127961,
+      "sha256": "88edf84d5b18de9be12669e4a719f33dd7f462aa884faf21b6781c45b7ce5cb6"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_07_turning_region/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "29bbe4260a249b2430b593c39f0f1b8d432d3e8866523218208283a4c63ef97c"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_07_turning_region/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "36be5a93fe30feec079c801dca665e037790c36c0ca442037389915eb2f470b9"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_07_turning_region/depth.png",
+      "size_bytes": 543217,
+      "sha256": "5a4ef8062cc17833fb573a1f5f68d61221173938fb7c1283b16d03aee94645a6"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_07_turning_region/observation_metadata.json",
+      "size_bytes": 2617,
+      "sha256": "1a6e79e9aa5fe0e76daef6c79af72b2270a9afd6152d4bc020bc8e68a9f09609"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_07_turning_region/rgb.png",
+      "size_bytes": 1975045,
+      "sha256": "722609ac32a4e91356714f17505922f9e6ef67cc51238dcd0a67c2ba8f8ecfc8"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_09_corridor_b_east/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "aea31adf6f4931533723d35a5c9a78d9883a2cb4a61fee7221c2d483aa9cd913"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_09_corridor_b_east/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "1795df9839742ea4448c00fadc65e098213d587a342e7507de5c81b3b496f715"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_09_corridor_b_east/depth.png",
+      "size_bytes": 443122,
+      "sha256": "dfd2b5fbb0e129124fbfea410dcf0b2eef58469fe2d39f67701532508a0c33ed"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_09_corridor_b_east/observation_metadata.json",
+      "size_bytes": 2649,
+      "sha256": "d8bf418dcb83c5d096ca0d8eb3313b16df75c11072ee2e0e6374a33b42dc1ddd"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_09_corridor_b_east/rgb.png",
+      "size_bytes": 1920039,
+      "sha256": "565056425773e99a7a27cbbd4c5fc2f5f777e14d9c5333d6a51f6899fd76f1a2"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_10_west_apron_south/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "a6dbba5e230632cf7c1ed194e3b769b187a923bc6b51c2d0785c6ead3d95adee"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_10_west_apron_south/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "0b29439f95c9cd03c7cb7d7d5df513df2fe776f57f2b62314268143cec17e0e6"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_10_west_apron_south/depth.png",
+      "size_bytes": 310017,
+      "sha256": "e5c90704bfbac9c568c627ac64e938fa704ebd179be8fc0aa5e6623b13188e3a"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_10_west_apron_south/observation_metadata.json",
+      "size_bytes": 2628,
+      "sha256": "ea02ebac03c075b7c25ca81bfc714280a954f6a40c999334add366edb96089b0"
+    },
+    {
+      "path": "observations/scene_02_wall_a_only/cam_10_west_apron_south/rgb.png",
+      "size_bytes": 1970408,
+      "sha256": "1990f2f8ab76c8ad0f3de2248f74a520692bdacd0f722c0f6178074fdda6dbf5"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_01_delivery_entrance/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "8e96d5edc073e4ccab4e8cb752dc438228f72372f904cff1d6a6a4862b9735cb"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_01_delivery_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "db54afee6c08d5ddb50a8f32417f59f6862a7c2feae0d96f690b86b96dd783e7"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_01_delivery_entrance/depth.png",
+      "size_bytes": 15978,
+      "sha256": "673e14ffce71075a78555f67fe99838488a62b0e598e9e2988db9c3160a54caf"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_01_delivery_entrance/observation_metadata.json",
+      "size_bytes": 2467,
+      "sha256": "2e893f305b7e1ccefa900f2fb88f0a425d12f8ab33e63a69b3111049a0fb0d9b"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_01_delivery_entrance/rgb.png",
+      "size_bytes": 1982534,
+      "sha256": "b4bc03e032ce3a3b58727b816be659edb87245c9ae45580741dd40333c7ab3a4"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_02_corridor_a_inspection/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "02fcd337fe8b959827bcd0a9cf09bd75c627a7404fa44839d47c0baa6f497bd0"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_02_corridor_a_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "0b0540abf536e91f8d668decf6e279e346d166965fa86a352dffb28445814155"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_02_corridor_a_inspection/depth.png",
+      "size_bytes": 30120,
+      "sha256": "0c0fdeb03a182ab1c62eb1e760d0ba01b94427750736c22e61dab0d7c78be213"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_02_corridor_a_inspection/observation_metadata.json",
+      "size_bytes": 2478,
+      "sha256": "84ad7a53014363c6e6086983143633df9633ab827d5c0cb11f017c67b6b51f04"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_02_corridor_a_inspection/rgb.png",
+      "size_bytes": 1919860,
+      "sha256": "1e4e4979a787e2d92849639ab083b8a728db6bad924c3e32824ebaf34b9ce623"
     },
     {
       "path": "observations/scene_03_wall_b_only/cam_03_corridor_b_inspection/depth.exr",
       "size_bytes": 14757867,
-      "sha256": "190b68d636e43b364885d8ea5c5b588a848d2293635bf5cd4293cf117e565244"
+      "sha256": "dc529ba94d5791fff179af3f475b4f1be52d15f8abddde2c95a473fadf36059c"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_03_corridor_b_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6e634e6a0a10d3ddadf3d9c8a14128be97ca5a4aff628c948aa213b6e8b3eb86"
     },
     {
       "path": "observations/scene_03_wall_b_only/cam_03_corridor_b_inspection/depth.png",
-      "size_bytes": 22368,
-      "sha256": "484599a20340c02a9122d3f06363632368eb99516cf397b131afc9571208d865"
+      "size_bytes": 18424,
+      "sha256": "e08d01a7a8fce1fff7725585e6b793e4c88b51e2ab5fa941cc2b07cc80cb6dea"
     },
     {
       "path": "observations/scene_03_wall_b_only/cam_03_corridor_b_inspection/observation_metadata.json",
-      "size_bytes": 2324,
-      "sha256": "3acdb38a1a57a2119473015be4e319143a5c3cc43cf19f17566a5dcfb850d5e4"
+      "size_bytes": 2481,
+      "sha256": "e59b64dcf52fc4734991040e78034e647cb1992c73b10071a0c16be6165ebf1a"
     },
     {
       "path": "observations/scene_03_wall_b_only/cam_03_corridor_b_inspection/rgb.png",
-      "size_bytes": 1727688,
-      "sha256": "864daa46e6e7fb285c39648b31b981fe3e849a3f871a4f33fcd6e34af9a97ece"
+      "size_bytes": 1900806,
+      "sha256": "6669c5d4f6eb098e89583756f23e13e4eef008253c5109bf0ed0db6383e7cb82"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_06_mechanical_room_entrance/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "d2e35f24b48cf2d3637fe376de79ab9c3977bc81a2caf5208229d3da5123078d"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_06_mechanical_room_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "a8506273504eab8b03312b23fa9249ff88cf9bd493550150c5908bd7834b5e08"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_06_mechanical_room_entrance/depth.png",
+      "size_bytes": 615284,
+      "sha256": "619062f1e46edb665ff6ade588908ce1f7f7672d6d9903715bf92da8726ff448"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_06_mechanical_room_entrance/observation_metadata.json",
+      "size_bytes": 2642,
+      "sha256": "bbd5af83724fb39a8946f3a337dd867bbb1a3e8f981ac0ddb1a9eaa57aade14b"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_06_mechanical_room_entrance/rgb.png",
+      "size_bytes": 2133310,
+      "sha256": "c36cef0a6cf405d42d0db5d4b8a04ccdfa278f4039d96ea8768cd4a9058375f8"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_07_turning_region/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "a1775aa7f41961c844475e102b1a4daa86f4a7fb35608048bced35e58bb9fb7e"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_07_turning_region/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "36be5a93fe30feec079c801dca665e037790c36c0ca442037389915eb2f470b9"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_07_turning_region/depth.png",
+      "size_bytes": 543217,
+      "sha256": "5a4ef8062cc17833fb573a1f5f68d61221173938fb7c1283b16d03aee94645a6"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_07_turning_region/observation_metadata.json",
+      "size_bytes": 2617,
+      "sha256": "5020099f5e130078a35e01a401565ddfba6876ff78ee70e6bef7e834bbb23cd2"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_07_turning_region/rgb.png",
+      "size_bytes": 1958004,
+      "sha256": "1efaab15ab3e536904f1641aec8ce533ce07ec5415139dc2807bc9b520512ff7"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_08_corridor_a_east/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "27b652cfc56ce79db2955cc7da7729b426978eda09f9aed300097c540205b326"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_08_corridor_a_east/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "4e41e43aa1059c4ba3200fd33a7a62b8fe9f2a12a5ee8a0c3a96bb9d00dcefbe"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_08_corridor_a_east/depth.png",
+      "size_bytes": 449105,
+      "sha256": "27d45f3306a7d1c1584b8cfe94309c2c2731b156692827828b68efcdbd2fadbe"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_08_corridor_a_east/observation_metadata.json",
+      "size_bytes": 2647,
+      "sha256": "80a845aab8e8df5adaca411e42ae2db7b73d45128035587139bd316360f6e387"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_08_corridor_a_east/rgb.png",
+      "size_bytes": 1923215,
+      "sha256": "d965891af4c5a45014f1dc44e2fcf4410a292dfbf18f5f5f2737b61de0c8149d"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_11_west_apron_north/depth.exr",
+      "size_bytes": 14757867,
+      "sha256": "aec8486eab6de7cb0bddec4c0dcc577ad174a2af9b57c9a1d9678af7a45450f8"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_11_west_apron_north/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "bc665610f36cca3d650b695caa70a58759bf23f23c881bedd5180fba0fda03c4"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_11_west_apron_north/depth.png",
+      "size_bytes": 459640,
+      "sha256": "1e4f9247fb7eeb269e649371650aa588ccc87d753b0c90535b83258b0cc53646"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_11_west_apron_north/observation_metadata.json",
+      "size_bytes": 2646,
+      "sha256": "08744b81d3620a43023aef8cc04d1baaefacfda348cbcb9adb80eb66f0dccd08"
+    },
+    {
+      "path": "observations/scene_03_wall_b_only/cam_11_west_apron_north/rgb.png",
+      "size_bytes": 2017665,
+      "sha256": "fc9f153cdd549fcb67db1dee064348010f28116388e68bb3fa2d8a0485c02fd6"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_01_delivery_entrance/depth.exr",
+      "size_bytes": 14757770,
+      "sha256": "4637d8a6ed92a0e7c615df2f059664c14530b47682a95ec9a8be16d289a210c6"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_01_delivery_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6d699bde080c3a6e2b48dfa27c8bca2e42dcc3da435b51f9d399c2ebf52ceb07"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_01_delivery_entrance/depth.png",
+      "size_bytes": 12200,
+      "sha256": "071965428dc9e370594b45b8bc4f9f4af76a4789931dcf607fbaeac793d97429"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_01_delivery_entrance/observation_metadata.json",
+      "size_bytes": 2483,
+      "sha256": "8a48f0aea473a5457b8c3ee025fc460da761c7a08b5a8868035ca985fb84d14b"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_01_delivery_entrance/rgb.png",
+      "size_bytes": 1975827,
+      "sha256": "79863760baf4e65f97a2c3d96a6358611f1298c61a59c6458896186bc14df3fa"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_02_corridor_a_inspection/depth.exr",
+      "size_bytes": 14757770,
+      "sha256": "d13c43662336747a27bb68b5bd83f7618b79bd1c8efa40573bf93051722d5430"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_02_corridor_a_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "21f4e4d90d9327436a859ddaf0f1d830891c1879e35253a1aea4879da466b5ec"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_02_corridor_a_inspection/depth.png",
+      "size_bytes": 12350,
+      "sha256": "be4964d3c7ca5d1c30598e65b8f15b58bad4cc20baa8bb789a9219835e1d0516"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_02_corridor_a_inspection/observation_metadata.json",
+      "size_bytes": 2494,
+      "sha256": "dccd91c6c856c46e4e8b3551b2accb3b44922025eccd7799edc29e10d2521776"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_02_corridor_a_inspection/rgb.png",
+      "size_bytes": 1712636,
+      "sha256": "55abf81e1744ee09067ca441ce60e6a00f558da0645518da6fe69ad568a344f7"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_03_corridor_b_inspection/depth.exr",
+      "size_bytes": 14757770,
+      "sha256": "58284ee22577e8e4ea6ef4cf35c532d6234ea3b37c2c7ff12b55d5c33dccafe0"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_03_corridor_b_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6e634e6a0a10d3ddadf3d9c8a14128be97ca5a4aff628c948aa213b6e8b3eb86"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_03_corridor_b_inspection/depth.png",
+      "size_bytes": 18424,
+      "sha256": "e08d01a7a8fce1fff7725585e6b793e4c88b51e2ab5fa941cc2b07cc80cb6dea"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_03_corridor_b_inspection/observation_metadata.json",
+      "size_bytes": 2497,
+      "sha256": "646ddb188578f2844479537543cad7973056b6173769acd9e15d609a9c8a4cd3"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_03_corridor_b_inspection/rgb.png",
+      "size_bytes": 1900734,
+      "sha256": "dce481894b7aab86441460277afb27fd830f89c603bb24ce2e384d48b0ceea5b"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_04_occluded_viewpoint/depth.exr",
+      "size_bytes": 14757770,
+      "sha256": "c7ddf5e8950bdd351b8aea07d1f2b6010a37d559677bd62e6c7455c734ce63ee"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_04_occluded_viewpoint/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6a2405553faa7d70e175231b2a3371e4c7ef8e5ed22873c476e10867ae6aa5ff"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_04_occluded_viewpoint/depth.png",
+      "size_bytes": 208646,
+      "sha256": "535f863d71f2eb71904c56db11409763d79c20760de744cc548f441e4241c0db"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_04_occluded_viewpoint/observation_metadata.json",
+      "size_bytes": 2653,
+      "sha256": "a6c1c31a9a34affcacbcb43f5cdac3b7a9cf3b5727b75d24161b0f0b8fa42e91"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_04_occluded_viewpoint/rgb.png",
+      "size_bytes": 1799049,
+      "sha256": "25806083c61fdf5c837da1d2e3584e5c92e41ced1dd396502e3f025244c24fe1"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_06_mechanical_room_entrance/depth.exr",
+      "size_bytes": 14757770,
+      "sha256": "fefb58e84da9bfaf111a61885f26e78c2aba6645f174a5b4eb4562774bfcf829"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_06_mechanical_room_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "755760a4f1f9ef039015ed3d2aa6e8ab7b8fdbcf76249ae0a08043af675e31dc"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_06_mechanical_room_entrance/depth.png",
+      "size_bytes": 615586,
+      "sha256": "5b01be86976d07e909cf75d064545f9884c40dc5b394f59bcffc761d47095f5f"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_06_mechanical_room_entrance/observation_metadata.json",
+      "size_bytes": 2658,
+      "sha256": "b7263b4fc0f8f20e9a6df67a4974f2d9568df5a9df034b4263604410dc9e2959"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_06_mechanical_room_entrance/rgb.png",
+      "size_bytes": 2146248,
+      "sha256": "2485da246d2708a45bad90230dd93f3709745f43cee0fe2b0b928ab6023d6576"
     },
     {
       "path": "observations/scene_04_collective_blocking/cam_07_turning_region/depth.exr",
-      "size_bytes": 14757875,
-      "sha256": "fc4aaf182548a0936068891a28f896cbe50b421859b8978b747af7704bc6a912"
+      "size_bytes": 14757770,
+      "sha256": "a3057260277aeffe8e1ebdf0e145229ed42e6e635f98585f96b06ac47e325154"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_07_turning_region/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "36be5a93fe30feec079c801dca665e037790c36c0ca442037389915eb2f470b9"
     },
     {
       "path": "observations/scene_04_collective_blocking/cam_07_turning_region/depth.png",
-      "size_bytes": 1050436,
-      "sha256": "12160103b509ec5d1ce7b32f4214ae617719b83190b391778f7bdddac1570a32"
+      "size_bytes": 543217,
+      "sha256": "5a4ef8062cc17833fb573a1f5f68d61221173938fb7c1283b16d03aee94645a6"
     },
     {
       "path": "observations/scene_04_collective_blocking/cam_07_turning_region/observation_metadata.json",
-      "size_bytes": 2476,
-      "sha256": "ef730af3d3a8ecbce97445e674889296713043d4174ef1e2997e7dd2811ed09f"
+      "size_bytes": 2633,
+      "sha256": "b20c30e8065b512a343452b01e20806ee50dc6386993331decc6d3bd798b9687"
     },
     {
       "path": "observations/scene_04_collective_blocking/cam_07_turning_region/rgb.png",
-      "size_bytes": 1780866,
-      "sha256": "cfdb758dab8c8f1eac6ff0feec98a0c07bc1be8fde8491599ebe328ee2abe725"
+      "size_bytes": 1976293,
+      "sha256": "4955ee67cfa27458c88b2c7404a3d341f85b2f742cad84f51ff0999c4bba04fe"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_10_west_apron_south/depth.exr",
+      "size_bytes": 14757770,
+      "sha256": "0c59bbfc2186e48e7ffe635f283aadd4cf5dc5d206b3ffe82222b389324f2032"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_10_west_apron_south/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6913fc0400876f643ef8f7dabac251fba16327c5125a30bd3c93f9a9161c652c"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_10_west_apron_south/depth.png",
+      "size_bytes": 245935,
+      "sha256": "d2db30d2d2158d53369cf0c99f36fd68aa59f348cc591197e68fa8760f09baea"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_10_west_apron_south/observation_metadata.json",
+      "size_bytes": 2644,
+      "sha256": "b4e1d889578498616ab28ecad95083c55c20f7f48729f808c215b8c240102480"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_10_west_apron_south/rgb.png",
+      "size_bytes": 1983731,
+      "sha256": "ee60a658fcdca5ed4ab65368f8f80d2f529db46c1d717c79430e8037c1fe0350"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_11_west_apron_north/depth.exr",
+      "size_bytes": 14757770,
+      "sha256": "e3a0b34009861c95783831810701f96f3a6fe9fffe38e958d6caf654daf11d92"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_11_west_apron_north/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "a7928b841f1ed9cefa31cb6ec1d200852a97f19ef8311aab4e4b61dcfdb85a5d"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_11_west_apron_north/depth.png",
+      "size_bytes": 367166,
+      "sha256": "053027c03a556c2b8560dc7835ee883adae04d79c4971e08e56480343f5ba5fd"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_11_west_apron_north/observation_metadata.json",
+      "size_bytes": 2662,
+      "sha256": "648866b6fafece6831deb2af0e62581676afcd33886624d8ad821258c04e7df6"
+    },
+    {
+      "path": "observations/scene_04_collective_blocking/cam_11_west_apron_north/rgb.png",
+      "size_bytes": 2010941,
+      "sha256": "158dcef044798c8a90413822b76e675f9ede05c945e49bb502d99d193a29cf4f"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_01_delivery_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6d699bde080c3a6e2b48dfa27c8bca2e42dcc3da435b51f9d399c2ebf52ceb07"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_01_delivery_entrance/depth.png",
+      "size_bytes": 12200,
+      "sha256": "071965428dc9e370594b45b8bc4f9f4af76a4789931dcf607fbaeac793d97429"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_01_delivery_entrance/observation_metadata.json",
+      "size_bytes": 2372,
+      "sha256": "39ae59ed1a88903a78c78d73e4c4cc9fae6c32e3d7a75cdd48f020b580bb3233"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_01_delivery_entrance/rgb.png",
+      "size_bytes": 1975932,
+      "sha256": "0ca3e30868e109f369e6666205c07a7776c4fefd00d7f937d797632088b9ec3b"
     },
     {
       "path": "observations/scene_05_occluded_observation/cam_04_occluded_viewpoint/depth.exr",
       "size_bytes": 14757876,
-      "sha256": "10d7e21da5e779800feee8ddf9c70b64884022a260c682cd431cc13973f8aeba"
+      "sha256": "402bce867e0a648b7f071b09c93440b248886202a0f5e1fa0355b7718005009b"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_04_occluded_viewpoint/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6a2405553faa7d70e175231b2a3371e4c7ef8e5ed22873c476e10867ae6aa5ff"
     },
     {
       "path": "observations/scene_05_occluded_observation/cam_04_occluded_viewpoint/depth.png",
-      "size_bytes": 419691,
-      "sha256": "808a5c678eff73fc428896cd711756ba02dec5d4c6a75f64659c13a60b561f67"
+      "size_bytes": 208646,
+      "sha256": "535f863d71f2eb71904c56db11409763d79c20760de744cc548f441e4241c0db"
     },
     {
       "path": "observations/scene_05_occluded_observation/cam_04_occluded_viewpoint/observation_metadata.json",
-      "size_bytes": 2498,
-      "sha256": "4ae98db2ae5a2e65f85ac7f80455b093f0c46febca2b74fe8479a5a1ae0691b0"
+      "size_bytes": 2655,
+      "sha256": "16c903a18394a9dc33e0af1792caa68dac80a3b56a564fff4f6c3fe610799cbc"
     },
     {
       "path": "observations/scene_05_occluded_observation/cam_04_occluded_viewpoint/rgb.png",
-      "size_bytes": 1643167,
-      "sha256": "818aa59d5a9b76ca1df7cb9845385e3ae32df107fde40aad95627ab9dc70fe49"
+      "size_bytes": 1799155,
+      "sha256": "da482c4be4cecd74934ca4b1fee3525e1abf9d2f3d97dceacbc4296432388a7c"
     },
     {
-      "path": "observations/scene_06_resolving_observation/cam_04_occluded_viewpoint/depth.exr",
-      "size_bytes": 14757877,
-      "sha256": "632fe7be62b48c21a0acc190a07d55ed9c6a3e64d6d4e549c4888e59c045775a"
+      "path": "observations/scene_05_occluded_observation/cam_06_mechanical_room_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "755760a4f1f9ef039015ed3d2aa6e8ab7b8fdbcf76249ae0a08043af675e31dc"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_06_mechanical_room_entrance/depth.png",
+      "size_bytes": 615586,
+      "sha256": "5b01be86976d07e909cf75d064545f9884c40dc5b394f59bcffc761d47095f5f"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_06_mechanical_room_entrance/observation_metadata.json",
+      "size_bytes": 2547,
+      "sha256": "94d6d73c469ea0442ab5378f96b10f9f1613996e4b33522e6836bc5f19f58053"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_06_mechanical_room_entrance/rgb.png",
+      "size_bytes": 2146353,
+      "sha256": "f0996f8e395e0e6bcf8d2ae4db87b9bd67d00363703d3ed936a3ea1098bca6d2"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_07_turning_region/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "36be5a93fe30feec079c801dca665e037790c36c0ca442037389915eb2f470b9"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_07_turning_region/depth.png",
+      "size_bytes": 543217,
+      "sha256": "5a4ef8062cc17833fb573a1f5f68d61221173938fb7c1283b16d03aee94645a6"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_07_turning_region/observation_metadata.json",
+      "size_bytes": 2522,
+      "sha256": "ec27e393e353f8282d69599df955700b6e5a6b07732c421d0836c162d4d20814"
+    },
+    {
+      "path": "observations/scene_05_occluded_observation/cam_07_turning_region/rgb.png",
+      "size_bytes": 1976398,
+      "sha256": "7d7f9b784d0262110b0774303db0bc55b276f468cc5ea1926179b77afbd0ac13"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_01_delivery_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6d699bde080c3a6e2b48dfa27c8bca2e42dcc3da435b51f9d399c2ebf52ceb07"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_01_delivery_entrance/depth.png",
+      "size_bytes": 12200,
+      "sha256": "071965428dc9e370594b45b8bc4f9f4af76a4789931dcf607fbaeac793d97429"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_01_delivery_entrance/observation_metadata.json",
+      "size_bytes": 2374,
+      "sha256": "933503a7d963cbf2d246fe7e3b24a7effb30fbe579ac4177609d739ef0fd208b"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_01_delivery_entrance/rgb.png",
+      "size_bytes": 1975932,
+      "sha256": "0ca3e30868e109f369e6666205c07a7776c4fefd00d7f937d797632088b9ec3b"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_04_occluded_viewpoint/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "6a2405553faa7d70e175231b2a3371e4c7ef8e5ed22873c476e10867ae6aa5ff"
     },
     {
       "path": "observations/scene_06_resolving_observation/cam_04_occluded_viewpoint/depth.png",
-      "size_bytes": 419691,
-      "sha256": "808a5c678eff73fc428896cd711756ba02dec5d4c6a75f64659c13a60b561f67"
+      "size_bytes": 208646,
+      "sha256": "535f863d71f2eb71904c56db11409763d79c20760de744cc548f441e4241c0db"
     },
     {
       "path": "observations/scene_06_resolving_observation/cam_04_occluded_viewpoint/observation_metadata.json",
-      "size_bytes": 2500,
-      "sha256": "cc58f61391a33e536565222c2c1c7c018a16bb15f4ff4453fb22613f7fb86b44"
+      "size_bytes": 2544,
+      "sha256": "3c8dc8863780a961d59ea963bbd726a2b86f945414318cc24ed7b8e6672e7da7"
     },
     {
       "path": "observations/scene_06_resolving_observation/cam_04_occluded_viewpoint/rgb.png",
-      "size_bytes": 1643168,
-      "sha256": "ca409254c623906a3f9d8b5f1a16bf69d2f1b3ce7478099a9260c2d0292d9ae5"
+      "size_bytes": 1799155,
+      "sha256": "da482c4be4cecd74934ca4b1fee3525e1abf9d2f3d97dceacbc4296432388a7c"
     },
     {
       "path": "observations/scene_06_resolving_observation/cam_05_resolving_viewpoint/depth.exr",
       "size_bytes": 14757877,
-      "sha256": "9cb09e6c35aec157a41be80dfd548515e9de9e4673f9a954df92adf384eea2c5"
+      "sha256": "690d5be39b8314acf95cd5245ed88c616afa915dd976375a7f94f06a3fd5e85a"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_05_resolving_viewpoint/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "c6bb7e280b8346b0a96c21b3769b77c853c213c0ca10cdec362e8741982b439b"
     },
     {
       "path": "observations/scene_06_resolving_observation/cam_05_resolving_viewpoint/depth.png",
-      "size_bytes": 323565,
-      "sha256": "c7dc7e3eebbde7cf1d8e397316d6e63cfea5a75b1dabd56af1d645102869fe63"
+      "size_bytes": 271687,
+      "sha256": "f553de4944622b509d6215d63814eb080d914818c0e2afc43034b1f42c159d7f"
     },
     {
       "path": "observations/scene_06_resolving_observation/cam_05_resolving_viewpoint/observation_metadata.json",
-      "size_bytes": 2517,
-      "sha256": "29f3f4925715741c85c8cf798272135c0b3b1eb4eca942892dce94b1d1b47f1f"
+      "size_bytes": 2674,
+      "sha256": "ac7dfaccb3eff8a7a47e37853db77d17ae75ab23ffbb8be7dd0f22a0e6adf584"
     },
     {
       "path": "observations/scene_06_resolving_observation/cam_05_resolving_viewpoint/rgb.png",
-      "size_bytes": 1715702,
-      "sha256": "c82fb54551234e18562ee079c80fb45d7fc4c40e66af1b0bbd4dc6652665ad87"
+      "size_bytes": 1905833,
+      "sha256": "23a01be4657cf4d42d471cb7e05d263936b51609c6715ffd3c565232dc8537a8"
     },
     {
-      "path": "observations/scene_07_verified_schedule_repair/cam_06_mechanical_room_entrance/depth.exr",
-      "size_bytes": 14757880,
-      "sha256": "c997450fad549bc967a848f9bddd8b36b9ff6dd88db319fa51684664ceab1ce8"
+      "path": "observations/scene_06_resolving_observation/cam_06_mechanical_room_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "755760a4f1f9ef039015ed3d2aa6e8ab7b8fdbcf76249ae0a08043af675e31dc"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_06_mechanical_room_entrance/depth.png",
+      "size_bytes": 615586,
+      "sha256": "5b01be86976d07e909cf75d064545f9884c40dc5b394f59bcffc761d47095f5f"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_06_mechanical_room_entrance/observation_metadata.json",
+      "size_bytes": 2549,
+      "sha256": "053f41f440a9027062555167d7f8a201d2765f4f3a56db4dc834c7413cb2ba57"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_06_mechanical_room_entrance/rgb.png",
+      "size_bytes": 2146353,
+      "sha256": "f0996f8e395e0e6bcf8d2ae4db87b9bd67d00363703d3ed936a3ea1098bca6d2"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_07_turning_region/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "36be5a93fe30feec079c801dca665e037790c36c0ca442037389915eb2f470b9"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_07_turning_region/depth.png",
+      "size_bytes": 543217,
+      "sha256": "5a4ef8062cc17833fb573a1f5f68d61221173938fb7c1283b16d03aee94645a6"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_07_turning_region/observation_metadata.json",
+      "size_bytes": 2524,
+      "sha256": "5ae88505ca8278e2996e666d0f6361b118ed53e66671b248b7274e0c736878f8"
+    },
+    {
+      "path": "observations/scene_06_resolving_observation/cam_07_turning_region/rgb.png",
+      "size_bytes": 1976398,
+      "sha256": "7d7f9b784d0262110b0774303db0bc55b276f468cc5ea1926179b77afbd0ac13"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_01_delivery_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "87ec10b0c16c2bed40513c587d21c640437f0897775b9dce1b8995a04b29e0f1"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_01_delivery_entrance/depth.png",
+      "size_bytes": 13703,
+      "sha256": "30778417a9b9f9d5d41aad37e8e01efee81f17241adb2c0a8ad7a30b2a7d51d0"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_01_delivery_entrance/observation_metadata.json",
+      "size_bytes": 2380,
+      "sha256": "a5bbb0647309499f8e115351d21a03e4c89e1313af67bb4dbfa9af57ca86a2fd"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_01_delivery_entrance/rgb.png",
+      "size_bytes": 1969635,
+      "sha256": "288aa119874131c072e8794da6a77a5ca1b6e9b568181a4f3a1270873f34ec6f"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_02_corridor_a_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "21f4e4d90d9327436a859ddaf0f1d830891c1879e35253a1aea4879da466b5ec"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_02_corridor_a_inspection/depth.png",
+      "size_bytes": 12350,
+      "sha256": "be4964d3c7ca5d1c30598e65b8f15b58bad4cc20baa8bb789a9219835e1d0516"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_02_corridor_a_inspection/observation_metadata.json",
+      "size_bytes": 2391,
+      "sha256": "e2bfa4cfd915b0d2b6c8837bcaba57eb9e873a82d2bc417377a952919399dc55"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_02_corridor_a_inspection/rgb.png",
+      "size_bytes": 1712623,
+      "sha256": "e021b3466806e9de97cdfd2cfe7e43afc165725b09a2512b81520b752d750085"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_03_corridor_b_inspection/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "126241ef34a9d0938bc0193ebcdf7649766fc19616f1f130d4c2a72883568bab"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_03_corridor_b_inspection/depth.png",
+      "size_bytes": 25847,
+      "sha256": "75ec56ca72885c5bf26cb27e4035fbf58977123c8f2d0f85ec9f0f0f61a9cfae"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_03_corridor_b_inspection/observation_metadata.json",
+      "size_bytes": 2394,
+      "sha256": "f384b39751874aed4aa131b19a618925f21d1e3b69c374b86f6a72868fa80308"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_03_corridor_b_inspection/rgb.png",
+      "size_bytes": 1893001,
+      "sha256": "5e6b919fe79a845ccc5074e6345e482e52d907917b30c9ba720c7efc184e44ab"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_06_mechanical_room_entrance/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "164aa371384dd4b5aea394d299aeefc089f7c475107ded557c83eed68dffa008"
     },
     {
       "path": "observations/scene_07_verified_schedule_repair/cam_06_mechanical_room_entrance/depth.png",
-      "size_bytes": 947150,
-      "sha256": "4dd453a4d4acfdfd64029937652cb632f9f59376d22b7463ab754cb98240ef95"
+      "size_bytes": 617298,
+      "sha256": "7d5c48098bae8f4889c5a6c5c680152dd665f170e84a21b743113b4da37416b0"
     },
     {
       "path": "observations/scene_07_verified_schedule_repair/cam_06_mechanical_room_entrance/observation_metadata.json",
-      "size_bytes": 2521,
-      "sha256": "35e2c8d65180f451ac20117e939ce9b3c55e067e73fe05149ea2e7c05875758f"
+      "size_bytes": 2555,
+      "sha256": "b2935b395ec7be30ce6db05a3a261ee92809c429a5bafeede105aa61486a5520"
     },
     {
       "path": "observations/scene_07_verified_schedule_repair/cam_06_mechanical_room_entrance/rgb.png",
-      "size_bytes": 1945815,
-      "sha256": "082690675fd43c9ee79fda8f4a9ba393871fabe8e6ad6d091d474f771f68a557"
+      "size_bytes": 2127961,
+      "sha256": "88edf84d5b18de9be12669e4a719f33dd7f462aa884faf21b6781c45b7ce5cb6"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_07_turning_region/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "36be5a93fe30feec079c801dca665e037790c36c0ca442037389915eb2f470b9"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_07_turning_region/depth.png",
+      "size_bytes": 543217,
+      "sha256": "5a4ef8062cc17833fb573a1f5f68d61221173938fb7c1283b16d03aee94645a6"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_07_turning_region/observation_metadata.json",
+      "size_bytes": 2530,
+      "sha256": "98fb67f251c1e030421fd520dde83bb3ce0bbb23fd2ea05951cb2986a0bf628e"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_07_turning_region/rgb.png",
+      "size_bytes": 1975045,
+      "sha256": "722609ac32a4e91356714f17505922f9e6ef67cc51238dcd0a67c2ba8f8ecfc8"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_09_corridor_b_east/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "1795df9839742ea4448c00fadc65e098213d587a342e7507de5c81b3b496f715"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_09_corridor_b_east/depth.png",
+      "size_bytes": 443122,
+      "sha256": "dfd2b5fbb0e129124fbfea410dcf0b2eef58469fe2d39f67701532508a0c33ed"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_09_corridor_b_east/observation_metadata.json",
+      "size_bytes": 2562,
+      "sha256": "a576fb5f2c5716ef3098bf4d9fc2c4e7344971586a9aa810d91f0b4ac35d65ea"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_09_corridor_b_east/rgb.png",
+      "size_bytes": 1920039,
+      "sha256": "565056425773e99a7a27cbbd4c5fc2f5f777e14d9c5333d6a51f6899fd76f1a2"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_10_west_apron_south/depth.npy",
+      "size_bytes": 3686528,
+      "sha256": "0b29439f95c9cd03c7cb7d7d5df513df2fe776f57f2b62314268143cec17e0e6"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_10_west_apron_south/depth.png",
+      "size_bytes": 310017,
+      "sha256": "e5c90704bfbac9c568c627ac64e938fa704ebd179be8fc0aa5e6623b13188e3a"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_10_west_apron_south/observation_metadata.json",
+      "size_bytes": 2541,
+      "sha256": "05cad34ac2b06153531a44f6ac102e02bcd7ddc58fe7a61db97c21ded53dd008"
+    },
+    {
+      "path": "observations/scene_07_verified_schedule_repair/cam_10_west_apron_south/rgb.png",
+      "size_bytes": 1970408,
+      "sha256": "1990f2f8ab76c8ad0f3de2248f74a520692bdacd0f722c0f6178074fdda6dbf5"
     },
     {
       "path": "presentation/asset_a_hero.png",
-      "size_bytes": 7445035,
-      "sha256": "49ad7edde698d95281bb4b6aa48e9bc089b0ec49fcb2a183fef57c39bb2ee07e"
+      "size_bytes": 3529886,
+      "sha256": "c332e10547e1674eeb15310ddcba1653ba7410fbc05860965c18ebe04d392ec5"
     },
     {
       "path": "presentation/asset_b_cutaway_annotated.png",
-      "size_bytes": 3195927,
-      "sha256": "379294a48354ab06a01c5373fcacfa35c9855777810f56738558814a9d8b863d"
+      "size_bytes": 673127,
+      "sha256": "52ec258203bdd4565826db5b594200a9ce2a6a5262768b3e65d779f8184c7392"
     },
     {
       "path": "presentation/asset_b_cutaway_raw.png",
-      "size_bytes": 2932827,
-      "sha256": "a37233ccf002d4970554b354942010641163c71981755a89e8ab6ea7b182b59d"
+      "size_bytes": 615802,
+      "sha256": "b0765ada129cde8d99667ce5c65ba1ff790cdb9b7d55db212d2743a61a95ab47"
     },
     {
       "path": "presentation/asset_c_collective_blocking.png",
-      "size_bytes": 251913,
-      "sha256": "b8f362f79a0ed35df899d709e4cc9e536413521b303fa16a515f55d2268cb263"
+      "size_bytes": 268659,
+      "sha256": "d5c9b09c753c464d1336e8d4cdd3c25a1fc56471c4076297b3e2d5a3598024a7"
     },
     {
       "path": "presentation/asset_d_active_perception.png",
-      "size_bytes": 1211104,
-      "sha256": "963bc8ef3aff676bb565414307804faa09a0586255ef466b5e86657472c0deb7"
+      "size_bytes": 1100608,
+      "sha256": "f8ed1664d8d673adf86be50453b97dd1c2e210a39d3099e57f2ebe780b55fb3e"
     },
     {
       "path": "presentation/asset_e_schedule_repair.png",
-      "size_bytes": 145418,
-      "sha256": "e7318a977966ac8fa927c048b04e1796cdec867e367ec9c322072ce6977850f2"
+      "size_bytes": 137364,
+      "sha256": "2a48aeb666edbef9c2203526828e86b420ad0e8cbc83477cb875d4714dd84ae6"
     },
     {
       "path": "presentation/asset_f_swept_verification.mp4",
-      "size_bytes": 37462,
-      "sha256": "daa4835724c34366e8e17458417ad1c75a051c85d42f719784b951d9a87683e9"
+      "size_bytes": 37705,
+      "sha256": "a14d7cabc5b66a1d122c7be615369acec95f588644aa3b246fbd0430ab8640be"
     },
     {
       "path": "presentation/asset_g_cinematic_demo.mp4",
-      "size_bytes": 985791,
-      "sha256": "da7940e875b2367f206762e859690cba489a237441dc7f5c39f7bba1019e97cd"
+      "size_bytes": 816708,
+      "sha256": "94bd368d100587cda7ea9487f02f526f2ffa09d0f4e1d742de9c39cc5bde78c2"
     },
     {
       "path": "project_context/project_context.json",
@@ -281,23 +1191,103 @@
     },
     {
       "path": "reference/scene_01_baseline/cam_01_delivery_entrance/segmentation_instance.png",
-      "size_bytes": 12253,
-      "sha256": "2cdf9ad92c861b64bc0d05fb6fd25acfebe1e2e9db294296c4d02e0f569c5667"
+      "size_bytes": 8062,
+      "sha256": "18c4b5940520b290b21ca447df10377d15f91120a9f2af6069978586fadeab6a"
     },
     {
       "path": "reference/scene_01_baseline/cam_01_delivery_entrance/segmentation_semantic.png",
-      "size_bytes": 11230,
-      "sha256": "7ec74d114320fa2297490e1f6ce45460174fac25dd0e52ce46448cd5a927b881"
+      "size_bytes": 6532,
+      "sha256": "32e8b77594b9f45ad03ae4f561560ba4e52d4f9a99283a83c02e828b0257aa82"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_02_corridor_a_inspection/segmentation_instance.png",
+      "size_bytes": 15030,
+      "sha256": "990be57bd5d509f7f77edbe57b2e6e4c3b1cb58c7fe2fb47f2f4545740c6136b"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_02_corridor_a_inspection/segmentation_semantic.png",
+      "size_bytes": 11209,
+      "sha256": "e140b108e57c6f76a3d21c9f5aabf59bff994131c6829e980f004722452ef58c"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_03_corridor_b_inspection/segmentation_instance.png",
+      "size_bytes": 14523,
+      "sha256": "04ca0b6c8ecbe8331af439b8289e7580efcad2dea67515639e421e6d31b3f211"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_03_corridor_b_inspection/segmentation_semantic.png",
+      "size_bytes": 12161,
+      "sha256": "7bde0e3ff434c907aba2ef2e6fc2d375b792b48f61fc6d4ae2c12272403a2776"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_04_occluded_viewpoint/segmentation_instance.png",
+      "size_bytes": 13259,
+      "sha256": "fd2ee62f8865ef5ee444bc90ee22ac349a46d7605800d0b343813b1ec96d9edd"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_04_occluded_viewpoint/segmentation_semantic.png",
+      "size_bytes": 9054,
+      "sha256": "4fb4a84aaf9acf0f301203b0e5bfcb93ca76795eecf868e50b3215d2eda588c3"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_06_mechanical_room_entrance/segmentation_instance.png",
+      "size_bytes": 7633,
+      "sha256": "9bb2a668f5b121a9b9c00955fbb6d50d12c1b0d5faf741196c64d5404d1d2c79"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_06_mechanical_room_entrance/segmentation_semantic.png",
+      "size_bytes": 7294,
+      "sha256": "292a77f4bd7ff938fc4c3fa0afae223465b568045c558ac1224490bfb18302b7"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_07_turning_region/segmentation_instance.png",
+      "size_bytes": 7852,
+      "sha256": "b10f6f443cc91087f7eb35b5dbbfdbc95b2eaa436e16b841a76d8fa29cc018af"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_07_turning_region/segmentation_semantic.png",
+      "size_bytes": 6619,
+      "sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_09_corridor_b_east/segmentation_instance.png",
+      "size_bytes": 8133,
+      "sha256": "381957201dfbc72b6524b213d3649b4539700e6606e7f7bb37e61868aff27a84"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_09_corridor_b_east/segmentation_semantic.png",
+      "size_bytes": 6313,
+      "sha256": "9ffcc3ccf7e7e0cc9a86671b26c0da68a357a817213a2847f710c08079e10410"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_10_west_apron_south/segmentation_instance.png",
+      "size_bytes": 12935,
+      "sha256": "da7343699e07803c31859f159a8a11103e534213c5c6784728899a0bda7a5a37"
+    },
+    {
+      "path": "reference/scene_01_baseline/cam_10_west_apron_south/segmentation_semantic.png",
+      "size_bytes": 10341,
+      "sha256": "82476bbabbcd504077c2327436fa6070e9ef048715e6081630722c6d10d2b5c0"
     },
     {
       "path": "reference/scene_01_baseline/reference_scene.json",
-      "size_bytes": 11963,
-      "sha256": "542ca6a4ed6dabe658b150da7a38574f0be6b4287255b711ff23e7c8cf7ca970"
+      "size_bytes": 14087,
+      "sha256": "08c5bdb29b2a47be1687768869a3b50a797a9ed9e65c78e2885abc69e6aa2f7b"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_01_delivery_entrance/segmentation_instance.png",
+      "size_bytes": 7563,
+      "sha256": "8890d962ab4165d32231d9840958291b55f9302c386d07bf433f57a68dbd0f10"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_01_delivery_entrance/segmentation_semantic.png",
+      "size_bytes": 6262,
+      "sha256": "cb4d78a71290248726b07100ed9222c0c048cb42083a317d5ca5c5fc9d3c9bb0"
     },
     {
       "path": "reference/scene_02_wall_a_only/cam_02_corridor_a_inspection/segmentation_instance.png",
       "size_bytes": 6729,
-      "sha256": "081e1f65d2d6968a3f13b409c35ecd34810646981f3e48f876ba68bc5cd0d865"
+      "sha256": "8ae7a9b514dc5dab47a97f0b9239b1bc1a99de4fb209a44b857a634c29c13444"
     },
     {
       "path": "reference/scene_02_wall_a_only/cam_02_corridor_a_inspection/segmentation_semantic.png",
@@ -305,14 +1295,84 @@
       "sha256": "267ca9399adc1ab6ef3eca28a79bbc87ea60412e0796746f802159dd9b9c9334"
     },
     {
+      "path": "reference/scene_02_wall_a_only/cam_03_corridor_b_inspection/segmentation_instance.png",
+      "size_bytes": 14523,
+      "sha256": "04ca0b6c8ecbe8331af439b8289e7580efcad2dea67515639e421e6d31b3f211"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_03_corridor_b_inspection/segmentation_semantic.png",
+      "size_bytes": 12161,
+      "sha256": "7bde0e3ff434c907aba2ef2e6fc2d375b792b48f61fc6d4ae2c12272403a2776"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_06_mechanical_room_entrance/segmentation_instance.png",
+      "size_bytes": 7523,
+      "sha256": "3d259b9fd7b0be5d1d067b798ce41850dc3296c80defd0c4517c84c476ba8a47"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_06_mechanical_room_entrance/segmentation_semantic.png",
+      "size_bytes": 7232,
+      "sha256": "e37dc39a0286dacea2b71f37c24cfdb9905624446d0bf068a5c75300628fb11d"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_07_turning_region/segmentation_instance.png",
+      "size_bytes": 7852,
+      "sha256": "b10f6f443cc91087f7eb35b5dbbfdbc95b2eaa436e16b841a76d8fa29cc018af"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_07_turning_region/segmentation_semantic.png",
+      "size_bytes": 6619,
+      "sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_09_corridor_b_east/segmentation_instance.png",
+      "size_bytes": 8133,
+      "sha256": "381957201dfbc72b6524b213d3649b4539700e6606e7f7bb37e61868aff27a84"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_09_corridor_b_east/segmentation_semantic.png",
+      "size_bytes": 6313,
+      "sha256": "9ffcc3ccf7e7e0cc9a86671b26c0da68a357a817213a2847f710c08079e10410"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_10_west_apron_south/segmentation_instance.png",
+      "size_bytes": 12935,
+      "sha256": "da7343699e07803c31859f159a8a11103e534213c5c6784728899a0bda7a5a37"
+    },
+    {
+      "path": "reference/scene_02_wall_a_only/cam_10_west_apron_south/segmentation_semantic.png",
+      "size_bytes": 10341,
+      "sha256": "82476bbabbcd504077c2327436fa6070e9ef048715e6081630722c6d10d2b5c0"
+    },
+    {
       "path": "reference/scene_02_wall_a_only/reference_scene.json",
-      "size_bytes": 12524,
-      "sha256": "4fee1d0f46d9983c27aa9d52e02d6e3706f66a469460d2c38b45c82f4adb9025"
+      "size_bytes": 14255,
+      "sha256": "0a913cf9864d3a688090b4efbb4c12670665c4b8f34f3afe617bb2abb7fb08bd"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_01_delivery_entrance/segmentation_instance.png",
+      "size_bytes": 7807,
+      "sha256": "29161fb6651c46e52fe1a4877e9bac1e8ccad41a1b7633a1f35bb83284b16bbe"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_01_delivery_entrance/segmentation_semantic.png",
+      "size_bytes": 6729,
+      "sha256": "6b6a21f9eb23e9ee69b62a22de8364171d5acd4560c9bcd06b1bb83abadb4f75"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_02_corridor_a_inspection/segmentation_instance.png",
+      "size_bytes": 15030,
+      "sha256": "990be57bd5d509f7f77edbe57b2e6e4c3b1cb58c7fe2fb47f2f4545740c6136b"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_02_corridor_a_inspection/segmentation_semantic.png",
+      "size_bytes": 11209,
+      "sha256": "e140b108e57c6f76a3d21c9f5aabf59bff994131c6829e980f004722452ef58c"
     },
     {
       "path": "reference/scene_03_wall_b_only/cam_03_corridor_b_inspection/segmentation_instance.png",
       "size_bytes": 13062,
-      "sha256": "1e78071214d2e4e2650253245575e65da8cc7a3eddf25af2240756a8a0a7beef"
+      "sha256": "af7efcf472e0797a0573922700861e7fa106ce5810d610c5520c37b020f52984"
     },
     {
       "path": "reference/scene_03_wall_b_only/cam_03_corridor_b_inspection/segmentation_semantic.png",
@@ -320,9 +1380,99 @@
       "sha256": "6ddb38975b9c10f8c11438a1c605412376cb8a5b4fc88e78bc0be64de353834d"
     },
     {
+      "path": "reference/scene_03_wall_b_only/cam_06_mechanical_room_entrance/segmentation_instance.png",
+      "size_bytes": 8395,
+      "sha256": "e623823335a8766ec518bea40648f43247e48621481731758098ad09ba3e9027"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_06_mechanical_room_entrance/segmentation_semantic.png",
+      "size_bytes": 7158,
+      "sha256": "098ab23354119a5c6083f5b9e400704cb61f98bcd80540944b0577393d17e93b"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_07_turning_region/segmentation_instance.png",
+      "size_bytes": 7852,
+      "sha256": "b10f6f443cc91087f7eb35b5dbbfdbc95b2eaa436e16b841a76d8fa29cc018af"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_07_turning_region/segmentation_semantic.png",
+      "size_bytes": 6619,
+      "sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_08_corridor_a_east/segmentation_instance.png",
+      "size_bytes": 9511,
+      "sha256": "3c790a460c23186eacfff1aa2bc440a4b462cfd90f62dc13a9f8189834d39e44"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_08_corridor_a_east/segmentation_semantic.png",
+      "size_bytes": 7159,
+      "sha256": "ace1979a08abf0d6a429ee8b0a3f638dcdf51530140ef9a41d32d658773e2b0d"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_11_west_apron_north/segmentation_instance.png",
+      "size_bytes": 10621,
+      "sha256": "89a6753a14094712f8bf01f7d67bfb348cacb60fd2d35b2f341a370ce5ff1000"
+    },
+    {
+      "path": "reference/scene_03_wall_b_only/cam_11_west_apron_north/segmentation_semantic.png",
+      "size_bytes": 8404,
+      "sha256": "21e48e5f884a798d1714d69ddc3dc32a465888509f2c16faa0698485ebdcf577"
+    },
+    {
       "path": "reference/scene_03_wall_b_only/reference_scene.json",
-      "size_bytes": 12519,
-      "sha256": "1a7993221803dcd4d9f18cfd145d50e8fe0e8ea4be4919c2755a2c42a3d39a36"
+      "size_bytes": 14250,
+      "sha256": "613199333826f9f7c1fcef85f7cf3f7b68f42456b0725eb100b6e21fba8736e9"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_01_delivery_entrance/segmentation_instance.png",
+      "size_bytes": 7320,
+      "sha256": "84e717841e0efdd846614a403fa51461dc1e0123c5457052f525bc246e1e3c66"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_01_delivery_entrance/segmentation_semantic.png",
+      "size_bytes": 5957,
+      "sha256": "bef45d7c13901e468c1d0294c48beba13e449e6e0e04176e40f882f80a03b616"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_02_corridor_a_inspection/segmentation_instance.png",
+      "size_bytes": 6729,
+      "sha256": "8ae7a9b514dc5dab47a97f0b9239b1bc1a99de4fb209a44b857a634c29c13444"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_02_corridor_a_inspection/segmentation_semantic.png",
+      "size_bytes": 5477,
+      "sha256": "267ca9399adc1ab6ef3eca28a79bbc87ea60412e0796746f802159dd9b9c9334"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_03_corridor_b_inspection/segmentation_instance.png",
+      "size_bytes": 13062,
+      "sha256": "1e78071214d2e4e2650253245575e65da8cc7a3eddf25af2240756a8a0a7beef"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_03_corridor_b_inspection/segmentation_semantic.png",
+      "size_bytes": 10642,
+      "sha256": "6ddb38975b9c10f8c11438a1c605412376cb8a5b4fc88e78bc0be64de353834d"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_04_occluded_viewpoint/segmentation_instance.png",
+      "size_bytes": 8612,
+      "sha256": "c3811ff487409a2150562b5a0665492d074cc033149a25cd4fe02cdf00277e35"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_04_occluded_viewpoint/segmentation_semantic.png",
+      "size_bytes": 5643,
+      "sha256": "4d74b3dd5ccc4cfacce6ea670967153f8c28c4fab92af299f98a0f9cdf216570"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_06_mechanical_room_entrance/segmentation_instance.png",
+      "size_bytes": 8293,
+      "sha256": "6d95d999cc58d81fdf0ea1b5b657c408e95eba8c06565c0bfb8218d65ad0260b"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_06_mechanical_room_entrance/segmentation_semantic.png",
+      "size_bytes": 7104,
+      "sha256": "0acbabae8611b819ded44cb55693acb6e4bfc88b0400e924f1a9e81522b86223"
     },
     {
       "path": "reference/scene_04_collective_blocking/cam_07_turning_region/segmentation_instance.png",
@@ -335,14 +1485,44 @@
       "sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88"
     },
     {
+      "path": "reference/scene_04_collective_blocking/cam_10_west_apron_south/segmentation_instance.png",
+      "size_bytes": 12040,
+      "sha256": "eb4cbe1d457a0166a0962d1cb670a294c92916dc199bc6d2479bd79477dec93e"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_10_west_apron_south/segmentation_semantic.png",
+      "size_bytes": 9930,
+      "sha256": "07e1536e96ff484be4e5d44a732808fe37634dd25549aee0aefc4914dba3b6c0"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_11_west_apron_north/segmentation_instance.png",
+      "size_bytes": 9657,
+      "sha256": "b3efe69613d572c828cf6966b2e2b36c8a0ab14986bf97ed0976c01e4367b607"
+    },
+    {
+      "path": "reference/scene_04_collective_blocking/cam_11_west_apron_north/segmentation_semantic.png",
+      "size_bytes": 7372,
+      "sha256": "8201c68377b2d05a7d13624a5d5bacd81f364bcc62eda99d9085b8e156a4570a"
+    },
+    {
       "path": "reference/scene_04_collective_blocking/reference_scene.json",
-      "size_bytes": 13059,
-      "sha256": "c7dafa3d7fe00348e7cd8c2f11433000637dc70299732ad696b79f2408b87e08"
+      "size_bytes": 15196,
+      "sha256": "cc45715bc73934d74f41b378bb72de633a75b314125b410564bea4acd911510c"
+    },
+    {
+      "path": "reference/scene_05_occluded_observation/cam_01_delivery_entrance/segmentation_instance.png",
+      "size_bytes": 7320,
+      "sha256": "84e717841e0efdd846614a403fa51461dc1e0123c5457052f525bc246e1e3c66"
+    },
+    {
+      "path": "reference/scene_05_occluded_observation/cam_01_delivery_entrance/segmentation_semantic.png",
+      "size_bytes": 5957,
+      "sha256": "bef45d7c13901e468c1d0294c48beba13e449e6e0e04176e40f882f80a03b616"
     },
     {
       "path": "reference/scene_05_occluded_observation/cam_04_occluded_viewpoint/segmentation_instance.png",
       "size_bytes": 8612,
-      "sha256": "734fd81f486dd79108fb2984cfe1d9463fe4a29b68731d7352ef83319a03cb5e"
+      "sha256": "c3811ff487409a2150562b5a0665492d074cc033149a25cd4fe02cdf00277e35"
     },
     {
       "path": "reference/scene_05_occluded_observation/cam_04_occluded_viewpoint/segmentation_semantic.png",
@@ -350,14 +1530,44 @@
       "sha256": "4d74b3dd5ccc4cfacce6ea670967153f8c28c4fab92af299f98a0f9cdf216570"
     },
     {
+      "path": "reference/scene_05_occluded_observation/cam_06_mechanical_room_entrance/segmentation_instance.png",
+      "size_bytes": 8293,
+      "sha256": "6d95d999cc58d81fdf0ea1b5b657c408e95eba8c06565c0bfb8218d65ad0260b"
+    },
+    {
+      "path": "reference/scene_05_occluded_observation/cam_06_mechanical_room_entrance/segmentation_semantic.png",
+      "size_bytes": 7104,
+      "sha256": "0acbabae8611b819ded44cb55693acb6e4bfc88b0400e924f1a9e81522b86223"
+    },
+    {
+      "path": "reference/scene_05_occluded_observation/cam_07_turning_region/segmentation_instance.png",
+      "size_bytes": 7852,
+      "sha256": "b10f6f443cc91087f7eb35b5dbbfdbc95b2eaa436e16b841a76d8fa29cc018af"
+    },
+    {
+      "path": "reference/scene_05_occluded_observation/cam_07_turning_region/segmentation_semantic.png",
+      "size_bytes": 6619,
+      "sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88"
+    },
+    {
       "path": "reference/scene_05_occluded_observation/reference_scene.json",
-      "size_bytes": 13057,
-      "sha256": "57ba6a927128005cf942408b35721a961cf7ee7c0326c11e14ab1618fc9c05e1"
+      "size_bytes": 13651,
+      "sha256": "5c5559d9b2777734cd4aa9b63d843ae4bd75f5dc3b4ac5f5319c028a7682403c"
+    },
+    {
+      "path": "reference/scene_06_resolving_observation/cam_01_delivery_entrance/segmentation_instance.png",
+      "size_bytes": 7320,
+      "sha256": "84e717841e0efdd846614a403fa51461dc1e0123c5457052f525bc246e1e3c66"
+    },
+    {
+      "path": "reference/scene_06_resolving_observation/cam_01_delivery_entrance/segmentation_semantic.png",
+      "size_bytes": 5957,
+      "sha256": "bef45d7c13901e468c1d0294c48beba13e449e6e0e04176e40f882f80a03b616"
     },
     {
       "path": "reference/scene_06_resolving_observation/cam_04_occluded_viewpoint/segmentation_instance.png",
       "size_bytes": 8612,
-      "sha256": "734fd81f486dd79108fb2984cfe1d9463fe4a29b68731d7352ef83319a03cb5e"
+      "sha256": "c3811ff487409a2150562b5a0665492d074cc033149a25cd4fe02cdf00277e35"
     },
     {
       "path": "reference/scene_06_resolving_observation/cam_04_occluded_viewpoint/segmentation_semantic.png",
@@ -366,78 +1576,163 @@
     },
     {
       "path": "reference/scene_06_resolving_observation/cam_05_resolving_viewpoint/segmentation_instance.png",
-      "size_bytes": 10891,
-      "sha256": "7a79f886496381622d01d09f3ad608f73ab297d52a601da617ce1a8ffef19597"
+      "size_bytes": 10532,
+      "sha256": "e5500fc67cdc49e7d4b544bd14ef80206017584eafd7dc3da63f0ea4158f6ac0"
     },
     {
       "path": "reference/scene_06_resolving_observation/cam_05_resolving_viewpoint/segmentation_semantic.png",
-      "size_bytes": 9682,
-      "sha256": "689a8540d2ea69b66673753e0f7d8ec4d00aab8a1a97a235146f5e541485b087"
+      "size_bytes": 8967,
+      "sha256": "b1a5eb8fc9576e635bd59a7363ff1f0841df07cebd889287c1f35a4d7b9a2340"
+    },
+    {
+      "path": "reference/scene_06_resolving_observation/cam_06_mechanical_room_entrance/segmentation_instance.png",
+      "size_bytes": 8293,
+      "sha256": "6d95d999cc58d81fdf0ea1b5b657c408e95eba8c06565c0bfb8218d65ad0260b"
+    },
+    {
+      "path": "reference/scene_06_resolving_observation/cam_06_mechanical_room_entrance/segmentation_semantic.png",
+      "size_bytes": 7104,
+      "sha256": "0acbabae8611b819ded44cb55693acb6e4bfc88b0400e924f1a9e81522b86223"
+    },
+    {
+      "path": "reference/scene_06_resolving_observation/cam_07_turning_region/segmentation_instance.png",
+      "size_bytes": 7852,
+      "sha256": "b10f6f443cc91087f7eb35b5dbbfdbc95b2eaa436e16b841a76d8fa29cc018af"
+    },
+    {
+      "path": "reference/scene_06_resolving_observation/cam_07_turning_region/segmentation_semantic.png",
+      "size_bytes": 6619,
+      "sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88"
     },
     {
       "path": "reference/scene_06_resolving_observation/reference_scene.json",
-      "size_bytes": 13467,
-      "sha256": "01d929cbd678abe7622190d68e79aaa44ef83137b872378e6a71f339cdb07e62"
+      "size_bytes": 14061,
+      "sha256": "8ac7e31207f56385f7b03da63212eadbe94316b7ba172e6b85be1a64e860b407"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_01_delivery_entrance/segmentation_instance.png",
+      "size_bytes": 7563,
+      "sha256": "8890d962ab4165d32231d9840958291b55f9302c386d07bf433f57a68dbd0f10"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_01_delivery_entrance/segmentation_semantic.png",
+      "size_bytes": 6262,
+      "sha256": "cb4d78a71290248726b07100ed9222c0c048cb42083a317d5ca5c5fc9d3c9bb0"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_02_corridor_a_inspection/segmentation_instance.png",
+      "size_bytes": 6729,
+      "sha256": "8ae7a9b514dc5dab47a97f0b9239b1bc1a99de4fb209a44b857a634c29c13444"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_02_corridor_a_inspection/segmentation_semantic.png",
+      "size_bytes": 5477,
+      "sha256": "267ca9399adc1ab6ef3eca28a79bbc87ea60412e0796746f802159dd9b9c9334"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_03_corridor_b_inspection/segmentation_instance.png",
+      "size_bytes": 14523,
+      "sha256": "04ca0b6c8ecbe8331af439b8289e7580efcad2dea67515639e421e6d31b3f211"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_03_corridor_b_inspection/segmentation_semantic.png",
+      "size_bytes": 12161,
+      "sha256": "7bde0e3ff434c907aba2ef2e6fc2d375b792b48f61fc6d4ae2c12272403a2776"
     },
     {
       "path": "reference/scene_07_verified_schedule_repair/cam_06_mechanical_room_entrance/segmentation_instance.png",
-      "size_bytes": 7398,
-      "sha256": "78f86bd871d156faa9cf7ddf968f5d33114dee69d4170e83e407bacedaac1dde"
+      "size_bytes": 7523,
+      "sha256": "3d259b9fd7b0be5d1d067b798ce41850dc3296c80defd0c4517c84c476ba8a47"
     },
     {
       "path": "reference/scene_07_verified_schedule_repair/cam_06_mechanical_room_entrance/segmentation_semantic.png",
-      "size_bytes": 4743,
-      "sha256": "c7eb8f119785cfc10492ce1a15ddc46914435384e60ae3dcd97ffa7aca60ca0b"
+      "size_bytes": 7232,
+      "sha256": "e37dc39a0286dacea2b71f37c24cfdb9905624446d0bf068a5c75300628fb11d"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_07_turning_region/segmentation_instance.png",
+      "size_bytes": 7852,
+      "sha256": "b10f6f443cc91087f7eb35b5dbbfdbc95b2eaa436e16b841a76d8fa29cc018af"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_07_turning_region/segmentation_semantic.png",
+      "size_bytes": 6619,
+      "sha256": "8b536ae6265860956310a40cf307cd5b3418c57f4ced3836646e46bdb4cc8c88"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_09_corridor_b_east/segmentation_instance.png",
+      "size_bytes": 8133,
+      "sha256": "381957201dfbc72b6524b213d3649b4539700e6606e7f7bb37e61868aff27a84"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_09_corridor_b_east/segmentation_semantic.png",
+      "size_bytes": 6313,
+      "sha256": "9ffcc3ccf7e7e0cc9a86671b26c0da68a357a817213a2847f710c08079e10410"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_10_west_apron_south/segmentation_instance.png",
+      "size_bytes": 12935,
+      "sha256": "da7343699e07803c31859f159a8a11103e534213c5c6784728899a0bda7a5a37"
+    },
+    {
+      "path": "reference/scene_07_verified_schedule_repair/cam_10_west_apron_south/segmentation_semantic.png",
+      "size_bytes": 10341,
+      "sha256": "82476bbabbcd504077c2327436fa6070e9ef048715e6081630722c6d10d2b5c0"
     },
     {
       "path": "reference/scene_07_verified_schedule_repair/reference_scene.json",
-      "size_bytes": 12564,
-      "sha256": "85bc4b6bc41b7aa13d1224c9f1d378176479b579538488576fd80adb4cdbe01a"
+      "size_bytes": 14285,
+      "sha256": "e0bc512573f4c8e1f8b8c18b844b10e93b9a230f8d4abd9ef848a1a0120bd119"
     },
     {
       "path": "scripts/build_blender_env.py",
-      "size_bytes": 33457,
-      "sha256": "44a2cb97f3be72b6aca8c2839f6bb4c2feffecec865ad8709bbca84279e79dad"
+      "size_bytes": 37338,
+      "sha256": "1ee888bd43307c1a13de23069199680574704fba3c645d0dbd4042a44d01c59b"
     },
     {
       "path": "scripts/generate_manifest.py",
-      "size_bytes": 1826,
-      "sha256": "bbcccea90cdb9a1529bae12fc2541d9d4875fda7d2a5ca18a59dcce381e611cd"
+      "size_bytes": 1858,
+      "sha256": "40bede64e02c4450710c08e2d536255764802a9c8388d3e51692ec91c49fa5f3"
     },
     {
       "path": "scripts/generate_presentation.py",
-      "size_bytes": 18298,
-      "sha256": "5dfdee0f9080c21a9754cd27279675d2be0125fe3fa5899c2a9bb030a6e1ef33"
+      "size_bytes": 26795,
+      "sha256": "acb755df0266d2401bc22ac64705b780e1c13d019a68fc65fe2910029efecd5a"
+    },
+    {
+      "path": "scripts/render_archviz_assets.py",
+      "size_bytes": 19737,
+      "sha256": "0a89e5cc918252cdf7a4c286370ad456537176ff8f064845dabcc5755865ebca"
     },
     {
       "path": "scripts/render_hero_and_cutaway.py",
-      "size_bytes": 3148,
-      "sha256": "bcb1b0025db9842ad0e09c4ea998ca52e882d9ea87efb2ae09fc035338e530f8"
+      "size_bytes": 3179,
+      "sha256": "18c99cdb6e6ccb5964388029c41fe9c4f099d39f3ca409394630e8e4d318aa41"
     },
     {
       "path": "scripts/scene_spec.py",
-      "size_bytes": 15717,
-      "sha256": "2381cacf9cb85846d10edffce3865bf8126995400ad7f0721313bb1695829b13"
+      "size_bytes": 20239,
+      "sha256": "660b9a398ee4a070b4bd9ea972b662719553e03d71be8b3e202c0bb94deac50c"
     },
     {
       "path": "scripts/validate_geometry_early.py",
-      "size_bytes": 8923,
-      "sha256": "0f41142ccbf49ec7cd4a1894a564df43129860c53a3947f05ba8408f8fa477a3"
+      "size_bytes": 9094,
+      "sha256": "f890d08975d6e6d63719cd79d34e859fab1d5a7495f6e16be4be6e9e9cea23dd"
     },
     {
       "path": "scripts/validate_testbed.py",
-      "size_bytes": 19673,
-      "sha256": "3b842cc3f84fc02c776f404c1efc11973e2f199a2e898a1e297c2e830dffb8aa"
+      "size_bytes": 26727,
+      "sha256": "b623eb4eb80e4e2e4eb0c49836f42887543ca2926db3708cb64c71f8f2e9b1a6"
     },
     {
       "path": "validation/validation_report.json",
-      "size_bytes": 26167,
-      "sha256": "2c9dd03723b1bc679101e043eb6b670a83eabf1d57dabad5a044af68966cbc3d"
+      "size_bytes": 37685,
+      "sha256": "4eddc72ddf933b7dff36c2e9faecc115fd43ee315a3b31f396951b20e91394f9"
     },
     {
       "path": "validation/verified_trajectory.json",
-      "size_bytes": 7171,
-      "sha256": "641d33829439ea4d88f26f7f27f335243ea57736ed403ef2fd37f6492fdf1ab4"
+      "size_bytes": 7369,
+      "sha256": "7341d4bc48a87bb4cd7f3a457e9569e6684d0568347fc51d1d9710b6be74fce9"
     }
   ]
 }

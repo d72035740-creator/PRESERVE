@@ -2,14 +2,14 @@
   "observation_id": "scene_03_wall_b_only__cam_03_corridor_b_inspection",
   "scene_id": "scene_03_wall_b_only",
   "camera_id": "cam_03_corridor_b_inspection",
-  "captured_at_utc": "2026-12-01T07:00:00+00:00",
+  "captured_at_utc": "2026-12-01T11:00:00+00:00",
   "synthetic_notice": "Synthetic Blender Cycles observation (not a physical site photograph).",
   "depth_provenance": "idealized_synthetic_raycast_z_depth",
   "coordinate_frame": "site_z_up_right_handed_si_m",
   "camera_optical_frame": "opencv_pinhole (+X right, +Y down, +Z forward)",
   "units": {
     "length": "m",
-    "depth": "m (PNG uint16 = 5000 units/m)"
+    "depth": "m (float32 NPY primary; PNG uint16 = 2000 units/m)"
   },
   "resolution_px": {
     "width": 1280,
@@ -109,15 +109,19 @@
   "files": {
     "rgb_png": {
       "path": "rgb.png",
-      "sha256": "864daa46e6e7fb285c39648b31b981fe3e849a3f871a4f33fcd6e34af9a97ece"
+      "sha256": "6669c5d4f6eb098e89583756f23e13e4eef008253c5109bf0ed0db6383e7cb82"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "6e634e6a0a10d3ddadf3d9c8a14128be97ca5a4aff628c948aa213b6e8b3eb86"
     },
     "depth_png": {
       "path": "depth.png",
-      "sha256": "484599a20340c02a9122d3f06363632368eb99516cf397b131afc9571208d865"
+      "sha256": "e08d01a7a8fce1fff7725585e6b793e4c88b51e2ab5fa941cc2b07cc80cb6dea"
     },
     "depth_exr": {
       "path": "depth.exr",
-      "sha256": "190b68d636e43b364885d8ea5c5b588a848d2293635bf5cd4293cf117e565244"
+      "sha256": "dc529ba94d5791fff179af3f475b4f1be52d15f8abddde2c95a473fadf36059c"
     }
   }
 }

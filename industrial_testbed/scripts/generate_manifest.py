@@ -39,7 +39,9 @@ def build_manifest(root: Path) -> dict[str, Any]:
         "testbed_id": "industrial_datacenter_switchgear_v1",
         "asset_attribution": {
             "geometry": "100% procedural Blender Python (bpy) generation by PRESERVE engineering.",
-            "materials": "Procedural Cycles Principled BSDF graphs (no external textures).",
+            "materials": (
+                "100% procedural Cycles Principled BSDF shader graphs (no external textures)."
+            ),
             "external_assets": "none",
         },
         "file_count": len(entries),
