@@ -38,6 +38,7 @@ checkpoint, and a durable MCP agent. Its first view establishes future obstructi
 supplies the missing floor evidence for an independently verified advisory repair.
 [Run the physical replay and inspect its evidence](submission/PHYSICAL_SPRINT.md).
 [Judge presentation](submission/PHYSICAL_SPRINT_SLIDES.md).
+[Hard-kill recovery and TUM regression](submission/RECOVERY_VERIFICATION.md).
 
 
 ```sh

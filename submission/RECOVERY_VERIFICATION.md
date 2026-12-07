@@ -30,6 +30,10 @@ MCP call, that its arguments match the interrupted call and that duplicate resub
 the journal unchanged. The output includes the initial and
 resumed protocol traces, the interrupted journal snapshot and the measured process exit codes.
 
+The measured Motorcycle run exited with code −9 at the interruption. The restarted
+client issued one verification call and reached pending approval. Duplicate capture
+submission preserved the complete journal and returned the same decision.
+
 The fault targets the local client process at a deterministic checkpoint boundary. Disk failure,
 machine power loss, and exactly-once execution of tools with external write effects are outside
 this experiment. The tools exercised here are read-only.
