@@ -582,13 +582,16 @@ class CounterfactualDVNBV:
                 )
             )
 
+        calibrated_menu = available_views is not None and any(
+            option.calibration is not None for option in available_views
+        )
+        offered = (
+            sorted(available_views or (), key=lambda offer: offer.candidate.candidate_id)
+            if calibrated_menu
+            else available_views or ()
+        )
         all_candidates = (
-            [
-                (option.candidate, option.human_declared_safe, option)
-                for option in sorted(
-                    available_views, key=lambda offer: offer.candidate.candidate_id
-                )
-            ]
+            [(option.candidate, option.human_declared_safe, option) for option in offered]
             if available_views is not None
             else [
                 (cand, safe, None)
@@ -602,15 +605,11 @@ class CounterfactualDVNBV:
         consequences_by_value = {
             c.cluster_id: c.posterior_decision_risk - c.prior_decision_risk for c in consequences
         }
-        floor_visibility = (
-            FloorVisibility.from_world(initial)
-            if any(option and option.calibration for _, _, option in all_candidates)
-            else None
-        )
+        floor_visibility = FloorVisibility.from_world(initial) if calibrated_menu else None
         for cand, is_safe, option in all_candidates:
             if cand.frame_id != spec.frame_id:
                 raise ValueError("available viewpoint must use the same metric frame")
-            if option is None and any(
+            if (option is None or option.calibration is None) and any(
                 obs.covers(Point(cand.floor_position.x_m, cand.floor_position.y_m))
                 for obs in occupied
             ):
@@ -696,7 +695,7 @@ class CounterfactualDVNBV:
         for _, req in scored_requests:
             px = req.candidate.floor_position.x_m
             py = req.candidate.floor_position.y_m
-            if available_views is None and any(
+            if not calibrated_menu and any(
                 hypot(
                     px - prev.candidate.floor_position.x_m,
                     py - prev.candidate.floor_position.y_m,
