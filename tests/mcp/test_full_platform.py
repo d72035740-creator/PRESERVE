@@ -47,7 +47,7 @@ def test_full_10_step_mcp_client_workflow(tmp_path: Path, monkeypatch: pytest.Mo
             # 1. Discover the unified tool surface.
             tools = await client.list_tools()
             tool_names = {t.name for t in tools}
-            assert len(tool_names) == 17
+            assert len(tool_names) == 19
             assert {
                 "create_project",
                 "ingest_site_observation",

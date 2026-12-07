@@ -113,6 +113,8 @@ def test_unified_tools_registered_on_fastmcp() -> None:
         "create_project",
         "ingest_site_observation",
         "ingest_registered_depth",
+        "ingest_project_context",
+        "certify_project_decision",
         "reconstruct_neural_scene",
         "inspect_world",
         "check_equipment_reachability",

@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 from pydantic import AwareDatetime, model_validator
 
+from preserve.perception.depth_advisory import DepthAdvisory, align_advisory
 from preserve.perception.depth_onnx import RelativeDepthReport, infer_relative_depth
 from preserve.perception.rgbd import (
     DepthDiagnostics,
@@ -33,6 +34,7 @@ class PhysicalObservationResult(Contract):
     model_evidence: EvidenceReference | None = None
     advisory_disagreement_fraction: float | None = None
     advisory_compared_pairs: int = 0
+    neural_advisory: DepthAdvisory | None = None
     model_failure: str | None = None
     capture_time_basis: str
     telemetry: ToolTelemetry
@@ -91,6 +93,7 @@ def ingest_registered_depth(input_json: str) -> PhysicalObservationResult:
     disagreement = None
     compared_pairs = 0
     model_failure = None
+    advisory = None
     with ToolTimer("ingest_registered_depth") as timer:
         image_bytes = _read_local(request.rgb_path, request.rgb, MAX_IMAGE_BYTES)
         depth_bytes = _read_local(request.depth_path, request.depth, MAX_DEPTH_BYTES)
@@ -122,6 +125,9 @@ def ingest_registered_depth(input_json: str) -> PhysicalObservationResult:
                 compared_pairs = int(np.count_nonzero(valid))
                 if compared_pairs:
                     disagreement = float(np.mean(((d1 < d2) != (p1 > p2))[valid]))
+                advisory = align_advisory(
+                    prediction, depth, request.config, observation, model.output_sha256
+                )
                 model_evidence = EvidenceReference(
                     evidence_id=f"depth-hypothesis-{request.config.observation_id[:90]}",
                     source_uri=f"urn:sha256:{model.output_sha256}",
@@ -139,6 +145,7 @@ def ingest_registered_depth(input_json: str) -> PhysicalObservationResult:
         model_evidence=model_evidence,
         advisory_disagreement_fraction=disagreement,
         advisory_compared_pairs=compared_pairs,
+        neural_advisory=advisory,
         model_failure=model_failure,
         capture_time_basis="sensor" if request.sensor_recorded_at else "archival replay order",
         telemetry=timer.telemetry,

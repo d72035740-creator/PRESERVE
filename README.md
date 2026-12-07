@@ -13,7 +13,7 @@ PRESERVE connects calibrated site observations with construction schedules to de
 - **Temporal Replay & Minimal Collective-Blocking Discovery** (`preserve.temporal`): Counterfactual world replay (`TemporalSimulator`) and order-bounded inclusion-minimal blocking cut-set discovery (`BlockingSetDiscovery`) with proper-subset feasibility witnesses.
 - **CP-SAT Schedule Repair & Independent Revalidation** (`preserve.optimization`): Disjunctive conflict & mitigation scheduling (`CpSatScheduleOptimizer` / `CPSATScheduleOptimizer`) followed by independent full-schedule replay (`ReplayScheduleVerifier` / `IndependentScheduleVerifier`).
 - **Decision-Value Next-Best-View Active Perception** (`preserve.active_perception`): `DecisionValueNBV` scores weighted visibility. `CounterfactualDVNBV` ranks observations by modeled changes to independently verified decisions.
-- **Contextual AI & Unified FastMCP Server** (`preserve.ai`, `preserve.mcp`): Typed 17-tool FastMCP stdio server with `ToolTelemetry`, `ProvenanceAudit`, and read-only human-approval gates.
+- **Contextual AI & Unified FastMCP Server** (`preserve.ai`, `preserve.mcp`): Typed 19-tool FastMCP stdio server with `ToolTelemetry`, `ProvenanceAudit`, and read-only human-approval gates.
 - **Interactive Engineering Application** (`ui/app.py`, `preserve.ui`): Streamlit + Plotly workbench for occupancy/provenance inspection, SE(2) trajectory sweep, blocking cut-sets, before/after Gantt with session-local approval, and benchmark exploration.
 - **PreserveBench-30 & Real-Dataset Evaluation** (`benchmarks/preservebench30/`, `benchmarks/evaluation/`): Reproducible 30-scenario benchmark comparing production PRESERVE against 5 baselines/ablations, plus TUM RGB-D and Rohbau3D reference evaluations.
 
@@ -32,6 +32,13 @@ python -m mypy
 ```
 
 ## Competition release
+
+The Amber-compatible switchgear workflow joins procurement records, a dated schedule and
+registered stereo evidence. It emits a hashed decision certificate with minimal-cut witnesses,
+independent replay and pending approval.
+[Run the switchgear demo and evaluation](submission/AMBER_FINAL.md).
+[Prepare the original tabletop capture](submission/ORIGINAL_CAPTURE.md).
+
 
 The physical replay uses calibrated Middlebury stereo observations, a pinned local Depth Anything V2
 checkpoint, and a durable MCP agent. Its first view establishes future obstruction. The second view

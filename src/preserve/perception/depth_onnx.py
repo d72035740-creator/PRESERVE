@@ -4,7 +4,7 @@ from hashlib import sha256
 from importlib import import_module
 from pathlib import Path
 from time import perf_counter
-from typing import Literal
+from typing import Any, Literal
 
 import cv2
 import numpy as np
@@ -35,10 +35,8 @@ class RelativeDepthReport(Contract):
     output_quantiles: tuple[float, float, float]
 
 
-def infer_relative_depth(
-    image_bgr: NDArray[np.uint8], checkpoint: Path
-) -> tuple[NDArray[np.float32], RelativeDepthReport]:
-    """Execute the pinned graph. Do not infer metric scale or invent model confidence."""
+def load_depth_session(checkpoint: Path) -> tuple[Any, str, float]:
+    """Load and verify the pinned CPU checkpoint."""
     started = perf_counter()
     ort = import_module("onnxruntime")
     weights = checkpoint.read_bytes()
@@ -48,7 +46,21 @@ def infer_relative_depth(
     options.intra_op_num_threads = 2
     options.inter_op_num_threads = 1
     session = ort.InferenceSession(weights, options, providers=["CPUExecutionProvider"])
-    load_s = perf_counter() - started
+    return session, str(ort.__version__), perf_counter() - started
+
+
+def infer_relative_depth(
+    image_bgr: NDArray[np.uint8], checkpoint: Path
+) -> tuple[NDArray[np.float32], RelativeDepthReport]:
+    """Execute the pinned graph. Keep output relative and confidence unavailable."""
+    session, runtime_version, load_s = load_depth_session(checkpoint)
+    return predict_relative_depth(image_bgr, session, runtime_version, load_s=load_s)
+
+
+def predict_relative_depth(
+    image_bgr: NDArray[np.uint8], session: Any, runtime_version: str, *, load_s: float = 0
+) -> tuple[NDArray[np.float32], RelativeDepthReport]:
+    """Run one image through a previously verified ONNX Runtime session."""
     started = perf_counter()
     height, width = image_bgr.shape[:2]
     scale = min(518 / height, 518 / width)
@@ -69,7 +81,7 @@ def infer_relative_depth(
         raise ValueError("pretrained graph returned invalid relative depth")
     p05, p50, p95 = map(float, np.quantile(prediction, [0.05, 0.5, 0.95]))
     report = RelativeDepthReport(
-        runtime=f"onnxruntime {ort.__version__}",
+        runtime=f"onnxruntime {runtime_version}",
         load_s=load_s,
         preprocess_s=preprocess_s,
         inference_s=inference_s,

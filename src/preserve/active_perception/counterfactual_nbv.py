@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from hashlib import sha256
 from math import atan2, exp, hypot, isfinite
+from typing import TYPE_CHECKING
 
 from shapely.geometry import Point, Polygon, box
 
@@ -41,6 +42,9 @@ from preserve.world_model.scene import SCENE_PREFIX, StaticScene, scene_assumpti
 from .acquisition import AcquisitionOption, net_acquisition_value
 from .dv_nbv import DecisionValueNBV, NBVConfig, _wrap_angle
 from .requests import EvidenceRequest, requests_for_world
+
+if TYPE_CHECKING:
+    from preserve.perception.depth_advisory import DepthAdvisory
 
 
 class UnknownBottleneckCluster(Contract):
@@ -354,6 +358,7 @@ class CounterfactualDVNBV:
         settings: Settings | None = None,
         human_safe_positions: tuple[MetricPoint, ...] = (),
         available_views: tuple[AcquisitionOption, ...] | None = None,
+        neural_advisory: DepthAdvisory | None = None,
     ) -> CounterfactualNBVReport:
         """Rank viewpoints by counterfactual scheduling consequence and visibility."""
         spec = GridSpec.from_grid(initial.occupancy)
@@ -436,8 +441,22 @@ class CounterfactualDVNBV:
             model_id="holonomic-se2-v1",
             operation_timeout_s=self.config.planning_timeout_s,
         )
+        supported_priors: dict[tuple[int, int], float] = {}
+        if (
+            neural_advisory is not None
+            and neural_advisory.usable
+            and neural_advisory.grid == spec
+            and neural_advisory.observation_id in initial.observation_ids
+            and any(ref.sha256 == neural_advisory.rgb_sha256 for ref in initial.evidence)
+        ):
+            supported_priors = {
+                (cell.row, cell.column): min(0.75, max(0.25, cell.clear_score))
+                for cell in neural_advisory.cells
+            }
         for cluster in clusters:
             cset = set(cluster.cells)
+            default_prior = self.config.assumed_free_probability
+            p_free = sum(supported_priors.get(cell, default_prior) for cell in cset) / len(cset)
             w_free = _counterfactual_world(
                 initial, cset, OccupancyState.FREE, f"{cluster.cluster_id}-free"
             )
@@ -476,7 +495,7 @@ class CounterfactualDVNBV:
                 obj_occ,
                 free_plan is not None and verifies(w_occ, free_plan.candidate),
                 occ_plan is not None and verifies(w_free, occ_plan.candidate),
-                self.config.assumed_free_probability,
+                p_free,
                 self.config.defer_decision_cost,
             )
             cons = CounterfactualConsequence(
@@ -669,6 +688,7 @@ class CounterfactualDVNBV:
             ranked_requests=tuple(selected),
             has_useful_viewpoint=any(req.net_decision_value > 0 for req in selected),
             decision_model_assumptions=(
+                f"Aligned neural prior supported {len(supported_priors)} raster cells.",
                 f"Illustrative all-FREE prior: {self.config.assumed_free_probability:g}; "
                 "the other outcome sets the entire cluster OCCUPIED. Mixed states are omitted.",
                 "A plan can be committed only where independently verified. The action menu "

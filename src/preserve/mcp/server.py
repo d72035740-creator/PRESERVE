@@ -38,7 +38,15 @@ from preserve.perception import (
     Geo3DPerceptionConfig,
     geo3d_capabilities,
 )
+from preserve.perception.depth_advisory import DepthAdvisory
 from preserve.planning import LatticeMotionPlanner, SweptMotionVerifier
+from preserve.project.certificate import DecisionCertificate, SealedCertificate
+from preserve.project.context import (
+    ProjectContext,
+    ResolvedContext,
+    bind_observations,
+    resolve_context,
+)
 from preserve.schemas import (
     CalibrationEvidence,
     EquipmentOperation,
@@ -480,6 +488,7 @@ def rank_counterfactual_views(
     mitigations_json: str = "[]",
     settings_json: str | None = None,
     available_views_json: str | None = None,
+    neural_advisory_json: str | None = None,
 ) -> CounterfactualViewsToolResult:
     """Rank viewpoints by counterfactual FREE/OCCUPIED scheduling consequences."""
     with ToolTimer("rank_counterfactual_views") as timer:
@@ -505,6 +514,11 @@ def rank_counterfactual_views(
             mitigations=mitigations,
             settings=settings,
             available_views=offers,
+            neural_advisory=(
+                _parse_model(neural_advisory_json, DepthAdvisory, "neural_advisory_json")
+                if neural_advisory_json is not None
+                else None
+            ),
         )
     return CounterfactualViewsToolResult(report=report, telemetry=timer.telemetry)
 
@@ -772,4 +786,176 @@ def get_artifact(project_id: str, artifact_id: str) -> ArtifactRetrievalResult:
         artifact_id=artifact_id,
         content_json=content,
         telemetry=timer.telemetry,
+    )
+
+
+@mcp.tool
+def ingest_project_context(context_json: str) -> ResolvedContext:
+    """Resolve explicit project-record joins and return typed issues if records conflict."""
+    return resolve_context(_parse_model(context_json, ProjectContext, "context_json"))
+
+
+@mcp.tool
+def certify_project_decision(
+    context_json: str, observations_json: str, timeout_s: float = 30.0
+) -> SealedCertificate:
+    """Replay exact project inputs and emit an integrity-checkable advisory decision."""
+    if not 0 < timeout_s <= 300:
+        raise ValueError("timeout_s must be in (0, 300]")
+    context = _parse_model(context_json, ProjectContext, "context_json")
+    resolved = resolve_context(context)
+    if resolved.issues:
+        return SealedCertificate.seal(
+            DecisionCertificate(
+                project_id=context.project_id,
+                context_sha256=resolved.context_sha256,
+                citations=resolved.citations,
+                status="escalated",
+                evidence_confidence_score=0,
+                rationale="The project-record checks failed.",
+                limitations=resolved.issues,
+            )
+        )
+    try:
+        observations = _parse_observations(observations_json)
+        records = bind_observations(context, observations)
+        fusion = ConservativeFusion(context.fusion)
+        current = None
+        for observation in observations:
+            current = fusion.fuse((observation,), prior=current)
+        assert current is not None
+        world = current
+        references = (*resolved.citations, *world.evidence)
+        evidence: dict[str, EvidenceReference] = {}
+        for ref in references:
+            if evidence.setdefault(ref.evidence_id, ref) != ref:
+                raise ValueError(f"project and physical sources conflict at {ref.evidence_id}")
+    except ValueError as exc:
+        return SealedCertificate.seal(
+            DecisionCertificate(
+                project_id=context.project_id,
+                context_sha256=resolved.context_sha256,
+                citations=resolved.citations,
+                status="escalated",
+                evidence_confidence_score=0,
+                rationale="Observation binding or fusion failed.",
+                limitations=(str(exc)[:400],),
+            )
+        )
+    world_json = world.model_dump_json()
+    schedule = context.schedule.model_dump_json()
+    operations = _OPERATIONS_ADAPTER.dump_json(resolved.operations).decode()
+    baseline = verify_schedule(world_json, schedule, operations)
+    limitations: tuple[str, ...] = (
+        "Planar rigid footprint only. Overhead, loading and site certification require review.",
+        "Integrity digest uses the documented canonical profile and has no signer.",
+    )
+    if context.scenario_kind == "synthetic_project":
+        limitations += ("Synthetic project records and declared observation-to-project mapping.",)
+
+    certificate = DecisionCertificate(
+        project_id=context.project_id,
+        context_sha256=resolved.context_sha256,
+        status="baseline_verified" if baseline.all_feasible else "awaiting_evidence",
+        evidence_confidence_score=80 if baseline.all_feasible else 40,
+        rationale=(
+            "Rubric: 0 invalid inputs, 40 bound evidence with unresolved decision, "
+            "80 bound evidence plus independently verified motion. Scores are ordinal policy "
+            "indicators and carry no probability calibration."
+        ),
+        citations=tuple(evidence.values()),
+        world_id=world.world_id,
+        world_version=world.version,
+        observations=records,
+        equipment_ids=tuple(sorted({op.equipment.equipment_id for op in resolved.operations})),
+        activity_ids=tuple(entry.activity.activity_id for entry in context.schedule.activities),
+        independent_verification=baseline.report,
+        assumptions=world.assumptions,
+        limitations=limitations,
+    )
+    if baseline.all_feasible:
+        minimum = min(
+            (
+                v.verification.minimum_clearance_m
+                for v in baseline.report.results
+                if v.verification and v.verification.minimum_clearance_m is not None
+            ),
+            default=None,
+        )
+        return SealedCertificate.seal(
+            certificate.model_copy(
+                update={"minimum_clearance_m": minimum},
+            )
+        )
+    debt = discover_access_debt(world_json, schedule, operations, timeout_s=timeout_s)
+    certificate = certificate.model_copy(update={"access_debt": debt.assessment})
+    if any(r.verdict.value == "UNKNOWN" for r in baseline.report.results) or (
+        debt.assessment.unresolved_cases and not debt.assessment.cut_sets
+    ):
+        return SealedCertificate.seal(
+            certificate.model_copy(
+                update={
+                    "limitations": (
+                        *limitations,
+                        "Additional registered evidence is needed for access debt.",
+                    ),
+                }
+            )
+        )
+    repair = repair_schedule(
+        world_json,
+        schedule,
+        operations,
+        debt.assessment.model_dump_json(),
+        settings_json=context.settings.model_dump_json(),
+        timeout_s=timeout_s,
+    )
+    if repair.outcome.plan is None:
+        terminal = repair.outcome.status in {RepairStatus.SOLVER_INFEASIBLE, RepairStatus.TIMEOUT}
+        return SealedCertificate.seal(
+            certificate.model_copy(
+                update={
+                    "status": "escalated" if terminal else "awaiting_evidence",
+                    "limitations": (
+                        *limitations,
+                        repair.outcome.status.value,
+                        repair.outcome.detail,
+                    ),
+                }
+            )
+        )
+    exact = verify_schedule(world_json, repair.outcome.plan.candidate.model_dump_json(), operations)
+    if not exact.all_feasible:
+        return SealedCertificate.seal(
+            certificate.model_copy(
+                update={
+                    "status": "escalated",
+                    "independent_verification": exact.report,
+                    "limitations": (
+                        *limitations,
+                        "The separately replayed candidate was unresolved.",
+                    ),
+                }
+            )
+        )
+    minimum = min(
+        (
+            v.verification.minimum_clearance_m
+            for v in exact.report.results
+            if v.verification and v.verification.minimum_clearance_m is not None
+        ),
+        default=None,
+    )
+    return SealedCertificate.seal(
+        certificate.model_copy(
+            update={
+                "status": "pending_approval",
+                "approval": "pending",
+                "evidence_confidence_score": 80,
+                "independent_verification": exact.report,
+                "minimum_clearance_m": minimum,
+                "objective": repair.objective,
+                "optimality": repair.optimality,
+            }
+        )
     )
