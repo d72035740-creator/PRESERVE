@@ -21,6 +21,19 @@ from typing import Any
 import cv2
 import numpy as np
 
+from industrial_testbed.scripts.scene_spec import (
+    GRID_HEIGHT_CELLS,
+    GRID_RESOLUTION_M,
+    GRID_WIDTH_CELLS,
+    SWITCHGEAR_GOAL,
+    SWITCHGEAR_LENGTH_M,
+    SWITCHGEAR_START,
+    SWITCHGEAR_WIDTH_M,
+    build_scenarios,
+    build_static_objects,
+    wall_a_object,
+    wall_b_object,
+)
 from preserve.active_perception import CounterfactualDVNBV
 from preserve.interfaces import MotionQuery
 from preserve.optimization import (
@@ -56,20 +69,6 @@ from preserve.temporal import BlockingSetDiscovery, TemporalSimulator
 from preserve.world_model.fusion import ConservativeFusion, FusionConfig
 from preserve.world_model.grid import GridSpec
 from preserve.world_model.scene import StaticScene
-
-from industrial_testbed.scripts.scene_spec import (
-    GRID_HEIGHT_CELLS,
-    GRID_RESOLUTION_M,
-    GRID_WIDTH_CELLS,
-    SWITCHGEAR_GOAL,
-    SWITCHGEAR_LENGTH_M,
-    SWITCHGEAR_START,
-    SWITCHGEAR_WIDTH_M,
-    build_scenarios,
-    build_static_objects,
-    wall_a_object,
-    wall_b_object,
-)
 
 FRAME = "site"
 MODEL_ID = "holonomic-se2-v1"
@@ -177,7 +176,9 @@ def validate_observation_geometry(obs_dir: Path, ref_cam_dir: Path) -> dict[str,
     cam_pts = (np.linalg.solve(k_mat, rays.T) * z_m).T
     world_z = c2w[2, 3] + cam_pts @ c2w[2, :3]
     floor_top_mask = np.abs(world_z) <= 0.015
-    median_floor_z_err = float(np.median(np.abs(world_z[floor_top_mask]))) if np.any(floor_top_mask) else 999.0
+    median_floor_z_err = (
+        float(np.median(np.abs(world_z[floor_top_mask]))) if np.any(floor_top_mask) else 999.0
+    )
     assert median_floor_z_err < 0.008, f"Floor Z unprojection error {median_floor_z_err}"
 
     # Verify homography agrees with c2w on floor-top pixels
@@ -234,7 +235,11 @@ def make_observation_for_preserve(
     fit = []
     for u, v in hull.reshape(-1, 2).tolist():
         p = homog @ np.array([u, v, 1.0])
-        fit.append(ReferencePoint(pixel=(float(u), float(v)), floor_m=(float(p[0] / p[2]), float(p[1] / p[2]))))
+        fit.append(
+            ReferencePoint(
+                pixel=(float(u), float(v)), floor_m=(float(p[0] / p[2]), float(p[1] / p[2]))
+            )
+        )
 
     plane_to_pixel = k_mat @ w2c[:3, [0, 1, 3]]
     floor_polygons = []
@@ -249,8 +254,19 @@ def make_observation_for_preserve(
             xy = proj[:, :2] / proj[:, 2:]
             left, top = np.floor(xy.min(axis=0)).astype(int)
             right, bottom = np.ceil(xy.max(axis=0)).astype(int)
-            if 0 <= left <= right < w_px and 0 <= top <= bottom < h_px and floor_mask[top : bottom + 1, left : right + 1].all():
-                floor_polygons.append(((float(left), float(top)), (float(right), float(top)), (float(right), float(bottom)), (float(left), float(bottom))))
+            if (
+                0 <= left <= right < w_px
+                and 0 <= top <= bottom < h_px
+                and floor_mask[top : bottom + 1, left : right + 1].all()
+            ):
+                floor_polygons.append(
+                    (
+                        (float(left), float(top)),
+                        (float(right), float(top)),
+                        (float(right), float(bottom)),
+                        (float(left), float(bottom)),
+                    )
+                )
 
     obstacles = tuple(
         poly(tuple((float(pt[0]), float(pt[1])) for pt in obj["footprint_polygon_m"]))
@@ -300,9 +316,13 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
         ref_dir = root_dir / "reference" / sc.scene_id
         ref_scene = json.loads((ref_dir / "reference_scene.json").read_text(encoding="utf-8"))
 
-        cam_ids = [sc.primary_camera_id] + ([sc.secondary_camera_id] if sc.secondary_camera_id else [])
+        cam_ids = [sc.primary_camera_id] + (
+            [sc.secondary_camera_id] if sc.secondary_camera_id else []
+        )
         cam_checks = [
-            validate_observation_geometry(root_dir / "observations" / sc.scene_id / cid, ref_dir / cid)
+            validate_observation_geometry(
+                root_dir / "observations" / sc.scene_id / cid, ref_dir / cid
+            )
             for cid in cam_ids
         ]
 
@@ -310,16 +330,25 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
         ref_obstacles = tuple(
             WorldObstacle(
                 obstacle_id=obj["object_id"],
-                footprint=poly(tuple((float(p[0]), float(p[1])) for p in obj["footprint_polygon_m"])),
+                footprint=poly(
+                    tuple((float(p[0]), float(p[1])) for p in obj["footprint_polygon_m"])
+                ),
             )
             for obj in ref_scene["objects"]
             if obj["is_obstacle"]
         )
-        ref_world = base_world.model_copy(update={"world_id": f"ref-{sc.scene_id}", "obstacles": ref_obstacles})
-        ref_res = planner.assess(MotionQuery(world=ref_world, operation=operation, model_id=MODEL_ID), timeout_s=5)
+        ref_world = base_world.model_copy(
+            update={"world_id": f"ref-{sc.scene_id}", "obstacles": ref_obstacles}
+        )
+        ref_res = planner.assess(
+            MotionQuery(world=ref_world, operation=operation, model_id=MODEL_ID), timeout_s=5
+        )
 
         # Perception-gated world evaluation
-        is_active_pair = sc.scene_id in ("scene_05_occluded_observation", "scene_06_resolving_observation")
+        is_active_pair = sc.scene_id in (
+            "scene_05_occluded_observation",
+            "scene_06_resolving_observation",
+        )
         fusion = FusionConfig(
             world_id="obs-active-perception" if is_active_pair else f"obs-{sc.scene_id}",
             floor_plane_id="concrete-floor",
@@ -334,8 +363,12 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
 
         if sc.scene_id == "scene_05_occluded_observation":
             # Verify genuine occlusion: cam_04 has 0 pixels of wall_b
-            assert cam_checks[0]["pixel_counts"]["wall_b"] == 0, "Scene 05 primary view must genuinely occlude wall_b"
-            assert cam_checks[0]["pixel_counts"]["wall_a"] > 500, "Scene 05 primary view must observe wall_a"
+            assert cam_checks[0]["pixel_counts"]["wall_b"] == 0, (
+                "Scene 05 primary view must genuinely occlude wall_b"
+            )
+            assert cam_checks[0]["pixel_counts"]["wall_a"] > 500, (
+                "Scene 05 primary view must observe wall_a"
+            )
 
         obs = make_observation_for_preserve(
             root_dir / "observations" / sc.scene_id / cam_ids[-1],
@@ -344,18 +377,32 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
             fusion,
             sequence=len(scenario_reports) + 1,
         )
-        obs_world = fuser.fuse((obs,), prior=prior_world if sc.scene_id == "scene_06_resolving_observation" else None)
+        obs_world = fuser.fuse(
+            (obs,), prior=prior_world if sc.scene_id == "scene_06_resolving_observation" else None
+        )
         if sc.scene_id == "scene_05_occluded_observation":
             prior_world = obs_world
 
-        # Merge static known perimeter/core walls for perception-gated assessment or evaluate raw observed
-        obs_res = planner.assess(MotionQuery(world=obs_world, operation=operation, model_id=MODEL_ID), timeout_s=5)
+        # Evaluate the observation-derived world for this legacy assisted track.
+        obs_res = planner.assess(
+            MotionQuery(world=obs_world, operation=operation, model_id=MODEL_ID), timeout_s=5
+        )
 
         nbv_target = None
-        if sc.scene_id == "scene_05_occluded_observation" and obs_res.verdict is ReachabilityVerdict.UNKNOWN:
+        if (
+            sc.scene_id == "scene_05_occluded_observation"
+            and obs_res.verdict is ReachabilityVerdict.UNKNOWN
+        ):
             delivery = Schedule(
                 schedule_id="current-delivery",
-                activities=(ScheduledActivity(activity=ConstructionActivity(activity_id="act_deliver_switchgear", name="Deliver", duration_s=14400), start_s=345600),),
+                activities=(
+                    ScheduledActivity(
+                        activity=ConstructionActivity(
+                            activity_id="act_deliver_switchgear", name="Deliver", duration_s=14400
+                        ),
+                        start_s=345600,
+                    ),
+                ),
             )
             nbv = CounterfactualDVNBV().analyze(obs_world, delivery, (operation,))
             nbv_target = nbv.model_dump(mode="json")
@@ -370,7 +417,7 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
             "nbv_top_candidate": nbv_target,
         }
 
-    # Verify Ground-Truth Isolation: observations/ must contain NO segmentation masks or reference_scene.json
+    # Check the exported sensor tree for segmentation and scene reference files.
     leaked_files = [
         str(p)
         for p in (root_dir / "observations").rglob("*")
@@ -379,14 +426,23 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
     assert not leaked_files, f"Ground-truth isolation violated: {leaked_files}"
 
     # Verify Scene 07 schedule repair + independent swept trajectory
-    ctx = json.loads((root_dir / "project_context" / "project_context.json").read_text(encoding="utf-8"))
+    ctx = json.loads(
+        (root_dir / "project_context" / "project_context.json").read_text(encoding="utf-8")
+    )
     wall_map = {"wall_a": wall_a, "wall_b": wall_b}
     activities = []
     for act in ctx["baseline_schedule"]["activities"]:
         effects = ()
         if act["obstacle_id"]:
             w = wall_map[act["obstacle_id"]]
-            effects = (GeometryTransformation(effect=GeometryEffect.ADD, frame_id=FRAME, obstacle_id=w.object_id, footprint=poly(w.footprint_polygon_m)),)
+            effects = (
+                GeometryTransformation(
+                    effect=GeometryEffect.ADD,
+                    frame_id=FRAME,
+                    obstacle_id=w.object_id,
+                    footprint=poly(w.footprint_polygon_m),
+                ),
+            )
         activities.append(
             ScheduledActivity(
                 activity=ConstructionActivity(
@@ -401,9 +457,15 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
                 start_s=act["start_s"],
             )
         )
-    schedule = Schedule(schedule_id=ctx["baseline_schedule"]["schedule_id"], activities=tuple(activities))
-    replay = ReplayScheduleVerifier(TemporalSimulator(), planner, SweptMotionVerifier(), model_id=MODEL_ID)
-    debt = BlockingSetDiscovery(planner, model_id=MODEL_ID).discover(base_world, schedule, (operation,), max_order=2, timeout_s=20)
+    schedule = Schedule(
+        schedule_id=ctx["baseline_schedule"]["schedule_id"], activities=tuple(activities)
+    )
+    replay = ReplayScheduleVerifier(
+        TemporalSimulator(), planner, SweptMotionVerifier(), model_id=MODEL_ID
+    )
+    debt = BlockingSetDiscovery(planner, model_id=MODEL_ID).discover(
+        base_world, schedule, (operation,), max_order=2, timeout_s=20
+    )
     rule = BlockingRule(
         initial_world_version=base_world.version,
         cut=debt.cut_sets[0],
@@ -414,7 +476,12 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
         Settings(
             horizon_s=700_000,
             fixed_activity_ids=("act_wall_a", operation.activity_id),
-            resources=(Resource(capacity=1, demands={"act_wall_a": 1, "act_wall_b": 1, "act_deliver_switchgear": 1}),),
+            resources=(
+                Resource(
+                    capacity=1,
+                    demands={"act_wall_a": 1, "act_wall_b": 1, "act_deliver_switchgear": 1},
+                ),
+            ),
         ),
         (rule,),
     )
@@ -430,9 +497,14 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
         "trajectory_id": verified_traj.trajectory_id,
         "frame_id": verified_traj.frame_id,
         "minimum_clearance_m": reval.results[0].verification.minimum_clearance_m,
-        "poses": [{"x_m": p.position.x_m, "y_m": p.position.y_m, "yaw_rad": p.yaw_rad} for p in verified_traj.poses],
+        "poses": [
+            {"x_m": p.position.x_m, "y_m": p.position.y_m, "yaw_rad": p.yaw_rad}
+            for p in verified_traj.poses
+        ],
     }
-    (root_dir / "validation" / "verified_trajectory.json").write_text(json.dumps(traj_payload, indent=2) + "\n", encoding="utf-8")
+    (root_dir / "validation" / "verified_trajectory.json").write_text(
+        json.dumps(traj_payload, indent=2) + "\n", encoding="utf-8"
+    )
 
     report = {
         "validated_at_utc": datetime.now(UTC).isoformat(),
@@ -441,7 +513,11 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
         "schedule_repair": {
             "cut_set": list(debt.cut_sets[0].activity_ids),
             "repaired_activities": [
-                {"activity_id": e.activity.activity_id, "start_s": e.start_s, "finish_s": e.finish_s}
+                {
+                    "activity_id": e.activity.activity_id,
+                    "start_s": e.start_s,
+                    "finish_s": e.finish_s,
+                }
                 for e in plan.candidate.activities
             ],
             "revalidation_feasible": True,
@@ -449,7 +525,9 @@ def run_validation(root_dir: Path) -> dict[str, Any]:
             "verified_min_clearance_m": reval.results[0].verification.minimum_clearance_m,
         },
     }
-    (root_dir / "validation" / "validation_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (root_dir / "validation" / "validation_report.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
+    )
     return report
 
 

@@ -1,4 +1,6 @@
-# Reproduce from the repository root
+# Reproduce the historical six-scene release
+
+[Current industrial integration and evidence](INDUSTRIAL.md). The results below retain their original scope.
 
 ```sh
 python -m venv .venv

@@ -17,6 +17,7 @@ from preserve.active_perception import (
     DecisionValueNBV,
 )
 from preserve.active_perception.acquisition import AcquisitionOption
+from preserve.active_perception.counterfactual_nbv import CounterfactualNBVConfig
 from preserve.ai.adapters import build_contextual_service
 from preserve.ai.contracts import Report, Request
 from preserve.interfaces import (
@@ -32,6 +33,7 @@ from preserve.optimization import (
     ReplayScheduleVerifier,
     Settings,
 )
+from preserve.optimization.crew_rules import crew_scoped_rules
 from preserve.perception import (
     Geo3DCapabilities,
     Geo3DPerceptionBackend,
@@ -119,6 +121,7 @@ class RepairScheduleToolResult(Contract):
     telemetry: ToolTelemetry
     approval: Literal["pending", "not_requested"] = "not_requested"
     objective: dict[str, int] | None = None
+    crew_scoped_cut_count: int = 0
     optimality: PhysicalOptimality = PhysicalOptimality.NOT_ESTABLISHED
 
 
@@ -376,6 +379,7 @@ def repair_schedule(
     settings_json: str | None = None,
     timeout_s: float = 30.0,
     model_id: str = DEFAULT_MODEL_ID,
+    use_crew_scoped_cuts: bool = False,
 ) -> RepairScheduleToolResult:
     """Propose and independently revalidate an advisory schedule repair (read-only)."""
     if not 0 < timeout_s <= 300:
@@ -403,7 +407,12 @@ def repair_schedule(
             swept_verifier,
             model_id=model_id,
         )
-        optimizer = CpSatScheduleOptimizer(schedule_verifier, settings)
+        rules = (
+            crew_scoped_rules(initial, baseline, operations, access_debt, settings)
+            if use_crew_scoped_cuts and not mitigations
+            else ()
+        )
+        optimizer = CpSatScheduleOptimizer(schedule_verifier, settings, rules=rules)
         run = optimizer.repair_with_trace(
             initial,
             baseline,
@@ -423,6 +432,7 @@ def repair_schedule(
         approval=approval,
         objective=asdict(objective) if objective is not None else None,
         optimality=run.physical_optimality,
+        crew_scoped_cut_count=len(rules),
     )
 
 
@@ -489,8 +499,11 @@ def rank_counterfactual_views(
     settings_json: str | None = None,
     available_views_json: str | None = None,
     neural_advisory_json: str | None = None,
+    planning_timeout_s: float = 2.0,
 ) -> CounterfactualViewsToolResult:
     """Rank viewpoints by counterfactual FREE/OCCUPIED scheduling consequences."""
+    if not 0 < planning_timeout_s <= 10:
+        raise ValueError("planning_timeout_s must be in (0, 10]")
     with ToolTimer("rank_counterfactual_views") as timer:
         initial = _parse_model(initial_world_json, SpatialWorldState, "initial_world_json")
         schedule = _parse_model(schedule_json, Schedule, "schedule_json")
@@ -507,7 +520,9 @@ def rank_counterfactual_views(
             offers = TypeAdapter(tuple[AcquisitionOption, ...]).validate_json(available_views_json)
             if len(offers) > 64 or len({v.candidate.candidate_id for v in offers}) != len(offers):
                 raise ValueError("provide at most 64 available views with unique identifiers")
-        report = CounterfactualDVNBV().analyze(
+        report = CounterfactualDVNBV(
+            CounterfactualNBVConfig(planning_timeout_s=planning_timeout_s)
+        ).analyze(
             initial,
             schedule,
             operations,
@@ -909,6 +924,7 @@ def certify_project_decision(
         debt.assessment.model_dump_json(),
         settings_json=context.settings.model_dump_json(),
         timeout_s=timeout_s,
+        use_crew_scoped_cuts=True,
     )
     if repair.outcome.plan is None:
         terminal = repair.outcome.status in {RepairStatus.SOLVER_INFEASIBLE, RepairStatus.TIMEOUT}
@@ -923,6 +939,16 @@ def certify_project_decision(
                     ),
                 }
             )
+        )
+    if repair.crew_scoped_cut_count:
+        certificate = certificate.model_copy(
+            update={
+                "assumptions": (
+                    *certificate.assumptions,
+                    "Crew-scoped cut: exclusive shared resource precludes all mid-transport "
+                    "geometry changes, and effects add distinct obstacles.",
+                ),
+            }
         )
     exact = verify_schedule(world_json, repair.outcome.plan.candidate.model_dump_json(), operations)
     if not exact.all_feasible:

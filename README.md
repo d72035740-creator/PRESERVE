@@ -33,6 +33,10 @@ python -m mypy
 
 ## Competition release
 
+The [industrial submission guide](submission/INDUSTRIAL.md) is the entry point for the
+Antigravity testbed integration, measured evidence, command center and one-command reproduction.
+
+
 The Amber-compatible switchgear workflow joins procurement records, a dated schedule and
 registered stereo evidence. It emits a hashed decision certificate with minimal-cut witnesses,
 independent replay and pending approval.

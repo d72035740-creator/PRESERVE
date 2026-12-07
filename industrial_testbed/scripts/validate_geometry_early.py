@@ -6,6 +6,19 @@ import json
 from pathlib import Path
 from typing import Any
 
+from industrial_testbed.scripts.scene_spec import (
+    GRID_HEIGHT_CELLS,
+    GRID_RESOLUTION_M,
+    GRID_WIDTH_CELLS,
+    SWITCHGEAR_GOAL,
+    SWITCHGEAR_LENGTH_M,
+    SWITCHGEAR_START,
+    SWITCHGEAR_WIDTH_M,
+    build_scenarios,
+    build_static_objects,
+    wall_a_object,
+    wall_b_object,
+)
 from preserve.interfaces import MotionQuery
 from preserve.optimization import (
     Blocker,
@@ -35,20 +48,6 @@ from preserve.schemas import (
     WorldObstacle,
 )
 from preserve.temporal import BlockingSetDiscovery, TemporalSimulator
-
-from industrial_testbed.scripts.scene_spec import (
-    GRID_HEIGHT_CELLS,
-    GRID_RESOLUTION_M,
-    GRID_WIDTH_CELLS,
-    SWITCHGEAR_GOAL,
-    SWITCHGEAR_LENGTH_M,
-    SWITCHGEAR_START,
-    SWITCHGEAR_WIDTH_M,
-    build_scenarios,
-    build_static_objects,
-    wall_a_object,
-    wall_b_object,
-)
 
 FRAME = "site"
 MODEL_ID = "holonomic-se2-v1"
@@ -129,7 +128,9 @@ def run_early_validation() -> dict[str, Any]:
                     if 8.0 <= x_c <= 15.5 and 1.25 <= y_c <= 5.25:
                         cells[r][c] = OccupancyState.UNKNOWN
             obs_list = [o for o in base_world.obstacles]
-            obs_list.append(WorldObstacle(obstacle_id="wall_a", footprint=poly(wall_a.footprint_polygon_m)))
+            obs_list.append(
+                WorldObstacle(obstacle_id="wall_a", footprint=poly(wall_a.footprint_polygon_m))
+            )
             world = base_world.model_copy(
                 update={
                     "world_id": sc.scene_id,
@@ -142,12 +143,20 @@ def run_early_validation() -> dict[str, Any]:
         else:
             obs_list = list(base_world.obstacles)
             if sc.wall_a_installed:
-                obs_list.append(WorldObstacle(obstacle_id="wall_a", footprint=poly(wall_a.footprint_polygon_m)))
+                obs_list.append(
+                    WorldObstacle(obstacle_id="wall_a", footprint=poly(wall_a.footprint_polygon_m))
+                )
             if sc.wall_b_installed:
-                obs_list.append(WorldObstacle(obstacle_id="wall_b", footprint=poly(wall_b.footprint_polygon_m)))
-            world = base_world.model_copy(update={"world_id": sc.scene_id, "obstacles": tuple(obs_list)})
+                obs_list.append(
+                    WorldObstacle(obstacle_id="wall_b", footprint=poly(wall_b.footprint_polygon_m))
+                )
+            world = base_world.model_copy(
+                update={"world_id": sc.scene_id, "obstacles": tuple(obs_list)}
+            )
 
-        res = planner.assess(MotionQuery(world=world, operation=operation, model_id=MODEL_ID), timeout_s=5)
+        res = planner.assess(
+            MotionQuery(world=world, operation=operation, model_id=MODEL_ID), timeout_s=5
+        )
         assert res.verdict.value == sc.expected_outcome, (
             f"{sc.scene_id}: expected {sc.expected_outcome}, got {res.verdict.value} ({res.reason})"
         )
@@ -189,7 +198,9 @@ def run_early_validation() -> dict[str, Any]:
                 start_s=act["start_s"],
             )
         )
-    schedule = Schedule(schedule_id=ctx["baseline_schedule"]["schedule_id"], activities=tuple(activities))
+    schedule = Schedule(
+        schedule_id=ctx["baseline_schedule"]["schedule_id"], activities=tuple(activities)
+    )
 
     simulator = TemporalSimulator()
     swept = SweptMotionVerifier()

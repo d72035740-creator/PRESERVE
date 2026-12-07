@@ -524,11 +524,15 @@ class CounterfactualDVNBV:
             consequence_by_cluster[cluster.cluster_id] = cons
 
         # Geometry proposes views. Full-cluster line of sight gates the binary decision model.
-        geom_candidates = [
-            candidate
-            for query, result in unresolved_queries
-            for candidate in self._geom_nbv.rank_views(query, result)
-        ]
+        geom_candidates = (
+            [
+                candidate
+                for query, result in unresolved_queries
+                for candidate in self._geom_nbv.rank_views(query, result)
+            ]
+            if available_views is None
+            else []
+        )
         obstacles = [
             Polygon([(p.x_m, p.y_m) for p in obs.footprint.exterior]) for obs in initial.obstacles
         ]

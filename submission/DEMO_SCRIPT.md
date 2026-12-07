@@ -1,4 +1,6 @@
-# Competition demo · 4 minutes 25 seconds
+# Historical six-scene demo
+
+[Current industrial integration and evidence](INDUSTRIAL.md). The results below retain their original scope.
 
 | Time | Show and explain |
 | --- | --- |

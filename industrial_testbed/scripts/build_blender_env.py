@@ -70,7 +70,7 @@ def configure_cycles(samples: int = 36) -> str:
     except Exception:
         pass
     scene.view_settings.exposure = 0.0
-    return "CPU:Ryzen7"
+    return "CPU"
 
 
 def _new_mat(name: str) -> tuple[Any, Any, Any, Any]:
@@ -257,33 +257,62 @@ def build_switchgear_assembly(
     parent.rotation_euler = (0.0, 0.0, yaw_rad)
     collection.objects.link(parent)
 
-    def part(name: str, loc: tuple[float, float, float], sz: tuple[float, float, float], mat: Any) -> None:
-        obj = add_box(name, loc, sz, mat, semantic_id=4, instance_id=instance_id, collection=collection)
+    def part(
+        name: str, loc: tuple[float, float, float], sz: tuple[float, float, float], mat: Any
+    ) -> None:
+        obj = add_box(
+            name, loc, sz, mat, semantic_id=4, instance_id=instance_id, collection=collection
+        )
         obj.parent = parent
 
     # Heavy steel transport skid (z in [0.0, 0.14])
     part("sg_skid_long_n", (0.0, 0.50, 0.07), (2.38, 0.16, 0.14), mats["switchgear_dark"])
     part("sg_skid_long_s", (0.0, -0.50, 0.07), (2.38, 0.16, 0.14), mats["switchgear_dark"])
     for x_cross in (-1.05, 0.0, 1.05):
-        part(f"sg_skid_cross_{x_cross}", (x_cross, 0.0, 0.07), (0.14, 1.16, 0.12), mats["switchgear_dark"])
+        part(
+            f"sg_skid_cross_{x_cross}",
+            (x_cross, 0.0, 0.07),
+            (0.14, 1.16, 0.12),
+            mats["switchgear_dark"],
+        )
     # Yellow lifting lugs at 4 corners (within 2.4 x 1.2)
     for lx in (-1.12, 1.12):
         for ly in (-0.54, 0.54):
             part(f"sg_lug_{lx}_{ly}", (lx, ly, 0.16), (0.08, 0.06, 0.08), mats["safety_yellow"])
 
-    # 3-bay NEMA 1 cabinet sections (total x in [-1.18, 1.18], y in [-0.56, 0.56], z in [0.14, 2.18])
+    # 3-bay NEMA 1 cabinet: x ±1.18 m, y ±0.56 m, z 0.14–2.18 m.
     for idx, bx in enumerate((-0.78, 0.0, 0.78)):
         part(f"sg_bay_{idx}", (bx, 0.0, 1.15), (0.76, 1.10, 2.02), mats["switchgear"])
         # Front & back door panels (slightly proud, still inside [-0.6, 0.6])
         for side, sy in (("front", -0.565), ("back", 0.565)):
             part(f"sg_door_{idx}_{side}", (bx, sy, 1.15), (0.70, 0.03, 1.88), mats["switchgear"])
             # Door latch handle
-            part(f"sg_handle_{idx}_{side}", (bx + 0.25, sy + (-0.02 if sy < 0 else 0.02), 1.10), (0.04, 0.02, 0.18), mats["switchgear_dark"])
+            part(
+                f"sg_handle_{idx}_{side}",
+                (bx + 0.25, sy + (-0.02 if sy < 0 else 0.02), 1.10),
+                (0.04, 0.02, 0.18),
+                mats["switchgear_dark"],
+            )
             # Top & bottom ventilation louvers
-            part(f"sg_louver_top_{idx}_{side}", (bx, sy + (-0.018 if sy < 0 else 0.018), 1.92), (0.52, 0.01, 0.18), mats["switchgear_dark"])
-            part(f"sg_louver_bot_{idx}_{side}", (bx, sy + (-0.018 if sy < 0 else 0.018), 0.36), (0.52, 0.01, 0.18), mats["switchgear_dark"])
+            part(
+                f"sg_louver_top_{idx}_{side}",
+                (bx, sy + (-0.018 if sy < 0 else 0.018), 1.92),
+                (0.52, 0.01, 0.18),
+                mats["switchgear_dark"],
+            )
+            part(
+                f"sg_louver_bot_{idx}_{side}",
+                (bx, sy + (-0.018 if sy < 0 else 0.018), 0.36),
+                (0.52, 0.01, 0.18),
+                mats["switchgear_dark"],
+            )
             # High-voltage warning placard
-            part(f"sg_placard_{idx}_{side}", (bx - 0.12, sy + (-0.018 if sy < 0 else 0.018), 1.48), (0.18, 0.008, 0.12), mats["safety_yellow"])
+            part(
+                f"sg_placard_{idx}_{side}",
+                (bx - 0.12, sy + (-0.018 if sy < 0 else 0.018), 1.48),
+                (0.18, 0.008, 0.12),
+                mats["safety_yellow"],
+            )
 
     # Top busway hood (z in [2.16, 2.20])
     part("sg_top_hood", (0.0, 0.0, 2.18), (2.34, 1.06, 0.04), mats["switchgear_dark"])
@@ -300,12 +329,44 @@ def build_partition_wall_detail(
     sx, sy, sz = obj_spec.size_m
     sem_id = obj_spec.semantic_id
     # Core gypsum assembly
-    add_box(f"{obj_spec.object_id}_gypsum", (cx, cy, cz), (sx * 0.85, sy, sz - 0.08), mats["gypsum"], sem_id, instance_id, collection)
+    add_box(
+        f"{obj_spec.object_id}_gypsum",
+        (cx, cy, cz),
+        (sx * 0.85, sy, sz - 0.08),
+        mats["gypsum"],
+        sem_id,
+        instance_id,
+        collection,
+    )
     # Galvanized steel top and bottom U-tracks
-    add_box(f"{obj_spec.object_id}_track_bot", (cx, cy, 0.025), (sx, sy, 0.05), mats["steel"], sem_id, instance_id, collection)
-    add_box(f"{obj_spec.object_id}_track_top", (cx, cy, sz - 0.025), (sx, sy, 0.05), mats["steel"], sem_id, instance_id, collection)
+    add_box(
+        f"{obj_spec.object_id}_track_bot",
+        (cx, cy, 0.025),
+        (sx, sy, 0.05),
+        mats["steel"],
+        sem_id,
+        instance_id,
+        collection,
+    )
+    add_box(
+        f"{obj_spec.object_id}_track_top",
+        (cx, cy, sz - 0.025),
+        (sx, sy, 0.05),
+        mats["steel"],
+        sem_id,
+        instance_id,
+        collection,
+    )
     # Fire-stop safety stripe at mid-height
-    add_box(f"{obj_spec.object_id}_fire_stripe", (cx, cy, 1.35), (sx, sy, 0.14), mats["fire_stripe"], sem_id, instance_id, collection)
+    add_box(
+        f"{obj_spec.object_id}_fire_stripe",
+        (cx, cy, 1.35),
+        (sx, sy, 0.14),
+        mats["fire_stripe"],
+        sem_id,
+        instance_id,
+        collection,
+    )
 
 
 def build_staging_pallet_detail(
@@ -319,45 +380,157 @@ def build_staging_pallet_detail(
     sx, sy, sz = obj_spec.size_m
     sem_id = obj_spec.semantic_id
     # Wooden pallet base (0.15m tall)
-    add_box(f"{obj_spec.object_id}_pallet", (cx, cy, 0.075), (sx, sy, 0.15), mats["wood"], sem_id, instance_id, collection)
+    add_box(
+        f"{obj_spec.object_id}_pallet",
+        (cx, cy, 0.075),
+        (sx, sy, 0.15),
+        mats["wood"],
+        sem_id,
+        instance_id,
+        collection,
+    )
     # Stacked supply crates / drywall bundles
-    add_box(f"{obj_spec.object_id}_stack1", (cx, cy, 0.15 + (sz - 0.15) * 0.45), (sx * 0.92, sy * 0.92, (sz - 0.15) * 0.90), mats["gypsum"], sem_id, instance_id, collection)
+    add_box(
+        f"{obj_spec.object_id}_stack1",
+        (cx, cy, 0.15 + (sz - 0.15) * 0.45),
+        (sx * 0.92, sy * 0.92, (sz - 0.15) * 0.90),
+        mats["gypsum"],
+        sem_id,
+        instance_id,
+        collection,
+    )
     # Strapping / orange cable wrap accent
-    add_box(f"{obj_spec.object_id}_strap", (cx, cy, 0.15 + (sz - 0.15) * 0.5), (sx * 0.94, 0.06, (sz - 0.15) * 0.92), mats["cable_orange"], sem_id, instance_id, collection)
+    add_box(
+        f"{obj_spec.object_id}_strap",
+        (cx, cy, 0.15 + (sz - 0.15) * 0.5),
+        (sx * 0.94, 0.06, (sz - 0.15) * 0.92),
+        mats["cable_orange"],
+        sem_id,
+        instance_id,
+        collection,
+    )
 
 
 def build_mep_and_lighting(mats: dict[str, Any], collection: Any) -> None:
-    """Add ceiling deck, overhead structural steel beams, cable trays, HVAC ducts, bollards, and temporary work lights."""
+    """Add the ceiling deck, overhead services, bollards and work lights."""
     # Industrial corrugated/concrete ceiling slab at z = 4.55 m
-    add_box("ceiling_slab", (12.0, 8.0, 4.58), (24.0, 16.0, 0.16), mats["concrete"], 3, 899, collection)
+    add_box(
+        "ceiling_slab", (12.0, 8.0, 4.58), (24.0, 16.0, 0.16), mats["concrete"], 3, 899, collection
+    )
 
     # Structural steel I-beams spanning Y at X = 6, 12, 18 (z = 4.15 m, well above 2.2m switchgear)
     for bx in (6.0, 12.0, 18.0):
-        add_box(f"steel_beam_x{bx}", (bx, 8.0, 4.20), (0.28, 15.5, 0.35), mats["steel"], 8, 900, collection)
+        add_box(
+            f"steel_beam_x{bx}",
+            (bx, 8.0, 4.20),
+            (0.28, 15.5, 0.35),
+            mats["steel"],
+            8,
+            900,
+            collection,
+        )
 
     # Overhead cable trays along Corridor A (y=12.8) and Corridor B (y=3.2) at z = 3.55 m
     for label, ty in (("corridor_a", 12.8), ("corridor_b", 3.2)):
-        add_box(f"cable_tray_{label}", (12.0, ty, 3.55), (20.0, 0.65, 0.08), mats["steel"], 8, 901, collection)
-        add_box(f"cable_bundle_{label}", (12.0, ty, 3.62), (19.8, 0.42, 0.08), mats["cable_orange"], 8, 901, collection)
+        add_box(
+            f"cable_tray_{label}",
+            (12.0, ty, 3.55),
+            (20.0, 0.65, 0.08),
+            mats["steel"],
+            8,
+            901,
+            collection,
+        )
+        add_box(
+            f"cable_bundle_{label}",
+            (12.0, ty, 3.62),
+            (19.8, 0.42, 0.08),
+            mats["cable_orange"],
+            8,
+            901,
+            collection,
+        )
 
     # Overhead HVAC main duct in East Switchgear Room & West Bay (z = 3.75 m)
-    add_box("hvac_duct_west", (4.5, 8.0, 3.80), (6.0, 0.90, 0.55), mats["steel"], 8, 902, collection)
-    add_box("hvac_duct_east", (19.5, 8.0, 3.80), (6.5, 0.90, 0.55), mats["steel"], 8, 902, collection)
+    add_box(
+        "hvac_duct_west", (4.5, 8.0, 3.80), (6.0, 0.90, 0.55), mats["steel"], 8, 902, collection
+    )
+    add_box(
+        "hvac_duct_east", (19.5, 8.0, 3.80), (6.5, 0.90, 0.55), mats["steel"], 8, 902, collection
+    )
 
-    # West entrance roll-up door shutter (rolled up at z = 3.9 m) + side guide tracks + safety bollards
-    add_box("rollup_door_hood", (0.20, 8.0, 4.05), (0.40, 4.6, 0.70), mats["steel"], 10, 903, collection)
-    add_box("bollard_south", (0.65, 5.45, 0.55), (0.22, 0.22, 1.10), mats["safety_yellow"], 10, 904, collection)
-    add_box("bollard_north", (0.65, 10.55, 0.55), (0.22, 0.22, 1.10), mats["safety_yellow"], 10, 905, collection)
+    # West entrance shutter at z = 3.9 m, with guide tracks and bollards.
+    add_box(
+        "rollup_door_hood", (0.20, 8.0, 4.05), (0.40, 4.6, 0.70), mats["steel"], 10, 903, collection
+    )
+    add_box(
+        "bollard_south",
+        (0.65, 5.45, 0.55),
+        (0.22, 0.22, 1.10),
+        mats["safety_yellow"],
+        10,
+        904,
+        collection,
+    )
+    add_box(
+        "bollard_north",
+        (0.65, 10.55, 0.55),
+        (0.22, 0.22, 1.10),
+        mats["safety_yellow"],
+        10,
+        905,
+        collection,
+    )
 
     # Exposed EMT electrical conduits & junction boxes on Central Core west/north/south faces
     for cz in (2.55, 2.75, 2.95):
-        add_box(f"conduit_core_w_{cz}", (8.01, 8.0, cz), (0.04, 5.1, 0.04), mats["steel"], 8, 906, collection)
-        add_box(f"conduit_core_n_{cz}", (11.75, 10.74, cz), (7.1, 0.04, 0.04), mats["steel"], 8, 907, collection)
-        add_box(f"conduit_core_s_{cz}", (11.75, 5.26, cz), (7.1, 0.04, 0.04), mats["steel"], 8, 908, collection)
+        add_box(
+            f"conduit_core_w_{cz}",
+            (8.01, 8.0, cz),
+            (0.04, 5.1, 0.04),
+            mats["steel"],
+            8,
+            906,
+            collection,
+        )
+        add_box(
+            f"conduit_core_n_{cz}",
+            (11.75, 10.74, cz),
+            (7.1, 0.04, 0.04),
+            mats["steel"],
+            8,
+            907,
+            collection,
+        )
+        add_box(
+            f"conduit_core_s_{cz}",
+            (11.75, 5.26, cz),
+            (7.1, 0.04, 0.04),
+            mats["steel"],
+            8,
+            908,
+            collection,
+        )
     add_box("jbox_core_w", (8.02, 7.2, 2.75), (0.08, 0.35, 0.35), mats["steel"], 8, 909, collection)
     # Safety yellow corner guards on Central Core west corners
-    add_box("core_guard_nw", (8.02, 10.72, 0.75), (0.06, 0.08, 1.50), mats["safety_yellow"], 2, 911, collection)
-    add_box("core_guard_sw", (8.02, 5.28, 0.75), (0.06, 0.08, 1.50), mats["safety_yellow"], 2, 912, collection)
+    add_box(
+        "core_guard_nw",
+        (8.02, 10.72, 0.75),
+        (0.06, 0.08, 1.50),
+        mats["safety_yellow"],
+        2,
+        911,
+        collection,
+    )
+    add_box(
+        "core_guard_sw",
+        (8.02, 5.28, 0.75),
+        (0.06, 0.08, 1.50),
+        mats["safety_yellow"],
+        2,
+        912,
+        collection,
+    )
 
     # World sky / daylight through west roll-up bay
     world = bpy.data.worlds.new("ConstructionWorld")
@@ -394,7 +567,15 @@ def build_mep_and_lighting(mats: dict[str, Any], collection: Any) -> None:
         lobj.location = lpos
         collection.objects.link(lobj)
         # Physical fixture housing
-        add_box(f"{lname}_fixture", (lpos[0], lpos[1], lpos[2] + 0.08), (0.6, 0.25, 0.06), mats["worklight_emit"], 8, 910, collection)
+        add_box(
+            f"{lname}_fixture",
+            (lpos[0], lpos[1], lpos[2] + 0.08),
+            (0.6, 0.25, 0.06),
+            mats["worklight_emit"],
+            8,
+            910,
+            collection,
+        )
 
 
 def build_scene_for_config(sc: ScenarioConfig, samples: int = 36) -> dict[str, Any]:
@@ -424,16 +605,30 @@ def build_scene_for_config(sc: ScenarioConfig, samples: int = 36) -> dict[str, A
                 col,
             )
         elif obj.object_id == "delivery_pad_goal":
-            add_box(obj.object_id, obj.center_m, obj.size_m, mats["concrete"], obj.semantic_id, idx, col)
-            add_box("delivery_pad_trim", (obj.center_m[0], obj.center_m[1], 0.082), (2.56, 1.36, 0.004), mats["goal_green"], obj.semantic_id, idx, col)
+            add_box(
+                obj.object_id, obj.center_m, obj.size_m, mats["concrete"], obj.semantic_id, idx, col
+            )
+            add_box(
+                "delivery_pad_trim",
+                (obj.center_m[0], obj.center_m[1], 0.082),
+                (2.56, 1.36, 0.004),
+                mats["goal_green"],
+                obj.semantic_id,
+                idx,
+                col,
+            )
         elif obj.category == "partition_wall":
             build_partition_wall_detail(obj, mats, idx, col)
         elif obj.category == "staging":
             build_staging_pallet_detail(obj, mats, idx, col)
         elif obj.category == "floor":
-            add_box(obj.object_id, obj.center_m, obj.size_m, mats["floor"], obj.semantic_id, idx, col)
+            add_box(
+                obj.object_id, obj.center_m, obj.size_m, mats["floor"], obj.semantic_id, idx, col
+            )
         else:
-            add_box(obj.object_id, obj.center_m, obj.size_m, mats["concrete"], obj.semantic_id, idx, col)
+            add_box(
+                obj.object_id, obj.center_m, obj.size_m, mats["concrete"], obj.semantic_id, idx, col
+            )
 
     build_mep_and_lighting(mats, col)
     return {
@@ -488,11 +683,15 @@ def write_grayscale_png(path: Path, arr: np.ndarray) -> None:
 
     ihdr = struct.pack(">IIBBBBB", w, h, bit_depth, 0, 0, 0, 0)
     idat = zlib.compress(rows, level=6)
-    png_bytes = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
+    png_bytes = (
+        b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
+    )
     path.write_bytes(png_bytes)
 
 
-def render_rgb_and_depth(cam_spec: CameraViewpoint, out_dir: Path) -> tuple[Path, Path, Path | None]:
+def render_rgb_and_depth(
+    cam_spec: CameraViewpoint, out_dir: Path
+) -> tuple[Path, Path, Path | None]:
     """Render RGB PNG and metric Z-depth (EXR + 16-bit PNG) in a single Cycles pass."""
     scene = bpy.context.scene
     scene.use_nodes = True
@@ -553,7 +752,7 @@ def _convert_exr_to_png16(exr_path: Path, png_path: Path) -> None:
 
 
 def render_segmentation_masks(cam_spec: CameraViewpoint, ref_dir: Path) -> tuple[Path, Path]:
-    """Render pixel-aligned semantic (8-bit PNG) and instance (16-bit PNG) masks via 1-sample Cycles."""
+    """Render aligned semantic (8-bit) and instance (16-bit) masks with 1-sample Cycles."""
     scene = bpy.context.scene
     orig_samples = scene.cycles.samples
     orig_denoise = scene.cycles.use_denoising
@@ -694,7 +893,9 @@ def export_scenario_bundle(
             "scene_id": sc.scene_id,
             "camera_id": cid,
             "captured_at_utc": (EPOCH + timedelta(hours=idx * 2)).isoformat(),
-            "synthetic_notice": "Synthetic Blender Cycles observation (not a physical site photograph).",
+            "synthetic_notice": (
+                "Synthetic Blender Cycles observation (not a physical site photograph)."
+            ),
             "depth_provenance": "idealized_synthetic_raycast_z_depth",
             "coordinate_frame": "site_z_up_right_handed_si_m",
             "camera_optical_frame": "opencv_pinhole (+X right, +Y down, +Z forward)",
@@ -712,10 +913,14 @@ def export_scenario_bundle(
             "files": {
                 "rgb_png": {"path": "rgb.png", "sha256": sha256_file(rgb_path)},
                 "depth_png": {"path": "depth.png", "sha256": sha256_file(depth_png_path)},
-                "depth_exr": {"path": "depth.exr", "sha256": sha256_file(depth_exr_path)} if depth_exr_path else None,
+                "depth_exr": {"path": "depth.exr", "sha256": sha256_file(depth_exr_path)}
+                if depth_exr_path
+                else None,
             },
         }
-        (obs_dir / "observation_metadata.json").write_text(json.dumps(obs_meta, indent=2) + "\n", encoding="utf-8")
+        (obs_dir / "observation_metadata.json").write_text(
+            json.dumps(obs_meta, indent=2) + "\n", encoding="utf-8"
+        )
         obs_records.append(obs_meta)
 
     ref_payload = {
@@ -751,7 +956,9 @@ def export_scenario_bundle(
         "render_time_s": round(time.perf_counter() - t0, 3),
         "render_device": info["device"],
     }
-    (ref_dir / "reference_scene.json").write_text(json.dumps(ref_payload, indent=2) + "\n", encoding="utf-8")
+    (ref_dir / "reference_scene.json").write_text(
+        json.dumps(ref_payload, indent=2) + "\n", encoding="utf-8"
+    )
     return ref_payload
 
 
@@ -770,7 +977,9 @@ def main() -> None:
     results = []
     for sc in selected:
         save_blend = args.save_blend or (sc.scene_id == "scene_01_baseline")
-        res = export_scenario_bundle(sc, cameras, args.root, samples=args.samples, save_blend=save_blend)
+        res = export_scenario_bundle(
+            sc, cameras, args.root, samples=args.samples, save_blend=save_blend
+        )
         results.append({"scene_id": sc.scene_id, "render_time_s": res["render_time_s"]})
         print(f"[RENDERED] {sc.scene_id} in {res['render_time_s']}s")
     print(json.dumps(results, indent=2))

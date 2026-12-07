@@ -66,8 +66,7 @@ class BoxObject:
         s = math.sin(self.yaw_rad)
         corners = ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))
         return tuple(
-            (round(cx + dx * c - dy * s, 6), round(cy + dx * s + dy * c, 6))
-            for dx, dy in corners
+            (round(cx + dx * c - dy * s, 6), round(cy + dx * s + dy * c, 6)) for dx, dy in corners
         )
 
 
@@ -147,10 +146,7 @@ class CameraViewpoint:
             [w2c[1][0], w2c[1][1], w2c[1][3]],
             [w2c[2][0], w2c[2][1], w2c[2][3]],
         ]
-        h_f2p = [
-            [sum(k[i][l] * m[l][j] for l in range(3)) for j in range(3)]
-            for i in range(3)
-        ]
+        h_f2p = [[sum(k[i][q] * m[q][j] for q in range(3)) for j in range(3)] for i in range(3)]
         h_p2f = _invert_3x3(h_f2p)
         scale = h_p2f[2][2]
         h_p2f = [[h_p2f[i][j] / scale for j in range(3)] for i in range(3)]
@@ -175,30 +171,184 @@ def _invert_3x3(m: list[list[float]]) -> list[list[float]]:
 def build_static_objects() -> tuple[BoxObject, ...]:
     """Static hyperscale data center structure, columns, staging, and equipment."""
     objs: list[BoxObject] = [
-        BoxObject("floor_slab", "floor", "Unfinished concrete floor slab", (12.0, 8.0, -0.10), (24.0, 16.0, 0.20), 1, False),
-        BoxObject("central_core", "structural_core", "Central Electrical/Mechanical Core", (11.75, 8.0, 2.25), (7.5, 5.5, 4.5), 2, True),
+        BoxObject(
+            "floor_slab",
+            "floor",
+            "Unfinished concrete floor slab",
+            (12.0, 8.0, -0.10),
+            (24.0, 16.0, 0.20),
+            1,
+            False,
+        ),
+        BoxObject(
+            "central_core",
+            "structural_core",
+            "Central Electrical/Mechanical Core",
+            (11.75, 8.0, 2.25),
+            (7.5, 5.5, 4.5),
+            2,
+            True,
+        ),
         # Perimeter walls
-        BoxObject("perimeter_north", "perimeter_wall", "North Concrete Perimeter Wall", (12.0, 15.875, 2.25), (24.0, 0.25, 4.5), 3, True),
-        BoxObject("perimeter_south", "perimeter_wall", "South Concrete Perimeter Wall", (12.0, 0.125, 2.25), (24.0, 0.25, 4.5), 3, True),
-        BoxObject("perimeter_east", "perimeter_wall", "East Concrete Perimeter Wall", (23.875, 8.0, 2.25), (0.25, 16.0, 4.5), 3, True),
-        BoxObject("perimeter_west_south", "perimeter_wall", "West Wall South Wing", (0.125, 2.875, 2.25), (0.25, 5.75, 4.5), 3, True),
-        BoxObject("perimeter_west_north", "perimeter_wall", "West Wall North Wing", (0.125, 13.125, 2.25), (0.25, 5.75, 4.5), 3, True),
+        BoxObject(
+            "perimeter_north",
+            "perimeter_wall",
+            "North Concrete Perimeter Wall",
+            (12.0, 15.875, 2.25),
+            (24.0, 0.25, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_south",
+            "perimeter_wall",
+            "South Concrete Perimeter Wall",
+            (12.0, 0.125, 2.25),
+            (24.0, 0.25, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_east",
+            "perimeter_wall",
+            "East Concrete Perimeter Wall",
+            (23.875, 8.0, 2.25),
+            (0.25, 16.0, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_west_south",
+            "perimeter_wall",
+            "West Wall South Wing",
+            (0.125, 2.875, 2.25),
+            (0.25, 5.75, 4.5),
+            3,
+            True,
+        ),
+        BoxObject(
+            "perimeter_west_north",
+            "perimeter_wall",
+            "West Wall North Wing",
+            (0.125, 13.125, 2.25),
+            (0.25, 5.75, 4.5),
+            3,
+            True,
+        ),
         # Structural concrete columns (0.5m x 0.5m) on 6m grid
-        BoxObject("col_6_1", "column", "Concrete Column C1-S", (6.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_12_1", "column", "Concrete Column C2-S", (12.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_18_1", "column", "Concrete Column C3-S", (18.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_6_15", "column", "Concrete Column C1-N", (6.0, 15.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_12_15", "column", "Concrete Column C2-N", (12.0, 15.0, 2.25), (0.5, 0.5, 4.5), 2, True),
-        BoxObject("col_18_15", "column", "Concrete Column C3-N", (18.0, 15.0, 2.25), (0.5, 0.5, 4.5), 2, True),
+        BoxObject(
+            "col_6_1", "column", "Concrete Column C1-S", (6.0, 1.0, 2.25), (0.5, 0.5, 4.5), 2, True
+        ),
+        BoxObject(
+            "col_12_1",
+            "column",
+            "Concrete Column C2-S",
+            (12.0, 1.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_18_1",
+            "column",
+            "Concrete Column C3-S",
+            (18.0, 1.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_6_15",
+            "column",
+            "Concrete Column C1-N",
+            (6.0, 15.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_12_15",
+            "column",
+            "Concrete Column C2-N",
+            (12.0, 15.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
+        BoxObject(
+            "col_18_15",
+            "column",
+            "Concrete Column C3-N",
+            (18.0, 15.0, 2.25),
+            (0.5, 0.5, 4.5),
+            2,
+            True,
+        ),
         # Realistic staging pallets (positioned outside main rigging swept paths)
-        BoxObject("staging_pallet_nw_1", "staging", "Drywall & Conduit Pallet NW-1", (2.2, 13.6, 0.65), (1.4, 1.2, 1.3), 9, True),
-        BoxObject("staging_pallet_nw_2", "staging", "Cable Reel Pallet NW-2", (4.0, 13.8, 0.55), (1.2, 1.1, 1.1), 9, True),
-        BoxObject("staging_pallet_sw_1", "staging", "Electrical Supply Pallet SW-1", (2.4, 2.2, 0.65), (1.4, 1.2, 1.3), 9, True),
-        BoxObject("staging_pallet_sw_2", "staging", "Tool & Framing Rack SW-2", (4.3, 2.0, 0.70), (1.3, 1.0, 1.4), 9, True),
-        BoxObject("staging_east_transformer", "staging", "Pre-staged Auxiliary Transformer", (21.5, 13.2, 0.90), (1.8, 1.4, 1.8), 9, True),
+        BoxObject(
+            "staging_pallet_nw_1",
+            "staging",
+            "Drywall & Conduit Pallet NW-1",
+            (2.2, 13.6, 0.65),
+            (1.4, 1.2, 1.3),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_pallet_nw_2",
+            "staging",
+            "Cable Reel Pallet NW-2",
+            (4.0, 13.8, 0.55),
+            (1.2, 1.1, 1.1),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_pallet_sw_1",
+            "staging",
+            "Electrical Supply Pallet SW-1",
+            (2.4, 2.2, 0.65),
+            (1.4, 1.2, 1.3),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_pallet_sw_2",
+            "staging",
+            "Tool & Framing Rack SW-2",
+            (4.3, 2.0, 0.70),
+            (1.3, 1.0, 1.4),
+            9,
+            True,
+        ),
+        BoxObject(
+            "staging_east_transformer",
+            "staging",
+            "Pre-staged Auxiliary Transformer",
+            (21.5, 13.2, 0.90),
+            (1.8, 1.4, 1.8),
+            9,
+            True,
+        ),
         # Equipment & Goal Pad
-        BoxObject("ofci_switchgear_sub108", "equipment", "OFCI Main Switchgear Assembly (SUB-108)", (2.5, 8.0, 1.10), (2.4, 1.2, 2.2), 4, False),
-        BoxObject("delivery_pad_goal", "goal_marker", "Switchgear Housekeeping Pad", (20.0, 8.0, 0.04), (2.6, 1.4, 0.08), 5, False),
+        BoxObject(
+            "ofci_switchgear_sub108",
+            "equipment",
+            "OFCI Main Switchgear Assembly (SUB-108)",
+            (2.5, 8.0, 1.10),
+            (2.4, 1.2, 2.2),
+            4,
+            False,
+        ),
+        BoxObject(
+            "delivery_pad_goal",
+            "goal_marker",
+            "Switchgear Housekeeping Pad",
+            (20.0, 8.0, 0.04),
+            (2.6, 1.4, 0.08),
+            5,
+            False,
+        ),
     ]
     return tuple(objs)
 
@@ -254,7 +404,7 @@ def build_cameras() -> dict[str, CameraViewpoint]:
         ),
         "cam_04_occluded_viewpoint": CameraViewpoint(
             camera_id="cam_04_occluded_viewpoint",
-            role="Occluded decision-relevant viewpoint (sees Wall A; Wall B occluded by core & staging)",
+            role="Occluded viewpoint (Wall A visible; core and staging occlude Wall B)",
             position_m=(5.6, 12.4, 1.65),
             target_m=(12.2, 11.4, 1.15),
             fov_horizontal_deg=70.0,

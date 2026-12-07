@@ -1,4 +1,6 @@
-# PRESERVE — Round 1 Submission Package & Technical Audit
+# Historical submission package
+
+[Current industrial integration and evidence](../submission/INDUSTRIAL.md). The results below retain their original scope.
 
 **Competition**: Kaya AI Grand Challenge 2026 — Track 02 (Contextual Intelligence)
 **Repository**: `https://github.com/d72035740-creator/PRESERVE`

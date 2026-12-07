@@ -1,4 +1,6 @@
-# Limitations and disclosures
+# Historical Blender release limitations (e637201)
+
+[Current industrial integration and evidence](INDUSTRIAL.md). The results below retain their original scope.
 
 - The six published 1280×720 RGB observations are Blender Cycles renders. The reference depth and semantic masks are ray-cast from parametric geometry with the same camera. Artistic detail and lighting in RGB can differ from the simplified reference geometry. Both observation tracks use synthetic calibration controls, and only the assisted track uses reference-derived occupancy annotations.
 - The held-out and PreserveBench-30 inputs are synthetic. Their denominators are scenario counts, and their timings describe individual runs.

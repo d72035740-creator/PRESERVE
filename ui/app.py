@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from typing import Any
 
 import streamlit as st
@@ -416,7 +417,15 @@ def main() -> None:
         f"| UI Ready: {caps.ready} | Kaya AI Grand Challenge 2026 Track 02"
     )
 
-    view = st.sidebar.radio("Workspace", ("Competition scenes", "Engineering workspace"))
+    views = ("Competition scenes", "Engineering workspace")
+    if os.getenv("PRESERVE_INDUSTRIAL_REPORT"):
+        views = ("Industrial evidence", *views)
+    view = st.sidebar.radio("Workspace", views)
+    if view == "Industrial evidence":
+        from ui.industrial import render_industrial
+
+        render_industrial()
+        return
     if view == "Competition scenes":
         render_competition()
         return
