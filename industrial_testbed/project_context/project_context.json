@@ -1,0 +1,78 @@
+{
+  "record_type": "synthetic_demonstration_project_context",
+  "synthetic_disclaimer": "Synthetic demonstration record created for Kaya AI Grand Challenge 2026 Track 02. Not an actual contractor or manufacturer record.",
+  "project": {
+    "project_id": "PROJ-HDC-2026-01",
+    "project_name": "Hyperscale Data Center Electrical Infrastructure",
+    "facility_zone": "Electrical Gallery & Main Switchgear Room — Level 1",
+    "general_contractor": "Synthetic GC Demonstration Fixture",
+    "purchase_order": "PO-4412",
+    "submittal_id": "SUB-108",
+    "equipment_name": "Main OFCI Electrical Switchgear Assembly (2.4m x 1.2m x 2.2m)",
+    "epoch_utc": "2026-12-01T07:00:00Z",
+    "time_unit": "seconds",
+    "day_length_s": 86400
+  },
+  "equipment_spec": {
+    "equipment_id": "ofci_switchgear_sub108",
+    "dimensions_m": {
+      "length_m": 2.4,
+      "width_m": 1.2,
+      "height_m": 2.2
+    },
+    "footprint_local_m": [
+      [-1.2, -0.6],
+      [1.2, -0.6],
+      [1.2, 0.6],
+      [-1.2, 0.6]
+    ],
+    "start_pose": {"x_m": 2.5, "y_m": 8.0, "yaw_rad": 0.0},
+    "goal_pose": {"x_m": 20.0, "y_m": 8.0, "yaw_rad": 0.0}
+  },
+  "baseline_schedule": {
+    "schedule_id": "sched_po4412_baseline",
+    "activities": [
+      {
+        "activity_id": "act_wall_a",
+        "name": "Install North Corridor Fire Partition (Wall A)",
+        "day_label": "Day 2",
+        "start_s": 86400,
+        "duration_s": 28800,
+        "earliest_start_s": 86400,
+        "latest_finish_s": 604800,
+        "predecessor_ids": [],
+        "reschedule_penalty_per_s": 1,
+        "obstacle_id": "wall_a"
+      },
+      {
+        "activity_id": "act_wall_b",
+        "name": "Install South Corridor Fire Partition (Wall B)",
+        "day_label": "Day 3",
+        "start_s": 172800,
+        "duration_s": 28800,
+        "earliest_start_s": 172800,
+        "latest_finish_s": 604800,
+        "predecessor_ids": [],
+        "reschedule_penalty_per_s": 1,
+        "obstacle_id": "wall_b"
+      },
+      {
+        "activity_id": "act_deliver_switchgear",
+        "name": "Rig & Deliver OFCI Switchgear Assembly (PO-4412 / SUB-108)",
+        "day_label": "Day 5",
+        "start_s": 345600,
+        "duration_s": 14400,
+        "earliest_start_s": 345600,
+        "latest_finish_s": 432000,
+        "predecessor_ids": [],
+        "reschedule_penalty_per_s": 100,
+        "obstacle_id": null
+      }
+    ]
+  },
+  "milestones": {
+    "wall_a_planned": "Day 2 (t = 86400 s .. 115200 s)",
+    "wall_b_planned": "Day 3 (t = 172800 s .. 201600 s)",
+    "switchgear_delivery_milestone": "Day 5 (t = 345600 s .. 360000 s, deadline t = 432000 s)"
+  }
+}
