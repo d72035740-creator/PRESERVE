@@ -3,7 +3,7 @@
 import fcntl
 import json
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -24,7 +24,13 @@ from preserve.mcp.server import (
     VerifyScheduleResult,
 )
 from preserve.optimization import Settings
-from preserve.schemas import EquipmentOperation, MitigationOption, ReachabilityVerdict, Schedule
+from preserve.schemas import (
+    EquipmentOperation,
+    MitigationOption,
+    ReachabilityVerdict,
+    Schedule,
+    SpatialWorldState,
+)
 from preserve.schemas.base import Contract, Identifier
 from preserve.world_model.fusion import FusionConfig
 
@@ -49,6 +55,8 @@ class AgentJob(Contract):
             raise ValueError("operation IDs must be unique")
         if any(op.activity_id not in activities for op in self.operations):
             raise ValueError("every required operation must map to a schedule activity")
+        if any(op.frame_id != self.fusion.grid.frame_id for op in self.operations):
+            raise ValueError("required operations must use the job's registered metric frame")
         return self
 
 
@@ -69,6 +77,31 @@ class MCPCall(Protocol):
 
 def _json(payload: Any) -> str:
     return json.dumps(payload, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
+def _validate_verification(
+    verification: VerifyScheduleResult,
+    schedule: Schedule,
+    operations: tuple[EquipmentOperation, ...],
+    world: SpatialWorldState,
+) -> None:
+    required = {(op.operation_id, op.frame_id) for op in operations}
+    results = verification.report.results
+    covered = {(result.context.operation_id, result.context.frame_id) for result in results}
+    if (
+        verification.report.schedule != schedule
+        or covered != required
+        or len(results) != len(required)
+        or any(
+            result.context.world_id != world.world_id
+            or result.context.world_version < world.version
+            for result in results
+        )
+    ):
+        raise ValueError("verification must cover the requested schedule, world and operations")
+    feasible = all(result.verdict is ReachabilityVerdict.FEASIBLE_UNDER_MODEL for result in results)
+    if feasible != verification.all_feasible:
+        raise ValueError("verification summary disagrees with its operation verdicts")
 
 
 class AgentJournal:
@@ -134,7 +167,7 @@ class ContextualAgent:
             job_json = job.model_dump_json()
             conn.execute("INSERT OR IGNORE INTO runs VALUES (?, ?)", (job.run_id, job_json))
             existing = conn.execute("SELECT job FROM runs WHERE id=?", (job.run_id,)).fetchone()
-            if existing is None or existing[0] != job_json:
+            if existing is None or AgentJob.model_validate_json(existing[0]) != job:
                 raise ValueError("run ID already belongs to a different immutable job")
             conn.commit()
 
@@ -151,17 +184,13 @@ class ContextualAgent:
                 (job.run_id,),
             ).fetchone()
             prior = AgentDecision.model_validate_json(row[0]) if row else None
-            if prior and prior.status in {"pending_approval", "escalated", "no_repair_needed"}:
-                if capture is not None:
-                    raise ValueError("terminal runs require a new run ID for additional evidence")
-                return prior
-
             captures = [
                 PhysicalInput.model_validate_json(row[0])
                 for row in conn.execute(
                     "SELECT request FROM captures WHERE run=? ORDER BY ordinal", (job.run_id,)
                 )
             ]
+            old = None
             if capture is not None:
                 old = next(
                     (
@@ -173,17 +202,35 @@ class ContextualAgent:
                 )
                 if old is not None and old != capture:
                     raise ValueError("observation ID reused with a different input")
-                if old is None:
-                    if prior is not None and prior.status == "retry":
-                        raise ValueError("retry the unfinished MCP step before adding evidence")
-                    if len(captures) >= job.max_observations:
-                        raise ValueError("capture budget exhausted")
-                    captures.append(capture)
-                    with conn:
-                        conn.execute(
-                            "INSERT INTO captures VALUES (?, ?, ?)",
-                            (job.run_id, len(captures), capture.model_dump_json()),
-                        )
+            if prior and prior.status in {"pending_approval", "escalated", "no_repair_needed"}:
+                if capture is not None and old is None:
+                    raise ValueError("terminal runs require a new run ID for additional evidence")
+                return prior
+
+            if capture is not None and old is None:
+                if captures and (
+                    prior is None
+                    or prior.status != "awaiting_evidence"
+                    or prior.observations != len(captures)
+                ):
+                    raise ValueError("resume the unfinished capture before adding evidence")
+                config = capture.config
+                scene = job.fusion.scene
+                if (
+                    config.grid.frame_id != job.fusion.grid.frame_id
+                    or config.floor_plane_id != job.fusion.floor_plane_id
+                    or config.scene_version != scene.scene_version
+                    or not scene.valid_from <= config.captured_at < scene.valid_until
+                ):
+                    raise ValueError("capture must match the job's frame, floor and scene window")
+                if len(captures) >= job.max_observations:
+                    raise ValueError("capture budget exhausted")
+                captures.append(capture)
+                with conn:
+                    conn.execute(
+                        "INSERT INTO captures VALUES (?, ?, ?)",
+                        (job.run_id, len(captures), capture.model_dump_json()),
+                    )
 
             stage = f"view-{len(captures)}"
 
@@ -198,7 +245,14 @@ class ContextualAgent:
                 event(stage, "decision", **decision.model_dump(mode="json"))
                 return decision
 
-            async def run(step: str, name: str, result: type[T], **args: Any) -> T:
+            async def run(
+                step: str,
+                name: str,
+                result: type[T],
+                *,
+                check: Callable[[T], None] | None = None,
+                **args: Any,
+            ) -> T:
                 saved = conn.execute(
                     "SELECT payload FROM events WHERE run=? AND step=? AND event='completed'",
                     (job.run_id, step),
@@ -207,11 +261,16 @@ class ContextualAgent:
                     payload = json.loads(saved[0])
                     if payload["tool"] != name or payload["arguments"] != args:
                         raise RuntimeError("checkpoint arguments no longer match")
-                    return result.model_validate_json(_json(payload["response"]))
+                    parsed = result.model_validate_json(_json(payload["response"]))
+                    if check is not None:
+                        check(parsed)
+                    return parsed
                 event(step, "started", tool=name, arguments=args)
                 start = perf_counter()
                 response = await self.call(name, args)
                 parsed = result.model_validate_json(_json(response))
+                if check is not None:
+                    check(parsed)
                 event(
                     step,
                     "completed",
@@ -243,6 +302,7 @@ class ContextualAgent:
                         f"view-{index}:fusion",
                         "ingest_site_observation",
                         IngestSiteObservationResult,
+                        check=None,
                         **args,
                     )
                     prior_world = fused.world.model_dump_json()
@@ -255,6 +315,9 @@ class ContextualAgent:
                     f"{stage}:baseline",
                     "verify_schedule",
                     VerifyScheduleResult,
+                    check=lambda report: _validate_verification(
+                        report, job.schedule, job.operations, fused.world
+                    ),
                     initial_world_json=world,
                     candidate_schedule_json=schedule,
                     operations_json=operations,
@@ -354,25 +417,14 @@ class ContextualAgent:
                     verification_step,
                     "verify_schedule",
                     VerifyScheduleResult,
+                    check=lambda report: _validate_verification(
+                        report, plan.candidate, job.operations, fused.world
+                    ),
                     initial_world_json=world,
                     candidate_schedule_json=plan.candidate.model_dump_json(),
                     operations_json=operations,
                 )
-                reported = verification.report
-                required = {op.operation_id for op in job.operations}
-                observed = {result.context.operation_id for result in reported.results}
-                passed = (
-                    verification.all_feasible
-                    and all(
-                        result.verdict is ReachabilityVerdict.FEASIBLE_UNDER_MODEL
-                        for result in reported.results
-                    )
-                    and reported.schedule == plan.candidate
-                    and len(reported.results) == len(required)
-                    and observed == required
-                    and repair.approval == "pending"
-                )
-                if passed:
+                if verification.all_feasible and repair.approval == "pending":
                     return decide(
                         "pending_approval",
                         "Candidate independently verified. Human decision pending.",

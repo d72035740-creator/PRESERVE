@@ -1,6 +1,7 @@
 """A successful MCP response survives abrupt cancellation before the next step."""
 
 import asyncio
+from datetime import timedelta
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
@@ -56,7 +57,7 @@ def test_cancel_resume_skips_completed_calls(
         ),
         config=cfg,
     )
-    job = job_for_capture(capture, "restarted")
+    job = job_for_capture(capture, "restarted").model_copy(update={"max_observations": 1})
     path = tmp_path / "agent.sqlite"
     monkeypatch.setenv("PRESERVE_PHYSICAL_INPUT_ROOT", str(tmp_path))
     monkeypatch.delenv("PRESERVE_DEPTH_ONNX", raising=False)
@@ -71,22 +72,52 @@ def test_cancel_resume_skips_completed_calls(
                 assert not response.is_error
                 return response.structured_content
 
+            agent = ContextualAgent(AgentJournal(path), interrupt)
+            stale = capture.model_copy(
+                update={
+                    "config": cfg.model_copy(update={"captured_at": EPOCH - timedelta(seconds=1)})
+                }
+            )
+            with pytest.raises(ValueError, match="scene window"):
+                await agent.advance(job, capture=stale)
             with pytest.raises(asyncio.CancelledError):
-                await ContextualAgent(AgentJournal(path), interrupt).advance(job, capture=capture)
+                await agent.advance(job, capture=capture)
+            next_capture = capture.model_copy(
+                update={"config": cfg.model_copy(update={"observation_id": "next-capture"})}
+            )
+            with pytest.raises(ValueError, match="resume the unfinished capture"):
+                await agent.advance(job, capture=next_capture)
 
         async with Client(mcp) as client:
+            inject_summary_fault = True
 
             async def resume(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+                nonlocal inject_summary_fault
                 assert name != "ingest_registered_depth"
                 response = await client.call_tool(name, arguments)
                 assert not response.is_error
-                return response.structured_content
+                payload = response.structured_content
+                if name == "verify_schedule" and inject_summary_fault:
+                    inject_summary_fault = False
+                    return {**payload, "all_feasible": not payload["all_feasible"]}
+                return payload
 
-            decision = await ContextualAgent(AgentJournal(path), resume).advance(job)
+            agent = ContextualAgent(AgentJournal(path), resume)
+            retry = await agent.advance(job)
+            assert retry.status == "retry"
+            decision = await agent.advance(job)
+            before_duplicate = AgentJournal(path).snapshot(job.run_id)
+            assert await agent.advance(job, capture=capture) == decision
+            assert AgentJournal(path).snapshot(job.run_id) == before_duplicate
 
         trace = AgentJournal(path).snapshot(job.run_id)["trace"]
-        assert decision.status == "awaiting_evidence"
+        assert decision.status == "escalated"
         assert decision.observations == 1
+        assert [event["event"] for event in trace if event["step"] == "view-1:baseline"] == [
+            "started",
+            "started",
+            "completed",
+        ]
         assert (
             sum(event["step"] == "view-1:fusion" and event["event"] == "started" for event in trace)
             == 2

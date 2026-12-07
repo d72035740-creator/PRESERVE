@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import sys
+from collections.abc import Callable
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
@@ -113,6 +114,8 @@ async def run(
     checkpoint: Path,
     database: Path,
     trace: Path,
+    *,
+    on_response: Callable[[str, dict[str, Any]], None] | None = None,
 ) -> AgentDecision:
     transport = StdioTransport(
         command=sys.executable,
@@ -137,6 +140,8 @@ async def run(
                 raise RuntimeError(f"{name} did not return structured success")
             if schema.get("outputSchema") is not None:
                 Draft202012Validator(schema["outputSchema"]).validate(response)
+            if on_response is not None:
+                on_response(name, response)
             return response
 
         decision = await ContextualAgent(journal, call).advance(job, capture=capture)
