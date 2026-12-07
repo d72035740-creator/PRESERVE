@@ -1,15 +1,16 @@
 """Generate judge-facing presentation assets (Assets B-G) with modern Lato typography.
 
-Uses actual PRESERVE validation outputs (`validation_report.json`, `verified_trajectory.json`)
-and real `LatticeMotionPlanner` trajectories for all feasible scenarios in Asset C.
+Evidence-backed overlays are derived from a sealed certificate and its independent MCP replay.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import subprocess
 from pathlib import Path
+from shutil import copy2
 from typing import Any
 
 import cv2
@@ -26,15 +27,10 @@ from industrial_testbed.scripts.scene_spec import (
     wall_a_object,
     wall_b_object,
 )
-from industrial_testbed.scripts.validate_testbed import (
-    MODEL_ID,
-    build_base_world,
-    build_operation,
-    poly,
-)
-from preserve.interfaces import MotionQuery
-from preserve.planning import LatticeMotionPlanner
-from preserve.schemas import WorldObstacle
+from preserve.planning.verifier import trajectory_evidence
+from preserve.project.certificate import SealedCertificate
+from preserve.project.context import ProjectContext, canonical_sha
+from preserve.schemas import ReachabilityResult
 
 FONT_BOLD = "/usr/share/fonts/truetype/lato/Lato-Bold.ttf"
 FONT_SEMI = "/usr/share/fonts/truetype/lato/Lato-Semibold.ttf"
@@ -106,27 +102,94 @@ def _denoise_presentation_render(path: Path) -> None:
     cv2.imwrite(str(path), clean)
 
 
-def _compute_corridor_a_trajectory() -> list[dict[str, float]]:
-    """Compute actual verified SE(2) trajectory through Corridor A when Wall B is installed."""
-    planner = LatticeMotionPlanner()
-    op = build_operation()
-    bw = build_base_world()
-    wb = wall_b_object()
-    world_b = bw.model_copy(
-        update={
-            "world_id": "pres-wall-b-only",
-            "obstacles": (
-                *bw.obstacles,
-                WorldObstacle(obstacle_id="wall_b", footprint=poly(wb.footprint_polygon_m)),
-            ),
-        }
+def verified_payload(result: ReachabilityResult) -> dict[str, Any]:
+    path, report = result.trajectory, result.verification
+    if (
+        path is None
+        or report is None
+        or not report.swept_motion_verified
+        or report.context != result.context
+        or report.trajectory_id != path.trajectory_id
+        or trajectory_evidence(path) not in report.evidence
+    ):
+        raise ValueError("displayed path lacks independent verification for its exact poses")
+    return {
+        "trajectory_id": path.trajectory_id,
+        "minimum_clearance_m": report.minimum_clearance_m,
+        "frame_id": path.frame_id,
+        "trajectory_sha256": trajectory_evidence(path).sha256,
+        "poses": [
+            {"x_m": pose.position.x_m, "y_m": pose.position.y_m, "yaw_rad": pose.yaw_rad}
+            for pose in path.poses
+        ],
+    }
+
+
+def presentation_evidence(report: dict[str, Any]) -> dict[str, Any]:
+    episode = next(e for e in report["episodes"] if e["separate_protocol_verification"])
+    envelope = SealedCertificate.model_validate_json(json.dumps(episode["after"]))
+    cert = envelope.certificate
+    if canonical_sha(cert) != envelope.certificate_sha256 or cert.approval != "pending":
+        raise ValueError("invalid decision certificate")
+    separate = episode["separate_protocol_verification"]
+    if (
+        cert.independent_verification is None
+        or cert.access_debt is None
+        or not separate["all_feasible"]
+    ):
+        raise ValueError("missing independent replay")
+    if (
+        cert.independent_verification.schedule.model_dump(mode="json")
+        != separate["report"]["schedule"]
+    ):
+        raise ValueError("certificate and independent protocol schedule differ")
+    (cut,) = cert.access_debt.cut_sets
+    paths = {
+        "+".join(sorted(check.applied_activity_ids)): verified_payload(check.result)
+        for check in cut.proper_subset_checks
+    }
+    (approved_candidate,) = cert.independent_verification.results
+    exact = verified_payload(approved_candidate)
+    (separate_result,) = separate["report"]["results"]
+    if (
+        exact["trajectory_sha256"]
+        != verified_payload(ReachabilityResult.model_validate_json(json.dumps(separate_result)))[
+            "trajectory_sha256"
+        ]
+    ):
+        raise ValueError("replayed trajectory differs from certificate")
+    matching_context = next(
+        entry["arguments"]["context_json"]
+        for entry in report["trace"]
+        if entry["tool"] == "certify_project_decision"
+        and entry["response"]["certificate_sha256"] == envelope.certificate_sha256
     )
-    res = planner.assess(MotionQuery(world=world_b, operation=op, model_id=MODEL_ID), timeout_s=5)
-    assert res.trajectory is not None
-    return [
-        {"x_m": p.position.x_m, "y_m": p.position.y_m, "yaw_rad": p.yaw_rad}
-        for p in res.trajectory.poses
-    ]
+    source = ProjectContext.model_validate_json(matching_context)
+    if canonical_sha(source) != cert.context_sha256:
+        raise ValueError("original schedule context digest mismatch")
+    original = {row.activity.activity_id: row for row in source.schedule.activities}
+    rows = []
+    for row in cert.independent_verification.schedule.activities:
+        prior = original[row.activity.activity_id]
+        if prior.activity.duration_s != row.activity.duration_s:
+            raise ValueError("certificate duration differs from declared schedule")
+        rows.append(
+            {
+                "activity_id": row.activity.activity_id,
+                "start_s": row.start_s,
+                "duration_s": row.activity.duration_s,
+                "original_start_s": prior.start_s,
+            }
+        )
+    return {
+        "certificate_sha256": envelope.certificate_sha256,
+        "schedule": rows,
+        "scope": "Pre-delivery survey variant. Planar schematic. Decorative geometry omitted.",
+        "paths": paths,
+        "repair": exact,
+        "cut": list(cut.activity_ids),
+        "approval": cert.approval,
+    }
 
 
 def _render_plan_canvas(
@@ -158,7 +221,7 @@ def _render_plan_canvas(
     for gy in range(0, 17, 4):
         cv2.line(canvas, to_px(0.0, gy), to_px(SITE_LENGTH_M, gy), (72, 52, 38), 1)
 
-    for obj in build_static_objects():
+    for obj in build_static_objects() if trajectory is None else ():
         if obj.category == "floor":
             continue
         cx, cy, _ = obj.center_m
@@ -181,7 +244,7 @@ def _render_plan_canvas(
             cv2.rectangle(canvas, tl, br, (168, 148, 134), 1)
 
     # Distinct Wall A (Amber) and Wall B (Crimson)
-    if wall_a:
+    if wall_a and trajectory is None:
         wa = wall_a_object()
         cx, cy, _ = wa.center_m
         sx, sy, _ = wa.size_m
@@ -199,7 +262,7 @@ def _render_plan_canvas(
             (199, 243, 254),
             1,
         )
-    if wall_b:
+    if wall_b and trajectory is None:
         wb = wall_b_object()
         cx, cy, _ = wb.center_m
         sx, sy, _ = wb.size_m
@@ -274,7 +337,11 @@ def _render_plan_canvas(
         anchor="mm",
     )
     draw.text(
-        to_px(20.0, 8.0), "GOAL PAD", font=_font(FONT_BOLD, 11), fill=(134, 239, 172), anchor="mm"
+        to_px(20.0, 8.0),
+        "DELIVERY GOAL",
+        font=_font(FONT_BOLD, 11),
+        fill=(134, 239, 172),
+        anchor="mm",
     )
     if trajectory is None or pose_idx is None:
         draw.text(
@@ -341,40 +408,28 @@ def generate_asset_b_overlay(pres_dir: Path) -> None:
         (
             ((11.5, 10.75, 0.05), (11.85, 10.75, 0.05), (11.85, 15.75, 0.05), (11.5, 15.75, 0.05)),
             (245, 158, 11),
-            "PLANNED WALL A (DAY 2)",
+            "PLANNED WALL A",
             -120,
         ),
         (
             ((12.5, 0.25, 0.05), (12.85, 0.25, 0.05), (12.85, 5.25, 0.05), (12.5, 5.25, 0.05)),
             (239, 68, 68),
-            "PLANNED WALL B (DAY 3)",
+            "PLANNED WALL B",
             -120,
         ),
     ):
         scr = [proj(*p) for p in poly_pts]
         draw.polygon(scr, outline=line_col, width=4)
 
-    # Project Corridor A & B routing guide lines
-    corr_a_pts = [
-        proj(p[0], p[1], 0.08)
-        for p in ((3.8, 8.0), (6.5, 8.0), (6.5, 12.8), (17.5, 12.8), (17.5, 8.0), (19.0, 8.0))
-    ]
-    corr_b_pts = [
-        proj(p[0], p[1], 0.08)
-        for p in ((3.8, 8.0), (6.5, 8.0), (6.5, 3.2), (17.5, 3.2), (17.5, 8.0), (19.0, 8.0))
-    ]
-    draw.line(corr_a_pts, fill=(56, 189, 248), width=4)
-    draw.line(corr_b_pts, fill=(34, 197, 94), width=4)
-
     f_lbl = _font(FONT_BOLD, 18)
     callouts = [
         ("EQUIPMENT ENTRANCE", (0.4, 8.0, 2.2), (15, 23, 42), (56, 189, 248)),
         ("OFCI SWITCHGEAR (2.4 x 1.2 x 2.2 m)", (2.5, 8.0, 2.3), (15, 23, 42), (56, 189, 248)),
         ("CORRIDOR A (NORTH)", (9.2, 13.0, 0.2), (15, 23, 42), (56, 189, 248)),
-        ("PLANNED WALL A (DAY 2)", (11.675, 13.25, 2.1), (69, 26, 3), (245, 158, 11)),
+        ("PLANNED WALL A", (11.675, 13.25, 2.1), (69, 26, 3), (245, 158, 11)),
         ("CENTRAL CORE", (11.75, 8.0, 2.65), (15, 23, 42), (148, 163, 184)),
         ("CORRIDOR B (SOUTH)", (9.2, 3.0, 0.2), (15, 23, 42), (34, 197, 94)),
-        ("PLANNED WALL B (DAY 3)", (12.675, 2.75, 2.1), (69, 10, 10), (239, 68, 68)),
+        ("PLANNED WALL B", (12.675, 2.75, 2.1), (69, 10, 10), (239, 68, 68)),
         ("INSTALLATION PAD (GOAL)", (20.0, 8.0, 0.4), (6, 78, 59), (34, 197, 94)),
     ]
     for text, xyz, bg_rgb, border_rgb in callouts:
@@ -397,17 +452,15 @@ def generate_asset_b_overlay(pres_dir: Path) -> None:
     cv2.imwrite(str(pres_dir / "asset_b_cutaway_annotated.png"), out)
 
 
-def generate_asset_c_collective_blocking(
-    root_dir: Path, traj_b: list[dict[str, float]], traj_a: list[dict[str, float]]
-) -> None:
+def generate_asset_c_collective_blocking(root_dir: Path, paths: dict[str, Any]) -> None:
     pw, ph = 840, 540
     p1 = _render_plan_canvas(
         pw,
         ph,
         wall_a=False,
         wall_b=False,
-        trajectory=traj_b,
-        title="Scene 01 — Baseline (Both Corridors Clear)",
+        trajectory=paths[""]["poses"],
+        title="Counterfactual | Neither partition",
         badge="VERIFIED FEASIBLE",
         badge_rgb=(22, 163, 74),
     )
@@ -416,8 +469,8 @@ def generate_asset_c_collective_blocking(
         ph,
         wall_a=True,
         wall_b=False,
-        trajectory=traj_b,
-        title="Scene 02 — Wall A Only (Corridor B Verified)",
+        trajectory=paths["act_wall_a"]["poses"],
+        title="Counterfactual | Wall A only",
         badge="VERIFIED FEASIBLE",
         badge_rgb=(22, 163, 74),
     )
@@ -426,8 +479,8 @@ def generate_asset_c_collective_blocking(
         ph,
         wall_a=False,
         wall_b=True,
-        trajectory=traj_a,
-        title="Scene 03 — Wall B Only (Corridor A Verified)",
+        trajectory=paths["act_wall_b"]["poses"],
+        title="Counterfactual | Wall B only",
         badge="VERIFIED FEASIBLE",
         badge_rgb=(22, 163, 74),
     )
@@ -437,7 +490,7 @@ def generate_asset_c_collective_blocking(
         wall_a=True,
         wall_b=True,
         trajectory=None,
-        title="Scene 04 — Collective Blocking (Wall A + Wall B)",
+        title="Forecast | Wall A and Wall B",
         badge="CERTIFIED INFEASIBLE",
         badge_rgb=(220, 38, 38),
     )
@@ -446,7 +499,7 @@ def generate_asset_c_collective_blocking(
     header = np.full((72, grid.shape[1], 3), (30, 16, 10), dtype=np.uint8)
     _draw_text(
         header,
-        "PRESERVE  |  Physical Access Debt: Collective Blocking Comparison (24m x 16m)",
+        "PRESERVE  |  Collective blocking | verified poses in the pre-delivery survey",
         (36, 36),
         size=26,
         anchor="lm",
@@ -457,21 +510,11 @@ def generate_asset_c_collective_blocking(
     )
 
 
-def generate_asset_d_active_perception(root_dir: Path) -> None:
-    p5 = (
-        root_dir
-        / "observations"
-        / "scene_05_occluded_observation"
-        / "cam_04_occluded_viewpoint"
-        / "rgb.png"
-    )
-    p6 = (
-        root_dir
-        / "observations"
-        / "scene_06_resolving_observation"
-        / "cam_05_resolving_viewpoint"
-        / "rgb.png"
-    )
+def generate_asset_d_active_perception(
+    root_dir: Path, observations: Path, report: dict[str, Any]
+) -> None:
+    p5 = observations / "scene_05_occluded_observation" / "cam_04_occluded_viewpoint" / "rgb.png"
+    p6 = observations / "scene_06_resolving_observation" / "cam_05_resolving_viewpoint" / "rgb.png"
     img5 = cv2.imread(str(p5))
     img6 = cv2.imread(str(p6))
     if img5 is None or img6 is None:
@@ -497,17 +540,20 @@ def generate_asset_d_active_perception(root_dir: Path) -> None:
         dr.text((32, h - 42), line2, font=_font(FONT_SEMI, 15), fill=(226, 232, 240))
         return cv2.cvtColor(np.asarray(pil), cv2.COLOR_RGB2BGR)
 
+    predictions = report["corrected_sensor_replay"]["predictions"]["conditional_flat_projection"]
+    before = predictions["scene_05_occluded_observation"]["result"]["verdict"]
+    after = predictions["scene_06_resolving_observation"]["result"]["verdict"]
     r5 = annotate(
         r5,
-        "Scene 05 (cam_04): Wall A Observed; Corridor B Occluded",
-        "Verdict: UNKNOWN (MISSING_EVIDENCE)  |  cand_corridor_b_west: 94.7% coverage",
+        "Scene 05 (cam_04) · Calibrated synthetic RGB (display copy)",
+        f"Scene replay with conditional flat support: {before}",
         (69, 26, 3),
         (245, 158, 11),
     )
     r6 = annotate(
         r6,
-        "Scene 06 (cam_05): Resolving View Exposes Wall B in Corridor B",
-        "Verdict: CERTIFIED_INFEASIBLE_UNDER_MODEL  |  Physical Access Debt Confirmed",
+        "Scene 06 (cam_05) · Calibrated synthetic RGB (display copy)",
+        f"Full scene replay with conditional flat support: {after}",
         (69, 10, 10),
         (239, 68, 68),
     )
@@ -528,15 +574,7 @@ def generate_asset_d_active_perception(root_dir: Path) -> None:
 
 
 def generate_asset_e_schedule_repair(root_dir: Path, report: dict[str, Any]) -> None:
-    ctx = json.loads(
-        (root_dir / "project_context" / "project_context.json").read_text(encoding="utf-8")
-    )
-    base_acts = ctx["baseline_schedule"]["activities"]
-    rep_acts = {
-        a["activity_id"]: a
-        for a in report["schedule_repair_observation_only"]["repaired_activities"]
-    }
-
+    rows_by_id = {row["activity_id"]: row for row in report["schedule"]}
     w, h = 1480, 640
     canvas = np.full((h, w, 3), (38, 22, 14), dtype=np.uint8)
     pil_img = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))
@@ -555,7 +593,7 @@ def generate_asset_e_schedule_repair(root_dir: Path, report: dict[str, Any]) -> 
         draw.text(
             (52, y_off + 28), title, font=_font(FONT_BOLD, 20), fill=(248, 250, 252), anchor="lm"
         )
-        x_start, x_end = 370, w - 80
+        x_start, x_end = 370, w - 330
         for d in range(1, 7):
             xd = int(x_start + (d - 1) / 5.5 * (x_end - x_start))
             draw.line([(xd, y_off + 54), (xd, y_off + 224)], fill=(51, 65, 85), width=1)
@@ -576,10 +614,10 @@ def generate_asset_e_schedule_repair(root_dir: Path, report: dict[str, Any]) -> 
             draw.text(
                 (52, ry + 11), label, font=_font(FONT_SEMI, 16), fill=(226, 232, 240), anchor="lm"
             )
-            b = next(a for a in base_acts if a["activity_id"] == aid)
-            s_sec = rep_acts[aid]["start_s"] if is_rep else b["start_s"]
+            b = rows_by_id[aid]
+            s_sec = b["start_s"] if is_rep else b["original_start_s"]
             s_day = s_sec / 86400.0
-            d_day = max(0.32, b["duration_s"] / 86400.0)
+            d_day = b["duration_s"] / 86400.0
             bx0 = int(x_start + s_day / 5.5 * (x_end - x_start))
             bx1 = int(x_start + (s_day + d_day) / 5.5 * (x_end - x_start))
             if aid == "act_deliver_switchgear":
@@ -587,23 +625,23 @@ def generate_asset_e_schedule_repair(root_dir: Path, report: dict[str, Any]) -> 
                 txt = "VERIFIED FEASIBLE" if is_rep else "BLOCKED (CUT-SET {Wall A, Wall B})"
             elif aid == "act_wall_a":
                 col = (245, 158, 11)
-                txt = b["day_label"]
+                txt = ""
             else:
                 col = (245, 158, 11) if is_rep else (239, 68, 68)
-                txt = "DEFERRED AFTER DELIVERY" if is_rep else b["day_label"]
+                txt = "DEFERRED AFTER DELIVERY" if is_rep else ""
             draw.rounded_rectangle(
                 [bx0, ry - 4, bx1, ry + 24], radius=5, fill=col, outline=(248, 250, 252), width=1
             )
             draw.text(
                 (bx1 + 14, ry + 10),
-                txt,
-                font=_font(FONT_BOLD, 15),
+                f"{s_sec:,}–{s_sec + b['duration_s']:,} s  {txt}",
+                font=_font(FONT_BOLD, 13),
                 fill=(248, 250, 252),
                 anchor="lm",
             )
 
     draw_gantt(78, "Baseline Schedule (PO-4412) — Collective Blocking on Day 5", False)
-    draw_gantt(352, "CP-SAT Repaired Schedule — Verified on Observation-Derived World", True)
+    draw_gantt(352, "Repaired Schedule — Verified Planar Motion | Human Approval Pending", True)
     cv2.imwrite(
         str(root_dir / "presentation" / "asset_e_schedule_repair.png"),
         cv2.cvtColor(np.asarray(pil_img), cv2.COLOR_RGB2BGR),
@@ -624,8 +662,8 @@ def generate_asset_f_swept_animation(root_dir: Path, traj_data: dict[str, Any]) 
             wall_b=False,
             trajectory=poses,
             pose_idx=i,
-            title=f"Asset F — Verified Swept-Footprint Trajectory (Pose {i + 1}/{len(poses)})",
-            badge=f"SWEPT VERIFIED  |  Min Clearance: {min_clr:.3f} m",
+            title=f"Verified poses | pre-delivery survey | schematic ({i + 1}/{len(poses)})",
+            badge=f"Certified planar clearance ≥ {math.floor(min_clr * 10000) / 10000:.4f} m",
             badge_rgb=(22, 163, 74),
         )
         cv2.imwrite(str(frames_dir / f"frame_{i:04d}.png"), img)
@@ -645,6 +683,8 @@ def generate_asset_f_swept_animation(root_dir: Path, traj_data: dict[str, Any]) 
             "yuv420p",
             "-movflags",
             "+faststart",
+            "-threads",
+            "2",
             str(mp4_path),
         ],
         check=True,
@@ -661,14 +701,6 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
     slides = [
         (pres / "asset_a_hero.png", 4.0),
         (pres / "asset_b_cutaway_annotated.png", 4.5),
-        (
-            root_dir
-            / "observations"
-            / "scene_02_wall_a_only"
-            / "cam_02_corridor_a_inspection"
-            / "rgb.png",
-            3.5,
-        ),
         (pres / "asset_c_collective_blocking.png", 4.5),
         (pres / "asset_d_active_perception.png", 4.0),
         (pres / "asset_e_schedule_repair.png", 4.0),
@@ -699,6 +731,8 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
                 "24",
                 "-c:v",
                 "libx264",
+                "-threads",
+                "2",
                 str(clip_path),
             ],
             check=True,
@@ -725,6 +759,8 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
                 "24",
                 "-c:v",
                 "libx264",
+                "-threads",
+                "2",
                 str(clip_f),
             ],
             check=True,
@@ -752,6 +788,8 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
             "yuv420p",
             "-movflags",
             "+faststart",
+            "-threads",
+            "2",
             str(out_mp4),
         ],
         check=True,
@@ -764,27 +802,37 @@ def generate_asset_g_cinematic(root_dir: Path) -> None:
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[1]
-    pres_dir = root / "presentation"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    assets = Path(__file__).resolve().parents[1]
+    pres_dir = args.output / "presentation"
     pres_dir.mkdir(parents=True, exist_ok=True)
-    _denoise_presentation_render(pres_dir / "asset_a_hero.png")
-    _denoise_presentation_render(pres_dir / "asset_b_cutaway_raw.png")
-
-    report = json.loads(
-        (root / "validation" / "validation_report.json").read_text(encoding="utf-8")
-    )
-    traj_b = json.loads(
-        (root / "validation" / "verified_trajectory.json").read_text(encoding="utf-8")
-    )
-    traj_a = _compute_corridor_a_trajectory()
-
+    report = json.loads(args.report.read_bytes())
+    evidence = presentation_evidence(report)
+    for name in ("asset_a_hero.png", "asset_b_cutaway_raw.png"):
+        copy2(assets / "presentation" / name, pres_dir / name)
     generate_asset_b_overlay(pres_dir)
-    generate_asset_c_collective_blocking(root, traj_b["poses"], traj_a)
-    generate_asset_d_active_perception(root)
-    generate_asset_e_schedule_repair(root, report)
-    generate_asset_f_swept_animation(root, traj_b)
-    generate_asset_g_cinematic(root)
-    print("Generated all upgraded presentation assets in", pres_dir)
+    for name in ("asset_a_hero.png", "asset_b_cutaway_raw.png", "asset_b_cutaway_annotated.png"):
+        path = pres_dir / name
+        img = cv2.imread(str(path))
+        header = np.full((52, img.shape[1], 3), (30, 16, 10), dtype=np.uint8)
+        _draw_text(
+            header,
+            "Illustrative architectural render | decorative geometry | no clearance claim",
+            (24, 26),
+            size=21,
+            anchor="lm",
+        )
+        cv2.imwrite(str(path), np.vstack((header, img)))
+    generate_asset_c_collective_blocking(args.output, evidence["paths"])
+    generate_asset_d_active_perception(args.output, assets / "observations", report)
+    generate_asset_e_schedule_repair(args.output, evidence)
+    generate_asset_f_swept_animation(args.output, evidence["repair"])
+    generate_asset_g_cinematic(args.output)
+    (pres_dir / "presentation-provenance.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    print("Generated reconciled presentation assets in", pres_dir)
 
 
 if __name__ == "__main__":

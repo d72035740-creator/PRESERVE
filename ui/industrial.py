@@ -40,7 +40,7 @@ def render_industrial() -> None:
         return
 
     st.header("Industrial switchgear delivery · PO-4412 / SUB-108")
-    st.caption(data["site_variant"] + " Simulated RGB and optical depth. Local MCP stdio.")
+    st.caption(data["site_variant"] + " Calibrated synthetic observations. Local MCP stdio.")
     metrics = st.columns(3)
     metrics[0].metric("Initial decision", first.status.replace("_", " ").title())
     metrics[1].metric("Final decision", final.status.replace("_", " ").title())
@@ -97,6 +97,44 @@ def render_industrial() -> None:
             for name, stats in data["summary"].items()
         ]
     )
+    native = data.get("corrected_sensor_replay")
+    if native:
+        st.subheader("Corrected industrial scenarios")
+        st.caption(native["support_scope"])
+        prediction = native["predictions"]
+        st.table(
+            [
+                {
+                    "Scene": scene,
+                    "Slab-height model": evidence["result"]["verdict"],
+                    "Conditional flat projection": prediction["conditional_flat_projection"][scene][
+                        "result"
+                    ]["verdict"],
+                }
+                for scene, evidence in sorted(prediction["strict_slab"].items())
+            ]
+        )
+        with st.expander("Native equal-budget acquisition"):
+            st.table(
+                [
+                    {
+                        "Policy": name,
+                        "Camera selected": row.get("selected", "None"),
+                        "Acquisitions": row["actual_acquisitions"],
+                        "Observed bottleneck cell states": str(
+                            row.get("bottleneck_cells_after", {})
+                        ),
+                    }
+                    for name, row in native["paired_acquisitions"].items()
+                ]
+            )
+    archviz = os.getenv("PRESERVE_INDUSTRIAL_ARCHVIZ")
+    if archviz and Path(archviz).is_file():
+        with st.expander("Illustrative architectural visualization"):
+            st.image(
+                archviz,
+                caption="Decorative geometry. Certified clearance comes from the planar replay.",
+            )
     with st.expander("Selected evidence and model assumptions"):
         st.json({"rankings": episode["rankings"], "assumptions": episode["model_assumptions"]})
     st.download_button(

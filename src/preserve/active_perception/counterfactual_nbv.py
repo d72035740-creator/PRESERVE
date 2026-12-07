@@ -42,6 +42,7 @@ from preserve.world_model.scene import SCENE_PREFIX, StaticScene, scene_assumpti
 from .acquisition import AcquisitionOption, net_acquisition_value
 from .dv_nbv import DecisionValueNBV, NBVConfig, _wrap_angle
 from .requests import EvidenceRequest, requests_for_world
+from .visibility import FloorVisibility, ViewCoverage
 
 if TYPE_CHECKING:
     from preserve.perception.depth_advisory import DepthAdvisory
@@ -84,6 +85,7 @@ class RankedObservationRequest(Contract):
     capture_effort: Nonnegative = 0.0
     usable_probability: float = 1.0
     full_cluster_visibility: bool = False
+    calibrated_cluster_coverage: ViewCoverage | None = None
     net_decision_value: float = 0.0
     evidence_request: EvidenceRequest | None = None
     rationale: Text
@@ -589,14 +591,21 @@ class CounterfactualDVNBV:
             ]
         )
         reqs = requests_for_world(initial)
-        scored_requests: list[tuple[tuple[float, bool, float], RankedObservationRequest]] = []
+        scored_requests: list[
+            tuple[tuple[float, bool, float, float], RankedObservationRequest]
+        ] = []
         consequences_by_value = {
             c.cluster_id: c.posterior_decision_risk - c.prior_decision_risk for c in consequences
         }
+        floor_visibility = (
+            FloorVisibility.from_world(initial)
+            if any(option and option.calibration for _, _, option in all_candidates)
+            else None
+        )
         for cand, is_safe, option in all_candidates:
             if cand.frame_id != spec.frame_id:
                 raise ValueError("available viewpoint must use the same metric frame")
-            if any(
+            if option is None and any(
                 obs.covers(Point(cand.floor_position.x_m, cand.floor_position.y_m))
                 for obs in occupied
             ):
@@ -609,25 +618,35 @@ class CounterfactualDVNBV:
                 self.config.capture_cost_per_m * dist if option is None else option.acquisition_cost
             )
             reliability = 1.0 if option is None else option.usable_probability
-            fully_visible = tuple(cluster for cluster in clusters if visible(cand, cluster))
+            support = {}
+            if option and option.calibration and floor_visibility is not None:
+                origin = (cand.floor_position.x_m, cand.floor_position.y_m)
+                support = {
+                    cl.cluster_id: floor_visibility.classify(origin, option.calibration, cl.cells)
+                    for cl in clusters
+                }
+            fractions = {
+                cl.cluster_id: support[cl.cluster_id].weighted_fraction
+                if cl.cluster_id in support
+                else float(visible(cand, cl))
+                for cl in clusters
+            }
             nearest_cl = min(
-                (
-                    (
-                        consequences_by_value[cluster.cluster_id] if fully_visible else 0.0,
-                        hypot(
-                            cluster.centroid.x_m - cand.target_on_floor.x_m,
-                            cluster.centroid.y_m - cand.target_on_floor.y_m,
-                        ),
-                        cluster.cluster_id,
+                clusters,
+                key=lambda cl: (
+                    consequences_by_value[cl.cluster_id] * fractions[cl.cluster_id],
+                    -fractions[cl.cluster_id],
+                    hypot(
+                        cl.centroid.x_m - cand.target_on_floor.x_m,
+                        cl.centroid.y_m - cand.target_on_floor.y_m,
                     ),
-                    cluster,
-                )
-                for cluster in fully_visible or clusters
-            )[1]
-            cons = consequence_by_cluster[nearest_cl.cluster_id]
-            perfect_value = (
-                cons.prior_decision_risk - cons.posterior_decision_risk if fully_visible else 0.0
+                    cl.cluster_id,
+                ),
             )
+            cons = consequence_by_cluster[nearest_cl.cluster_id]
+            coverage = support.get(nearest_cl.cluster_id)
+            fraction = fractions[nearest_cl.cluster_id]
+            perfect_value = (cons.prior_decision_risk - cons.posterior_decision_risk) * fraction
             net_value = net_acquisition_value(perfect_value, reliability, effort)
             matched_req = next(
                 (
@@ -643,7 +662,7 @@ class CounterfactualDVNBV:
             )
             scored_requests.append(
                 (
-                    (net_value, is_safe, cand.visibility_score),
+                    (net_value, is_safe, fraction, cand.visibility_score),
                     RankedObservationRequest(
                         candidate=cand,
                         target_cluster_id=nearest_cl.cluster_id,
@@ -652,7 +671,8 @@ class CounterfactualDVNBV:
                         is_human_safe_location=is_safe,
                         capture_effort=effort,
                         usable_probability=reliability,
-                        full_cluster_visibility=bool(fully_visible),
+                        full_cluster_visibility=fraction == 1,
+                        calibrated_cluster_coverage=coverage,
                         net_decision_value=net_value,
                         evidence_request=matched_req,
                         rationale=(
@@ -671,7 +691,7 @@ class CounterfactualDVNBV:
         for _, req in scored_requests:
             px = req.candidate.floor_position.x_m
             py = req.candidate.floor_position.y_m
-            if any(
+            if available_views is None and any(
                 hypot(
                     px - prev.candidate.floor_position.x_m,
                     py - prev.candidate.floor_position.y_m,
@@ -703,6 +723,9 @@ class CounterfactualDVNBV:
                 "observation. Scores are scenario sensitivities, with no calibration claim.",
                 "Available-view options use supplied capture cost and usable-evidence probability. "
                 "An unusable acquisition preserves the prior decision loss.",
+                "Calibrated offers require full-cell in-frame projection and classify intervening "
+                "floor-map rays as clear, uncertain or obstructed. Uncertain cells receive half "
+                "weight for heuristic ranking only. The weight is not a learned probability.",
             ),
             detail=(
                 f"Ranked {len(selected)} diverse viewpoint(s) across {len(clusters)} "

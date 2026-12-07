@@ -1,0 +1,81 @@
+{
+  "record_type": "synthetic_sensor_acquisition_plan",
+  "frame_id": "site",
+  "grid": {
+    "resolution_m": 0.5,
+    "width_cells": 48,
+    "height_cells": 32
+  },
+  "captures": {
+    "scene_01_baseline": [
+      "cam_01_delivery_entrance",
+      "cam_07_turning_region",
+      "cam_04_occluded_viewpoint",
+      "cam_02_corridor_a_inspection",
+      "cam_10_west_apron_south",
+      "cam_03_corridor_b_inspection",
+      "cam_09_corridor_b_east",
+      "cam_06_mechanical_room_entrance"
+    ],
+    "scene_02_wall_a_only": [
+      "cam_01_delivery_entrance",
+      "cam_07_turning_region",
+      "cam_02_corridor_a_inspection",
+      "cam_10_west_apron_south",
+      "cam_03_corridor_b_inspection",
+      "cam_09_corridor_b_east",
+      "cam_06_mechanical_room_entrance"
+    ],
+    "scene_03_wall_b_only": [
+      "cam_01_delivery_entrance",
+      "cam_07_turning_region",
+      "cam_03_corridor_b_inspection",
+      "cam_11_west_apron_north",
+      "cam_02_corridor_a_inspection",
+      "cam_08_corridor_a_east",
+      "cam_06_mechanical_room_entrance"
+    ],
+    "scene_04_collective_blocking": [
+      "cam_01_delivery_entrance",
+      "cam_07_turning_region",
+      "cam_04_occluded_viewpoint",
+      "cam_11_west_apron_north",
+      "cam_02_corridor_a_inspection",
+      "cam_10_west_apron_south",
+      "cam_03_corridor_b_inspection",
+      "cam_06_mechanical_room_entrance"
+    ],
+    "scene_05_occluded_observation": [
+      "cam_01_delivery_entrance",
+      "cam_07_turning_region",
+      "cam_04_occluded_viewpoint",
+      "cam_06_mechanical_room_entrance"
+    ],
+    "scene_06_resolving_observation": [
+      "cam_01_delivery_entrance",
+      "cam_07_turning_region",
+      "cam_04_occluded_viewpoint",
+      "cam_06_mechanical_room_entrance",
+      "cam_05_resolving_viewpoint"
+    ],
+    "scene_07_verified_schedule_repair": [
+      "cam_01_delivery_entrance",
+      "cam_07_turning_region",
+      "cam_02_corridor_a_inspection",
+      "cam_10_west_apron_south",
+      "cam_03_corridor_b_inspection",
+      "cam_09_corridor_b_east",
+      "cam_06_mechanical_room_entrance"
+    ]
+  },
+  "active_pair": {
+    "initial": "scene_05_occluded_observation",
+    "additional": "scene_06_resolving_observation",
+    "scene_version": "industrial-active-walls",
+    "controls": [
+      "cam_04_occluded_viewpoint"
+    ],
+    "decision_camera": "cam_05_resolving_viewpoint"
+  },
+  "support_scope": "No equipment transition over the 0.08 m housekeeping pad is established. Strict mode requires slab-height support. The conditional flat-support replay is diagnostic only."
+}

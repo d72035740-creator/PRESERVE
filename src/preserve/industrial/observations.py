@@ -29,6 +29,7 @@ FLOOR = "industrial-z0"
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Row4 = tuple[float, float, float, float]
 Transform = tuple[Row4, Row4, Row4, Row4]
+NATIVE_ENCODING = "m (float32 NPY primary; PNG uint16 = 2000 units/m)"
 
 
 class FileReference(Contract):
@@ -102,7 +103,12 @@ def read_metadata(root: Path, scene: str, camera: str) -> tuple[SensorMetadata, 
     encoding = (
         "m (NPY float32 optical axis Z)" if m.files.depth_npy else "m (PNG uint16 = 5000 units/m)"
     )
-    if m.units != {"length": "m", "depth": encoding}:
+    accepted = {encoding, NATIVE_ENCODING} if m.files.depth_npy else {encoding}
+    if (
+        set(m.units) != {"length", "depth"}
+        or m.units["length"] != "m"
+        or m.units["depth"] not in accepted
+    ):
         raise ValueError("unrecognized metric depth units")
     w2c = np.array(m.world_to_camera)
     c2w = np.array(m.camera_to_world)
@@ -136,11 +142,12 @@ def _controls(d: NDArray[np.float64], meta: SensorMetadata) -> tuple[FloorCheck,
     z = d[vs, us]
     height = camera[2, 3] + rays[..., 2] * z
     picks = []
+    min_downward = 0.20 if meta.units["depth"] == NATIVE_ENCODING else 0.02
     for row in np.array_split(np.arange(vs.shape[0]), 6):
         for col in np.array_split(np.arange(us.shape[1]), 6):
             selected = np.ix_(row, col)
             eligible = (
-                (rays[..., 2][selected] < -0.02)
+                (rays[..., 2][selected] < -min_downward)
                 & (z[selected] > 0)
                 & (abs(height[selected]) <= 0.008)
             )
@@ -165,7 +172,16 @@ class StagedCapture:
     saturated_pixels: int
 
 
-def stage_capture(root: Path, scene: str, camera: str, output: Path) -> StagedCapture:
+def stage_capture(
+    root: Path,
+    scene: str,
+    camera: str,
+    output: Path,
+    *,
+    grid: GridSpec = GRID,
+    scene_version: str | None = None,
+    conditional_planar_support: bool = False,
+) -> StagedCapture:
     m, metadata_sha = read_metadata(root, scene, camera)
     folder = observation_folder(root, scene, camera)
     depth_info = m.files.depth_npy or m.files.depth_png
@@ -188,6 +204,12 @@ def stage_capture(root: Path, scene: str, camera: str, output: Path) -> StagedCa
         saturated = int((depth == 65535).sum())
         optical = np.where(depth == 65535, 0, depth).astype(np.float64) / 5000
     else:
+        if m.units["depth"] == NATIVE_ENCODING:
+            from io import BytesIO
+
+            array = np.load(BytesIO(raw), allow_pickle=False)
+            if not isinstance(array, np.ndarray) or array.dtype != np.dtype("float32"):
+                raise ValueError("corrected industrial depth must be float32")
         optical = decode_optical_depth(raw)
         if optical.shape != size:
             raise ValueError("optical depth does not match the declared sensor raster")
@@ -207,16 +229,16 @@ def stage_capture(root: Path, scene: str, camera: str, output: Path) -> StagedCa
     config = RegisteredDepthConfig(
         observation_id=prefix,
         captured_at=m.captured_at_utc,
-        scene_version=scene,
+        scene_version=scene_version or scene,
         floor_plane_id=FLOOR,
-        grid=GRID,
+        grid=grid,
         intrinsics=m.intrinsics_matrix_K,
         camera_to_site=m.camera_to_world,
         checks=checks,
-        max_control_error_m=0.25,
-        floor_band_m=0.025,
-        minimum_obstacle_height_m=0.055,
-        maximum_obstacle_height_m=4.6 if scene == SURVEY else 2.2,
+        max_control_error_m=0.05 if m.units["depth"] == NATIVE_ENCODING else 0.25,
+        floor_band_m=0.10 if conditional_planar_support else 0.025,
+        minimum_obstacle_height_m=0.12 if conditional_planar_support else 0.055,
+        maximum_obstacle_height_m=4.6 if scene == SURVEY else 2.4,
         calibration_source=cal_source,
     )
     return StagedCapture(

@@ -15,17 +15,18 @@ ROOT = Path(__file__).resolve().parents[2] / "industrial_testbed"
 SCENE, CAMERA = "scene_01_baseline", "cam_01_delivery_entrance"
 
 
-def test_native_sensor_staging_excludes_saturation_and_reference(tmp_path):
+def test_corrected_sensor_staging_uses_float_depth_and_excludes_reference(tmp_path):
     native = tmp_path / "observations"
     copytree(ROOT / "observations" / SCENE / CAMERA, native / SCENE / CAMERA)
     reference = tmp_path / "reference"
     reference.mkdir()
     (reference / "reference_scene.json").write_text("invalid evaluator payload")
     staged = stage_capture(native, SCENE, CAMERA, tmp_path / "allowed")
-    assert staged.saturated_pixels == 87584
+    assert staged.saturated_pixels == 0
     assert len(staged.request.config.checks) >= 4
     assert len(list((tmp_path / "allowed").iterdir())) == 2
     assert staged.request.config.scene_version == SCENE
+    assert staged.request.depth.description and "Source SHA-256" in staged.request.depth.description
 
 
 def test_wrong_hash_and_metadata_alias_rejected(tmp_path):

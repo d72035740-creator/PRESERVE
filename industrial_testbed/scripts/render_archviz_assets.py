@@ -510,9 +510,12 @@ def main() -> None:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("preview", "final"), default="preview")
+    parser.add_argument(
+        "--output", type=Path, default=REPO_ROOT / "industrial_testbed/presentation"
+    )
     args = parser.parse_args(argv)
 
-    pres_dir = REPO_ROOT / "industrial_testbed" / "presentation"
+    pres_dir = args.output.resolve()
     pres_dir.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "preview":

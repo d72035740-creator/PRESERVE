@@ -19,8 +19,11 @@ if ! "${BLENDER:-blender}" --background --threads 2 --python-exit-code 1 \
     tail -n 40 "$destination/blender.log" >&2
     exit 1
 fi
-"$python_exec" -m examples.industrial_integration \
-    --survey "$destination/observations" --checkpoint "$checkpoint" \
-    --output "$destination/evidence"
+"$python_exec" -m examples.industrial_reconciliation \
+    "$checkpoint" "$destination/observations" "$destination/evidence"
+"$python_exec" -m industrial_testbed.scripts.validate_testbed \
+    "$destination/evidence/native-predictions.json" "$destination/evidence/native-evaluation.json"
 "$python_exec" -m benchmarks.grand_challenge.verify_industrial \
     "$destination/evidence/industrial-report.json" "$destination/evidence/independent-audit.json"
+"$python_exec" -m industrial_testbed.scripts.generate_presentation \
+    "$destination/evidence/industrial-report.json" "$destination/evidence"
