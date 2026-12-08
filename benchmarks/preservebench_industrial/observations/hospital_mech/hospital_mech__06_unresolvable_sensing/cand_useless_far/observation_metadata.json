@@ -1,0 +1,98 @@
+{
+  "observation_id": "hospital_mech__06_unresolvable_sensing__cand_useless_far",
+  "scenario_id": "hospital_mech__06_unresolvable_sensing",
+  "env_id": "hospital_mech",
+  "camera_id": "cand_useless_far",
+  "is_candidate_offer": true,
+  "acquisition_cost": 0.7,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.6246950475544246,
+      0.78086880944303,
+      -0.0,
+      -10.775989570313815
+    ],
+    [
+      0.35342271108757367,
+      -0.2827381688700592,
+      -0.8917126864363405,
+      4.213886170659537
+    ],
+    [
+      -0.6963106238227913,
+      0.5570484990582335,
+      -0.45260190548481427,
+      -4.656577296814922
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.6246950475544246,
+      0.35342271108757367,
+      -0.6963106238227913,
+      2.0
+    ],
+    [
+      0.78086880944303,
+      -0.2827381688700592,
+      0.5570484990582335,
+      12.2
+    ],
+    [
+      -0.0,
+      -0.8917126864363405,
+      -0.45260190548481427,
+      1.65
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.004,
+    "dropout_rate": 0.02,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "2fb7272e7891f04ab7a224892658c11470c552b329a1ec01272f637cb14871e6"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "f5c799acb65a883cdffc2fee2edb5078af161ea3bdc564716d1913d7094bf2f1"
+    }
+  }
+}

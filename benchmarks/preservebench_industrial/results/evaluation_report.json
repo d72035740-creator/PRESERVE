@@ -1,0 +1,1887 @@
+{
+  "benchmark_id": "PreserveBench-Industrial-v1",
+  "frozen_benchmark_sha256": "45a17ddc258b2c8fdaf071d00353325f29f72ed26413b71ca7aa24f413d7d54e",
+  "evaluated_at_utc": "2026-12-08T09:56:49.932472+00:00",
+  "reference_locked_during_evaluation": true,
+  "summary": {
+    "total_scenarios": 30,
+    "dev_count": 18,
+    "dev_verdict_matches": 9,
+    "held_out_count": 12,
+    "held_out_verdict_matches": 7,
+    "acquisition_policies": {
+      "random": {
+        "attempts": 10,
+        "resolved": 0,
+        "total_cost_x10": 113
+      },
+      "geometric_coverage": {
+        "attempts": 10,
+        "resolved": 2,
+        "total_cost_x10": 112
+      },
+      "decision_value": {
+        "attempts": 10,
+        "resolved": 2,
+        "total_cost_x10": 106
+      },
+      "neural_guided": {
+        "attempts": 10,
+        "resolved": 2,
+        "total_cost_x10": 106
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "substation__01_feasible_baseline",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006971489166837024,
+          "free_cells": 54,
+          "occupied_cells": 76,
+          "unknown_cells": 990
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.009681396912587997,
+          "free_cells": 5,
+          "occupied_cells": 56,
+          "unknown_cells": 1059
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006278881933571137,
+          "free_cells": 23,
+          "occupied_cells": 67,
+          "unknown_cells": 1030
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.009105034430095423,
+          "free_cells": 12,
+          "occupied_cells": 55,
+          "unknown_cells": 1053
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "substation__02_collective_blocking",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "VERIFICATION_FAILED",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006631013310610019,
+          "free_cells": 7,
+          "occupied_cells": 47,
+          "unknown_cells": 1066
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0058517121439345295,
+          "free_cells": 0,
+          "occupied_cells": 20,
+          "unknown_cells": 1100
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006342171983494207,
+          "free_cells": 0,
+          "occupied_cells": 39,
+          "unknown_cells": 1081
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.0056793289176094615,
+          "free_cells": 0,
+          "occupied_cells": 24,
+          "unknown_cells": 1096
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "substation__03_irreversible_sequencing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "VERIFICATION_FAILED",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006631013310610019,
+          "free_cells": 7,
+          "occupied_cells": 47,
+          "unknown_cells": 1066
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0058517121439345295,
+          "free_cells": 0,
+          "occupied_cells": 20,
+          "unknown_cells": 1100
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006342171983494207,
+          "free_cells": 0,
+          "occupied_cells": 39,
+          "unknown_cells": 1081
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.0056793289176094615,
+          "free_cells": 0,
+          "occupied_cells": 24,
+          "unknown_cells": 1096
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "substation__04_temporary_obstruction",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "temporary_obstruction",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "VERIFICATION_FAILED",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.00584987176173616,
+          "free_cells": 7,
+          "occupied_cells": 68,
+          "unknown_cells": 1045
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006493957008651115,
+          "free_cells": 0,
+          "occupied_cells": 20,
+          "unknown_cells": 1100
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006043576089904973,
+          "free_cells": 2,
+          "occupied_cells": 60,
+          "unknown_cells": 1058
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.006836941080524277,
+          "free_cells": 0,
+          "occupied_cells": 59,
+          "unknown_cells": 1061
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006631013310610019,
+          "free_cells": 7,
+          "occupied_cells": 47,
+          "unknown_cells": 1066
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0058517121439345295,
+          "free_cells": 0,
+          "occupied_cells": 20,
+          "unknown_cells": 1100
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006342171983494207,
+          "free_cells": 0,
+          "occupied_cells": 39,
+          "unknown_cells": 1081
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 0,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 11,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 4.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 57,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -1.0,
+            "geometric_score": 27.5
+          },
+          {
+            "camera_id": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "unknown_cells_exposed": 95,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -1.2,
+            "geometric_score": 46.3
+          },
+          {
+            "camera_id": "cand_high_cost_east",
+            "acquisition_cost": 2.5,
+            "unknown_cells_exposed": 76,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -2.5,
+            "geometric_score": 35.5
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "substation__06_unresolvable_sensing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006458716139208355,
+          "free_cells": 2,
+          "occupied_cells": 47,
+          "unknown_cells": 1071
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 172,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 11,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 4.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 58,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -1.0,
+            "geometric_score": 28.0
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "hospital_mech__01_feasible_baseline",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007143283010630279,
+          "free_cells": 54,
+          "occupied_cells": 75,
+          "unknown_cells": 1103
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.010474247063474693,
+          "free_cells": 30,
+          "occupied_cells": 61,
+          "unknown_cells": 1141
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007435417845531578,
+          "free_cells": 35,
+          "occupied_cells": 67,
+          "unknown_cells": 1130
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.3,
+          "control_rmse_m": 0.0092597029081014,
+          "free_cells": 38,
+          "occupied_cells": 57,
+          "unknown_cells": 1137
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "hospital_mech__02_collective_blocking",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "VERIFICATION_FAILED",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007214197246638194,
+          "free_cells": 7,
+          "occupied_cells": 42,
+          "unknown_cells": 1183
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0057817345859467375,
+          "free_cells": 0,
+          "occupied_cells": 25,
+          "unknown_cells": 1207
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006499661426777841,
+          "free_cells": 3,
+          "occupied_cells": 34,
+          "unknown_cells": 1195
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.3,
+          "control_rmse_m": 0.006054167976044446,
+          "free_cells": 0,
+          "occupied_cells": 25,
+          "unknown_cells": 1207
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "hospital_mech__03_irreversible_sequencing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "VERIFICATION_FAILED",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007214197246638194,
+          "free_cells": 7,
+          "occupied_cells": 42,
+          "unknown_cells": 1183
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0057817345859467375,
+          "free_cells": 0,
+          "occupied_cells": 25,
+          "unknown_cells": 1207
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006499661426777841,
+          "free_cells": 3,
+          "occupied_cells": 34,
+          "unknown_cells": 1195
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.3,
+          "control_rmse_m": 0.006054167976044446,
+          "free_cells": 0,
+          "occupied_cells": 25,
+          "unknown_cells": 1207
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "hospital_mech__04_overhead_clearance_limitation",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "overhead_clearance_limitation",
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007378978781833488,
+          "free_cells": 65,
+          "occupied_cells": 83,
+          "unknown_cells": 1084
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.010524460079192255,
+          "free_cells": 27,
+          "occupied_cells": 78,
+          "unknown_cells": 1127
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.008190992505315301,
+          "free_cells": 30,
+          "occupied_cells": 83,
+          "unknown_cells": 1119
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.3,
+          "control_rmse_m": 0.009208891610109767,
+          "free_cells": 36,
+          "occupied_cells": 58,
+          "unknown_cells": 1138
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007214197246638194,
+          "free_cells": 7,
+          "occupied_cells": 42,
+          "unknown_cells": 1183
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0057817345859467375,
+          "free_cells": 0,
+          "occupied_cells": 25,
+          "unknown_cells": 1207
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006499661426777841,
+          "free_cells": 3,
+          "occupied_cells": 34,
+          "unknown_cells": 1195
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 199,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.7,
+            "unknown_cells_exposed": 14,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.7,
+            "geometric_score": 6.3
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.1,
+            "unknown_cells_exposed": 66,
+            "bottleneck_cells_exposed": 9,
+            "decision_value_score": 16.9,
+            "geometric_score": 31.9
+          },
+          {
+            "camera_id": "cand_decision_opt",
+            "acquisition_cost": 1.3,
+            "unknown_cells_exposed": 133,
+            "bottleneck_cells_exposed": 38,
+            "decision_value_score": 74.7,
+            "geometric_score": 65.2
+          },
+          {
+            "camera_id": "cand_high_cost_east",
+            "acquisition_cost": 2.4,
+            "unknown_cells_exposed": 99,
+            "bottleneck_cells_exposed": 37,
+            "decision_value_score": 71.6,
+            "geometric_score": 47.1
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.3,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.3,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.3,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.3,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "hospital_mech__06_unresolvable_sensing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006696699092526637,
+          "free_cells": 7,
+          "occupied_cells": 42,
+          "unknown_cells": 1183
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 169,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.7,
+            "unknown_cells_exposed": 14,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.7,
+            "geometric_score": 6.3
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.1,
+            "unknown_cells_exposed": 64,
+            "bottleneck_cells_exposed": 9,
+            "decision_value_score": 16.9,
+            "geometric_score": 30.9
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.1,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.1,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.1,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.1,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "data_centre__01_feasible_baseline",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007478332912722879,
+          "free_cells": 90,
+          "occupied_cells": 89,
+          "unknown_cells": 1357
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.010240367537335437,
+          "free_cells": 54,
+          "occupied_cells": 62,
+          "unknown_cells": 1420
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007095861307004456,
+          "free_cells": 41,
+          "occupied_cells": 80,
+          "unknown_cells": 1415
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.00941732280032299,
+          "free_cells": 37,
+          "occupied_cells": 63,
+          "unknown_cells": 1436
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "data_centre__02_collective_blocking",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_reason": "VERIFIED_OBSTRUCTION",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006909339873638048,
+          "free_cells": 9,
+          "occupied_cells": 55,
+          "unknown_cells": 1472
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006443491187500058,
+          "free_cells": 0,
+          "occupied_cells": 24,
+          "unknown_cells": 1512
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006632502606740445,
+          "free_cells": 3,
+          "occupied_cells": 46,
+          "unknown_cells": 1487
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.006194020890625331,
+          "free_cells": 0,
+          "occupied_cells": 29,
+          "unknown_cells": 1507
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "data_centre__03_irreversible_sequencing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_reason": "VERIFIED_OBSTRUCTION",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006909339873638048,
+          "free_cells": 9,
+          "occupied_cells": 55,
+          "unknown_cells": 1472
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006443491187500058,
+          "free_cells": 0,
+          "occupied_cells": 24,
+          "unknown_cells": 1512
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006632502606740445,
+          "free_cells": 3,
+          "occupied_cells": 46,
+          "unknown_cells": 1487
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.006194020890625331,
+          "free_cells": 0,
+          "occupied_cells": 29,
+          "unknown_cells": 1507
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "data_centre__04_raised_platform_and_curb",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "raised_platform_and_curb",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_reason": "VERIFIED_OBSTRUCTION",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.00709831357805708,
+          "free_cells": 33,
+          "occupied_cells": 90,
+          "unknown_cells": 1413
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0064827572737060895,
+          "free_cells": 0,
+          "occupied_cells": 24,
+          "unknown_cells": 1512
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006171345369558892,
+          "free_cells": 23,
+          "occupied_cells": 78,
+          "unknown_cells": 1435
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.00834099217599084,
+          "free_cells": 43,
+          "occupied_cells": 84,
+          "unknown_cells": 1409
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006909339873638048,
+          "free_cells": 9,
+          "occupied_cells": 55,
+          "unknown_cells": 1472
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006443491187500058,
+          "free_cells": 0,
+          "occupied_cells": 24,
+          "unknown_cells": 1512
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006632502606740445,
+          "free_cells": 3,
+          "occupied_cells": 46,
+          "unknown_cells": 1487
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 237,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 13,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 5.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 81,
+            "bottleneck_cells_exposed": 12,
+            "decision_value_score": 23.0,
+            "geometric_score": 39.5
+          },
+          {
+            "camera_id": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "unknown_cells_exposed": 136,
+            "bottleneck_cells_exposed": 49,
+            "decision_value_score": 96.8,
+            "geometric_score": 66.8
+          },
+          {
+            "camera_id": "cand_high_cost_east",
+            "acquisition_cost": 2.6,
+            "unknown_cells_exposed": 99,
+            "bottleneck_cells_exposed": 40,
+            "decision_value_score": 77.4,
+            "geometric_score": 46.9
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+            "resolved": true
+          },
+          "decision_value": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+            "resolved": true
+          },
+          "neural_guided": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+            "resolved": true
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "data_centre__06_unresolvable_sensing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007336392809953589,
+          "free_cells": 9,
+          "occupied_cells": 55,
+          "unknown_cells": 1472
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 201,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 13,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 5.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 79,
+            "bottleneck_cells_exposed": 11,
+            "decision_value_score": 21.0,
+            "geometric_score": 38.5
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "manufacturing_plant__01_feasible_baseline",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.008281175051606178,
+          "free_cells": 14,
+          "occupied_cells": 86,
+          "unknown_cells": 1564
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.009618975232978109,
+          "free_cells": 11,
+          "occupied_cells": 71,
+          "unknown_cells": 1582
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0077867150864782365,
+          "free_cells": 15,
+          "occupied_cells": 77,
+          "unknown_cells": 1572
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.0090058986663357,
+          "free_cells": 77,
+          "occupied_cells": 68,
+          "unknown_cells": 1519
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "manufacturing_plant__02_collective_blocking",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_reason": "VERIFIED_OBSTRUCTION",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007551929248056828,
+          "free_cells": 1,
+          "occupied_cells": 48,
+          "unknown_cells": 1615
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0066312539995729705,
+          "free_cells": 0,
+          "occupied_cells": 31,
+          "unknown_cells": 1633
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0078009398111732265,
+          "free_cells": 0,
+          "occupied_cells": 39,
+          "unknown_cells": 1625
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.006056312631716233,
+          "free_cells": 0,
+          "occupied_cells": 31,
+          "unknown_cells": 1633
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_reason": "VERIFIED_OBSTRUCTION",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007551929248056828,
+          "free_cells": 1,
+          "occupied_cells": 48,
+          "unknown_cells": 1615
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0066312539995729705,
+          "free_cells": 0,
+          "occupied_cells": 31,
+          "unknown_cells": 1633
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0078009398111732265,
+          "free_cells": 0,
+          "occupied_cells": 39,
+          "unknown_cells": 1625
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.006056312631716233,
+          "free_cells": 0,
+          "occupied_cells": 31,
+          "unknown_cells": 1633
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "manufacturing_plant__04_low_floor_obstacle",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "low_floor_obstacle",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_reason": "VERIFIED_OBSTRUCTION",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007961318544610477,
+          "free_cells": 13,
+          "occupied_cells": 84,
+          "unknown_cells": 1567
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006725464779945807,
+          "free_cells": 0,
+          "occupied_cells": 31,
+          "unknown_cells": 1633
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007856596323692679,
+          "free_cells": 9,
+          "occupied_cells": 76,
+          "unknown_cells": 1579
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.008810072128307348,
+          "free_cells": 66,
+          "occupied_cells": 87,
+          "unknown_cells": 1511
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007551929248056828,
+          "free_cells": 1,
+          "occupied_cells": 48,
+          "unknown_cells": 1615
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0066312539995729705,
+          "free_cells": 0,
+          "occupied_cells": 31,
+          "unknown_cells": 1633
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0078009398111732265,
+          "free_cells": 0,
+          "occupied_cells": 39,
+          "unknown_cells": 1625
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 268,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 13,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 5.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 89,
+            "bottleneck_cells_exposed": 13,
+            "decision_value_score": 25.0,
+            "geometric_score": 43.5
+          },
+          {
+            "camera_id": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "unknown_cells_exposed": 158,
+            "bottleneck_cells_exposed": 49,
+            "decision_value_score": 96.8,
+            "geometric_score": 77.8
+          },
+          {
+            "camera_id": "cand_high_cost_east",
+            "acquisition_cost": 2.5,
+            "unknown_cells_exposed": 128,
+            "bottleneck_cells_exposed": 47,
+            "decision_value_score": 91.5,
+            "geometric_score": 61.5
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+            "resolved": true
+          },
+          "decision_value": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+            "resolved": true
+          },
+          "neural_guided": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+            "resolved": true
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "manufacturing_plant__06_unresolvable_sensing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007542416382722094,
+          "free_cells": 1,
+          "occupied_cells": 48,
+          "unknown_cells": 1615
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 229,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 13,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 5.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 89,
+            "bottleneck_cells_exposed": 13,
+            "decision_value_score": 25.0,
+            "geometric_score": 43.5
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "multistorey_floor__01_feasible_baseline",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007189366091088037,
+          "free_cells": 1,
+          "occupied_cells": 74,
+          "unknown_cells": 1125
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.009165071298014735,
+          "free_cells": 1,
+          "occupied_cells": 51,
+          "unknown_cells": 1148
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.00701571196632609,
+          "free_cells": 2,
+          "occupied_cells": 64,
+          "unknown_cells": 1134
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.007264321382172363,
+          "free_cells": 16,
+          "occupied_cells": 50,
+          "unknown_cells": 1134
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "multistorey_floor__02_collective_blocking",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "VERIFICATION_FAILED",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0064741220638050235,
+          "free_cells": 0,
+          "occupied_cells": 45,
+          "unknown_cells": 1155
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006468941557717697,
+          "free_cells": 0,
+          "occupied_cells": 19,
+          "unknown_cells": 1181
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007038821638286055,
+          "free_cells": 0,
+          "occupied_cells": 38,
+          "unknown_cells": 1162
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.005667330864178984,
+          "free_cells": 0,
+          "occupied_cells": 19,
+          "unknown_cells": 1181
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "multistorey_floor__03_irreversible_sequencing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "VERIFICATION_FAILED",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0064741220638050235,
+          "free_cells": 0,
+          "occupied_cells": 45,
+          "unknown_cells": 1155
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006468941557717697,
+          "free_cells": 0,
+          "occupied_cells": 19,
+          "unknown_cells": 1181
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007038821638286055,
+          "free_cells": 0,
+          "occupied_cells": 38,
+          "unknown_cells": 1162
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.005667330864178984,
+          "free_cells": 0,
+          "occupied_cells": 19,
+          "unknown_cells": 1181
+        }
+      ],
+      "schedule_repair": {
+        "cut_set_count": 0,
+        "cut_set": [],
+        "repaired_feasible": false
+      },
+      "active_perception": null
+    },
+    {
+      "scenario_id": "multistorey_floor__04_ambiguous_support_surface",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "ambiguous_support_surface",
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": false,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006627325983272464,
+          "free_cells": 0,
+          "occupied_cells": 59,
+          "unknown_cells": 1141
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0068258124524658475,
+          "free_cells": 0,
+          "occupied_cells": 19,
+          "unknown_cells": 1181
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0063690467242294825,
+          "free_cells": 1,
+          "occupied_cells": 51,
+          "unknown_cells": 1148
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "acquisition_cost": 1.2,
+          "control_rmse_m": 0.006129141939800265,
+          "free_cells": 36,
+          "occupied_cells": 50,
+          "unknown_cells": 1114
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": null
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.0064741220638050235,
+          "free_cells": 0,
+          "occupied_cells": 45,
+          "unknown_cells": 1155
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006468941557717697,
+          "free_cells": 0,
+          "occupied_cells": 19,
+          "unknown_cells": 1181
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.007038821638286055,
+          "free_cells": 0,
+          "occupied_cells": 38,
+          "unknown_cells": 1162
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 179,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 13,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 5.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 67,
+            "bottleneck_cells_exposed": 7,
+            "decision_value_score": 13.0,
+            "geometric_score": 32.5
+          },
+          {
+            "camera_id": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "unknown_cells_exposed": 85,
+            "bottleneck_cells_exposed": 33,
+            "decision_value_score": 64.8,
+            "geometric_score": 41.3
+          },
+          {
+            "camera_id": "cand_high_cost_east",
+            "acquisition_cost": 2.3,
+            "unknown_cells_exposed": 82,
+            "bottleneck_cells_exposed": 29,
+            "decision_value_score": 55.7,
+            "geometric_score": 38.7
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_high_cost_east",
+            "acquisition_cost": 2.3,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_decision_opt",
+            "acquisition_cost": 1.2,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    },
+    {
+      "scenario_id": "multistorey_floor__06_unresolvable_sensing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "expected_reference_verdict": "UNKNOWN",
+      "observed_verdict": "UNKNOWN",
+      "observed_reason": "MISSING_EVIDENCE",
+      "verdict_matches_reference": true,
+      "failed_cameras": [],
+      "camera_diagnostics": [
+        {
+          "camera_id": "cam_west_bay",
+          "acquisition_cost": 1.0,
+          "control_rmse_m": 0.006528768428634676,
+          "free_cells": 0,
+          "occupied_cells": 45,
+          "unknown_cells": 1155
+        }
+      ],
+      "schedule_repair": null,
+      "active_perception": {
+        "dv_nbv_has_useful_viewpoint": false,
+        "bottleneck_cell_count": 151,
+        "candidate_scores": [
+          {
+            "camera_id": "cand_useless_far",
+            "acquisition_cost": 0.8,
+            "unknown_cells_exposed": 13,
+            "bottleneck_cells_exposed": 0,
+            "decision_value_score": -0.8,
+            "geometric_score": 5.7
+          },
+          {
+            "camera_id": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "unknown_cells_exposed": 68,
+            "bottleneck_cells_exposed": 27,
+            "decision_value_score": 53.0,
+            "geometric_score": 33.0
+          }
+        ],
+        "policies": {
+          "random": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "geometric_coverage": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "decision_value": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          },
+          "neural_guided": {
+            "selected_camera": "cand_geom_wide",
+            "acquisition_cost": 1.0,
+            "post_fusion_verdict": "UNKNOWN",
+            "resolved": false
+          }
+        },
+        "neural_note": "Neural ONNX weights absent in CPU-only env; neural_guided uses calibrated decision+cost fallback."
+      }
+    }
+  ]
+}

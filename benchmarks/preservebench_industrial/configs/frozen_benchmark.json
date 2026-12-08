@@ -1,0 +1,3352 @@
+{
+  "benchmark_id": "PreserveBench-Industrial-v1",
+  "frozen_notice": "Frozen prior to operational evaluation. Do not tune held-out cameras, layouts, or thresholds.",
+  "environments": {
+    "substation": {
+      "env_id": "substation",
+      "name": "Electrical Substation GIS Bay",
+      "split": "dev",
+      "size_m": [
+        20.0,
+        14.0,
+        5.0
+      ],
+      "grid_resolution_m": 0.5,
+      "equipment_id": "sf6_gis_breaker_bay",
+      "equipment_size_m": [
+        2.2,
+        1.1,
+        2.1
+      ],
+      "start_pose": [
+        2.5,
+        7.0,
+        0.0
+      ],
+      "goal_pose": [
+        17.0,
+        7.0,
+        0.0
+      ],
+      "static_objects": [
+        {
+          "object_id": "floor_slab",
+          "category": "floor",
+          "label": "Concrete slab",
+          "center_m": [
+            10.0,
+            7.0,
+            -0.1
+          ],
+          "size_m": [
+            20.0,
+            14.0,
+            0.2
+          ],
+          "semantic_id": 1,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_n",
+          "category": "perimeter_wall",
+          "label": "North wall",
+          "center_m": [
+            10.0,
+            13.875,
+            2.5
+          ],
+          "size_m": [
+            20.0,
+            0.25,
+            5.0
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_s",
+          "category": "perimeter_wall",
+          "label": "South wall",
+          "center_m": [
+            10.0,
+            0.125,
+            2.5
+          ],
+          "size_m": [
+            20.0,
+            0.25,
+            5.0
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_e",
+          "category": "perimeter_wall",
+          "label": "East wall",
+          "center_m": [
+            19.875,
+            7.0,
+            2.5
+          ],
+          "size_m": [
+            0.25,
+            14.0,
+            5.0
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_ws",
+          "category": "perimeter_wall",
+          "label": "West wall south",
+          "center_m": [
+            0.125,
+            2.5,
+            2.5
+          ],
+          "size_m": [
+            0.25,
+            5.0,
+            5.0
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_wn",
+          "category": "perimeter_wall",
+          "label": "West wall north",
+          "center_m": [
+            0.125,
+            11.5,
+            2.5
+          ],
+          "size_m": [
+            0.25,
+            5.0,
+            5.0
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "sub_firewall",
+          "category": "core",
+          "label": "Central GIS Firewall",
+          "center_m": [
+            10.0,
+            7.0,
+            2.5
+          ],
+          "size_m": [
+            6.0,
+            4.0,
+            5.0
+          ],
+          "semantic_id": 2,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "sub_rack_nw",
+          "category": "equipment_aux",
+          "label": "Relay Rack NW",
+          "center_m": [
+            3.0,
+            12.2,
+            1.1
+          ],
+          "size_m": [
+            1.6,
+            1.0,
+            2.2
+          ],
+          "semantic_id": 9,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "sub_trench_pad",
+          "category": "goal_marker",
+          "label": "GIS Pad",
+          "center_m": [
+            17.0,
+            7.0,
+            0.03
+          ],
+          "size_m": [
+            2.4,
+            1.4,
+            0.06
+          ],
+          "semantic_id": 5,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        }
+      ],
+      "wall_a": {
+        "object_id": "wall_a",
+        "category": "partition_wall",
+        "label": "Arc-Blast Barrier North",
+        "center_m": [
+          10.0,
+          11.5,
+          1.8
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.6
+        ],
+        "semantic_id": 6,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "wall_b": {
+        "object_id": "wall_b",
+        "category": "partition_wall",
+        "label": "Cable Firewall South",
+        "center_m": [
+          10.5,
+          2.5,
+          1.8
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.6
+        ],
+        "semantic_id": 7,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "hazard_obstacle": {
+        "object_id": "temp_scaff",
+        "category": "temporary_obstacle",
+        "label": "Temporary Cable Reel Scaffolding",
+        "center_m": [
+          10.0,
+          2.6,
+          0.9
+        ],
+        "size_m": [
+          1.4,
+          1.6,
+          1.8
+        ],
+        "semantic_id": 9,
+        "is_obstacle": true,
+        "is_removable": true,
+        "overhead_clearance_z_m": null
+      },
+      "unresolvable_obstacle": {
+        "object_id": "sealed_shaft_block",
+        "category": "core",
+        "label": "Double-Walled Sealed Shaft",
+        "center_m": [
+          10.5,
+          2.5,
+          1.8
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.6
+        ],
+        "semantic_id": 2,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "base_cameras": [
+        {
+          "camera_id": "cam_west_bay",
+          "role": "West bay entry",
+          "position_m": [
+            -0.8,
+            7.0,
+            1.7
+          ],
+          "target_m": [
+            4.0,
+            7.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "role": "North corridor view",
+          "position_m": [
+            5.5,
+            11.5,
+            1.65
+          ],
+          "target_m": [
+            12.0,
+            11.5,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.005,
+          "dropout_rate": 0.03,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "role": "East GIS bay",
+          "position_m": [
+            19.4,
+            7.0,
+            1.7
+          ],
+          "target_m": [
+            15.0,
+            7.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        }
+      ],
+      "candidate_cameras": [
+        {
+          "camera_id": "cand_useless_far",
+          "role": "Far NW corner",
+          "position_m": [
+            2.0,
+            12.5,
+            1.65
+          ],
+          "target_m": [
+            1.0,
+            13.0,
+            1.0
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 0.8,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_geom_wide",
+          "role": "West turning wide",
+          "position_m": [
+            4.5,
+            8.0,
+            1.68
+          ],
+          "target_m": [
+            8.5,
+            10.5,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "role": "South corridor inspection",
+          "position_m": [
+            5.5,
+            2.5,
+            1.65
+          ],
+          "target_m": [
+            11.5,
+            3.0,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.2,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_high_cost_east",
+          "role": "East south approach",
+          "position_m": [
+            15.0,
+            2.5,
+            1.65
+          ],
+          "target_m": [
+            9.5,
+            3.0,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 2.5,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        }
+      ],
+      "hazard_label": "temporary_obstruction"
+    },
+    "hospital_mech": {
+      "env_id": "hospital_mech",
+      "name": "Hospital Mechanical Services Floor",
+      "split": "dev",
+      "size_m": [
+        22.0,
+        14.0,
+        3.8
+      ],
+      "grid_resolution_m": 0.5,
+      "equipment_id": "modular_ahu_unit",
+      "equipment_size_m": [
+        2.0,
+        1.0,
+        2.15
+      ],
+      "start_pose": [
+        2.5,
+        7.0,
+        0.0
+      ],
+      "goal_pose": [
+        18.5,
+        7.0,
+        0.0
+      ],
+      "static_objects": [
+        {
+          "object_id": "floor_slab",
+          "category": "floor",
+          "label": "Concrete slab",
+          "center_m": [
+            11.0,
+            7.0,
+            -0.1
+          ],
+          "size_m": [
+            22.0,
+            14.0,
+            0.2
+          ],
+          "semantic_id": 1,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_n",
+          "category": "perimeter_wall",
+          "label": "North wall",
+          "center_m": [
+            11.0,
+            13.875,
+            1.9
+          ],
+          "size_m": [
+            22.0,
+            0.25,
+            3.8
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_s",
+          "category": "perimeter_wall",
+          "label": "South wall",
+          "center_m": [
+            11.0,
+            0.125,
+            1.9
+          ],
+          "size_m": [
+            22.0,
+            0.25,
+            3.8
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_e",
+          "category": "perimeter_wall",
+          "label": "East wall",
+          "center_m": [
+            21.875,
+            7.0,
+            1.9
+          ],
+          "size_m": [
+            0.25,
+            14.0,
+            3.8
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_ws",
+          "category": "perimeter_wall",
+          "label": "West wall south",
+          "center_m": [
+            0.125,
+            2.5,
+            1.9
+          ],
+          "size_m": [
+            0.25,
+            5.0,
+            3.8
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_wn",
+          "category": "perimeter_wall",
+          "label": "West wall north",
+          "center_m": [
+            0.125,
+            11.5,
+            1.9
+          ],
+          "size_m": [
+            0.25,
+            5.0,
+            3.8
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "hosp_riser_core",
+          "category": "core",
+          "label": "Med-Gas & HVAC Riser Core",
+          "center_m": [
+            11.0,
+            7.0,
+            1.9
+          ],
+          "size_m": [
+            6.5,
+            4.0,
+            3.8
+          ],
+          "semantic_id": 2,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "hosp_goal_pad",
+          "category": "goal_marker",
+          "label": "AHU Inertia Pad",
+          "center_m": [
+            18.5,
+            7.0,
+            0.03
+          ],
+          "size_m": [
+            2.2,
+            1.2,
+            0.06
+          ],
+          "semantic_id": 5,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        }
+      ],
+      "wall_a": {
+        "object_id": "wall_a",
+        "category": "partition_wall",
+        "label": "Fire-Smoke Damper Wall North",
+        "center_m": [
+          11.0,
+          11.5,
+          1.7
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.4
+        ],
+        "semantic_id": 6,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "wall_b": {
+        "object_id": "wall_b",
+        "category": "partition_wall",
+        "label": "Isolation Partition South",
+        "center_m": [
+          11.5,
+          2.5,
+          1.7
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.4
+        ],
+        "semantic_id": 7,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "hazard_obstacle": {
+        "object_id": "low_chilled_header",
+        "category": "overhead_mep",
+        "label": "Low Chilled-Water Header (z=2.00m < 2.15m AHU)",
+        "center_m": [
+          11.0,
+          11.5,
+          2.35
+        ],
+        "size_m": [
+          0.6,
+          5.0,
+          0.7
+        ],
+        "semantic_id": 8,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": 2.0
+      },
+      "unresolvable_obstacle": {
+        "object_id": "sealed_riser_block",
+        "category": "core",
+        "label": "Sealed Med-Gas Chase",
+        "center_m": [
+          11.5,
+          2.5,
+          1.7
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.4
+        ],
+        "semantic_id": 2,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "base_cameras": [
+        {
+          "camera_id": "cam_west_bay",
+          "role": "Hoist landing",
+          "position_m": [
+            -0.8,
+            7.0,
+            1.65
+          ],
+          "target_m": [
+            4.0,
+            7.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.006,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 0.85
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "role": "North service corridor",
+          "position_m": [
+            5.5,
+            11.5,
+            1.65
+          ],
+          "target_m": [
+            12.5,
+            11.5,
+            1.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.006,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 0.85
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "role": "AHU plant room",
+          "position_m": [
+            21.4,
+            7.0,
+            1.65
+          ],
+          "target_m": [
+            16.5,
+            7.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.006,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 0.85
+        }
+      ],
+      "candidate_cameras": [
+        {
+          "camera_id": "cand_useless_far",
+          "role": "West corner",
+          "position_m": [
+            2.0,
+            12.2,
+            1.65
+          ],
+          "target_m": [
+            1.0,
+            13.0,
+            1.0
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 0.7,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_geom_wide",
+          "role": "Central core west",
+          "position_m": [
+            5.0,
+            7.0,
+            1.65
+          ],
+          "target_m": [
+            9.0,
+            9.5,
+            1.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.1,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "role": "South service corridor",
+          "position_m": [
+            6.0,
+            2.5,
+            1.65
+          ],
+          "target_m": [
+            12.5,
+            3.0,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.3,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_high_cost_east",
+          "role": "East south aisle",
+          "position_m": [
+            16.5,
+            2.5,
+            1.65
+          ],
+          "target_m": [
+            10.5,
+            3.0,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 2.4,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        }
+      ],
+      "hazard_label": "overhead_clearance_limitation"
+    },
+    "data_centre": {
+      "env_id": "data_centre",
+      "name": "Hyperscale Data Centre White-Space",
+      "split": "dev",
+      "size_m": [
+        24.0,
+        16.0,
+        4.4
+      ],
+      "grid_resolution_m": 0.5,
+      "equipment_id": "ups_battery_cabinet",
+      "equipment_size_m": [
+        2.4,
+        1.2,
+        2.2
+      ],
+      "start_pose": [
+        2.5,
+        8.0,
+        0.0
+      ],
+      "goal_pose": [
+        20.0,
+        8.0,
+        0.0
+      ],
+      "static_objects": [
+        {
+          "object_id": "floor_slab",
+          "category": "floor",
+          "label": "Concrete slab",
+          "center_m": [
+            12.0,
+            8.0,
+            -0.1
+          ],
+          "size_m": [
+            24.0,
+            16.0,
+            0.2
+          ],
+          "semantic_id": 1,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_n",
+          "category": "perimeter_wall",
+          "label": "North wall",
+          "center_m": [
+            12.0,
+            15.875,
+            2.2
+          ],
+          "size_m": [
+            24.0,
+            0.25,
+            4.4
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_s",
+          "category": "perimeter_wall",
+          "label": "South wall",
+          "center_m": [
+            12.0,
+            0.125,
+            2.2
+          ],
+          "size_m": [
+            24.0,
+            0.25,
+            4.4
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_e",
+          "category": "perimeter_wall",
+          "label": "East wall",
+          "center_m": [
+            23.875,
+            8.0,
+            2.2
+          ],
+          "size_m": [
+            0.25,
+            16.0,
+            4.4
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_ws",
+          "category": "perimeter_wall",
+          "label": "West wall south",
+          "center_m": [
+            0.125,
+            2.75,
+            2.2
+          ],
+          "size_m": [
+            0.25,
+            5.5,
+            4.4
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_wn",
+          "category": "perimeter_wall",
+          "label": "West wall north",
+          "center_m": [
+            0.125,
+            13.25,
+            2.2
+          ],
+          "size_m": [
+            0.25,
+            5.5,
+            4.4
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "dc_crah_core",
+          "category": "core",
+          "label": "CRAH & Busway Core",
+          "center_m": [
+            12.0,
+            8.0,
+            2.2
+          ],
+          "size_m": [
+            7.0,
+            5.0,
+            4.4
+          ],
+          "semantic_id": 2,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "dc_raised_ramp",
+          "category": "ramp",
+          "label": "Raised-Floor Access Ramp (z=0.08m)",
+          "center_m": [
+            19.5,
+            8.0,
+            0.04
+          ],
+          "size_m": [
+            3.0,
+            2.2,
+            0.08
+          ],
+          "semantic_id": 5,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        }
+      ],
+      "wall_a": {
+        "object_id": "wall_a",
+        "category": "partition_wall",
+        "label": "Hot-Aisle Containment Wall North",
+        "center_m": [
+          12.0,
+          13.0,
+          1.9
+        ],
+        "size_m": [
+          0.4,
+          5.5,
+          3.8
+        ],
+        "semantic_id": 6,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "wall_b": {
+        "object_id": "wall_b",
+        "category": "partition_wall",
+        "label": "Security Partition South",
+        "center_m": [
+          12.5,
+          2.75,
+          1.9
+        ],
+        "size_m": [
+          0.4,
+          5.5,
+          3.8
+        ],
+        "semantic_id": 7,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "hazard_obstacle": {
+        "object_id": "raised_curb_step",
+        "category": "ramp_curb",
+        "label": "Unramped 0.25m Raised-Floor Edge",
+        "center_m": [
+          12.0,
+          2.75,
+          0.125
+        ],
+        "size_m": [
+          0.5,
+          5.5,
+          0.25
+        ],
+        "semantic_id": 9,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "unresolvable_obstacle": {
+        "object_id": "sealed_gallery_wall",
+        "category": "core",
+        "label": "Fire-Rated Gallery Wall",
+        "center_m": [
+          12.5,
+          2.75,
+          1.9
+        ],
+        "size_m": [
+          0.4,
+          5.5,
+          3.8
+        ],
+        "semantic_id": 2,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "base_cameras": [
+        {
+          "camera_id": "cam_west_bay",
+          "role": "Loading bay",
+          "position_m": [
+            -1.0,
+            8.0,
+            1.7
+          ],
+          "target_m": [
+            4.0,
+            8.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.002,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "role": "North gallery",
+          "position_m": [
+            6.0,
+            13.0,
+            1.65
+          ],
+          "target_m": [
+            13.5,
+            13.0,
+            1.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.002,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "role": "UPS room",
+          "position_m": [
+            23.4,
+            8.0,
+            1.7
+          ],
+          "target_m": [
+            18.5,
+            8.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.002,
+          "light_scale": 1.0
+        }
+      ],
+      "candidate_cameras": [
+        {
+          "camera_id": "cand_useless_far",
+          "role": "Staging corner",
+          "position_m": [
+            2.0,
+            14.0,
+            1.65
+          ],
+          "target_m": [
+            1.0,
+            14.5,
+            1.0
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 0.8,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_geom_wide",
+          "role": "Turning zone",
+          "position_m": [
+            5.2,
+            8.0,
+            1.68
+          ],
+          "target_m": [
+            9.5,
+            10.5,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "role": "South gallery inspection",
+          "position_m": [
+            6.2,
+            3.0,
+            1.65
+          ],
+          "target_m": [
+            13.0,
+            3.0,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.2,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_high_cost_east",
+          "role": "East south return",
+          "position_m": [
+            17.5,
+            3.0,
+            1.65
+          ],
+          "target_m": [
+            11.5,
+            3.0,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 2.6,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        }
+      ],
+      "hazard_label": "raised_platform_and_curb"
+    },
+    "manufacturing_plant": {
+      "env_id": "manufacturing_plant",
+      "name": "Industrial Manufacturing Plant",
+      "split": "held_out",
+      "size_m": [
+        26.0,
+        16.0,
+        5.5
+      ],
+      "grid_resolution_m": 0.5,
+      "equipment_id": "cnc_machining_center",
+      "equipment_size_m": [
+        2.5,
+        1.3,
+        2.0
+      ],
+      "start_pose": [
+        2.5,
+        8.0,
+        0.0
+      ],
+      "goal_pose": [
+        22.0,
+        8.0,
+        0.0
+      ],
+      "static_objects": [
+        {
+          "object_id": "floor_slab",
+          "category": "floor",
+          "label": "Concrete slab",
+          "center_m": [
+            13.0,
+            8.0,
+            -0.1
+          ],
+          "size_m": [
+            26.0,
+            16.0,
+            0.2
+          ],
+          "semantic_id": 1,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_n",
+          "category": "perimeter_wall",
+          "label": "North wall",
+          "center_m": [
+            13.0,
+            15.875,
+            2.75
+          ],
+          "size_m": [
+            26.0,
+            0.25,
+            5.5
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_s",
+          "category": "perimeter_wall",
+          "label": "South wall",
+          "center_m": [
+            13.0,
+            0.125,
+            2.75
+          ],
+          "size_m": [
+            26.0,
+            0.25,
+            5.5
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_e",
+          "category": "perimeter_wall",
+          "label": "East wall",
+          "center_m": [
+            25.875,
+            8.0,
+            2.75
+          ],
+          "size_m": [
+            0.25,
+            16.0,
+            5.5
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_ws",
+          "category": "perimeter_wall",
+          "label": "West wall south",
+          "center_m": [
+            0.125,
+            2.75,
+            2.75
+          ],
+          "size_m": [
+            0.25,
+            5.5,
+            5.5
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_wn",
+          "category": "perimeter_wall",
+          "label": "West wall north",
+          "center_m": [
+            0.125,
+            13.25,
+            2.75
+          ],
+          "size_m": [
+            0.25,
+            5.5,
+            5.5
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "mfg_press_island",
+          "category": "core",
+          "label": "Stamping Press Pit Core",
+          "center_m": [
+            13.0,
+            8.0,
+            2.5
+          ],
+          "size_m": [
+            7.5,
+            5.0,
+            5.0
+          ],
+          "semantic_id": 2,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "mfg_cnc_pad",
+          "category": "goal_marker",
+          "label": "CNC Anchor Pad",
+          "center_m": [
+            22.0,
+            8.0,
+            0.03
+          ],
+          "size_m": [
+            2.8,
+            1.6,
+            0.06
+          ],
+          "semantic_id": 5,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        }
+      ],
+      "wall_a": {
+        "object_id": "wall_a",
+        "category": "partition_wall",
+        "label": "Weld-Cell Curtain Wall North",
+        "center_m": [
+          13.0,
+          13.0,
+          1.8
+        ],
+        "size_m": [
+          0.4,
+          5.5,
+          3.6
+        ],
+        "semantic_id": 6,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "wall_b": {
+        "object_id": "wall_b",
+        "category": "partition_wall",
+        "label": "Tool-Crib Partition South",
+        "center_m": [
+          13.5,
+          2.75,
+          1.8
+        ],
+        "size_m": [
+          0.4,
+          5.5,
+          3.6
+        ],
+        "semantic_id": 7,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "hazard_obstacle": {
+        "object_id": "low_conveyor_bed",
+        "category": "low_obstacle",
+        "label": "Low Floor-Bolted Conveyor Bed (0.22m)",
+        "center_m": [
+          13.5,
+          2.75,
+          0.11
+        ],
+        "size_m": [
+          0.8,
+          5.5,
+          0.22
+        ],
+        "semantic_id": 9,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "unresolvable_obstacle": {
+        "object_id": "sealed_foundry_wall",
+        "category": "core",
+        "label": "Foundry Blast Wall",
+        "center_m": [
+          13.5,
+          2.75,
+          1.8
+        ],
+        "size_m": [
+          0.4,
+          5.5,
+          3.6
+        ],
+        "semantic_id": 2,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "base_cameras": [
+        {
+          "camera_id": "cam_west_bay",
+          "role": "Gantry bay",
+          "position_m": [
+            -1.0,
+            8.0,
+            1.7
+          ],
+          "target_m": [
+            4.5,
+            8.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.007,
+          "dropout_rate": 0.05,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "role": "North press aisle",
+          "position_m": [
+            6.5,
+            13.0,
+            1.65
+          ],
+          "target_m": [
+            14.5,
+            13.0,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.007,
+          "dropout_rate": 0.05,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "role": "CNC cell",
+          "position_m": [
+            25.4,
+            8.0,
+            1.7
+          ],
+          "target_m": [
+            20.5,
+            8.0,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.007,
+          "dropout_rate": 0.05,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        }
+      ],
+      "candidate_cameras": [
+        {
+          "camera_id": "cand_useless_far",
+          "role": "Scrap bin corner",
+          "position_m": [
+            2.0,
+            14.2,
+            1.65
+          ],
+          "target_m": [
+            1.0,
+            14.5,
+            1.0
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 0.8,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_geom_wide",
+          "role": "Crane bay center",
+          "position_m": [
+            6.0,
+            8.0,
+            1.68
+          ],
+          "target_m": [
+            10.5,
+            10.5,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "role": "South assembly aisle",
+          "position_m": [
+            7.0,
+            3.0,
+            1.65
+          ],
+          "target_m": [
+            14.5,
+            3.0,
+            0.6
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.2,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_high_cost_east",
+          "role": "East south bay",
+          "position_m": [
+            19.0,
+            3.0,
+            1.65
+          ],
+          "target_m": [
+            12.5,
+            3.0,
+            0.6
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 2.5,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        }
+      ],
+      "hazard_label": "low_floor_obstacle"
+    },
+    "multistorey_floor": {
+      "env_id": "multistorey_floor",
+      "name": "Multistorey Construction Floor (Level 14)",
+      "split": "held_out",
+      "size_m": [
+        20.0,
+        15.0,
+        3.6
+      ],
+      "grid_resolution_m": 0.5,
+      "equipment_id": "curtainwall_ahu_skid",
+      "equipment_size_m": [
+        1.8,
+        1.0,
+        1.9
+      ],
+      "start_pose": [
+        2.5,
+        7.5,
+        0.0
+      ],
+      "goal_pose": [
+        17.0,
+        7.5,
+        0.0
+      ],
+      "static_objects": [
+        {
+          "object_id": "floor_slab",
+          "category": "floor",
+          "label": "Concrete slab",
+          "center_m": [
+            10.0,
+            7.5,
+            -0.1
+          ],
+          "size_m": [
+            20.0,
+            15.0,
+            0.2
+          ],
+          "semantic_id": 1,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_n",
+          "category": "perimeter_wall",
+          "label": "North wall",
+          "center_m": [
+            10.0,
+            14.875,
+            1.8
+          ],
+          "size_m": [
+            20.0,
+            0.25,
+            3.6
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_s",
+          "category": "perimeter_wall",
+          "label": "South wall",
+          "center_m": [
+            10.0,
+            0.125,
+            1.8
+          ],
+          "size_m": [
+            20.0,
+            0.25,
+            3.6
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_e",
+          "category": "perimeter_wall",
+          "label": "East wall",
+          "center_m": [
+            19.875,
+            7.5,
+            1.8
+          ],
+          "size_m": [
+            0.25,
+            15.0,
+            3.6
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_ws",
+          "category": "perimeter_wall",
+          "label": "West wall south",
+          "center_m": [
+            0.125,
+            2.625,
+            1.8
+          ],
+          "size_m": [
+            0.25,
+            5.25,
+            3.6
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "perim_wn",
+          "category": "perimeter_wall",
+          "label": "West wall north",
+          "center_m": [
+            0.125,
+            12.375,
+            1.8
+          ],
+          "size_m": [
+            0.25,
+            5.25,
+            3.6
+          ],
+          "semantic_id": 3,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "ms_elevator_core",
+          "category": "core",
+          "label": "Shear-Wall & Elevator Core",
+          "center_m": [
+            10.0,
+            7.5,
+            1.8
+          ],
+          "size_m": [
+            6.0,
+            4.5,
+            3.6
+          ],
+          "semantic_id": 2,
+          "is_obstacle": true,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        },
+        {
+          "object_id": "ms_curtain_pad",
+          "category": "goal_marker",
+          "label": "Perimeter Staging Pad",
+          "center_m": [
+            17.0,
+            7.5,
+            0.03
+          ],
+          "size_m": [
+            2.0,
+            1.2,
+            0.06
+          ],
+          "semantic_id": 5,
+          "is_obstacle": false,
+          "is_removable": false,
+          "overhead_clearance_z_m": null
+        }
+      ],
+      "wall_a": {
+        "object_id": "wall_a",
+        "category": "partition_wall",
+        "label": "Masonry Shaft Wall North",
+        "center_m": [
+          10.0,
+          12.25,
+          1.7
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.4
+        ],
+        "semantic_id": 6,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "wall_b": {
+        "object_id": "wall_b",
+        "category": "partition_wall",
+        "label": "Drywall Corridor Wall South",
+        "center_m": [
+          10.5,
+          2.75,
+          1.7
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.4
+        ],
+        "semantic_id": 7,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "hazard_obstacle": {
+        "object_id": "wet_concrete_pour",
+        "category": "ambiguous_surface",
+        "label": "Wet Concrete Pour / Shoring Zone",
+        "center_m": [
+          10.5,
+          2.75,
+          0.04
+        ],
+        "size_m": [
+          2.0,
+          5.0,
+          0.08
+        ],
+        "semantic_id": 9,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "unresolvable_obstacle": {
+        "object_id": "sealed_shear_wall",
+        "category": "core",
+        "label": "Permanent Shear Wall",
+        "center_m": [
+          10.5,
+          2.75,
+          1.7
+        ],
+        "size_m": [
+          0.4,
+          5.0,
+          3.4
+        ],
+        "semantic_id": 2,
+        "is_obstacle": true,
+        "is_removable": false,
+        "overhead_clearance_z_m": null
+      },
+      "base_cameras": [
+        {
+          "camera_id": "cam_west_bay",
+          "role": "Exterior hoist bay",
+          "position_m": [
+            -0.8,
+            7.5,
+            1.65
+          ],
+          "target_m": [
+            4.0,
+            7.5,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.008,
+          "dropout_rate": 0.06,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 0.65
+        },
+        {
+          "camera_id": "cam_north_insp",
+          "role": "North slab corridor",
+          "position_m": [
+            5.0,
+            12.25,
+            1.65
+          ],
+          "target_m": [
+            11.5,
+            12.25,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.008,
+          "dropout_rate": 0.06,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 0.65
+        },
+        {
+          "camera_id": "cam_east_bay",
+          "role": "East perimeter bay",
+          "position_m": [
+            19.4,
+            7.5,
+            1.65
+          ],
+          "target_m": [
+            15.0,
+            7.5,
+            0.2
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.008,
+          "dropout_rate": 0.06,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 0.65
+        }
+      ],
+      "candidate_cameras": [
+        {
+          "camera_id": "cand_useless_far",
+          "role": "Hoist corner",
+          "position_m": [
+            2.0,
+            13.0,
+            1.65
+          ],
+          "target_m": [
+            1.0,
+            13.5,
+            1.0
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 0.8,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_geom_wide",
+          "role": "Slab center west",
+          "position_m": [
+            4.5,
+            7.5,
+            1.65
+          ],
+          "target_m": [
+            8.5,
+            10.5,
+            1.1
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.0,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_decision_opt",
+          "role": "South slab corridor",
+          "position_m": [
+            5.5,
+            2.75,
+            1.65
+          ],
+          "target_m": [
+            11.5,
+            2.75,
+            0.4
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 1.2,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        },
+        {
+          "camera_id": "cand_high_cost_east",
+          "role": "East south slab",
+          "position_m": [
+            15.0,
+            2.75,
+            1.65
+          ],
+          "target_m": [
+            9.5,
+            2.75,
+            0.4
+          ],
+          "fov_horizontal_deg": 78.0,
+          "width_px": 640,
+          "height_px": 360,
+          "acquisition_cost": 2.3,
+          "noise_sigma_m": 0.004,
+          "dropout_rate": 0.02,
+          "calib_jitter_rad": 0.0,
+          "light_scale": 1.0
+        }
+      ],
+      "hazard_label": "ambiguous_support_surface"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "substation__01_feasible_baseline",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "title": "Electrical Substation GIS Bay: Feasible Baseline",
+      "active_obstacle_ids": [],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver sf6_gis_breaker_bay",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Clear baseline delivery route."
+    },
+    {
+      "scenario_id": "substation__02_collective_blocking",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "title": "Electrical Substation GIS Bay: Collective Future Obstruction",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_a",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_b",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver sf6_gis_breaker_bay",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Wall A and Wall B individually preserve one route but collectively block delivery; repairable by deferring Wall B."
+    },
+    {
+      "scenario_id": "substation__03_irreversible_sequencing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "title": "Electrical Substation GIS Bay: Irreversible Sequencing Constraint",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Irreversible Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 172800,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_a",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Irreversible Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 259200,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_b",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver sf6_gis_breaker_bay",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": false,
+      "notes": "Both irreversible walls have latest_finish_s before delivery window; no repair exists without deadline relaxation."
+    },
+    {
+      "scenario_id": "substation__04_temporary_obstruction",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "temporary_obstruction",
+      "title": "Electrical Substation GIS Bay: Temporary Obstruction",
+      "active_obstacle_ids": [
+        "wall_a",
+        "temp_scaff"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver sf6_gis_breaker_bay",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Tests temporary_obstruction under 3D registered depth & planar model scope."
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "title": "Electrical Substation GIS Bay: Partial Observability (4 Competing Views)",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide",
+        "cand_decision_opt",
+        "cand_high_cost_east"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver sf6_gis_breaker_bay",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "South corridor occluded initially; cand_decision_opt exposes the blocking wall."
+    },
+    {
+      "scenario_id": "substation__06_unresolvable_sensing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "title": "Electrical Substation GIS Bay: Unresolvable Under Offered Sensing",
+      "active_obstacle_ids": [
+        "wall_a",
+        "sealed_shaft_block"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver sf6_gis_breaker_bay",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Even acquiring all offered candidate cameras leaves the east/south approach UNKNOWN."
+    },
+    {
+      "scenario_id": "hospital_mech__01_feasible_baseline",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "title": "Hospital Mechanical Services Floor: Feasible Baseline",
+      "active_obstacle_ids": [],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver modular_ahu_unit",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Clear baseline delivery route."
+    },
+    {
+      "scenario_id": "hospital_mech__02_collective_blocking",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "title": "Hospital Mechanical Services Floor: Collective Future Obstruction",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_a",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_b",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver modular_ahu_unit",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Wall A and Wall B individually preserve one route but collectively block delivery; repairable by deferring Wall B."
+    },
+    {
+      "scenario_id": "hospital_mech__03_irreversible_sequencing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "title": "Hospital Mechanical Services Floor: Irreversible Sequencing Constraint",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Irreversible Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 172800,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_a",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Irreversible Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 259200,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_b",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver modular_ahu_unit",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": false,
+      "notes": "Both irreversible walls have latest_finish_s before delivery window; no repair exists without deadline relaxation."
+    },
+    {
+      "scenario_id": "hospital_mech__04_overhead_clearance_limitation",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "overhead_clearance_limitation",
+      "title": "Hospital Mechanical Services Floor: Overhead Clearance Limitation",
+      "active_obstacle_ids": [
+        "low_chilled_header"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver modular_ahu_unit",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Tests overhead_clearance_limitation under 3D registered depth & planar model scope."
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "title": "Hospital Mechanical Services Floor: Partial Observability (4 Competing Views)",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide",
+        "cand_decision_opt",
+        "cand_high_cost_east"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver modular_ahu_unit",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "South corridor occluded initially; cand_decision_opt exposes the blocking wall."
+    },
+    {
+      "scenario_id": "hospital_mech__06_unresolvable_sensing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "title": "Hospital Mechanical Services Floor: Unresolvable Under Offered Sensing",
+      "active_obstacle_ids": [
+        "wall_a",
+        "sealed_riser_block"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver modular_ahu_unit",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Even acquiring all offered candidate cameras leaves the east/south approach UNKNOWN."
+    },
+    {
+      "scenario_id": "data_centre__01_feasible_baseline",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "title": "Hyperscale Data Centre White-Space: Feasible Baseline",
+      "active_obstacle_ids": [],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver ups_battery_cabinet",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Clear baseline delivery route."
+    },
+    {
+      "scenario_id": "data_centre__02_collective_blocking",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "title": "Hyperscale Data Centre White-Space: Collective Future Obstruction",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_a",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_b",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver ups_battery_cabinet",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Wall A and Wall B individually preserve one route but collectively block delivery; repairable by deferring Wall B."
+    },
+    {
+      "scenario_id": "data_centre__03_irreversible_sequencing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "title": "Hyperscale Data Centre White-Space: Irreversible Sequencing Constraint",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Irreversible Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 172800,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_a",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Irreversible Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 259200,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_b",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver ups_battery_cabinet",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": false,
+      "notes": "Both irreversible walls have latest_finish_s before delivery window; no repair exists without deadline relaxation."
+    },
+    {
+      "scenario_id": "data_centre__04_raised_platform_and_curb",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "raised_platform_and_curb",
+      "title": "Hyperscale Data Centre White-Space: Raised Platform And Curb",
+      "active_obstacle_ids": [
+        "wall_a",
+        "raised_curb_step"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver ups_battery_cabinet",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Tests raised_platform_and_curb under 3D registered depth & planar model scope."
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "title": "Hyperscale Data Centre White-Space: Partial Observability (4 Competing Views)",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide",
+        "cand_decision_opt",
+        "cand_high_cost_east"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver ups_battery_cabinet",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "South corridor occluded initially; cand_decision_opt exposes the blocking wall."
+    },
+    {
+      "scenario_id": "data_centre__06_unresolvable_sensing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "title": "Hyperscale Data Centre White-Space: Unresolvable Under Offered Sensing",
+      "active_obstacle_ids": [
+        "wall_a",
+        "sealed_gallery_wall"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver ups_battery_cabinet",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Even acquiring all offered candidate cameras leaves the east/south approach UNKNOWN."
+    },
+    {
+      "scenario_id": "manufacturing_plant__01_feasible_baseline",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "title": "Industrial Manufacturing Plant: Feasible Baseline",
+      "active_obstacle_ids": [],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver cnc_machining_center",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Clear baseline delivery route."
+    },
+    {
+      "scenario_id": "manufacturing_plant__02_collective_blocking",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "title": "Industrial Manufacturing Plant: Collective Future Obstruction",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_a",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_b",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver cnc_machining_center",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Wall A and Wall B individually preserve one route but collectively block delivery; repairable by deferring Wall B."
+    },
+    {
+      "scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "title": "Industrial Manufacturing Plant: Irreversible Sequencing Constraint",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Irreversible Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 172800,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_a",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Irreversible Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 259200,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_b",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver cnc_machining_center",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": false,
+      "notes": "Both irreversible walls have latest_finish_s before delivery window; no repair exists without deadline relaxation."
+    },
+    {
+      "scenario_id": "manufacturing_plant__04_low_floor_obstacle",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "low_floor_obstacle",
+      "title": "Industrial Manufacturing Plant: Low Floor Obstacle",
+      "active_obstacle_ids": [
+        "wall_a",
+        "low_conveyor_bed"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver cnc_machining_center",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Tests low_floor_obstacle under 3D registered depth & planar model scope."
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "title": "Industrial Manufacturing Plant: Partial Observability (4 Competing Views)",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide",
+        "cand_decision_opt",
+        "cand_high_cost_east"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver cnc_machining_center",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "South corridor occluded initially; cand_decision_opt exposes the blocking wall."
+    },
+    {
+      "scenario_id": "manufacturing_plant__06_unresolvable_sensing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "title": "Industrial Manufacturing Plant: Unresolvable Under Offered Sensing",
+      "active_obstacle_ids": [
+        "wall_a",
+        "sealed_foundry_wall"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver cnc_machining_center",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Even acquiring all offered candidate cameras leaves the east/south approach UNKNOWN."
+    },
+    {
+      "scenario_id": "multistorey_floor__01_feasible_baseline",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "title": "Multistorey Construction Floor (Level 14): Feasible Baseline",
+      "active_obstacle_ids": [],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver curtainwall_ahu_skid",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Clear baseline delivery route."
+    },
+    {
+      "scenario_id": "multistorey_floor__02_collective_blocking",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "title": "Multistorey Construction Floor (Level 14): Collective Future Obstruction",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_a",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 604800,
+          "reschedule_penalty_per_s": 1,
+          "obstacle_id": "wall_b",
+          "irreversible": false
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver curtainwall_ahu_skid",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": true,
+      "notes": "Wall A and Wall B individually preserve one route but collectively block delivery; repairable by deferring Wall B."
+    },
+    {
+      "scenario_id": "multistorey_floor__03_irreversible_sequencing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "title": "Multistorey Construction Floor (Level 14): Irreversible Sequencing Constraint",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_wall_a",
+          "name": "Install Irreversible Wall A",
+          "start_s": 86400,
+          "duration_s": 28800,
+          "earliest_start_s": 86400,
+          "latest_finish_s": 172800,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_a",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_wall_b",
+          "name": "Install Irreversible Wall B",
+          "start_s": 172800,
+          "duration_s": 28800,
+          "earliest_start_s": 172800,
+          "latest_finish_s": 259200,
+          "reschedule_penalty_per_s": 50,
+          "obstacle_id": "wall_b",
+          "irreversible": true
+        },
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver curtainwall_ahu_skid",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": false,
+      "notes": "Both irreversible walls have latest_finish_s before delivery window; no repair exists without deadline relaxation."
+    },
+    {
+      "scenario_id": "multistorey_floor__04_ambiguous_support_surface",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "ambiguous_support_surface",
+      "title": "Multistorey Construction Floor (Level 14): Ambiguous Support Surface",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wet_concrete_pour"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay",
+        "cand_decision_opt"
+      ],
+      "candidate_camera_ids": [],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver curtainwall_ahu_skid",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Tests ambiguous_support_surface under 3D registered depth & planar model scope."
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "title": "Multistorey Construction Floor (Level 14): Partial Observability (4 Competing Views)",
+      "active_obstacle_ids": [
+        "wall_a",
+        "wall_b"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay",
+        "cam_north_insp",
+        "cam_east_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide",
+        "cand_decision_opt",
+        "cand_high_cost_east"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver curtainwall_ahu_skid",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "South corridor occluded initially; cand_decision_opt exposes the blocking wall."
+    },
+    {
+      "scenario_id": "multistorey_floor__06_unresolvable_sensing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "title": "Multistorey Construction Floor (Level 14): Unresolvable Under Offered Sensing",
+      "active_obstacle_ids": [
+        "wall_a",
+        "sealed_shear_wall"
+      ],
+      "initial_camera_ids": [
+        "cam_west_bay"
+      ],
+      "candidate_camera_ids": [
+        "cand_useless_far",
+        "cand_geom_wide"
+      ],
+      "activities": [
+        {
+          "activity_id": "act_deliver",
+          "name": "Deliver curtainwall_ahu_skid",
+          "start_s": 345600,
+          "duration_s": 14400,
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "reschedule_penalty_per_s": 100,
+          "obstacle_id": null,
+          "irreversible": false
+        }
+      ],
+      "expected_reference_verdict": "UNKNOWN",
+      "expected_schedule_repair_feasible": null,
+      "notes": "Even acquiring all offered candidate cameras leaves the east/south approach UNKNOWN."
+    }
+  ],
+  "frozen_at_utc": "2026-12-08T09:50:32.761229+00:00"
+}

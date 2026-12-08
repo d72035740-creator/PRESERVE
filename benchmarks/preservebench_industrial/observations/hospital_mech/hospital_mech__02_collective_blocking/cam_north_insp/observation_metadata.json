@@ -1,0 +1,98 @@
+{
+  "observation_id": "hospital_mech__02_collective_blocking__cam_north_insp",
+  "scenario_id": "hospital_mech__02_collective_blocking",
+  "env_id": "hospital_mech",
+  "camera_id": "cam_north_insp",
+  "is_candidate_offer": false,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      11.5
+    ],
+    [
+      -0.06415328931752143,
+      -0.0,
+      -0.9979400560503333,
+      1.9994441837294177
+    ],
+    [
+      0.9979400560503333,
+      0.0,
+      -0.06415328931752143,
+      -5.382817380902923
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.0,
+      -0.06415328931752143,
+      0.9979400560503333,
+      5.5
+    ],
+    [
+      -1.0,
+      -0.0,
+      0.0,
+      11.5
+    ],
+    [
+      0.0,
+      -0.9979400560503333,
+      -0.06415328931752143,
+      1.65
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.006,
+    "dropout_rate": 0.02,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 0.85
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "250c91e936be49308e951e0072ae1ecd28d764ea683098c838c44a1c0879fa85"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "748cd6a6e1da2396b0b920433b6d6b2f3f6fa98d084d6a36292c22387c16108f"
+    }
+  }
+}

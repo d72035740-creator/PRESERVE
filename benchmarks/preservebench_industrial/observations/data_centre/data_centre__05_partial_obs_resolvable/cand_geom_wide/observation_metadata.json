@@ -1,0 +1,98 @@
+{
+  "observation_id": "data_centre__05_partial_obs_resolvable__cand_geom_wide",
+  "scenario_id": "data_centre__05_partial_obs_resolvable",
+  "env_id": "data_centre",
+  "camera_id": "cand_geom_wide",
+  "is_candidate_offer": true,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.5026204573745306,
+      -0.8645071866841927,
+      0.0,
+      4.302431115125982
+    ],
+    [
+      -0.10012995180164924,
+      -0.058215088256772816,
+      -0.9932698506707307,
+      2.6550898045495863
+    ],
+    [
+      0.8586889242215815,
+      0.4992377466404544,
+      -0.1158231572205854,
+      -8.264501474945275
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.5026204573745306,
+      -0.10012995180164924,
+      0.8586889242215815,
+      5.2
+    ],
+    [
+      -0.8645071866841927,
+      -0.058215088256772816,
+      0.4992377466404544,
+      8.0
+    ],
+    [
+      0.0,
+      -0.9932698506707307,
+      -0.1158231572205854,
+      1.68
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.004,
+    "dropout_rate": 0.02,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "996fcbd4316e938893ed548baf4ad31d67b36b6b8cc51db045a3499242391d5a"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "3702e677e7115e53ee0ee7d9359335f255994faf9c60a7bf8038ace38e81de44"
+    }
+  }
+}
