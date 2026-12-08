@@ -16,6 +16,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--database", type=Path, help="Persist the replay for inspection.")
     args = parser.parse_args()
     with args.trace.open() as source:
         for line in source:
@@ -37,7 +38,7 @@ def main() -> None:
         key=lambda row: row.captured_at,
     )
     with TemporaryDirectory() as directory:
-        history = EvidenceHistory(Path(directory) / "project.sqlite")
+        history = EvidenceHistory(args.database or Path(directory) / "project.sqlite")
         revisions = [
             history.append(
                 capture.observation_id,

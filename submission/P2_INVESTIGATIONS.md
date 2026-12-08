@@ -28,3 +28,22 @@ The replay of the P0 synthetic survey produced a pending-approval certificate. R
 selected view made the stored decision stale and left its historical record readable. The
 investigation certificate preserves the prior distinction between a planar repair and a physical
 transport verification. This profile provides no schedule write or approval action.
+
+## Reproduce the stored investigation
+
+Run against the existing P0 protocol trace using a fresh database.
+
+```sh
+python -m benchmarks.p2.replay "$p0/evidence/protocol.jsonl" investigation.json \
+  --database investigation.sqlite
+PRESERVE_INVESTIGATION_DB="$PWD/investigation.sqlite" \
+  PYTHONPATH=. streamlit run ui/app.py
+```
+
+Open **Evidence investigations** and enter the investigation digest from the JSON output.
+The replay deliberately retracts one view after generating the certificate, so the initial
+investigation appears with a historical status. The timeline applies recorded schedule
+effects at completion. Occupancy and the verified path are planar overlays. Paths appear
+at the proposed dispatch time for the repaired schedule. The question tool reads a bounded
+set of certificate fields and returns their paths. Calendar and unsupported questions
+require structured input or additional tools.
