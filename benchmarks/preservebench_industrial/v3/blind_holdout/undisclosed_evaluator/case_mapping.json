@@ -1,0 +1,54 @@
+{
+  "suite": "preservebench_industrial_v3_blind_holdout",
+  "cases": [
+    {
+      "case_id": "blind_001",
+      "original_scenario_id": "tunnel_portal_bay__01_feasible",
+      "env_id": "tunnel_portal_bay",
+      "split": "blind_holdout",
+      "category": "feasible_delivery",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay"
+      }
+    },
+    {
+      "case_id": "blind_002",
+      "original_scenario_id": "tunnel_portal_bay__02_collective",
+      "env_id": "tunnel_portal_bay",
+      "split": "blind_holdout",
+      "category": "collective_future_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay"
+      }
+    },
+    {
+      "case_id": "blind_003",
+      "original_scenario_id": "tunnel_portal_bay__03_partial_resolvable",
+      "env_id": "tunnel_portal_bay",
+      "split": "blind_holdout",
+      "category": "partial_observability_resolvable",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cand_south_corridor",
+        "cam_04": "cand_nw_corner",
+        "cam_05": "cand_east_south"
+      }
+    },
+    {
+      "case_id": "blind_004",
+      "original_scenario_id": "tunnel_portal_bay__04_unresolvable",
+      "env_id": "tunnel_portal_bay",
+      "split": "blind_holdout",
+      "category": "unresolvable_sensing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cand_nw_corner"
+      }
+    }
+  ]
+}

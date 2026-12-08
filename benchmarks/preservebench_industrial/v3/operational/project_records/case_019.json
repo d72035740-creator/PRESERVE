@@ -1,0 +1,103 @@
+{
+  "case_id": "case_019",
+  "config": {
+    "world_id": "world-case_019",
+    "floor_plane_id": "concrete-slab",
+    "grid": {
+      "frame_id": "site",
+      "origin": {
+        "x_m": 0.0,
+        "y_m": 0.0
+      },
+      "resolution_m": 0.5,
+      "width_cells": 52,
+      "height_cells": 32
+    },
+    "scene": {
+      "scene_version": "case_019",
+      "valid_from": "2026-12-01T07:00:00Z",
+      "valid_until": "2026-12-02T07:00:00Z"
+    }
+  },
+  "operation": {
+    "operation_id": "op_case_019",
+    "activity_id": "act_deliver",
+    "equipment": {
+      "equipment_id": "cnc_machining_center",
+      "footprint": {
+        "exterior": [
+          {
+            "x_m": -1.25,
+            "y_m": -0.65
+          },
+          {
+            "x_m": 1.25,
+            "y_m": -0.65
+          },
+          {
+            "x_m": 1.25,
+            "y_m": 0.65
+          },
+          {
+            "x_m": -1.25,
+            "y_m": 0.65
+          }
+        ],
+        "holes": []
+      },
+      "height_m": 2.0,
+      "min_turn_radius_m": null
+    },
+    "frame_id": "site",
+    "start": {
+      "position": {
+        "x_m": 2.5,
+        "y_m": 8.0
+      },
+      "yaw_rad": 0.0
+    },
+    "goal": {
+      "position": {
+        "x_m": 22.0,
+        "y_m": 8.0
+      },
+      "yaw_rad": 0.0
+    }
+  },
+  "schedule": {
+    "schedule_id": "sched-case_019",
+    "activities": [
+      {
+        "activity": {
+          "activity_id": "act_deliver",
+          "name": "Deliver cnc_machining_center",
+          "duration_s": 14400,
+          "predecessor_ids": [],
+          "earliest_start_s": 345600,
+          "latest_finish_s": 432000,
+          "completion_effects": [],
+          "reschedule_penalty_per_s": 100
+        },
+        "start_s": 345600
+      }
+    ]
+  },
+  "surface_geometry": {
+    "surface_id": "case_019_main_slab",
+    "surface_type": "reinforced_concrete_slab",
+    "slope_deg": 0.0,
+    "curb_height_m": 0.0
+  },
+  "transport_rating": {
+    "certified_load_kpa": 35.0,
+    "required_equipment_pressure_kpa": 16.0,
+    "certificate_id": "CERT-SLAB-CASE_019",
+    "evidence_status": "verified_from_structural_drawing"
+  },
+  "overhead_constraints": {
+    "declared_soffit_clearance_m": 5.5,
+    "equipment_height_m": 2.0,
+    "clearance_margin_m": 3.5,
+    "evidence_status": "verified_from_mep_drawing"
+  }
+}
