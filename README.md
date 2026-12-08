@@ -58,6 +58,19 @@ python -m examples.competition_mcp --output /tmp/preserve-competition-mcp.json
 streamlit run ui/app.py
 ```
 
+## Final Competition Release (P2 + P3 + P4)
+
+- **90-Second Judge Demonstration**:
+  ```sh
+  ./scripts/run_judge_demo.sh
+  ```
+  Generates the 12-step checksummed evidence bundle (`submission/evidence/competition_demo_bundle.json`), launches the authenticated Streamable HTTP MCP server (`GET /healthz`, Bearer auth on `/mcp`), and opens the **Judge 90s Demo** view in `ui/app.py`.
+- **Reproducible Container Deployment**:
+  ```sh
+  PRESERVE_MCP_TOKEN=your-secret-token docker compose up --build
+  ```
+- **Disclosed Industrial Benchmark (`v3/`)**: 36 disclosed scenarios (`benchmarks/preservebench_industrial/v3/`) + 4 blind holdout scenarios (`v3/blind_holdout/`). Evaluated with actual P1 `external.py` + `ConservativeFusion` + `LatticeMotionPlanner` + `CounterfactualDVNBV` in [submission/RESULTS.md](submission/RESULTS.md).
+
 The competition view compares calibrated RGB, visibility-gated synthetic review, and separate reference geometry across six published 1280×720 Blender Cycles construction scenes. The reference track presents a collective-blocking certificate, an independently verified repair, and pending human approval.
 
 The final integration rerun produced **30/30** PreserveBench verdict agreement, **12/12** expected blocking sets, **6/6** verified repairs, and **6/6** held-out verdicts. [Results and evidence](submission/RESULTS.md).

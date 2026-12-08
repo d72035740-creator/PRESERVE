@@ -1,0 +1,51 @@
+{
+  "benchmark_id": "PreserveBench-Industrial-v1",
+  "frozen_benchmark_sha256": "45a17ddc258b2c8fdaf071d00353325f29f72ed26413b71ca7aa24f413d7d54e",
+  "frozen_at_utc": "2026-12-08T09:50:32.761229+00:00",
+  "dev_environments": [
+    "substation",
+    "hospital_mech",
+    "data_centre"
+  ],
+  "held_out_environments": [
+    "manufacturing_plant",
+    "multistorey_floor"
+  ],
+  "dev_scenario_count": 18,
+  "held_out_scenario_count": 12,
+  "total_scenario_count": 30,
+  "dev_scenarios": [
+    "substation__01_feasible_baseline",
+    "substation__02_collective_blocking",
+    "substation__03_irreversible_sequencing",
+    "substation__04_temporary_obstruction",
+    "substation__05_partial_obs_resolvable",
+    "substation__06_unresolvable_sensing",
+    "hospital_mech__01_feasible_baseline",
+    "hospital_mech__02_collective_blocking",
+    "hospital_mech__03_irreversible_sequencing",
+    "hospital_mech__04_overhead_clearance_limitation",
+    "hospital_mech__05_partial_obs_resolvable",
+    "hospital_mech__06_unresolvable_sensing",
+    "data_centre__01_feasible_baseline",
+    "data_centre__02_collective_blocking",
+    "data_centre__03_irreversible_sequencing",
+    "data_centre__04_raised_platform_and_curb",
+    "data_centre__05_partial_obs_resolvable",
+    "data_centre__06_unresolvable_sensing"
+  ],
+  "held_out_scenarios": [
+    "manufacturing_plant__01_feasible_baseline",
+    "manufacturing_plant__02_collective_blocking",
+    "manufacturing_plant__03_irreversible_sequencing",
+    "manufacturing_plant__04_low_floor_obstacle",
+    "manufacturing_plant__05_partial_obs_resolvable",
+    "manufacturing_plant__06_unresolvable_sensing",
+    "multistorey_floor__01_feasible_baseline",
+    "multistorey_floor__02_collective_blocking",
+    "multistorey_floor__03_irreversible_sequencing",
+    "multistorey_floor__04_ambiguous_support_surface",
+    "multistorey_floor__05_partial_obs_resolvable",
+    "multistorey_floor__06_unresolvable_sensing"
+  ]
+}

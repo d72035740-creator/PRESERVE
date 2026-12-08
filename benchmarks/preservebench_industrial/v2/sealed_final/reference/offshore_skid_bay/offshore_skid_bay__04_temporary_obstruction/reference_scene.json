@@ -1,0 +1,324 @@
+{
+  "scenario_id": "offshore_skid_bay__04_temporary_obstruction",
+  "env_id": "offshore_skid_bay",
+  "split": "sealed_final",
+  "expected_reference_verdict": "FEASIBLE",
+  "expected_schedule_repair_feasible": null,
+  "objects": [
+    {
+      "object_id": "floor_slab",
+      "category": "floor",
+      "label": "Offshore Deck Slab",
+      "center_m": [
+        11.0,
+        7.5,
+        -0.05
+      ],
+      "size_m": [
+        22.0,
+        15.0,
+        0.1
+      ],
+      "semantic_id": 1,
+      "is_obstacle": false,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          22.0,
+          0.0
+        ],
+        [
+          22.0,
+          15.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_n",
+      "category": "perimeter_wall",
+      "label": "North Bulkhead",
+      "center_m": [
+        11.0,
+        14.9,
+        2.1
+      ],
+      "size_m": [
+        22.0,
+        0.2,
+        4.2
+      ],
+      "semantic_id": 2,
+      "is_obstacle": true,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          14.8
+        ],
+        [
+          22.0,
+          14.8
+        ],
+        [
+          22.0,
+          15.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_s",
+      "category": "perimeter_wall",
+      "label": "South Bulkhead",
+      "center_m": [
+        11.0,
+        0.1,
+        2.1
+      ],
+      "size_m": [
+        22.0,
+        0.2,
+        4.2
+      ],
+      "semantic_id": 2,
+      "is_obstacle": true,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          22.0,
+          0.0
+        ],
+        [
+          22.0,
+          0.2
+        ],
+        [
+          0.0,
+          0.2
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_e",
+      "category": "perimeter_wall",
+      "label": "East Bulkhead",
+      "center_m": [
+        21.9,
+        7.5,
+        2.1
+      ],
+      "size_m": [
+        0.2,
+        15.0,
+        4.2
+      ],
+      "semantic_id": 2,
+      "is_obstacle": true,
+      "footprint_polygon_m": [
+        [
+          21.8,
+          0.0
+        ],
+        [
+          22.0,
+          0.0
+        ],
+        [
+          22.0,
+          15.0
+        ],
+        [
+          21.8,
+          15.0
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_ws",
+      "category": "perimeter_wall",
+      "label": "West Bulkhead S",
+      "center_m": [
+        0.1,
+        2.2,
+        2.1
+      ],
+      "size_m": [
+        0.2,
+        4.4,
+        4.2
+      ],
+      "semantic_id": 2,
+      "is_obstacle": true,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.2,
+          4.4
+        ],
+        [
+          0.0,
+          4.4
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_wn",
+      "category": "perimeter_wall",
+      "label": "West Bulkhead N",
+      "center_m": [
+        0.1,
+        12.8,
+        2.1
+      ],
+      "size_m": [
+        0.2,
+        4.4,
+        4.2
+      ],
+      "semantic_id": 2,
+      "is_obstacle": true,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          10.6
+        ],
+        [
+          0.2,
+          10.6
+        ],
+        [
+          0.2,
+          15.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ]
+    },
+    {
+      "object_id": "skid_central_manifold",
+      "category": "core",
+      "label": "Central Manifold Core",
+      "center_m": [
+        11.0,
+        7.5,
+        1.5
+      ],
+      "size_m": [
+        3.2,
+        4.4,
+        3.0
+      ],
+      "semantic_id": 3,
+      "is_obstacle": true,
+      "footprint_polygon_m": [
+        [
+          9.4,
+          5.3
+        ],
+        [
+          12.6,
+          5.3
+        ],
+        [
+          12.6,
+          9.7
+        ],
+        [
+          9.4,
+          9.7
+        ]
+      ]
+    },
+    {
+      "object_id": "skid_goal_pad",
+      "category": "goal_marker",
+      "label": "Compressor Pad",
+      "center_m": [
+        18.5,
+        7.5,
+        0.01
+      ],
+      "size_m": [
+        2.2,
+        2.0,
+        0.02
+      ],
+      "semantic_id": 4,
+      "is_obstacle": false,
+      "footprint_polygon_m": [
+        [
+          17.4,
+          6.5
+        ],
+        [
+          19.6,
+          6.5
+        ],
+        [
+          19.6,
+          8.5
+        ],
+        [
+          17.4,
+          8.5
+        ]
+      ]
+    },
+    {
+      "object_id": "temp_valve_crate",
+      "category": "temporary_obstacle",
+      "label": "Temporary Valve Crate",
+      "center_m": [
+        11.0,
+        12.0,
+        0.6
+      ],
+      "size_m": [
+        1.4,
+        1.4,
+        1.2
+      ],
+      "semantic_id": 7,
+      "is_obstacle": true,
+      "footprint_polygon_m": [
+        [
+          10.3,
+          11.3
+        ],
+        [
+          11.7,
+          11.3
+        ],
+        [
+          11.7,
+          12.7
+        ],
+        [
+          10.3,
+          12.7
+        ]
+      ]
+    }
+  ]
+}

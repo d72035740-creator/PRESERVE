@@ -1,0 +1,3791 @@
+{
+  "suite": "preservebench_industrial_v3_disclosed",
+  "file_count": 757,
+  "files": [
+    {
+      "path": "all_scenarios_manifest.json",
+      "bytes": 413824,
+      "sha256": "f5676e7394eb9f2727cadc6659e15b291c93ae0787218aa390f26d9f428ca827"
+    },
+    {
+      "path": "captures/case_001/cam_02.json",
+      "bytes": 26889,
+      "sha256": "7d4cfdc258f9277bc208baec5c0d99569bb348d1113ee474fa35d5085f02bca0"
+    },
+    {
+      "path": "captures/case_001/cam_03.json",
+      "bytes": 27487,
+      "sha256": "002c623e84eeae2662f7f923fa7f5fcc6a3897b4f84d1366ad39cca5f1d668b4"
+    },
+    {
+      "path": "captures/case_002/cam_01.json",
+      "bytes": 27570,
+      "sha256": "3adb6aeab24d81314123c093119ab6d78bccc8dc4d083f960206f7636ed605cc"
+    },
+    {
+      "path": "captures/case_002/cam_02.json",
+      "bytes": 27044,
+      "sha256": "40ed2e1c95908a1b57424e3e98c5c5b452a040816698fb52db1b030a1cc2dca7"
+    },
+    {
+      "path": "captures/case_002/cam_03.json",
+      "bytes": 27511,
+      "sha256": "bca3045e805506aad69ec4c73e462cf90f324adf4cd18e78b0773cefa591162a"
+    },
+    {
+      "path": "captures/case_002/cam_04.json",
+      "bytes": 27033,
+      "sha256": "7e1b5c1eedb4e619d2a59d60208a075506146520c11e35c2c0fc54d6b1ad30d8"
+    },
+    {
+      "path": "captures/case_003/cam_01.json",
+      "bytes": 27570,
+      "sha256": "81dc2b114029f927463213b29f9236c3322630c0c6af6ec5d77d18cf514dbba6"
+    },
+    {
+      "path": "captures/case_003/cam_02.json",
+      "bytes": 27044,
+      "sha256": "0c1da199ee30d3624e5bef10fa6d6d0a2e6ab96a9d9fdbf22a26a450bd7e0a1a"
+    },
+    {
+      "path": "captures/case_003/cam_03.json",
+      "bytes": 27511,
+      "sha256": "64f63d7a6f261b05e4c67093f51547d02c3cdeb7e6a4c24b6bd719e76a4cf4cd"
+    },
+    {
+      "path": "captures/case_003/cam_04.json",
+      "bytes": 27033,
+      "sha256": "a01699dbd14aa72e0a2adf2df557a39ac248c562f2f5d6816c99e41f316624a7"
+    },
+    {
+      "path": "captures/case_004/cam_01.json",
+      "bytes": 27452,
+      "sha256": "7d9015ee9413b0d6b8deb0db29ca61c5a1b1745c252ecb554204859de7795dad"
+    },
+    {
+      "path": "captures/case_004/cam_02.json",
+      "bytes": 27044,
+      "sha256": "cd970eb4253016491e54890cf9615f659f4b148c9a8b4c4306f56a0b6810c0e4"
+    },
+    {
+      "path": "captures/case_004/cam_03.json",
+      "bytes": 27413,
+      "sha256": "2f39b525eabc09d384331fe0a01ee0b0ebd7ab3eacf882677a5e5755c9ff9e11"
+    },
+    {
+      "path": "captures/case_004/cam_04.json",
+      "bytes": 26928,
+      "sha256": "72881c58e24e7aae28e2fe4f297a1072376f3755c0d8c7c23fdd27bae812cd9c"
+    },
+    {
+      "path": "captures/case_005/cam_01.json",
+      "bytes": 27570,
+      "sha256": "f2c22a40b047085b24b8be9e82a26768d53117bc49e8f6b9de1bffbb9818f613"
+    },
+    {
+      "path": "captures/case_005/cam_02.json",
+      "bytes": 27044,
+      "sha256": "9375e1bed3ff27130f12e2f2bbd34a96b81c0258d47e9d7edc57e7513a259b0f"
+    },
+    {
+      "path": "captures/case_005/cam_03.json",
+      "bytes": 27511,
+      "sha256": "a9e2dd8197f890788ac190d7344812b465180b2ff422a6aece816be0e51d2fa3"
+    },
+    {
+      "path": "captures/case_005/cam_04.json",
+      "bytes": 27033,
+      "sha256": "1bb4fb609515c50192175619e1158d50e8d37d32bad768188f1f396c38eb4fa8"
+    },
+    {
+      "path": "captures/case_005/cam_06.json",
+      "bytes": 27033,
+      "sha256": "a7f4ea3c5d6be5e7315ea9e5f345e5632c0a49dd01314c4c836a3774c4f262a0"
+    },
+    {
+      "path": "captures/case_005/cam_07.json",
+      "bytes": 27073,
+      "sha256": "0b693fdb717868aad1b8105be4450d64393ea9bb3d346f38d9c41020b3acdcd9"
+    },
+    {
+      "path": "captures/case_006/cam_01.json",
+      "bytes": 27529,
+      "sha256": "8ac3cd449dccec91a292c65a85a4a14be18a6b6d1ee1291896383ecb813347fb"
+    },
+    {
+      "path": "captures/case_006/cam_03.json",
+      "bytes": 27071,
+      "sha256": "0a2f6450680d595b9dc06f91fa0a2c4d97e94332429733f5fe349f002d4fb7ca"
+    },
+    {
+      "path": "captures/case_007/cam_03.json",
+      "bytes": 29669,
+      "sha256": "38d81e9b2672a96143a0acd1f1c4c5f32bc06844885672a9a1d67ce176ee6153"
+    },
+    {
+      "path": "captures/case_008/cam_02.json",
+      "bytes": 29177,
+      "sha256": "9919cef1c54c7cd09baf4f84833573756a0f20775273302a354b76e5a41ff34c"
+    },
+    {
+      "path": "captures/case_008/cam_03.json",
+      "bytes": 29712,
+      "sha256": "ae30165d94918ba726ee9871076fee53fc54f6c6a5723ba4601f6d91a5783141"
+    },
+    {
+      "path": "captures/case_008/cam_04.json",
+      "bytes": 29167,
+      "sha256": "ec82959d5b4314589008629e0d32f0082004153178a600115efa7b824200265b"
+    },
+    {
+      "path": "captures/case_009/cam_02.json",
+      "bytes": 29177,
+      "sha256": "d2103ceab7b7ca5b3107cc46d319230fb568fd06749e1012edf65e515c00cfce"
+    },
+    {
+      "path": "captures/case_009/cam_03.json",
+      "bytes": 29712,
+      "sha256": "23d15def17d8583d8535d657dbde9eab55bd41621f575ea7bc3f14b984b7d09b"
+    },
+    {
+      "path": "captures/case_009/cam_04.json",
+      "bytes": 29167,
+      "sha256": "8332ffa07a9240faa290abfb96fda17bad89533367ef895b8b57bc3aa94f3a17"
+    },
+    {
+      "path": "captures/case_010/cam_02.json",
+      "bytes": 29495,
+      "sha256": "d259a9f877bb46ea62bbabe14840a2082a1c630a13dca9627c0fd79f0fc9f1be"
+    },
+    {
+      "path": "captures/case_010/cam_03.json",
+      "bytes": 29786,
+      "sha256": "f807e87fee0c265fd79b596d2ba4110a8aae4e5f1942eeb04d87f8df990197bb"
+    },
+    {
+      "path": "captures/case_011/cam_02.json",
+      "bytes": 29177,
+      "sha256": "86fe6bf44a8806d6db426dbb4357f4fcc3c2352e72528cb96ca56f915b551173"
+    },
+    {
+      "path": "captures/case_011/cam_03.json",
+      "bytes": 29712,
+      "sha256": "095b025d808b90b0e836d28351b2eee6dcd241c5b62ed02c0b7c0986d19dc2e8"
+    },
+    {
+      "path": "captures/case_011/cam_04.json",
+      "bytes": 29163,
+      "sha256": "f1fc01a033d69077bf7ae495d3277e27b3ba83983fea09117d1a23cf2d419a5c"
+    },
+    {
+      "path": "captures/case_011/cam_05.json",
+      "bytes": 29199,
+      "sha256": "115a5dcdd37673e215bc90e459ab77f71a89baf84e05167e048666d36202099a"
+    },
+    {
+      "path": "captures/case_011/cam_06.json",
+      "bytes": 28836,
+      "sha256": "538773abaa43a4280d2fc8dfe786c9bb675069384045fbb21db91573f0ea1ead"
+    },
+    {
+      "path": "captures/case_011/cam_07.json",
+      "bytes": 29167,
+      "sha256": "005ecd30a0bd2e23777a2530c4acd74c1872430b43f7d058f57185ee3a7a8097"
+    },
+    {
+      "path": "captures/case_012/cam_01.json",
+      "bytes": 29662,
+      "sha256": "4f51bb613cf995c3875a509f706daafd9691188ad75e1a6d6052940f0e2ceedb"
+    },
+    {
+      "path": "captures/case_012/cam_02.json",
+      "bytes": 29199,
+      "sha256": "7b692d21186a1c6ceb251bc7db32ccfc54cd6b49ed475cd7b44fcc9c944d8f27"
+    },
+    {
+      "path": "captures/case_012/cam_03.json",
+      "bytes": 28838,
+      "sha256": "a075dc56f688e2152c6bb387a686ddac25006d860bd6c976a7d6f03b81fa207f"
+    },
+    {
+      "path": "captures/case_013/cam_03.json",
+      "bytes": 35710,
+      "sha256": "8b80d9a214a26fc47bbcffa843b750d772a99ba527e1f77987559e8be68e61f4"
+    },
+    {
+      "path": "captures/case_014/cam_01.json",
+      "bytes": 35927,
+      "sha256": "6fb0498060d05d93c9588077583bf74124eea3bdce0e090a322e2992c718e8b2"
+    },
+    {
+      "path": "captures/case_014/cam_02.json",
+      "bytes": 35154,
+      "sha256": "2b692da5995c3f85b1c00d6a727dd77cbe9372cf8581694e607e06ea8474d820"
+    },
+    {
+      "path": "captures/case_014/cam_03.json",
+      "bytes": 35735,
+      "sha256": "943989aea185bf55ff2cee8eb78a51a919db868e72107ed71f4f8412ad865eba"
+    },
+    {
+      "path": "captures/case_014/cam_04.json",
+      "bytes": 35181,
+      "sha256": "fd9c5eb1d6ec28736b97ffd445553db42a36bedf532425bdb2cd48acdcb11c46"
+    },
+    {
+      "path": "captures/case_015/cam_01.json",
+      "bytes": 35927,
+      "sha256": "8dae67c9ef146666b458c6b82df8bdf75b2f271bf8133e0cf4aa722cad2322b6"
+    },
+    {
+      "path": "captures/case_015/cam_02.json",
+      "bytes": 35154,
+      "sha256": "fa6d5d89ff14e73807f413b7653ef4272250d7f3c42600fa855c9a4a266e234c"
+    },
+    {
+      "path": "captures/case_015/cam_03.json",
+      "bytes": 35735,
+      "sha256": "99b023758f09fa55507be8aae1b8be7f07b578e50b033483856dabd8b3645d9f"
+    },
+    {
+      "path": "captures/case_015/cam_04.json",
+      "bytes": 35181,
+      "sha256": "22b2f413ce309a99a41c13338fd1c3f771307b8343bd73ab6cb5edaf7c6d8d84"
+    },
+    {
+      "path": "captures/case_016/cam_01.json",
+      "bytes": 36084,
+      "sha256": "8575f2f80cb541e317889d12fab820257f0d9c4fd01b5fac0bdf113379b2a45e"
+    },
+    {
+      "path": "captures/case_016/cam_02.json",
+      "bytes": 35154,
+      "sha256": "77d80ebf27657facf8a0958273d67a78fb63cbf9304782ec8603bc014fe857fa"
+    },
+    {
+      "path": "captures/case_016/cam_03.json",
+      "bytes": 35845,
+      "sha256": "cf63416c9de01b2cd8c14e1a3bf0174a9a7a44b979e387b7926cedb57863ac7e"
+    },
+    {
+      "path": "captures/case_016/cam_04.json",
+      "bytes": 35556,
+      "sha256": "d9dfe8f5adf366f0131aa7e50b67ca7ccb56c530fcb5502f2652bf32a135164b"
+    },
+    {
+      "path": "captures/case_017/cam_01.json",
+      "bytes": 35927,
+      "sha256": "0956dbb028b6dafbbb118cf951014533ea6fb8669ce2d9c2dba5abafb9633379"
+    },
+    {
+      "path": "captures/case_017/cam_02.json",
+      "bytes": 35154,
+      "sha256": "f57444186dbe0f081487fd647a05a92a82acce4243b2d2780cde9057fd423f87"
+    },
+    {
+      "path": "captures/case_017/cam_03.json",
+      "bytes": 35735,
+      "sha256": "54598d681abdcce82fcd88ef35a5bdeb72cd85387db668ffec796782ff9b0662"
+    },
+    {
+      "path": "captures/case_017/cam_04.json",
+      "bytes": 34791,
+      "sha256": "9d85bba3db18ded48b664572f21e9c53ceddcaf71ef3bd34604019d9abe3f162"
+    },
+    {
+      "path": "captures/case_017/cam_05.json",
+      "bytes": 35217,
+      "sha256": "55901791843ff475b382ff17f78618c36265559dc228638736b6f20fe4edd778"
+    },
+    {
+      "path": "captures/case_017/cam_06.json",
+      "bytes": 35142,
+      "sha256": "fe8fbd9e7720609503e774731303f339b576d79b7e6f8e3e0d43d0766df196c3"
+    },
+    {
+      "path": "captures/case_017/cam_07.json",
+      "bytes": 35181,
+      "sha256": "56819313d67cfd0f7eba91224384bebaafabff215d45e2ec2a7d9a1c1be76f90"
+    },
+    {
+      "path": "captures/case_018/cam_01.json",
+      "bytes": 35959,
+      "sha256": "9f1dff8579f42cc688b381ad7df5e85e6456b042dcf9bd405f4ff5b7290193ec"
+    },
+    {
+      "path": "captures/case_018/cam_02.json",
+      "bytes": 34789,
+      "sha256": "60c7c256b6f2de79911ac4873735ee1de32098828b3e84ba2485e41f9df066e5"
+    },
+    {
+      "path": "captures/case_018/cam_03.json",
+      "bytes": 35219,
+      "sha256": "d31cabada492cc114f7f0d0d4c9d978bcac87415a0d08c1c404e82c5124078a9"
+    },
+    {
+      "path": "captures/case_020/cam_02.json",
+      "bytes": 37591,
+      "sha256": "87497bb02c84d7e87c230fddd4e580a2c770c835e42b5af699694a43d3efc74f"
+    },
+    {
+      "path": "captures/case_020/cam_03.json",
+      "bytes": 38111,
+      "sha256": "67da592dbaefc3073773bff3d3261f22e2b8edc334939e37d200165c4715f617"
+    },
+    {
+      "path": "captures/case_020/cam_04.json",
+      "bytes": 37612,
+      "sha256": "d6ab73d80360d46757df66e035f436d408e0667ba43ae9467479bf44ef54721f"
+    },
+    {
+      "path": "captures/case_021/cam_02.json",
+      "bytes": 37591,
+      "sha256": "569de6b69eab8fba42cfb91ef11f3f46677664565ff21839306ab0bf4736bc51"
+    },
+    {
+      "path": "captures/case_021/cam_03.json",
+      "bytes": 38111,
+      "sha256": "2ee9a0e7c9dec006d79e9a8d6a4a76e0e3c7567c4b7852861223dae9740713fd"
+    },
+    {
+      "path": "captures/case_021/cam_04.json",
+      "bytes": 37612,
+      "sha256": "fbad101df7314a5aa02f99de39b04355e4916c23386a13a29f0a217d104ca8ba"
+    },
+    {
+      "path": "captures/case_022/cam_02.json",
+      "bytes": 37593,
+      "sha256": "c16db91b5c7f3f3fbac85066066817caefc5a6e7f6d2fc71bcd7d32e34771dcd"
+    },
+    {
+      "path": "captures/case_022/cam_03.json",
+      "bytes": 38230,
+      "sha256": "628183f1e9c02af43bdfb930867c83ae3dbe3de57ef32d7279289efda95e5a3b"
+    },
+    {
+      "path": "captures/case_022/cam_04.json",
+      "bytes": 38036,
+      "sha256": "01b092def5a379f3f42c59515a5101352f6d88ddfaaf2f55d7a960f8d1bf03a5"
+    },
+    {
+      "path": "captures/case_023/cam_02.json",
+      "bytes": 37591,
+      "sha256": "669bac1000f2186b9020fd39977932003053d12d5763093fa791f6e2f1f2e53a"
+    },
+    {
+      "path": "captures/case_023/cam_03.json",
+      "bytes": 38111,
+      "sha256": "b3ef387eafb9663987a5bc1ea7d35a41fd7af01f8d23b2525d2b474b4639daa1"
+    },
+    {
+      "path": "captures/case_023/cam_04.json",
+      "bytes": 37641,
+      "sha256": "1a29a160a39f9fc1b0f5a837218f381858307a75386b7814c916b2ab8931744f"
+    },
+    {
+      "path": "captures/case_023/cam_05.json",
+      "bytes": 37581,
+      "sha256": "98ea1d9a46a5aa01a783c7b714c6744e407f397281d2bbdc04c51817458c7bd2"
+    },
+    {
+      "path": "captures/case_023/cam_06.json",
+      "bytes": 37217,
+      "sha256": "e7bace0f0f262d1d662feb02b37754cbfb05260125c874a5619732a6e42d06f1"
+    },
+    {
+      "path": "captures/case_023/cam_07.json",
+      "bytes": 37612,
+      "sha256": "706669b68d071247ec498aa6e6e650049e0e382ab514f80fea69f4317d366924"
+    },
+    {
+      "path": "captures/case_024/cam_02.json",
+      "bytes": 37643,
+      "sha256": "a56f2e3cecc3a711705ff48743fa02b76b23dc9fcb9259474d4163e54975cd3d"
+    },
+    {
+      "path": "captures/case_024/cam_03.json",
+      "bytes": 37217,
+      "sha256": "557ba79cc2766c16a26027b68db1159906a30501da43592e3a9bed8788a215fd"
+    },
+    {
+      "path": "captures/case_025/cam_03.json",
+      "bytes": 28713,
+      "sha256": "06116fffe4ed3f790466f20a0f75aec5de704474461195e673298ba0ba6bee23"
+    },
+    {
+      "path": "captures/case_025/cam_04.json",
+      "bytes": 28571,
+      "sha256": "2afe2c551197b70d6d42afbc9ddac64239d4c8e37f83cec878fd0432353c292c"
+    },
+    {
+      "path": "captures/case_026/cam_01.json",
+      "bytes": 29138,
+      "sha256": "60adf2228553b4cc99ffe73b3ba86a4c789c7dc136f8d7c81b621e67a46a2452"
+    },
+    {
+      "path": "captures/case_026/cam_02.json",
+      "bytes": 28650,
+      "sha256": "a06c0b447fd7382f333ff3e7c586da668349668accc74d7b5c3a9f057cc18e0e"
+    },
+    {
+      "path": "captures/case_026/cam_03.json",
+      "bytes": 29149,
+      "sha256": "212cf21cf3f1933989db9edb10695c2af60197e19675d0cf5e09b5cd284db38f"
+    },
+    {
+      "path": "captures/case_026/cam_04.json",
+      "bytes": 28616,
+      "sha256": "6f93b04e2f80ff586158d71fc56edb1eebe86fc0b2e190e80feeaa82f0df42d0"
+    },
+    {
+      "path": "captures/case_027/cam_01.json",
+      "bytes": 29138,
+      "sha256": "d321af66bdd08a9687c017f47326204e3513f0bf11e43641ab1fd6439d839b7d"
+    },
+    {
+      "path": "captures/case_027/cam_02.json",
+      "bytes": 28650,
+      "sha256": "9301b795c2218b35a35cb0eee8904bfc08bf3501ef2ae3b994c19759f4e82b21"
+    },
+    {
+      "path": "captures/case_027/cam_03.json",
+      "bytes": 29149,
+      "sha256": "9831ba2cf54a33d4dfb43ab215aac0d70bb610cddb1d6b89a2021994e25d9e18"
+    },
+    {
+      "path": "captures/case_027/cam_04.json",
+      "bytes": 28616,
+      "sha256": "89d9aabb87e2d7b975eab0cdbe05cc18f6bd1fca878c6f225fd870b2f589cba9"
+    },
+    {
+      "path": "captures/case_028/cam_01.json",
+      "bytes": 28898,
+      "sha256": "47d9b95b1ece38c81332e7a4009cc64e954856bc9308853bcc31ef703b7c8644"
+    },
+    {
+      "path": "captures/case_028/cam_02.json",
+      "bytes": 28650,
+      "sha256": "2e387b438f58e32f7f94fdcc621d8028446489b93c23fc057045fa2f8d9255a6"
+    },
+    {
+      "path": "captures/case_028/cam_03.json",
+      "bytes": 28934,
+      "sha256": "beae7b47eafbdcf5f83c70ff09f9fcc6d53133de24519a08742b6bb600f7b580"
+    },
+    {
+      "path": "captures/case_028/cam_04.json",
+      "bytes": 28654,
+      "sha256": "66c44d3f6d58c91e9e5f30d739a4bc3191ab437e20f5d3b5994067f41cea4eb5"
+    },
+    {
+      "path": "captures/case_029/cam_01.json",
+      "bytes": 29138,
+      "sha256": "40c28a0775b534cadb5008064588b65c84bc29988b4fc7b2296df66e052edf22"
+    },
+    {
+      "path": "captures/case_029/cam_02.json",
+      "bytes": 28650,
+      "sha256": "12a3f4331becf9fd7e727c4d53088e02263931408a201c256972a60a861da1a4"
+    },
+    {
+      "path": "captures/case_029/cam_03.json",
+      "bytes": 29149,
+      "sha256": "e53fdf20f221a53972ad4d9ac5f00b12855620cd5576e77d961379d78696ffe2"
+    },
+    {
+      "path": "captures/case_029/cam_04.json",
+      "bytes": 28616,
+      "sha256": "4a159c16932d8325cdf50fae5f2686da6eee9fe75c57ef98f17790e26714de59"
+    },
+    {
+      "path": "captures/case_029/cam_05.json",
+      "bytes": 28684,
+      "sha256": "08510519686c08b353002d6b38e425fd367e2261b75346787ae68e7f536a1a88"
+    },
+    {
+      "path": "captures/case_029/cam_06.json",
+      "bytes": 28316,
+      "sha256": "4641c176fda3e8da70888fe11e814664c1b89e026dccbc3a011dd4a441519645"
+    },
+    {
+      "path": "captures/case_029/cam_07.json",
+      "bytes": 28618,
+      "sha256": "e18fdb6e1d856216860a7c8d128401df7e9c9a46a2fc9d618a4045f16b6856a8"
+    },
+    {
+      "path": "captures/case_030/cam_01.json",
+      "bytes": 29136,
+      "sha256": "15c5673f4905e75c5ad0e03c2532e156d5377e7541d46690cf84ff11a1d1a275"
+    },
+    {
+      "path": "captures/case_030/cam_02.json",
+      "bytes": 28684,
+      "sha256": "156e50edadea170f93c48b3b7da7b2aee37212dc4a4204328f8baf21da46910f"
+    },
+    {
+      "path": "captures/case_030/cam_03.json",
+      "bytes": 28316,
+      "sha256": "3a3fcf81d8ff07c5cf181408f2101f671ea3d71ec8ad2bb37b807f2677f12fcd"
+    },
+    {
+      "path": "captures/case_031/cam_02.json",
+      "bytes": 110046,
+      "sha256": "48c6d3ae7814228601a746098931166c3ecfd01185b4749b5c75e52969ff4367"
+    },
+    {
+      "path": "captures/case_032/cam_01.json",
+      "bytes": 109707,
+      "sha256": "3543c3fe4c8d25bd88636058b126da5e6c8beeec53382efd55feeb158253a9b5"
+    },
+    {
+      "path": "captures/case_032/cam_02.json",
+      "bytes": 107967,
+      "sha256": "60d5ac3531775c2d83ff31eeb27125d7a0406d8ea79ece83e26a6d14eed89a18"
+    },
+    {
+      "path": "captures/case_033/cam_02.json",
+      "bytes": 107967,
+      "sha256": "9fed30fae2496b03d24f680ad70129440af2e060aad3926d579e71515767c210"
+    },
+    {
+      "path": "captures/case_034/cam_02.json",
+      "bytes": 109823,
+      "sha256": "f763e1d3c2ee33f5dc5397fe8795f886aa42e2da99668db6a3a207d391ee6d0b"
+    },
+    {
+      "path": "captures/case_035/cam_02.json",
+      "bytes": 107967,
+      "sha256": "559775d2c8b7a2597412d5b807d30cacb76521cadcf366f69a42b39c6e503ea3"
+    },
+    {
+      "path": "captures/case_035/cam_05.json",
+      "bytes": 108713,
+      "sha256": "f56ae0b6a59032daab06ca47694f7698c7f1791d59c881dd1d4067eacf8f0564"
+    },
+    {
+      "path": "captures/case_035/cam_06.json",
+      "bytes": 107170,
+      "sha256": "10711b8c3c85938bdade413c9c991c41ada1ef38ad0e3aec69f6a7ed4b1718ba"
+    },
+    {
+      "path": "captures/case_036/cam_01.json",
+      "bytes": 111105,
+      "sha256": "1c924ff866f096f0313184865e9a1de432a9903b4e65c1da163daa36f62bc3d6"
+    },
+    {
+      "path": "captures/case_036/cam_02.json",
+      "bytes": 108639,
+      "sha256": "a6aaeb1a3ddefeac32904be1746f930fcf223cd31456178d91de349134232d16"
+    },
+    {
+      "path": "captures/case_036/cam_03.json",
+      "bytes": 107170,
+      "sha256": "fc8a909bf8d46bc49ee9c47ced12642504b0aa3bf56c618e68db46d2516eab82"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 36758,
+      "sha256": "fdbc364f11872ad0bde08f8bacdf9c8e5cdbbdc73f2c24e55c6b911484d3c88e"
+    },
+    {
+      "path": "project_records/case_001.json",
+      "bytes": 2317,
+      "sha256": "9386ef7306eab36f41e5f6a116e3230aa521ee372de088bee2aed8916b103e0d"
+    },
+    {
+      "path": "project_records/case_002.json",
+      "bytes": 4415,
+      "sha256": "97f93e9503710395ec616db3b0f8703860e152cecccaa050b0a659f6acce5669"
+    },
+    {
+      "path": "project_records/case_003.json",
+      "bytes": 4443,
+      "sha256": "0c35a3e9f44c1e2d9987b3a78098df93b2aaa98375c6b94740f5478ffcf22cb3"
+    },
+    {
+      "path": "project_records/case_004.json",
+      "bytes": 2317,
+      "sha256": "a7436fa7a950af2266a4a675df9271aef0f8e3b2693fb5ec09fc167ea16048b5"
+    },
+    {
+      "path": "project_records/case_005.json",
+      "bytes": 2317,
+      "sha256": "17eb04bc0bbe3666c20554861f4fa15e1d263e97ef0e2b0dd8f8f024d228123d"
+    },
+    {
+      "path": "project_records/case_006.json",
+      "bytes": 2317,
+      "sha256": "5bc4066064f486711f343d81bca5e628ba70807072de000ca30326ac7d72946f"
+    },
+    {
+      "path": "project_records/case_007.json",
+      "bytes": 2310,
+      "sha256": "6da002e8d59a6039434f2ce6cd872b5140ae8aee420ca7574d30c85957e92dd7"
+    },
+    {
+      "path": "project_records/case_008.json",
+      "bytes": 4410,
+      "sha256": "ab06082116d497f7504fb763965cc4bd28507c04345b72f4ddcb3e54a0429f66"
+    },
+    {
+      "path": "project_records/case_009.json",
+      "bytes": 4438,
+      "sha256": "c8b41b825d6f8e1e71f054523c69b4112d9a9684faeff520fe9957ed1a487b4f"
+    },
+    {
+      "path": "project_records/case_010.json",
+      "bytes": 2311,
+      "sha256": "77e192a458a325d4469f077fb9609fd83d7f313bf5edcca9483361ed8206464f"
+    },
+    {
+      "path": "project_records/case_011.json",
+      "bytes": 2310,
+      "sha256": "de08184368bc8179ef8d0d775e3bf3f4b69f0c15076053c4f5aa34ac535cd3a4"
+    },
+    {
+      "path": "project_records/case_012.json",
+      "bytes": 2310,
+      "sha256": "b0242805fca17bd9b0a21b1574029e437d621f93eff3ad5855a06427a86c5ce0"
+    },
+    {
+      "path": "project_records/case_013.json",
+      "bytes": 2313,
+      "sha256": "d6d73c9715cf4fe368d5f91476a3ccb9ec46ea01db6bc695db99d2fde67d4bfb"
+    },
+    {
+      "path": "project_records/case_014.json",
+      "bytes": 4419,
+      "sha256": "01a7654fe3a3605ded05749c6e92a3bd3046f9c60b058853a2899f0b0a26a1ba"
+    },
+    {
+      "path": "project_records/case_015.json",
+      "bytes": 4447,
+      "sha256": "9f4b86a07839014e2c8109bd1fb0fbd1804634bbde94248935a0b24d92bf321f"
+    },
+    {
+      "path": "project_records/case_016.json",
+      "bytes": 2301,
+      "sha256": "bae7debcb9b65fa5e0255fb5fcf0b6f6ffdcbe7ddc910d36a17c2ab7c740b1c3"
+    },
+    {
+      "path": "project_records/case_017.json",
+      "bytes": 2313,
+      "sha256": "e598cfc1f1950c8d30d2d3f321e722eb83366a5b6d8ed24f8e008d393ae1dac2"
+    },
+    {
+      "path": "project_records/case_018.json",
+      "bytes": 2313,
+      "sha256": "1360c9eee7eab86b66e5d42a03d82a5a16f7ec801541e5c958bb42bd498088eb"
+    },
+    {
+      "path": "project_records/case_019.json",
+      "bytes": 2323,
+      "sha256": "4836f7c797800a1631787bdb3301e9da49a78e81071edc4d1c780b1e13513395"
+    },
+    {
+      "path": "project_records/case_020.json",
+      "bytes": 4429,
+      "sha256": "3e7ba3467e4194c1a8b451c7b344d41b1840d4cb4f5858a269783005ddbd3138"
+    },
+    {
+      "path": "project_records/case_021.json",
+      "bytes": 4457,
+      "sha256": "00eafb0da31b838ba50de508ff8a53ee36b8ac0f6201211704b45d56302a437c"
+    },
+    {
+      "path": "project_records/case_022.json",
+      "bytes": 2323,
+      "sha256": "c05a1f558d9e740b87b81322b3ecaab90f531ba3fdac210c58cabfb36bc24dda"
+    },
+    {
+      "path": "project_records/case_023.json",
+      "bytes": 2323,
+      "sha256": "724ee813d5b5726bcc678d39380e419add13b1fae41b4cb0d1a42bce4113d0e4"
+    },
+    {
+      "path": "project_records/case_024.json",
+      "bytes": 2323,
+      "sha256": "1ce45db58cf25c36370ab39ba48f8691c68e6e7fd66c423a4d96fa45ad68b189"
+    },
+    {
+      "path": "project_records/case_025.json",
+      "bytes": 2315,
+      "sha256": "9840c8389725d4eb8851d98a7cd6d1e3ac25fb613ee3221d9b307cca9fdd1271"
+    },
+    {
+      "path": "project_records/case_026.json",
+      "bytes": 4421,
+      "sha256": "bd9b5472115a1317422476df47d4deb57d53fd7b200912fd436b26197be1c252"
+    },
+    {
+      "path": "project_records/case_027.json",
+      "bytes": 4449,
+      "sha256": "7263248432d8c24dd2ffc66cddcf9506b14519b8e14716c77eafab3550ce6b90"
+    },
+    {
+      "path": "project_records/case_028.json",
+      "bytes": 2303,
+      "sha256": "b80703bcdd346804b8dd1daff00d558b844cdc4e0d76031ef5b646c5b6121466"
+    },
+    {
+      "path": "project_records/case_029.json",
+      "bytes": 2315,
+      "sha256": "cc70ddc8d97cfd1c224d44162a001654b808f8f6168f87dc4688af9e92690d75"
+    },
+    {
+      "path": "project_records/case_030.json",
+      "bytes": 2315,
+      "sha256": "07ec488fc9ba79adf073598238cc316b3bbb3aac582ac105135cec0f3fc1ba4e"
+    },
+    {
+      "path": "project_records/case_031.json",
+      "bytes": 2294,
+      "sha256": "a3467351c0dc2be897a79f367a39364faa0ea64dfa83dabc523078d401650bee"
+    },
+    {
+      "path": "project_records/case_032.json",
+      "bytes": 4469,
+      "sha256": "1291a8279f9864f2daf146d13e1be33c81f2283d69dedfa5cb2e223c8bf2e66b"
+    },
+    {
+      "path": "project_records/case_033.json",
+      "bytes": 4469,
+      "sha256": "3fab7a48169423ea258db8e0183febcd308dc0f212fcd40b8971b3d9d7984880"
+    },
+    {
+      "path": "project_records/case_034.json",
+      "bytes": 2294,
+      "sha256": "11f73c0a51e1aca64ba28db1f1873c7e33755ea6d7dfed998c50801201a00844"
+    },
+    {
+      "path": "project_records/case_035.json",
+      "bytes": 2294,
+      "sha256": "d325f74c829c21eb2000ef25db931fa674d2c2f2e5683dd150edc2aac0153c7e"
+    },
+    {
+      "path": "project_records/case_036.json",
+      "bytes": 2294,
+      "sha256": "e5981f63972a2215e919f43a2641f51129b8d7bdcecc8dead90b7253f31cf0da"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_01/calibration_controls.json",
+      "bytes": 6233,
+      "sha256": "fe6945f59cf2becb9e675e78d89d9baebc9e8647683ccc723f61778a5e19526f"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_01/camera_params.json",
+      "bytes": 1455,
+      "sha256": "50fe019baabf8ae440ad12cded02528fd7155d8b6141363aed28959d8590f758"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "cf897ee98f38333dedeb667f590a3745d6129afe0a6c988306f91d529ec62edc"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_01/rgb.png",
+      "bytes": 450714,
+      "sha256": "89b5c2b7a02a965520e990d1554a174bb9d39e2863acddb4476983fc554fc09a"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_02/calibration_controls.json",
+      "bytes": 6268,
+      "sha256": "7c1913e6f9ecc805879784eb79dfadada2d185a41542c66a41b4ad9a808a3457"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "0581f5159862e899fd3cc773ec96e3acde29e3d50986e94c29aa446da946f19e"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "d469e862caceb5952d0070a455e55f7b245b84206e9736847081ff4aed905755"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_02/rgb.png",
+      "bytes": 498071,
+      "sha256": "4e7830bda56d265fa3252ba0f8811b9e2b7a5dff648622a5a6d91249a784d906"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_03/calibration_controls.json",
+      "bytes": 520,
+      "sha256": "f3ec9d8f8e72bd9d6b6355ce1d7a6da717c18dda51a0e87d1aa2af9c246946c6"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_03/camera_params.json",
+      "bytes": 1458,
+      "sha256": "ad4585ca7b7571933d7df03f48f534fe49ad58de2e0cdf4b493ab5a7d7d6db72"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "e3db29fe33230cc9ae73730f99d85b7e8e2fec9fea368c3d73386d526a65784f"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_03/rgb.png",
+      "bytes": 465867,
+      "sha256": "06ceceec7cf139d2b2420a69d73a5acfb6c25baf9565ac360494804bcea51581"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_04/calibration_controls.json",
+      "bytes": 6242,
+      "sha256": "42c4dd7c4a89e0cfb2e2463e08c8029f348378aeea8ff4d619c469c32802fe34"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_04/camera_params.json",
+      "bytes": 1599,
+      "sha256": "45f31089ffe6d55aa67c26d3bf772b1f0a5fbb86b25ad7d9a27e8bb6fd6b4650"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "48ee8e908eae72f554ae7ef3199f4470d826b649aea502cd044c5d53b86a964a"
+    },
+    {
+      "path": "raw_sensors/case_001/cam_04/rgb.png",
+      "bytes": 476210,
+      "sha256": "ea58f689a49673c79094c593672d74548977b055746563a3e05832063dcae5e8"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_01/calibration_controls.json",
+      "bytes": 6240,
+      "sha256": "c6078d10b8e7e997adc72bfbab562fefb648697c8255386f85a8216eb140a249"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_01/camera_params.json",
+      "bytes": 1455,
+      "sha256": "c980006162ba798d4aaf639d2ab64c985a1fc443cd1726d882605ac294ec5b32"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "5a0d93b1f0f38715dbebc07f17633b0bbda457b5c59aa617dadb19a0dd1a1259"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_01/rgb.png",
+      "bytes": 475821,
+      "sha256": "0362924bec178f2e76190e960509aeb4824ec4b650646ffe99a590dd76149592"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_02/calibration_controls.json",
+      "bytes": 3870,
+      "sha256": "d92756ef4bf7d220fba3d688dcac37289dab1bed825ac08e489c747495437fa1"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "1c0bfc15570b79ade6773a3774c4aaa99d1dc865f39012ba423cd55118b4161f"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "e29546428a73dd128f9df33604dda46c519ff2ff06d057a374db8624dd2d2d23"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_02/rgb.png",
+      "bytes": 542707,
+      "sha256": "d3e5fb95838afb1ece6cdce7dc42c67cf8ce28b89aaf3a5e20780e0a749e5453"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_03/calibration_controls.json",
+      "bytes": 520,
+      "sha256": "f3ec9d8f8e72bd9d6b6355ce1d7a6da717c18dda51a0e87d1aa2af9c246946c6"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_03/camera_params.json",
+      "bytes": 1458,
+      "sha256": "0aa51ad56d65bc806c353890f9edbb083d28b139fcc5bec7ba7bfa805ddd7397"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "031bf1fac15dba1e21da0f9ac94a6dd757701295089b14af94bb8ca274f0a9c3"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_03/rgb.png",
+      "bytes": 513699,
+      "sha256": "5caad9312156cb356d44da8749e302b51eba79e9480f3048481b05ce66f6e488"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_04/calibration_controls.json",
+      "bytes": 5422,
+      "sha256": "3674e1ca21b66e5c0f6f75d79675a53fe80e8c45e686cf168dcdaea93d72e8d9"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_04/camera_params.json",
+      "bytes": 1599,
+      "sha256": "33f1119594b6a4a6ffe2e95a2e1e45b300cc499392c054e0e48978d1c7e1feef"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "ac8120d906e473dab69f2b295bee6bd9f2892d03eeb385cfb3d8fba27ec3729e"
+    },
+    {
+      "path": "raw_sensors/case_002/cam_04/rgb.png",
+      "bytes": 565576,
+      "sha256": "4e07e11876e68fce66da0afaeb20f3d598101933fd2db0777e668c5ff19accbb"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_01/calibration_controls.json",
+      "bytes": 6240,
+      "sha256": "c6078d10b8e7e997adc72bfbab562fefb648697c8255386f85a8216eb140a249"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_01/camera_params.json",
+      "bytes": 1455,
+      "sha256": "c980006162ba798d4aaf639d2ab64c985a1fc443cd1726d882605ac294ec5b32"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "5a0d93b1f0f38715dbebc07f17633b0bbda457b5c59aa617dadb19a0dd1a1259"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_01/rgb.png",
+      "bytes": 475821,
+      "sha256": "0362924bec178f2e76190e960509aeb4824ec4b650646ffe99a590dd76149592"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_02/calibration_controls.json",
+      "bytes": 3870,
+      "sha256": "d92756ef4bf7d220fba3d688dcac37289dab1bed825ac08e489c747495437fa1"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "1c0bfc15570b79ade6773a3774c4aaa99d1dc865f39012ba423cd55118b4161f"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "e29546428a73dd128f9df33604dda46c519ff2ff06d057a374db8624dd2d2d23"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_02/rgb.png",
+      "bytes": 542707,
+      "sha256": "d3e5fb95838afb1ece6cdce7dc42c67cf8ce28b89aaf3a5e20780e0a749e5453"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_03/calibration_controls.json",
+      "bytes": 520,
+      "sha256": "f3ec9d8f8e72bd9d6b6355ce1d7a6da717c18dda51a0e87d1aa2af9c246946c6"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_03/camera_params.json",
+      "bytes": 1458,
+      "sha256": "0aa51ad56d65bc806c353890f9edbb083d28b139fcc5bec7ba7bfa805ddd7397"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "031bf1fac15dba1e21da0f9ac94a6dd757701295089b14af94bb8ca274f0a9c3"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_03/rgb.png",
+      "bytes": 513699,
+      "sha256": "5caad9312156cb356d44da8749e302b51eba79e9480f3048481b05ce66f6e488"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_04/calibration_controls.json",
+      "bytes": 5422,
+      "sha256": "3674e1ca21b66e5c0f6f75d79675a53fe80e8c45e686cf168dcdaea93d72e8d9"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_04/camera_params.json",
+      "bytes": 1599,
+      "sha256": "33f1119594b6a4a6ffe2e95a2e1e45b300cc499392c054e0e48978d1c7e1feef"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "ac8120d906e473dab69f2b295bee6bd9f2892d03eeb385cfb3d8fba27ec3729e"
+    },
+    {
+      "path": "raw_sensors/case_003/cam_04/rgb.png",
+      "bytes": 565576,
+      "sha256": "4e07e11876e68fce66da0afaeb20f3d598101933fd2db0777e668c5ff19accbb"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_01/calibration_controls.json",
+      "bytes": 6226,
+      "sha256": "8aa10b9333482b08822d071d0bf94385c628cbc1eaf3aadca378964ad24c62ce"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_01/camera_params.json",
+      "bytes": 1455,
+      "sha256": "2760e55d8816c504d707a99bbdd42c2f19d619badc3265f8336491722b266771"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "c5f75c3e9838210418af321da9107894f12d9697e596577fa116558ea0340d24"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_01/rgb.png",
+      "bytes": 470449,
+      "sha256": "94e84450db8455e4aa6f89658eb1e9b1dfeff84fc37ee01acf1b82931b1b7698"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_02/calibration_controls.json",
+      "bytes": 4263,
+      "sha256": "b36c059503fa3ecf028bd067c69c7fefced1d279cb994f7e43417b01f436c6c4"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "6ded83ac485a4592db6ff5454459a0fa9271b41f1db55dd81064fc3b2ce3b30c"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "8372e5bbb798aebd8a421081af70ac6668dff2e85cb139848148312819171bd5"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_02/rgb.png",
+      "bytes": 542856,
+      "sha256": "d75cffe0dccfed5abbc0a23549870080196a5f060faafb707f47f1172b14b7e6"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_03/calibration_controls.json",
+      "bytes": 520,
+      "sha256": "f3ec9d8f8e72bd9d6b6355ce1d7a6da717c18dda51a0e87d1aa2af9c246946c6"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_03/camera_params.json",
+      "bytes": 1458,
+      "sha256": "3b1d1b8dfb8fa372a167f453c2f0fcae86cb542b758f7127fe64f60137110aef"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "23c117593a81e65492374b5fe70a6fb63b3a9c1bdf16cf1fdee05778e8544da1"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_03/rgb.png",
+      "bytes": 504724,
+      "sha256": "2850430f98c9b5a90324e35d1b2bdbfbc1f305523c3a2061a3177447e92a7be5"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_04/calibration_controls.json",
+      "bytes": 6144,
+      "sha256": "2e98e7cacf08d05ca1529a4d1a2216e2b9762c727436b459b7cf0bcab124bc1a"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_04/camera_params.json",
+      "bytes": 1599,
+      "sha256": "9876facb7813aca2b8bc188e602619e3d6a072fb4cd9d044dca4509e9cb338b6"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "e05831f09e69d3011c76afa90beb6207af5638bac761a5248453c48f17a13272"
+    },
+    {
+      "path": "raw_sensors/case_004/cam_04/rgb.png",
+      "bytes": 530766,
+      "sha256": "e4415afe228f1d07026061dcbaa01d585e415a7a229f337c72ceabef847bb78a"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_01/calibration_controls.json",
+      "bytes": 6240,
+      "sha256": "c6078d10b8e7e997adc72bfbab562fefb648697c8255386f85a8216eb140a249"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_01/camera_params.json",
+      "bytes": 1455,
+      "sha256": "c980006162ba798d4aaf639d2ab64c985a1fc443cd1726d882605ac294ec5b32"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "5a0d93b1f0f38715dbebc07f17633b0bbda457b5c59aa617dadb19a0dd1a1259"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_01/rgb.png",
+      "bytes": 475821,
+      "sha256": "0362924bec178f2e76190e960509aeb4824ec4b650646ffe99a590dd76149592"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_02/calibration_controls.json",
+      "bytes": 3870,
+      "sha256": "d92756ef4bf7d220fba3d688dcac37289dab1bed825ac08e489c747495437fa1"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "1c0bfc15570b79ade6773a3774c4aaa99d1dc865f39012ba423cd55118b4161f"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "e29546428a73dd128f9df33604dda46c519ff2ff06d057a374db8624dd2d2d23"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_02/rgb.png",
+      "bytes": 542707,
+      "sha256": "d3e5fb95838afb1ece6cdce7dc42c67cf8ce28b89aaf3a5e20780e0a749e5453"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_03/calibration_controls.json",
+      "bytes": 520,
+      "sha256": "f3ec9d8f8e72bd9d6b6355ce1d7a6da717c18dda51a0e87d1aa2af9c246946c6"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_03/camera_params.json",
+      "bytes": 1458,
+      "sha256": "0aa51ad56d65bc806c353890f9edbb083d28b139fcc5bec7ba7bfa805ddd7397"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "031bf1fac15dba1e21da0f9ac94a6dd757701295089b14af94bb8ca274f0a9c3"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_03/rgb.png",
+      "bytes": 513699,
+      "sha256": "5caad9312156cb356d44da8749e302b51eba79e9480f3048481b05ce66f6e488"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_04/calibration_controls.json",
+      "bytes": 4277,
+      "sha256": "ad9c79466656b62ec172a4ac81ae065e50e01a86722d6403301cf2a4ab14a468"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_04/camera_params.json",
+      "bytes": 1601,
+      "sha256": "12d081fc22a93a5509ebc0b2dffca9476bf88c4a6e8fb6be38410879eed28284"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "91f64aacad9b8cdb2cd7bd43122bcd55a1c171ad5ff33568b02d220d6ad3dda8"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_04/rgb.png",
+      "bytes": 570578,
+      "sha256": "6dde841c64042640403269a16a11554959c15eaf6b2ada350c1e723d4371f2db"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_05/calibration_controls.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_05/camera_params.json",
+      "bytes": 1594,
+      "sha256": "ae2723d215860b9afdb57fba005bceedb4645e22745bd9e299f9e12d76d9d99e"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_05/depth.npy",
+      "bytes": 921728,
+      "sha256": "ff5981ab29d9a0cfe615cb34515ac209b5d2d3eef7a2299804798297b9334034"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_05/rgb.png",
+      "bytes": 481401,
+      "sha256": "7d0457d632a31c1ae39b36a76db48430726d36c6575c779526f66ce3d8dca142"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_06/calibration_controls.json",
+      "bytes": 5422,
+      "sha256": "3674e1ca21b66e5c0f6f75d79675a53fe80e8c45e686cf168dcdaea93d72e8d9"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_06/camera_params.json",
+      "bytes": 1599,
+      "sha256": "25c777df55ff565c9153022f49f03fc5a8a5229d63b9c750f66ec158e5d5c5f4"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_06/depth.npy",
+      "bytes": 921728,
+      "sha256": "ac8120d906e473dab69f2b295bee6bd9f2892d03eeb385cfb3d8fba27ec3729e"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_06/rgb.png",
+      "bytes": 565576,
+      "sha256": "4e07e11876e68fce66da0afaeb20f3d598101933fd2db0777e668c5ff19accbb"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_07/calibration_controls.json",
+      "bytes": 6215,
+      "sha256": "0b1a20040732c15e08fbf0ffd9bae9acfa3c1afb0635169c8f6f4605a1c53fb5"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_07/camera_params.json",
+      "bytes": 1585,
+      "sha256": "2105775adc17752c69c9477fb5aaa99b2f2cdaa1aa97ca235faa7499394c2035"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_07/depth.npy",
+      "bytes": 921728,
+      "sha256": "16420c10ac429967947a1b526bbfe3f66aa4776a14412dc269e7c8a6352ec7ce"
+    },
+    {
+      "path": "raw_sensors/case_005/cam_07/rgb.png",
+      "bytes": 508546,
+      "sha256": "60755ed55e28d6bb5151486d7e3db8025a4026e375b1099dac19dcecaeabd922"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_01/calibration_controls.json",
+      "bytes": 6257,
+      "sha256": "ce301d2f050e0502e771853c1aed54543ca02abf7ca0a7b84dbf4571422c3854"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_01/camera_params.json",
+      "bytes": 1455,
+      "sha256": "653f8d7450b45aed9e449756081139ec1aacd13acb9197ff681f288c295de108"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "43738cfb05e7c362125fec5bf443a282e480365a15a63c8afb3b743762d94a8f"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_01/rgb.png",
+      "bytes": 467724,
+      "sha256": "f5a0d9cf314dc245c636110928affe5c90420817bd2cc0133ba873094cdcee90"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_02/calibration_controls.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_02/camera_params.json",
+      "bytes": 1594,
+      "sha256": "dfeeb9300d29f57f4faead7286c33900c791c2055202792cb3384bbbd6cdff79"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "038f0f5cede88f140dbca17a0761898acf4a082cdacf7ce689d40332fbc83d4a"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_02/rgb.png",
+      "bytes": 480335,
+      "sha256": "94b9df2193656bf9b67694b273ce5dde65d545854939fd0c17568d3e3c2af842"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_03/calibration_controls.json",
+      "bytes": 6228,
+      "sha256": "2477bb4c951ec3e2b47aae9b1bad1ac2bbf793be27b483e7583f1dee1e9fd2fb"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_03/camera_params.json",
+      "bytes": 1585,
+      "sha256": "424e5c87545a5297c2fcd24ac2783c0717048dee98979438a318462bc9ac480b"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "e6e8a526a9a63af9f081bc3f52b441ada088ff3ae105eedc503476088ba023c4"
+    },
+    {
+      "path": "raw_sensors/case_006/cam_03/rgb.png",
+      "bytes": 508428,
+      "sha256": "83405f4116fbb64cbc8eb378979c82a8fabacfc6fcbd1147ceb5912e51a34856"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_01/calibration_controls.json",
+      "bytes": 6266,
+      "sha256": "e40864bf27d4d7bf2dd40195b09a0a75ff6dd9dca4be536359a906879363fe81"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "dc904de6bc219e11dec306704f9c3d0b49560b416e7b2694ccc0764e4f6a5bcb"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "318e6b054013b68c50166b8933071c8db67233ad3b30e6ce1776eea15a0c7608"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_01/rgb.png",
+      "bytes": 450133,
+      "sha256": "68a9846f4eec5834a525221b52354b21f452c51fae0513ea010e6550aba6e769"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_02/calibration_controls.json",
+      "bytes": 6266,
+      "sha256": "67b4ba4a2f9eec767f43d3298c8c49941195f0c0aceaef416ca0befb2d417e40"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_02/camera_params.json",
+      "bytes": 1462,
+      "sha256": "fed69f80cadced586e47410ff283d7b286ce445c15c95b515b6c905c8363056a"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "0937e155f533a297969f9f02fe8cd19e03f8b625c026b80f48c1ed70a3e266c8"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_02/rgb.png",
+      "bytes": 501602,
+      "sha256": "b35e7fbabb29f9854c26b66724089f5fa56171effa26e739719cb4486672b137"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_03/calibration_controls.json",
+      "bytes": 6166,
+      "sha256": "c4108ebfc565737876aeb28e459ba0afde6d8cd61e24b3c3edec0c2018036865"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_03/camera_params.json",
+      "bytes": 1460,
+      "sha256": "cbb03e99107d7259de5cb884440362c94957577cda7f047beed39c3ac458448d"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "1196c8bbcfd82b6181e1db5c2393efa349f51cce5742a1016f17bc2df87e35be"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_03/rgb.png",
+      "bytes": 467104,
+      "sha256": "0696bb9862b295169b38d3f8995d94aacc090c2bf0dfd552ee9331cf5a3ab948"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_04/calibration_controls.json",
+      "bytes": 6213,
+      "sha256": "a6effbb49f26f988116c6b960ebc1906c4e9333c81d3cf4b89944a6e03128060"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_04/camera_params.json",
+      "bytes": 1598,
+      "sha256": "19db276cc998c86243f7ea0c7287e9adff4b445e950aff3197ac61a16d368d6b"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "e652bf2a7ba809e021bf2c5882b6b01ca5007dd26b826b95113f0cb29cad3c6d"
+    },
+    {
+      "path": "raw_sensors/case_007/cam_04/rgb.png",
+      "bytes": 480605,
+      "sha256": "d64e9eec9f8bc02549b8f79133c5571159484745eb2b8944ca658272e7906add"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_01/calibration_controls.json",
+      "bytes": 6198,
+      "sha256": "3fc1a396522a710076b18e3ac2617b040abc464f2b7c5400126709092f12c360"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "ab0f2f8de59061620de16b65d0a4e311a83f48b950c3f6830fef1fecafcd5c82"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "791f3294012c18ff571d33ee0bb04b87e6fd5c7bacaa12206f294d36e52bdb97"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_01/rgb.png",
+      "bytes": 472250,
+      "sha256": "d38944d9f09e9bee1e6cc0d68f943a2764fd8b3f42cee9463ff195f5f39f13fb"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_02/calibration_controls.json",
+      "bytes": 5438,
+      "sha256": "928cb95833112bda8b6ee92473470a6d32639b9c0739948f2ed2c1bd79ed7b0c"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_02/camera_params.json",
+      "bytes": 1462,
+      "sha256": "e201c9769ac11ffe97916e999a60c618beef9e4d154b6f7dd8a7a448ff725a79"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "748cd6a6e1da2396b0b920433b6d6b2f3f6fa98d084d6a36292c22387c16108f"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_02/rgb.png",
+      "bytes": 535520,
+      "sha256": "250c91e936be49308e951e0072ae1ecd28d764ea683098c838c44a1c0879fa85"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_03/calibration_controls.json",
+      "bytes": 6246,
+      "sha256": "ded2a37e90d173397307e394b7b95d5f96a241f85d2b501f8fcac9851a7d90d3"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_03/camera_params.json",
+      "bytes": 1460,
+      "sha256": "84502c1e1f876b4355d6cd4cbf53a7842c1c7a0e3df607d57a6379ffcc0a7541"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "1b740c9aa3e91058197e2deaf3eeee90dc51b9d97585eecd0fed2166ff2b98e2"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_03/rgb.png",
+      "bytes": 515887,
+      "sha256": "29e01cb93dd93186a08bef86c47e14c9af02386efedfdf48289f25f3bedfe376"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_04/calibration_controls.json",
+      "bytes": 6204,
+      "sha256": "90f8d9c799039edbfa3ff365ffd1854398db5e8db1751c6b7698e6c0a9ea205a"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_04/camera_params.json",
+      "bytes": 1598,
+      "sha256": "8ba2b4c08f166b170eb5005b739f029a2cc99b4a88a72e923db00ff367de58c5"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "edf55afbbe9f1ec4ac9aa0d77f5fbd438b5f9ba60673ac4154b6ac65b0dfc494"
+    },
+    {
+      "path": "raw_sensors/case_008/cam_04/rgb.png",
+      "bytes": 602979,
+      "sha256": "a2d5224e1d8dd39031919deda2f2e4b664c49b31091aa87036809d286911c9d7"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_01/calibration_controls.json",
+      "bytes": 6198,
+      "sha256": "3fc1a396522a710076b18e3ac2617b040abc464f2b7c5400126709092f12c360"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "ab0f2f8de59061620de16b65d0a4e311a83f48b950c3f6830fef1fecafcd5c82"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "791f3294012c18ff571d33ee0bb04b87e6fd5c7bacaa12206f294d36e52bdb97"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_01/rgb.png",
+      "bytes": 472250,
+      "sha256": "d38944d9f09e9bee1e6cc0d68f943a2764fd8b3f42cee9463ff195f5f39f13fb"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_02/calibration_controls.json",
+      "bytes": 5438,
+      "sha256": "928cb95833112bda8b6ee92473470a6d32639b9c0739948f2ed2c1bd79ed7b0c"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_02/camera_params.json",
+      "bytes": 1462,
+      "sha256": "e201c9769ac11ffe97916e999a60c618beef9e4d154b6f7dd8a7a448ff725a79"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "748cd6a6e1da2396b0b920433b6d6b2f3f6fa98d084d6a36292c22387c16108f"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_02/rgb.png",
+      "bytes": 535520,
+      "sha256": "250c91e936be49308e951e0072ae1ecd28d764ea683098c838c44a1c0879fa85"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_03/calibration_controls.json",
+      "bytes": 6246,
+      "sha256": "ded2a37e90d173397307e394b7b95d5f96a241f85d2b501f8fcac9851a7d90d3"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_03/camera_params.json",
+      "bytes": 1460,
+      "sha256": "84502c1e1f876b4355d6cd4cbf53a7842c1c7a0e3df607d57a6379ffcc0a7541"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "1b740c9aa3e91058197e2deaf3eeee90dc51b9d97585eecd0fed2166ff2b98e2"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_03/rgb.png",
+      "bytes": 515887,
+      "sha256": "29e01cb93dd93186a08bef86c47e14c9af02386efedfdf48289f25f3bedfe376"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_04/calibration_controls.json",
+      "bytes": 6204,
+      "sha256": "90f8d9c799039edbfa3ff365ffd1854398db5e8db1751c6b7698e6c0a9ea205a"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_04/camera_params.json",
+      "bytes": 1598,
+      "sha256": "8ba2b4c08f166b170eb5005b739f029a2cc99b4a88a72e923db00ff367de58c5"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "edf55afbbe9f1ec4ac9aa0d77f5fbd438b5f9ba60673ac4154b6ac65b0dfc494"
+    },
+    {
+      "path": "raw_sensors/case_009/cam_04/rgb.png",
+      "bytes": 602979,
+      "sha256": "a2d5224e1d8dd39031919deda2f2e4b664c49b31091aa87036809d286911c9d7"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_01/calibration_controls.json",
+      "bytes": 6237,
+      "sha256": "d15fc73d5b2c10406713e2aabfb2dc4887ec62f3816749e08344d17e16b3c04d"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "6d816c3d24481d4361bb4e734bec7af71d3c9f29dd8644b24eb0a77eddf504f9"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "1e50ab83e5e5aaa6d86f517e4b6633bf563a4a39264f2b259f61340ef4504560"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_01/rgb.png",
+      "bytes": 461977,
+      "sha256": "eda714aba132397556cc15cd38411f8d28ee157b058caee6793fef1a1fd9669d"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_02/calibration_controls.json",
+      "bytes": 5437,
+      "sha256": "7751a9f01beca4ecc5bf7db5fee0feb4ea347484284ea19bd01671c591a7a139"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_02/camera_params.json",
+      "bytes": 1462,
+      "sha256": "b080abacc9899459070d93ecb5c31fe8ce90a8c6cae3309c2b89529afd24252f"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "39bb1240c2ceaab198f4a992dee79e358ecb4b49ec2c77eae6730198ff7b5bc6"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_02/rgb.png",
+      "bytes": 568745,
+      "sha256": "818956df703ab926deff8082a8531296e77ddffa8b427978735160e2c60256fb"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_03/calibration_controls.json",
+      "bytes": 6222,
+      "sha256": "9f85f1f14909acb51e99af285a2c8a1f05f3707103b36a8c6380da45be9856a9"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_03/camera_params.json",
+      "bytes": 1460,
+      "sha256": "e503850b2c31c125dce57ed5b35aa1a218f19118a0794cef43e1794be3007877"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "c2a0e1d606b8241699f2b2039a1d75313d4006194965691ab786e234dc926fb0"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_03/rgb.png",
+      "bytes": 482565,
+      "sha256": "1ef0b769dc764091297be91264c3970ae52144717e3a07b9af85f086ee06f994"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_04/calibration_controls.json",
+      "bytes": 6221,
+      "sha256": "7ac51aac09d03608d6b398df10f313858684bd3a39687517285c4608424ebd86"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_04/camera_params.json",
+      "bytes": 1598,
+      "sha256": "b791408d551cc9a74d49765d1d702098176682684095f8cee458e0a9f2283b81"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "aebd61fe016f3aca945bb202db2e9612f1c0eb93786468ebec659ed777adf2e8"
+    },
+    {
+      "path": "raw_sensors/case_010/cam_04/rgb.png",
+      "bytes": 481408,
+      "sha256": "8dafbd2bd3e48ec2dcc542e7823000ed0fbb0f0cef101fd4c2b2e620ced7e0e8"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_01/calibration_controls.json",
+      "bytes": 6198,
+      "sha256": "3fc1a396522a710076b18e3ac2617b040abc464f2b7c5400126709092f12c360"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "ab0f2f8de59061620de16b65d0a4e311a83f48b950c3f6830fef1fecafcd5c82"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "791f3294012c18ff571d33ee0bb04b87e6fd5c7bacaa12206f294d36e52bdb97"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_01/rgb.png",
+      "bytes": 472250,
+      "sha256": "d38944d9f09e9bee1e6cc0d68f943a2764fd8b3f42cee9463ff195f5f39f13fb"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_02/calibration_controls.json",
+      "bytes": 5438,
+      "sha256": "928cb95833112bda8b6ee92473470a6d32639b9c0739948f2ed2c1bd79ed7b0c"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_02/camera_params.json",
+      "bytes": 1462,
+      "sha256": "e201c9769ac11ffe97916e999a60c618beef9e4d154b6f7dd8a7a448ff725a79"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "748cd6a6e1da2396b0b920433b6d6b2f3f6fa98d084d6a36292c22387c16108f"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_02/rgb.png",
+      "bytes": 535520,
+      "sha256": "250c91e936be49308e951e0072ae1ecd28d764ea683098c838c44a1c0879fa85"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_03/calibration_controls.json",
+      "bytes": 6246,
+      "sha256": "ded2a37e90d173397307e394b7b95d5f96a241f85d2b501f8fcac9851a7d90d3"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_03/camera_params.json",
+      "bytes": 1460,
+      "sha256": "84502c1e1f876b4355d6cd4cbf53a7842c1c7a0e3df607d57a6379ffcc0a7541"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "1b740c9aa3e91058197e2deaf3eeee90dc51b9d97585eecd0fed2166ff2b98e2"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_03/rgb.png",
+      "bytes": 515887,
+      "sha256": "29e01cb93dd93186a08bef86c47e14c9af02386efedfdf48289f25f3bedfe376"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_04/calibration_controls.json",
+      "bytes": 5198,
+      "sha256": "e3222378759490715b8d201b5f03eea8f711fe57d0088ff886c383308d913bdc"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_04/camera_params.json",
+      "bytes": 1603,
+      "sha256": "6a1a4d87de82bdfd4b7374e692000bc9fb52dd9014ffbc24a5924b5ea8c4c809"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "85fad360d331740e82d78c885c9503a29af5e5ad1e55ae037855ea233989f51c"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_04/rgb.png",
+      "bytes": 555895,
+      "sha256": "ca99ef116de588cee0515490a4b20f7dc2635ccc42611cc97319eba708916dde"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_05/calibration_controls.json",
+      "bytes": 6210,
+      "sha256": "76a5957570ba736e1197019173642552bd0fde636aae2ce27e4b17d1c2522f08"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_05/camera_params.json",
+      "bytes": 1591,
+      "sha256": "c5af67795261ba247bdb2ca1ae1dca8a98f851f4e3860c94ac81a3a723e08caa"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_05/depth.npy",
+      "bytes": 921728,
+      "sha256": "128abcfa91db94a8d293799ccfe3239ae12709cee91c96768a25332fdf444ec8"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_05/rgb.png",
+      "bytes": 461623,
+      "sha256": "3340f539676d76752de90d5929035872f96687a7ca0726a837da20e746a8b663"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_06/calibration_controls.json",
+      "bytes": 590,
+      "sha256": "e4099f26f18975d3d4a956568bfd63bdf4cea9cc9ff31655f8a1adb579f1b4ab"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_06/camera_params.json",
+      "bytes": 1591,
+      "sha256": "b89ff7378e2a9c8b63e14813996e6fd4717f65caca9d4010c8222cae85aa9462"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_06/depth.npy",
+      "bytes": 921728,
+      "sha256": "ab2632535a57a100cc6f27aabc9f4fe535b6ecc7accda83b07cacb6f69e48338"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_06/rgb.png",
+      "bytes": 483935,
+      "sha256": "ab7058a87755ef52599d80ebe860b8d524555db85dfcf705084bac15cb6edad0"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_07/calibration_controls.json",
+      "bytes": 6204,
+      "sha256": "90f8d9c799039edbfa3ff365ffd1854398db5e8db1751c6b7698e6c0a9ea205a"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_07/camera_params.json",
+      "bytes": 1598,
+      "sha256": "352dfe9f5c928f3877fcde6d0234d641ac4ff5ebc8f22f6338427bcaa89379ec"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_07/depth.npy",
+      "bytes": 921728,
+      "sha256": "edf55afbbe9f1ec4ac9aa0d77f5fbd438b5f9ba60673ac4154b6ac65b0dfc494"
+    },
+    {
+      "path": "raw_sensors/case_011/cam_07/rgb.png",
+      "bytes": 602979,
+      "sha256": "a2d5224e1d8dd39031919deda2f2e4b664c49b31091aa87036809d286911c9d7"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_01/calibration_controls.json",
+      "bytes": 6222,
+      "sha256": "ee7fcdc69b7495c61e494c15ba7cd085e99265caa19374cf8bfe52f15e4a86d0"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "99cd35e214c9473db9289700edab0be4eff2e8737e6d532cda1ccfdd20942984"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "6dc705bb6d030069e29e7665a037c0c31052e82af4799140908ee23d6acc7c13"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_01/rgb.png",
+      "bytes": 459254,
+      "sha256": "835c2720135da9cb8516a7d27e3a85ab10a1da51cf0b6417835533749d47853d"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_02/calibration_controls.json",
+      "bytes": 6196,
+      "sha256": "db9e6e63c39441d7cd5d5fc28562d651a531e984486095cf814b5372cffb6ea0"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_02/camera_params.json",
+      "bytes": 1591,
+      "sha256": "4ad3df252344e38259a3e7ba6082d4be61703cc87cf40cfec512ba867c5e1402"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "75fecfd0d318a04928580bba90f197485f9fa80bc127b16fd704cd0d284021df"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_02/rgb.png",
+      "bytes": 459386,
+      "sha256": "e6b1e6fc46c54f9b0651be12ff720ff9d54fc169cb7e4474dc6015ca5ea5c9cf"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_03/calibration_controls.json",
+      "bytes": 590,
+      "sha256": "e4099f26f18975d3d4a956568bfd63bdf4cea9cc9ff31655f8a1adb579f1b4ab"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_03/camera_params.json",
+      "bytes": 1591,
+      "sha256": "6c94ae29227da11d87cc28f98fd8105e4a403cec4f84fd9e346d547c4b700f10"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "f5c799acb65a883cdffc2fee2edb5078af161ea3bdc564716d1913d7094bf2f1"
+    },
+    {
+      "path": "raw_sensors/case_012/cam_03/rgb.png",
+      "bytes": 476401,
+      "sha256": "2fb7272e7891f04ab7a224892658c11470c552b329a1ec01272f637cb14871e6"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_01/calibration_controls.json",
+      "bytes": 6223,
+      "sha256": "1086f4acd5aefc84d905c74e030d322ab1485b0b560fd7fc99965a2afdecb4a5"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_01/camera_params.json",
+      "bytes": 1612,
+      "sha256": "bec17aa479f098354908edfb087d291c2040715f4189e08950d2a510843436a3"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "5eece66c363c2cc30b5a8addf2ecae31c449595ecc02229e5c36c02724e9c3d5"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_01/rgb.png",
+      "bytes": 457064,
+      "sha256": "96fc08c46867ff736ec81077c2faa7fdbc1b41101a3e4a927c50c417d694f30f"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_02/calibration_controls.json",
+      "bytes": 6207,
+      "sha256": "c8b133ce21fe17e19cf425d96017508f5ee75edff5a5811a4eecc7d5a204c5a9"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_02/camera_params.json",
+      "bytes": 1617,
+      "sha256": "6be80274002851c2b33ea59e9a044b30c0454de23674cc48db767060eb4660b2"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "8b12650cdc3560d923e78f4679635daae29bc9802b2f365c4fcc54a19e8afc6e"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_02/rgb.png",
+      "bytes": 518720,
+      "sha256": "549d6940a2024cf75313ad587649eef68154f13959c99468bc2ffa886fb21bd2"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_03/calibration_controls.json",
+      "bytes": 6177,
+      "sha256": "ecb3384b519788c998c6b58ab83aaec3c959a3e80368246251e58da1dd35e721"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_03/camera_params.json",
+      "bytes": 1612,
+      "sha256": "28caaa313635003b593b49ab2b9fd244fec9a416978b2593182ee18c5aed2035"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "58ce2ba8a45c294811bd130a10f35a9403ac68356c4414060e620a46efaa08c4"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_03/rgb.png",
+      "bytes": 487815,
+      "sha256": "916be619a7d1fd398c0f4e4b679e9bafbfad508cd7924838b3b870f689095401"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_04/calibration_controls.json",
+      "bytes": 6219,
+      "sha256": "b44706893ac940deb4f5e0d0c7ca7540a0f9735a0c05299ed7ba33efa0f07ea2"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_04/camera_params.json",
+      "bytes": 1459,
+      "sha256": "7abf25c3c8958d068cdd2266794029ca90b524fb42ad9895acec603e03fe4e15"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "6b552c4eaa7b8ee0012c4393670e989946231347086813e407ca2d792e83947a"
+    },
+    {
+      "path": "raw_sensors/case_013/cam_04/rgb.png",
+      "bytes": 496318,
+      "sha256": "a1650b5b21b42ba1aae063ed4286d2a4bee31350c4dff43416572f8e951c71fc"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_01/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "4bc1c3a7cd408fac378419ea79ab6ed7f6b0ec84d39434bc22dd2098114a5c34"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_01/camera_params.json",
+      "bytes": 1612,
+      "sha256": "117b76b3aedb984acd120e5f828f6706de64d3d45172b5bc2c366f17caa9dc34"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "064b0e067fcd4fed2c905d989b3925cf3299e2870aed233402bac6b15d97e6d8"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_01/rgb.png",
+      "bytes": 463174,
+      "sha256": "f74afe50df049859dddb761f485a70e5ef94dd8fe0041fb03418502ba626665e"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_02/calibration_controls.json",
+      "bytes": 6217,
+      "sha256": "e83f4e5fde8f68189ca88df460b5dbc86968981f152d56a111d0dbc21030aafd"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_02/camera_params.json",
+      "bytes": 1617,
+      "sha256": "cdcedffad62bc9648088f0b24c2f97cd0d2383cbc785dac3d88fc39d8915595b"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "aed1494210962d673ca036213505c253a09c7a1db44913a3ff2e83b1375b3f7d"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_02/rgb.png",
+      "bytes": 518013,
+      "sha256": "10f698bb77092a66938ab02c6548fd10989350d2099fb9a67065fbcb37b73990"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_03/calibration_controls.json",
+      "bytes": 6243,
+      "sha256": "4690c989d591b6907325dd075ea498199b6af27972bd4e1ecb8aea4fd2edca42"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_03/camera_params.json",
+      "bytes": 1612,
+      "sha256": "061acbafde5170093158dce11b216a843930f3f8500d53beb80d2a008721a383"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "48ea983eb787ba99a395d5b47694b84072c5638d54840bbf1b0c5ba9b35d3379"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_03/rgb.png",
+      "bytes": 525301,
+      "sha256": "67c73c57bca6d23cbc69631aeb94afe81d7fde494a8415df14b1afcc7be8cf04"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_04/calibration_controls.json",
+      "bytes": 6196,
+      "sha256": "3537530722ff65c13d6a044f1888db21ae0b9451327d4ebb8806b5866a068990"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_04/camera_params.json",
+      "bytes": 1459,
+      "sha256": "66777938d19e344abcc291728603333d5e8643dfce427b21fc4feb55379c2cfe"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "ddbfee5420a07493ead99fc688ca43fce52bbfd527c0ba1a3a7441366cd65970"
+    },
+    {
+      "path": "raw_sensors/case_014/cam_04/rgb.png",
+      "bytes": 575077,
+      "sha256": "a1a771d6a6da229897d0a5ae9c01ac2a63c98c0d3f6c612fd4b6b5f525cc7f35"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_01/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "4bc1c3a7cd408fac378419ea79ab6ed7f6b0ec84d39434bc22dd2098114a5c34"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_01/camera_params.json",
+      "bytes": 1612,
+      "sha256": "117b76b3aedb984acd120e5f828f6706de64d3d45172b5bc2c366f17caa9dc34"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "064b0e067fcd4fed2c905d989b3925cf3299e2870aed233402bac6b15d97e6d8"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_01/rgb.png",
+      "bytes": 463174,
+      "sha256": "f74afe50df049859dddb761f485a70e5ef94dd8fe0041fb03418502ba626665e"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_02/calibration_controls.json",
+      "bytes": 6217,
+      "sha256": "e83f4e5fde8f68189ca88df460b5dbc86968981f152d56a111d0dbc21030aafd"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_02/camera_params.json",
+      "bytes": 1617,
+      "sha256": "cdcedffad62bc9648088f0b24c2f97cd0d2383cbc785dac3d88fc39d8915595b"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "aed1494210962d673ca036213505c253a09c7a1db44913a3ff2e83b1375b3f7d"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_02/rgb.png",
+      "bytes": 518013,
+      "sha256": "10f698bb77092a66938ab02c6548fd10989350d2099fb9a67065fbcb37b73990"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_03/calibration_controls.json",
+      "bytes": 6243,
+      "sha256": "4690c989d591b6907325dd075ea498199b6af27972bd4e1ecb8aea4fd2edca42"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_03/camera_params.json",
+      "bytes": 1612,
+      "sha256": "061acbafde5170093158dce11b216a843930f3f8500d53beb80d2a008721a383"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "48ea983eb787ba99a395d5b47694b84072c5638d54840bbf1b0c5ba9b35d3379"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_03/rgb.png",
+      "bytes": 525301,
+      "sha256": "67c73c57bca6d23cbc69631aeb94afe81d7fde494a8415df14b1afcc7be8cf04"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_04/calibration_controls.json",
+      "bytes": 6196,
+      "sha256": "3537530722ff65c13d6a044f1888db21ae0b9451327d4ebb8806b5866a068990"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_04/camera_params.json",
+      "bytes": 1459,
+      "sha256": "66777938d19e344abcc291728603333d5e8643dfce427b21fc4feb55379c2cfe"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "ddbfee5420a07493ead99fc688ca43fce52bbfd527c0ba1a3a7441366cd65970"
+    },
+    {
+      "path": "raw_sensors/case_015/cam_04/rgb.png",
+      "bytes": 575077,
+      "sha256": "a1a771d6a6da229897d0a5ae9c01ac2a63c98c0d3f6c612fd4b6b5f525cc7f35"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_01/calibration_controls.json",
+      "bytes": 6263,
+      "sha256": "db3202eacd0668246b9ea1bf8ba0eb7e131135b91ad41206a49cbff79e7af3c4"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_01/camera_params.json",
+      "bytes": 1612,
+      "sha256": "5e8566b1105c12146a3fb5c1d324088eedd8d604eaa2bdcc14000b5b0369ae44"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "00c60be56ac2f8df15fd6dc52e474930842755f8dfc9ca99b4e361921564094c"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_01/rgb.png",
+      "bytes": 458023,
+      "sha256": "16e1aa9ef488e268980842f7cb635f0b269b6beffa6a001c92d4d57ec0e26b45"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_02/calibration_controls.json",
+      "bytes": 6231,
+      "sha256": "91795f87888fb92f482eea16d64d296a41f35a943734022936a16055a790c2f3"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_02/camera_params.json",
+      "bytes": 1617,
+      "sha256": "8f4763014402a2288c1ee28e0119f8d344c609c80ad88245fcdc1b30da1f81d5"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "5d00372917763f57b1e10f0f9d6a9743b5e5ee6d03a8451969515e5aa3ece6fd"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_02/rgb.png",
+      "bytes": 518274,
+      "sha256": "0c23d83c54d77f0ea31a903923f2c05d0eeee3f06369b137a3eba2e8f8714c38"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_03/calibration_controls.json",
+      "bytes": 6239,
+      "sha256": "d9b1f6490d0ca5bd6aec2afd0a45a2e6e3212422744b63d25d3915e5b9083fac"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_03/camera_params.json",
+      "bytes": 1612,
+      "sha256": "5689fb6e72dcf830d6370a92ecfb816440423905d116515b90c48413f7eae889"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "a0307da811e053f3392a342ebf4e7dd89e8ba2138cc24c77449158dbf8291d4a"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_03/rgb.png",
+      "bytes": 510746,
+      "sha256": "1eaabaed79f19f4300f86c234832f3427d0d139dbabc6180b715d8c185f5dcef"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_04/calibration_controls.json",
+      "bytes": 6198,
+      "sha256": "d42e953e70b448c1d99bea2b8ee34dec7f87394ee5af9956849b23ca21316244"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_04/camera_params.json",
+      "bytes": 1459,
+      "sha256": "fb2b93349acd5c269bb864dc2e5bb29e1afc97a6147db047d1235174a59cfdcc"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "552e74e1aedf5d5d2bfb79293a68f0dab11ed0fbb143b97063ccc3735dd1192b"
+    },
+    {
+      "path": "raw_sensors/case_016/cam_04/rgb.png",
+      "bytes": 525413,
+      "sha256": "6a1e1e40a21f0b07b28b8b9ace69c8ae60d1737bfc03bf4dba9eba4ce88025fa"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_01/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "4bc1c3a7cd408fac378419ea79ab6ed7f6b0ec84d39434bc22dd2098114a5c34"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_01/camera_params.json",
+      "bytes": 1612,
+      "sha256": "117b76b3aedb984acd120e5f828f6706de64d3d45172b5bc2c366f17caa9dc34"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "064b0e067fcd4fed2c905d989b3925cf3299e2870aed233402bac6b15d97e6d8"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_01/rgb.png",
+      "bytes": 463174,
+      "sha256": "f74afe50df049859dddb761f485a70e5ef94dd8fe0041fb03418502ba626665e"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_02/calibration_controls.json",
+      "bytes": 6217,
+      "sha256": "e83f4e5fde8f68189ca88df460b5dbc86968981f152d56a111d0dbc21030aafd"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_02/camera_params.json",
+      "bytes": 1617,
+      "sha256": "cdcedffad62bc9648088f0b24c2f97cd0d2383cbc785dac3d88fc39d8915595b"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "aed1494210962d673ca036213505c253a09c7a1db44913a3ff2e83b1375b3f7d"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_02/rgb.png",
+      "bytes": 518013,
+      "sha256": "10f698bb77092a66938ab02c6548fd10989350d2099fb9a67065fbcb37b73990"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_03/calibration_controls.json",
+      "bytes": 6243,
+      "sha256": "4690c989d591b6907325dd075ea498199b6af27972bd4e1ecb8aea4fd2edca42"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_03/camera_params.json",
+      "bytes": 1612,
+      "sha256": "061acbafde5170093158dce11b216a843930f3f8500d53beb80d2a008721a383"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "48ea983eb787ba99a395d5b47694b84072c5638d54840bbf1b0c5ba9b35d3379"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_03/rgb.png",
+      "bytes": 525301,
+      "sha256": "67c73c57bca6d23cbc69631aeb94afe81d7fde494a8415df14b1afcc7be8cf04"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_04/calibration_controls.json",
+      "bytes": 706,
+      "sha256": "13f032280419ab759a6487acdf16157f75ce4c62abb5cb298424f77af6c3295a"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_04/camera_params.json",
+      "bytes": 1590,
+      "sha256": "3a3fe6b39f015c875e8b2f5bd75a8c74c267cd4f862b4d3d8e8332d6fbb8e9ef"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "36634bba0501375ba69ea765e44821cc7ccfbb7c114aeb69aba5cfe787d08146"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_04/rgb.png",
+      "bytes": 462397,
+      "sha256": "5ff9f75e99b09fd9a7a2e777ad6fc83086a120a861496cbcd1469c05cefa76d6"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_05/calibration_controls.json",
+      "bytes": 6235,
+      "sha256": "9e57ed267a2b8592cbc2b0b4203a672109560f720b23d1a43b8f0dc024594c3a"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_05/camera_params.json",
+      "bytes": 1595,
+      "sha256": "9489d5fc873e52dfe6870d90427a723b5db555878932a147b0cafe4f18f0e30b"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_05/depth.npy",
+      "bytes": 921728,
+      "sha256": "3702e677e7115e53ee0ee7d9359335f255994faf9c60a7bf8038ace38e81de44"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_05/rgb.png",
+      "bytes": 449027,
+      "sha256": "996fcbd4316e938893ed548baf4ad31d67b36b6b8cc51db045a3499242391d5a"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_06/calibration_controls.json",
+      "bytes": 3755,
+      "sha256": "21a8b76e9d3da60e8840d30ca6459d471e0e6013fee499c097c112e048f9df6d"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_06/camera_params.json",
+      "bytes": 1461,
+      "sha256": "0fdc1f4552a8db49de1dc970ccfcdb66ba918201032ddd01755c4a9b3e6e85ef"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_06/depth.npy",
+      "bytes": 921728,
+      "sha256": "9c60391f84616186736362e1a35c48122112e66f1f102995f2f5ac4369660266"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_06/rgb.png",
+      "bytes": 567650,
+      "sha256": "a206e2dca9963e3537093217b3958038f69d0441b4878607689a47557a6184b1"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_07/calibration_controls.json",
+      "bytes": 6196,
+      "sha256": "3537530722ff65c13d6a044f1888db21ae0b9451327d4ebb8806b5866a068990"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_07/camera_params.json",
+      "bytes": 1459,
+      "sha256": "bcc27fce38533df0b842d8f04e93209996281914dcf60875d011497ea1978cde"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_07/depth.npy",
+      "bytes": 921728,
+      "sha256": "ddbfee5420a07493ead99fc688ca43fce52bbfd527c0ba1a3a7441366cd65970"
+    },
+    {
+      "path": "raw_sensors/case_017/cam_07/rgb.png",
+      "bytes": 575077,
+      "sha256": "a1a771d6a6da229897d0a5ae9c01ac2a63c98c0d3f6c612fd4b6b5f525cc7f35"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_01/calibration_controls.json",
+      "bytes": 6240,
+      "sha256": "e360d2d33b131bb406d5b59411d1fd8a6892ee6025648ca1ff8d7fdfe1709703"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_01/camera_params.json",
+      "bytes": 1612,
+      "sha256": "05cf95fedd02ac54bf2243b65c6747db3c7c89819b5989e8a5cb9792450fc823"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "142253ef960cca4df8d3b48d7822660bea94d92bb118844d3919f7465463d75f"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_01/rgb.png",
+      "bytes": 455257,
+      "sha256": "f5d826f04bda752182c950ccb502dcac7eca4aafa2478bff37cba150c7757dc6"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_02/calibration_controls.json",
+      "bytes": 706,
+      "sha256": "13f032280419ab759a6487acdf16157f75ce4c62abb5cb298424f77af6c3295a"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_02/camera_params.json",
+      "bytes": 1590,
+      "sha256": "f46c56a75a072a027fb76142f6f568eb505029cc538422a6c86fad301b02b65b"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "e161f2bcd7b1a6a90d3282612f62dc4004296ebffdaab8e9bcda4079368dcc1b"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_02/rgb.png",
+      "bytes": 461747,
+      "sha256": "c8d0675948a61f3721ccd503fab0e8b14b3bd7072a29af3950672cee1d6232b6"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_03/calibration_controls.json",
+      "bytes": 6237,
+      "sha256": "c4b6c456da64934f2a059d31a44eb04a3ee3469974be8a11434e9050aba13d25"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_03/camera_params.json",
+      "bytes": 1595,
+      "sha256": "e37d7756e4667b39caa696f5094764d22ce46cd6a6a5acfc54bd3848c2cb908b"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "37c20d3df188d0c5569f3306e0c8f248cd0c64253844b4cc6a4b90d4dacad1b6"
+    },
+    {
+      "path": "raw_sensors/case_018/cam_03/rgb.png",
+      "bytes": 448866,
+      "sha256": "a43e131950e706defc82e67425ef8e89fcc2cf5f7c2db2bdd8db4e9de75301c0"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_01/calibration_controls.json",
+      "bytes": 6224,
+      "sha256": "a7e2f73a3dfe8f9b7f1e031296d9c5d19b1bf04ded925d5a2213190e0d413927"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_01/camera_params.json",
+      "bytes": 1454,
+      "sha256": "7f8477c81db4f768189edf0f1d7ebdd1272fb0ad4f6e122ad20cb526e32798ac"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "2fa546bbef71bbb838d6b55332e7f7a6976bd061f30a6e2d41cb9304b224e188"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_01/rgb.png",
+      "bytes": 459488,
+      "sha256": "382dcaa552cf2ce1b273239cd0df8a555a11623725e23273058fd2cdc639de84"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_02/calibration_controls.json",
+      "bytes": 6224,
+      "sha256": "362ccc10159ae68e6c191ddf92daee3728eaddc1d60ec93978ba62c9444d731a"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "0a55bda84dd7c307b26b6123e06d93705f897be26fbad63be9be4d445bf37d8f"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "7397a5f0d8abfd459791a63c1d1cdb8a8205698ab14f428b3a02c7fdb2e7c147"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_02/rgb.png",
+      "bytes": 495556,
+      "sha256": "e2692d80044a1ded2fdd61670d33920b19e61bc07e9c5d6dc3686fedadbdbeab"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_03/calibration_controls.json",
+      "bytes": 6145,
+      "sha256": "b802792c3824b1110112c93d30fb2b8f3aafb1ed030d1c07536cc01f425ad3b4"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_03/camera_params.json",
+      "bytes": 1457,
+      "sha256": "3bba0e73a7e44be5f7e6d86e8ef737ed0e641fe2b647608860b1d5b2b3db541b"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "629281b2647803084f01fa03c3b7a10338e3ee891645d6af4e1a35a673e857ed"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_03/rgb.png",
+      "bytes": 484827,
+      "sha256": "5918f18ce72dba58d5e172202a34e402c7abaee4969bfd60950b9039f90a9996"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_04/calibration_controls.json",
+      "bytes": 6191,
+      "sha256": "e14b0422466aa70a6b8565bf39713bbce107cf05b990c072b08c608bd4840fc6"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_04/camera_params.json",
+      "bytes": 1455,
+      "sha256": "60123b4f23f637b677d81086332eeda314a6ef098b53910df634ffd0d7ed07ee"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "00d2e6bad53953fd9ad40f5cb3b272df3eb4283ce7c416902e08cb073cae53e6"
+    },
+    {
+      "path": "raw_sensors/case_019/cam_04/rgb.png",
+      "bytes": 475467,
+      "sha256": "7ac5fe26a75d64fd5e59809669836a02078e2472b413b198d13f0d3bc30c2049"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_01/calibration_controls.json",
+      "bytes": 6228,
+      "sha256": "7e7dcfc6734aff39c77b62a3a3c9736bfb49442cc67933d89dc1d83b10bbeb1f"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_01/camera_params.json",
+      "bytes": 1454,
+      "sha256": "d98e32d44183a03671ad25a426b653fdc493b269ee957b6de0a0502cad04d5da"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "b2adc7703e384b22168348d70db3793947afdf079a22438a1ab0dda97319dd20"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_01/rgb.png",
+      "bytes": 472971,
+      "sha256": "e238ad608803c10d51950159e0b1e3bc402432dce9d2e30c16dcecd3f9d45de6"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_02/calibration_controls.json",
+      "bytes": 6286,
+      "sha256": "9eacace2ccac310cc7f72a00a21d3befa9c9823c6a522e89a02ce3cc3f294707"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "7f9c9868d7c380d3488ecddda4db7630c5b14dba8c65c5539c2f6b6d8497695d"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "84cd126dd09d6e465bac9b8e914cff33130bd695046949f4f803a31e0b63ea68"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_02/rgb.png",
+      "bytes": 526374,
+      "sha256": "ea660974f858f12aa9a620b4b40d4d9da8efa219247a2afcd3dc0805d8fe65bc"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_03/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "decd9bb0080b375253a9429f0b938f14939d9b106989e2c7aa3d71df266bc693"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_03/camera_params.json",
+      "bytes": 1457,
+      "sha256": "67d6fc733b43ed60f1246d995e7c1e4aec2b0ed46c3cf68532d365a2a23b159f"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "c9d99eae3acac902ff7dd8f5d224a26cb16ab8d4309181a5657335a335016778"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_03/rgb.png",
+      "bytes": 524374,
+      "sha256": "cfaa4d898eff545daca0f6313e9947c90ff2317c2ac69ef5cf953c23ef056696"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_04/calibration_controls.json",
+      "bytes": 6219,
+      "sha256": "496824ba4bac4cc986f78ef6dca561f75941e6727a57076c53e4a40fe7f57cd5"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_04/camera_params.json",
+      "bytes": 1455,
+      "sha256": "8650496f28147ff66727319f427bc357c368db931f4a5755be77c4c32939f939"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "824809b7dd83daf3600bc9515b79b41b9638ebd903203590ce37acb65c7b015a"
+    },
+    {
+      "path": "raw_sensors/case_020/cam_04/rgb.png",
+      "bytes": 534637,
+      "sha256": "11728b8c05d21bf182184069f82bb4df588432e720e530894f3e42a16ecf44ad"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_01/calibration_controls.json",
+      "bytes": 6228,
+      "sha256": "7e7dcfc6734aff39c77b62a3a3c9736bfb49442cc67933d89dc1d83b10bbeb1f"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_01/camera_params.json",
+      "bytes": 1454,
+      "sha256": "d98e32d44183a03671ad25a426b653fdc493b269ee957b6de0a0502cad04d5da"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "b2adc7703e384b22168348d70db3793947afdf079a22438a1ab0dda97319dd20"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_01/rgb.png",
+      "bytes": 472971,
+      "sha256": "e238ad608803c10d51950159e0b1e3bc402432dce9d2e30c16dcecd3f9d45de6"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_02/calibration_controls.json",
+      "bytes": 6286,
+      "sha256": "9eacace2ccac310cc7f72a00a21d3befa9c9823c6a522e89a02ce3cc3f294707"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "7f9c9868d7c380d3488ecddda4db7630c5b14dba8c65c5539c2f6b6d8497695d"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "84cd126dd09d6e465bac9b8e914cff33130bd695046949f4f803a31e0b63ea68"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_02/rgb.png",
+      "bytes": 526374,
+      "sha256": "ea660974f858f12aa9a620b4b40d4d9da8efa219247a2afcd3dc0805d8fe65bc"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_03/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "decd9bb0080b375253a9429f0b938f14939d9b106989e2c7aa3d71df266bc693"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_03/camera_params.json",
+      "bytes": 1457,
+      "sha256": "67d6fc733b43ed60f1246d995e7c1e4aec2b0ed46c3cf68532d365a2a23b159f"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "c9d99eae3acac902ff7dd8f5d224a26cb16ab8d4309181a5657335a335016778"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_03/rgb.png",
+      "bytes": 524374,
+      "sha256": "cfaa4d898eff545daca0f6313e9947c90ff2317c2ac69ef5cf953c23ef056696"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_04/calibration_controls.json",
+      "bytes": 6219,
+      "sha256": "496824ba4bac4cc986f78ef6dca561f75941e6727a57076c53e4a40fe7f57cd5"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_04/camera_params.json",
+      "bytes": 1455,
+      "sha256": "8650496f28147ff66727319f427bc357c368db931f4a5755be77c4c32939f939"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "824809b7dd83daf3600bc9515b79b41b9638ebd903203590ce37acb65c7b015a"
+    },
+    {
+      "path": "raw_sensors/case_021/cam_04/rgb.png",
+      "bytes": 534637,
+      "sha256": "11728b8c05d21bf182184069f82bb4df588432e720e530894f3e42a16ecf44ad"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_01/calibration_controls.json",
+      "bytes": 6223,
+      "sha256": "c832cf8c883f0626c89058be9f4b2f04102604c8a925a468eca29e3d46870338"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_01/camera_params.json",
+      "bytes": 1454,
+      "sha256": "5268e26c348609af977ed78613621868eace127a25d4e325ee057cd7170192e0"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "8d7c084658c6974a6820030a5e68b08058db74905cb3e1629d135c0d364eda4a"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_01/rgb.png",
+      "bytes": 469098,
+      "sha256": "5879e18b08158808a9cf04344da454e539e668387d768e3d5f72b92be98f8e30"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_02/calibration_controls.json",
+      "bytes": 5863,
+      "sha256": "7f9dffdb3ac5004cd047a3d1ad172f77c5beec52c46e040577644fa43a60ed83"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "af7837de361ff789eca6989958c53eb6dc35be9e3c9b0f85856afb9a735ffef6"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "8a3876ab7e42c4316a376189392f81e6fcef4dc7e0b1866480918ca8cd391580"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_02/rgb.png",
+      "bytes": 526349,
+      "sha256": "817c7e913036772fb4792603349c54e75cdeda1e0a689d3b9e7d030d2097598c"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_03/calibration_controls.json",
+      "bytes": 6220,
+      "sha256": "9937cd9b77280735c81b58c311fee6d69da97cd44e5b81d2b15e971c55b765d8"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_03/camera_params.json",
+      "bytes": 1457,
+      "sha256": "52b7f252717724c73a7aef2c2f2dd66c9340371fd27aaf23261e6800702784b6"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "bf11a9ab380e815c8f091e3d43190d8e92a1b8f7118855322bb17178d0a71846"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_03/rgb.png",
+      "bytes": 510236,
+      "sha256": "ead715c4931b2a4bf288980b6b9507b76647af38002b2ffa3638ddf52052aaa2"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_04/calibration_controls.json",
+      "bytes": 6234,
+      "sha256": "c9ff66bcd5373c6ef70efd06723e68a8e7c74dec002e47383e19ae4b53dd14f6"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_04/camera_params.json",
+      "bytes": 1455,
+      "sha256": "f7212d382cee846bafab8087984046d787f2663eb85cb0f61561c834e574b7da"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "a069764230c2bf2ea9a3a7e9bbc50748d8cff2980dc701a8de7dba80b613878d"
+    },
+    {
+      "path": "raw_sensors/case_022/cam_04/rgb.png",
+      "bytes": 503148,
+      "sha256": "4637a1be0f8a604b5a11a01ebefa2b58fa1ed53eb85d584cb8d9bdaab5b8740a"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_01/calibration_controls.json",
+      "bytes": 6228,
+      "sha256": "7e7dcfc6734aff39c77b62a3a3c9736bfb49442cc67933d89dc1d83b10bbeb1f"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_01/camera_params.json",
+      "bytes": 1454,
+      "sha256": "d98e32d44183a03671ad25a426b653fdc493b269ee957b6de0a0502cad04d5da"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "b2adc7703e384b22168348d70db3793947afdf079a22438a1ab0dda97319dd20"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_01/rgb.png",
+      "bytes": 472971,
+      "sha256": "e238ad608803c10d51950159e0b1e3bc402432dce9d2e30c16dcecd3f9d45de6"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_02/calibration_controls.json",
+      "bytes": 6286,
+      "sha256": "9eacace2ccac310cc7f72a00a21d3befa9c9823c6a522e89a02ce3cc3f294707"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_02/camera_params.json",
+      "bytes": 1460,
+      "sha256": "7f9c9868d7c380d3488ecddda4db7630c5b14dba8c65c5539c2f6b6d8497695d"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "84cd126dd09d6e465bac9b8e914cff33130bd695046949f4f803a31e0b63ea68"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_02/rgb.png",
+      "bytes": 526374,
+      "sha256": "ea660974f858f12aa9a620b4b40d4d9da8efa219247a2afcd3dc0805d8fe65bc"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_03/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "decd9bb0080b375253a9429f0b938f14939d9b106989e2c7aa3d71df266bc693"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_03/camera_params.json",
+      "bytes": 1457,
+      "sha256": "67d6fc733b43ed60f1246d995e7c1e4aec2b0ed46c3cf68532d365a2a23b159f"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "c9d99eae3acac902ff7dd8f5d224a26cb16ab8d4309181a5657335a335016778"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_03/rgb.png",
+      "bytes": 524374,
+      "sha256": "cfaa4d898eff545daca0f6313e9947c90ff2317c2ac69ef5cf953c23ef056696"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_04/calibration_controls.json",
+      "bytes": 6213,
+      "sha256": "68a052b083583972102355846dece1bfe5de08cf98836f8490c0099ea6280a06"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_04/camera_params.json",
+      "bytes": 1593,
+      "sha256": "4fd150d8bc74155e7aeb0e1fa0d93ca1713d5afe950ee4fb5de3524b28c08397"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "7f7c84e383c31750980fd62ccebca8987ec75c3cd0af9fa376e576ba020cb922"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_04/rgb.png",
+      "bytes": 471969,
+      "sha256": "5bb13d1de5b16ff41e7d8797b15ad5a5b8eacc276ebf443f75c9691c3dbc0ce0"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_05/calibration_controls.json",
+      "bytes": 6238,
+      "sha256": "0b02913b4f3990af2e4eef048693192a571c8d080c65118f3a2c2f61574752f0"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_05/camera_params.json",
+      "bytes": 1458,
+      "sha256": "213d28d33c55ac99227f4ecde9914b217d6f08d1797509a572098a1f650f6602"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_05/depth.npy",
+      "bytes": 921728,
+      "sha256": "95922c220c372453b72969313b39a1d8020288a1d29af312873848c4ac21accd"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_05/rgb.png",
+      "bytes": 562348,
+      "sha256": "ccba30b209bb5fa6d680931af755c5c884232ee4d3dea95d4ac45cc9f8d916ae"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_06/calibration_controls.json",
+      "bytes": 823,
+      "sha256": "19ea104d1751c3c08f775a7b06d0a72769c41d97e475018bdeab15699e6bf5b8"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_06/camera_params.json",
+      "bytes": 1588,
+      "sha256": "672879fff90c7b95712c606d5f949bfc9235abd3d826367cf84362c2ade9566c"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_06/depth.npy",
+      "bytes": 921728,
+      "sha256": "4c63030ffcdb8c17fd776587aa2b29d8fa93c5d4c2c10481d1dd0f6c85332dab"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_06/rgb.png",
+      "bytes": 438301,
+      "sha256": "1b926afd8d92f2ae74c51d397cfccae93286304247fc1b2c1c1b9f38164bbaff"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_07/calibration_controls.json",
+      "bytes": 6219,
+      "sha256": "496824ba4bac4cc986f78ef6dca561f75941e6727a57076c53e4a40fe7f57cd5"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_07/camera_params.json",
+      "bytes": 1455,
+      "sha256": "fe97ff1a97d6df4c535e002fb25d38cda88b3d31e0cd1266697625396de61f75"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_07/depth.npy",
+      "bytes": 921728,
+      "sha256": "824809b7dd83daf3600bc9515b79b41b9638ebd903203590ce37acb65c7b015a"
+    },
+    {
+      "path": "raw_sensors/case_023/cam_07/rgb.png",
+      "bytes": 534637,
+      "sha256": "11728b8c05d21bf182184069f82bb4df588432e720e530894f3e42a16ecf44ad"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_01/calibration_controls.json",
+      "bytes": 6239,
+      "sha256": "2490322d3100c032efdfbbcf7dc275ec8e925c16ee997ef7590f4bca935bfd06"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_01/camera_params.json",
+      "bytes": 1454,
+      "sha256": "b9dc498854156e427c8269dc39a32ea562b940d9c1aa1b2dc98aa59aad307abc"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "0716ac239b764d5e6b47d8000d91d07c87f8430ffa9d6a13fb5e417863f4b8ff"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_01/rgb.png",
+      "bytes": 467837,
+      "sha256": "cd8b378fdfe18baf4e7b09daa1ad17c1594f68b14c8a12dee334cac3a57b3dc4"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_02/calibration_controls.json",
+      "bytes": 6209,
+      "sha256": "92473a2cc9c2a9f90c44416310fa7599c880c5c59cb38df558f4593a2a92a6a9"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_02/camera_params.json",
+      "bytes": 1593,
+      "sha256": "81663cf693d01884650030e81d8a18255fbba4d6f3bb053f409ddfdcdc3999e1"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "7caf93c9753abfa11f57d2edfd133d02ec205e02b2c953dce5fa789d082c6e00"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_02/rgb.png",
+      "bytes": 471909,
+      "sha256": "b8541ee2de3fb9689f3a308d0b976871fc3c70515c1dbf9e7a909a0389342816"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_03/calibration_controls.json",
+      "bytes": 823,
+      "sha256": "19ea104d1751c3c08f775a7b06d0a72769c41d97e475018bdeab15699e6bf5b8"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_03/camera_params.json",
+      "bytes": 1588,
+      "sha256": "ed6c4c5ccf68c0230cd56fa1bfe9e21154222959ef1c449892a03d5a3d0f9cc8"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "32100786202616f0e8a404c665ffbd70440d30c4948fda05aecde56e8b9a73d8"
+    },
+    {
+      "path": "raw_sensors/case_024/cam_03/rgb.png",
+      "bytes": 437538,
+      "sha256": "d03b33ad28d3fd5ad1ed1d994cb1d7f2a0b875652beddbc2916f46576436342a"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_01/calibration_controls.json",
+      "bytes": 6217,
+      "sha256": "709a2ca0eacbfb3bd2d4ba7499a6dd2e0daf134d7bbe75fae80b25c239783c92"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "fe11e150f79890db34a3c5af7e1410ffaee930db2c818175fce87925ceda947c"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "b9067d7a8ec5f2475ff984827911db7f177ae00e0a7d02bfb2c4497e6a4e0873"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_01/rgb.png",
+      "bytes": 460449,
+      "sha256": "0e2364a04a8e35c390801750ce6162576c00bac014c482a86cb5eecbec1bed42"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_02/calibration_controls.json",
+      "bytes": 6257,
+      "sha256": "190ded5d67c050419b17377d0eca9047a9adce5672dda470482ef25aa34f941c"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_02/camera_params.json",
+      "bytes": 1464,
+      "sha256": "cc6114465f14f8dbfa5b4559f5d74924e91bdbcb8644d41bba01612fecc4e17c"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "c94a765662a2e98561c8ff53c734a04e4c430a9b1bfae01661ed15da196b8afc"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_02/rgb.png",
+      "bytes": 515767,
+      "sha256": "c0580e7b064ff1371a70121b1efc3e43a1be194cd212a41185f3a5abc71613d8"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_03/calibration_controls.json",
+      "bytes": 6198,
+      "sha256": "2f9f5e65dc6652f89cba8759aa656008ed79e56f4a321cd1412fbb27dbcd5d0c"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_03/camera_params.json",
+      "bytes": 1462,
+      "sha256": "21284d62068898ae541a4aa32c81a133acfafd8aa421cae7e01ec72352087d11"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "9355a93a8c7dc82c986e35dbfaa1442921767474f3a7780d6f00e40d2582ccd6"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_03/rgb.png",
+      "bytes": 481884,
+      "sha256": "b3787532952ac9df3fc5ebfd327b37c4a37bc3409dec38064c972fa5eb1b4fc0"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_04/calibration_controls.json",
+      "bytes": 6172,
+      "sha256": "bfe8de60efeafab5a76d2a2867ebc45830cb661ab6b206a9dfbacfe7dd7d013d"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_04/camera_params.json",
+      "bytes": 1462,
+      "sha256": "d267d3a99c074cfa4839f4c3c06375b9c9631189a4c98a9d4cba4107be5bcee4"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "76c5eb2ac353b5f1ebcba93858bbe66612e419933e92978a35856da8016f8334"
+    },
+    {
+      "path": "raw_sensors/case_025/cam_04/rgb.png",
+      "bytes": 497237,
+      "sha256": "f13ca163549a8ea471d76147c581feb0950bd1f6ffb396c0960d8b956a378e23"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_01/calibration_controls.json",
+      "bytes": 6241,
+      "sha256": "c48d7d5ab17917b452f44eccf6ef8a042e83b8f8293902e8bbcd6ff7a617b128"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "b1005f94e5e119985e8d7e67757b95db0a27035afec436f335d01591c5034f24"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "a7a69f00ee6639e99edb15bc69bfc9fb897238716ebcb82e3e6d12035eeb30eb"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_01/rgb.png",
+      "bytes": 465266,
+      "sha256": "06c2a84463623cef0163561b745e5a9c704966e78abb393a6cc9d0cf8239571f"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_02/calibration_controls.json",
+      "bytes": 4775,
+      "sha256": "5392942ff9d031ceeea885005f3d504b1bf8b80d2a50d927e49a83201c5f52f8"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_02/camera_params.json",
+      "bytes": 1464,
+      "sha256": "91f121819ebbd8f59c0665330f27ce9719c0c6719d110a7a891d3fd48e61445a"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "51e7390c373bc699af21f106ab851e8223b8a41cb198783774185522cb9177bf"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_02/rgb.png",
+      "bytes": 495071,
+      "sha256": "1aa883f6fffe36674e5916c9bf76720823a5d5be11737b35c812ce8b9dd1efbc"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_03/calibration_controls.json",
+      "bytes": 6266,
+      "sha256": "02f282f55bb9d45ddecbd2698d29223d0e2f0583a36b4b0937e16a50e26a0b7f"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_03/camera_params.json",
+      "bytes": 1462,
+      "sha256": "90af5c295eed56a19e5eac4c52ff5114061b26a298ade7d5d7f49f4e6678f6b2"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "b5fdb816f53c1471b5116b5e5a8a9802a2e3f83596bf89e8aba6fb63d3761eb1"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_03/rgb.png",
+      "bytes": 520734,
+      "sha256": "18a87b5eafbe984b5f00f5c8334336c5117365ec3baa00fe3c9ef9f3b2a259dc"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_04/calibration_controls.json",
+      "bytes": 6190,
+      "sha256": "f777e9a838a9745f926fefe801ecced46a1860d74e8cb8fa59afb4c318353869"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_04/camera_params.json",
+      "bytes": 1462,
+      "sha256": "b59613634a1791fe91edda96462bd39723ec35585852c36f57d902cac18604bf"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "30d8dd7e855750eae9a1ad4f77a4c00d380180aa55261aa2927c62fea02f07e4"
+    },
+    {
+      "path": "raw_sensors/case_026/cam_04/rgb.png",
+      "bytes": 591910,
+      "sha256": "a9783c02f82b610c7b1232ca42fb71263fda13e801cb033f19d9cf3ca18fc4ab"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_01/calibration_controls.json",
+      "bytes": 6241,
+      "sha256": "c48d7d5ab17917b452f44eccf6ef8a042e83b8f8293902e8bbcd6ff7a617b128"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "b1005f94e5e119985e8d7e67757b95db0a27035afec436f335d01591c5034f24"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "a7a69f00ee6639e99edb15bc69bfc9fb897238716ebcb82e3e6d12035eeb30eb"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_01/rgb.png",
+      "bytes": 465266,
+      "sha256": "06c2a84463623cef0163561b745e5a9c704966e78abb393a6cc9d0cf8239571f"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_02/calibration_controls.json",
+      "bytes": 4775,
+      "sha256": "5392942ff9d031ceeea885005f3d504b1bf8b80d2a50d927e49a83201c5f52f8"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_02/camera_params.json",
+      "bytes": 1464,
+      "sha256": "91f121819ebbd8f59c0665330f27ce9719c0c6719d110a7a891d3fd48e61445a"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "51e7390c373bc699af21f106ab851e8223b8a41cb198783774185522cb9177bf"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_02/rgb.png",
+      "bytes": 495071,
+      "sha256": "1aa883f6fffe36674e5916c9bf76720823a5d5be11737b35c812ce8b9dd1efbc"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_03/calibration_controls.json",
+      "bytes": 6266,
+      "sha256": "02f282f55bb9d45ddecbd2698d29223d0e2f0583a36b4b0937e16a50e26a0b7f"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_03/camera_params.json",
+      "bytes": 1462,
+      "sha256": "90af5c295eed56a19e5eac4c52ff5114061b26a298ade7d5d7f49f4e6678f6b2"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "b5fdb816f53c1471b5116b5e5a8a9802a2e3f83596bf89e8aba6fb63d3761eb1"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_03/rgb.png",
+      "bytes": 520734,
+      "sha256": "18a87b5eafbe984b5f00f5c8334336c5117365ec3baa00fe3c9ef9f3b2a259dc"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_04/calibration_controls.json",
+      "bytes": 6190,
+      "sha256": "f777e9a838a9745f926fefe801ecced46a1860d74e8cb8fa59afb4c318353869"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_04/camera_params.json",
+      "bytes": 1462,
+      "sha256": "b59613634a1791fe91edda96462bd39723ec35585852c36f57d902cac18604bf"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "30d8dd7e855750eae9a1ad4f77a4c00d380180aa55261aa2927c62fea02f07e4"
+    },
+    {
+      "path": "raw_sensors/case_027/cam_04/rgb.png",
+      "bytes": 591910,
+      "sha256": "a9783c02f82b610c7b1232ca42fb71263fda13e801cb033f19d9cf3ca18fc4ab"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_01/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "aa3d3bf54544f80f671aa9cb5f814596cde15f893a3fbe18112a499599f5fd76"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "e0eb13f840b8711a2bbf8f246c9368cdd569a89c428b16e1b8f6289109084362"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "5c71c351b6cfd40184fda5af068081fb85c1d9c08d31bb93dc9291a6d35bc7fc"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_01/rgb.png",
+      "bytes": 455057,
+      "sha256": "f8f7ee9509e1897bd14e59b04696d9e411920c9e880fb5ae9cd2ecd7d0a098ec"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_02/calibration_controls.json",
+      "bytes": 5036,
+      "sha256": "f409bb450ceea3cad48fad179c846b9b6480b210632665e0dc92411804e160b7"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_02/camera_params.json",
+      "bytes": 1464,
+      "sha256": "e9e4c4a8f5ab090d8dc5151364ae20149c01bd1cbe9c5c6ba651326988083977"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "7ec5af91b955dfd69dab05ec3a191c6e31632c96e80168bd8d796bff9198b3a2"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_02/rgb.png",
+      "bytes": 495172,
+      "sha256": "1e28998bbeff5f9ffe0fcb9f1f7b8d9446b15b02e6372e545fcc77dbbd694356"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_03/calibration_controls.json",
+      "bytes": 6282,
+      "sha256": "57972a33cf4bac8544be4a6fb2ecb9c41ca570171aab24afd0b0ba3b579d2728"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_03/camera_params.json",
+      "bytes": 1462,
+      "sha256": "67b19e73ddd36833837a030d11188181fdfc276f28996447bcb6ffd7bbea76b8"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "39eaf3f5f092c7962b05d9c54f20283c9c9ac8dc719248cf8db386f7d0b49083"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_03/rgb.png",
+      "bytes": 503726,
+      "sha256": "f03c37b79fa28fe050c278f491f88213f6932747e9edf65827f0bf75372ce195"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_04/calibration_controls.json",
+      "bytes": 4641,
+      "sha256": "84d5cdce8dc8e7011d3abd581dc3fff9f4118c1d44f503ce202d68cce28076ca"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_04/camera_params.json",
+      "bytes": 1462,
+      "sha256": "86eb5d72ee67e7804e311cf93bbb96e31d91bed3d5ac09f68673ce4b9ca0782f"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "1c13dbd13b6150e2480cf8f3b403e76c78cc6aaeb52cf592ac49b67191166619"
+    },
+    {
+      "path": "raw_sensors/case_028/cam_04/rgb.png",
+      "bytes": 511821,
+      "sha256": "51c16cd5e3670bf9dbbb2823a4e618d25695adb7dcdedfa42bc55533e3bc031c"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_01/calibration_controls.json",
+      "bytes": 6241,
+      "sha256": "c48d7d5ab17917b452f44eccf6ef8a042e83b8f8293902e8bbcd6ff7a617b128"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "b1005f94e5e119985e8d7e67757b95db0a27035afec436f335d01591c5034f24"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "a7a69f00ee6639e99edb15bc69bfc9fb897238716ebcb82e3e6d12035eeb30eb"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_01/rgb.png",
+      "bytes": 465266,
+      "sha256": "06c2a84463623cef0163561b745e5a9c704966e78abb393a6cc9d0cf8239571f"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_02/calibration_controls.json",
+      "bytes": 4775,
+      "sha256": "5392942ff9d031ceeea885005f3d504b1bf8b80d2a50d927e49a83201c5f52f8"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_02/camera_params.json",
+      "bytes": 1464,
+      "sha256": "91f121819ebbd8f59c0665330f27ce9719c0c6719d110a7a891d3fd48e61445a"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "51e7390c373bc699af21f106ab851e8223b8a41cb198783774185522cb9177bf"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_02/rgb.png",
+      "bytes": 495071,
+      "sha256": "1aa883f6fffe36674e5916c9bf76720823a5d5be11737b35c812ce8b9dd1efbc"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_03/calibration_controls.json",
+      "bytes": 6266,
+      "sha256": "02f282f55bb9d45ddecbd2698d29223d0e2f0583a36b4b0937e16a50e26a0b7f"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_03/camera_params.json",
+      "bytes": 1462,
+      "sha256": "90af5c295eed56a19e5eac4c52ff5114061b26a298ade7d5d7f49f4e6678f6b2"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "b5fdb816f53c1471b5116b5e5a8a9802a2e3f83596bf89e8aba6fb63d3761eb1"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_03/rgb.png",
+      "bytes": 520734,
+      "sha256": "18a87b5eafbe984b5f00f5c8334336c5117365ec3baa00fe3c9ef9f3b2a259dc"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_04/calibration_controls.json",
+      "bytes": 6190,
+      "sha256": "f777e9a838a9745f926fefe801ecced46a1860d74e8cb8fa59afb4c318353869"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_04/camera_params.json",
+      "bytes": 1462,
+      "sha256": "b59613634a1791fe91edda96462bd39723ec35585852c36f57d902cac18604bf"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "30d8dd7e855750eae9a1ad4f77a4c00d380180aa55261aa2927c62fea02f07e4"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_04/rgb.png",
+      "bytes": 591910,
+      "sha256": "a9783c02f82b610c7b1232ca42fb71263fda13e801cb033f19d9cf3ca18fc4ab"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_05/calibration_controls.json",
+      "bytes": 6222,
+      "sha256": "69a5ef48d8edcc5a0bdb94c864657dc6ed791528a21ed188b0bd6ea68c8c7f71"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_05/camera_params.json",
+      "bytes": 1548,
+      "sha256": "992e2390ca38d56eb4a9baffdfc5daf20cb0d506efe5b7a304e63ee467f17735"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_05/depth.npy",
+      "bytes": 921728,
+      "sha256": "6def40e441e718b4a56ae6ce807829feedf7ef20f24f8109214b5ecdca290356"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_05/rgb.png",
+      "bytes": 449754,
+      "sha256": "cb72beb044b548d0fa249eb9d82d1b7b01383b5726218771485561a1c47fa36c"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_06/calibration_controls.json",
+      "bytes": 1073,
+      "sha256": "7bba3f98d4a8f7ffd3ca3eaa46ec99696c202ac214f0615c877ba83ec22e0a60"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_06/camera_params.json",
+      "bytes": 1591,
+      "sha256": "01b94ec4b3bebf30110e663d098417da78bfc0d5083a74478bb08b6d3311b546"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_06/depth.npy",
+      "bytes": 921728,
+      "sha256": "b547a097ab1e8cc8a478a517029e77b8c2c5f3aa836fcde0a9b8d0929f1bcf0b"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_06/rgb.png",
+      "bytes": 466610,
+      "sha256": "35d3fa497407d51ac1870fb11dd0f1637d896e419b33421037270141e2f88f78"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_07/calibration_controls.json",
+      "bytes": 5988,
+      "sha256": "0962254adc5807b9aaf378936386c15a8f7214348ade901b2e011ec102f6edd7"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_07/camera_params.json",
+      "bytes": 1462,
+      "sha256": "83e7780ff3b7e41607bedfc50d6af39869453d63cab43471da0b46caf88cd013"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_07/depth.npy",
+      "bytes": 921728,
+      "sha256": "26b2ca0357a3d7b9c159707ade11085638787e190eb8499fc99b9783ea4d82b6"
+    },
+    {
+      "path": "raw_sensors/case_029/cam_07/rgb.png",
+      "bytes": 577162,
+      "sha256": "8914d1521aa40adcfe60d757fb0d64773773882a4c47b31ae5199422a83f93d7"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_01/calibration_controls.json",
+      "bytes": 6243,
+      "sha256": "262812d49d888641a76a616c712c5622454e854ee502671d6b4eb3e643cbc832"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_01/camera_params.json",
+      "bytes": 1448,
+      "sha256": "8ea48939f221d43917b93bd21256ee56dccddc372729c5999233c3f25be8d488"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "98851c5056c2fa15d552dab36e0422694a27aa44d4f2e3daf5db339e4179b304"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_01/rgb.png",
+      "bytes": 454716,
+      "sha256": "08893fce876a4eebbe7c6cbf05ff156faf659452578bfc11408629d50dd33d8c"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_02/calibration_controls.json",
+      "bytes": 6222,
+      "sha256": "69a5ef48d8edcc5a0bdb94c864657dc6ed791528a21ed188b0bd6ea68c8c7f71"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_02/camera_params.json",
+      "bytes": 1548,
+      "sha256": "dd13552072682486566f8842e42f81fa17fac3da004d4997ed8aa2a83d1408e4"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "4ddcc3e76d85c18fbc362ac88f1bef02c18dd1ce8e93a9a98a809d1dcafc4314"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_02/rgb.png",
+      "bytes": 439178,
+      "sha256": "250b55e4340e759e06dd9c0a47377afcdb21d49228616da56ac4a3c1beeef146"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_03/calibration_controls.json",
+      "bytes": 955,
+      "sha256": "0f07616bd930f1b2debc70f7425f958d976d195c7ccb2317be55c55cfd7e1440"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_03/camera_params.json",
+      "bytes": 1591,
+      "sha256": "fb3f655b914b4508e3903050f1136ae717d05ea47bc4bae8adc217909caf9687"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "84ca3b6e3318f33e9b610d96649679fc631b46b8fe1bfc912422157a8b5471ee"
+    },
+    {
+      "path": "raw_sensors/case_030/cam_03/rgb.png",
+      "bytes": 446907,
+      "sha256": "01df0470321b8d3f34bb32462c35cd93f625f5e3353fa73b30b23e03aa78b059"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_01/calibration_controls.json",
+      "bytes": 6203,
+      "sha256": "0147af5ad70b0dd3486373719ec6986b8793d09a2939b619f37cd97500922889"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_01/camera_params.json",
+      "bytes": 1458,
+      "sha256": "5fadb6548b6159b1e3f1acee8dd1b4e303f5c03f2e82d0dae3b3cd8fbf20b729"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "06f7cc0d6aba48a3600180b2c9c2d5ff1862ea3ab2aa0f2120e11cac5d841e17"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_01/rgb.png",
+      "bytes": 448151,
+      "sha256": "0b0e17e6a7cbc9f8ccd169a207c67123190bfb79c6c499d2da86a63caff22eaf"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_02/calibration_controls.json",
+      "bytes": 6252,
+      "sha256": "91699debd4de2b6bfa8c6410f79273aebbfcd37dff21571aeec294eb74b9db01"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_02/camera_params.json",
+      "bytes": 1598,
+      "sha256": "95c71d5576d4e9d91bf9a843295b31bcc9bb98e3484ce5ec1dec120f75751f4b"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "2fd109abbad4ab44d994ee5b96c6e230f8ece2cdc0d95f87d32c91e4d5e65cfe"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_02/rgb.png",
+      "bytes": 443365,
+      "sha256": "aecbaab0f3e07d1b9b112aa1faed10f9dafbf22cf8a1d54b7e1c9969b6b2118f"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_03/calibration_controls.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_03/camera_params.json",
+      "bytes": 1466,
+      "sha256": "b61816d8df1c309dfb3b6c9ccc96096d0fbbd468e84cd1def7df2d72ccd1509f"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "9b3123a574793262fb519aa9c2f8f1804d3b642f6cd453cae39ad548d5013d91"
+    },
+    {
+      "path": "raw_sensors/case_031/cam_03/rgb.png",
+      "bytes": 449898,
+      "sha256": "d614cec6575816643400c373c4fde2e677bfddf96cec7c2d4b4738af841815f0"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_01/calibration_controls.json",
+      "bytes": 6225,
+      "sha256": "ffc02753d4b66bb75736725d453bac733d7d6556b03b5ea12040e724f2017770"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_01/camera_params.json",
+      "bytes": 1458,
+      "sha256": "afbf68033bc4b35b1a9b56b3b7d403976637b1fa4c7007f9815ac674815e86de"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "0d6e6fb615b5bf625ddf383ddb3fdf37cbe3ae4868288e6012c18975d00c6a08"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_01/rgb.png",
+      "bytes": 492423,
+      "sha256": "6fd897d275e67b9e87b8ac159cf52ab7d8dbd6041837dcc043da4b525d7c7a9c"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_02/calibration_controls.json",
+      "bytes": 3666,
+      "sha256": "28cb37afdce3ecad1dbb93ab0b339a16d2344067ea37b39943fdddc47144d175"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_02/camera_params.json",
+      "bytes": 1598,
+      "sha256": "71a7e6325f29565487e8b14ec1933c33d5cbda282ce3e504f51610c6a06dbdcd"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "bf304f20cf02164d9e4c589a49eb115b501d67169cb8f12710aed1a029780b6c"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_02/rgb.png",
+      "bytes": 512998,
+      "sha256": "c11e16b8911f5da9a189918c89bd9d06fe79a60a57e064d6cb75779125e2a5e1"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_03/calibration_controls.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_03/camera_params.json",
+      "bytes": 1466,
+      "sha256": "0a57dc2d962fb79e6da7aa387a9cdca3d9e62e78ca80f40738611214518e9e9e"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "524ef443748ee269e714946e661f404d5d761c7cbb09b10de40d0d3f4de72f27"
+    },
+    {
+      "path": "raw_sensors/case_032/cam_03/rgb.png",
+      "bytes": 516363,
+      "sha256": "0877fc1e6b73b524c2e84b981fc3e96822af4a46bab09ad4afdbe58d9156ccb5"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_01/calibration_controls.json",
+      "bytes": 6214,
+      "sha256": "330fbea0539191645019dce1fd7b1cb15318aca4d4c1b82d658d598993302a5f"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_01/camera_params.json",
+      "bytes": 1458,
+      "sha256": "9db5d28dd7dbf25ef4d20e9dd5566adefbf03a0f650137c943068b90d29f7dec"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "69b32eb1b65b2b323484836cd9ac5f88e53da65aaf91ed3820257c628bc56757"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_01/rgb.png",
+      "bytes": 474932,
+      "sha256": "b9ca29b93f17126ab543a0e9d5f5fabee1099183841c53efedceb730eaa82673"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_02/calibration_controls.json",
+      "bytes": 3666,
+      "sha256": "28cb37afdce3ecad1dbb93ab0b339a16d2344067ea37b39943fdddc47144d175"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_02/camera_params.json",
+      "bytes": 1598,
+      "sha256": "e958bfd859250a3364fcf36e257cfb8fe604114dad3100d76ab609c4a9a2f08d"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "988f8a978f52f04ef944e163cfdfcb4df0a6e779fc1a2fc9dc599ab1783f7a2b"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_02/rgb.png",
+      "bytes": 513102,
+      "sha256": "bd6c98ca76223f753e263d726e5533f63f661b73cfe2ee5c511e6475fb47700d"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_03/calibration_controls.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_03/camera_params.json",
+      "bytes": 1466,
+      "sha256": "900ebe714061be76657982f00f70b53fc5f3c3a1571ebfe576f919c9a0e6f59e"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "1f44442cb672fd3d048793be3011c033de867deee5e098246a51e9d74becf46a"
+    },
+    {
+      "path": "raw_sensors/case_033/cam_03/rgb.png",
+      "bytes": 491215,
+      "sha256": "875e4a781d1f5a4a5d423731e569e065d9e40421234412b23e489e20d1ab0caf"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_01/calibration_controls.json",
+      "bytes": 6229,
+      "sha256": "bee83d79940deb9cf5c569877a39b1c01f03af82ae6996eaa0c208bc8557243b"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_01/camera_params.json",
+      "bytes": 1458,
+      "sha256": "d771258688c263996d736478c4565d2a11496ac16313c09cb7119dc89b92e1e6"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "6cfea1b2b42f5e9b3ae1383035cea7ab63960caeb41196959502701011df7ae8"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_01/rgb.png",
+      "bytes": 465563,
+      "sha256": "4edc781f1567f05d52438cade112595888d370ac42510690e4a56044291fd11d"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_02/calibration_controls.json",
+      "bytes": 6204,
+      "sha256": "27be5073118a1128e992290db7fcff108dfe3a76e315496ccc9cfcaf37721f95"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_02/camera_params.json",
+      "bytes": 1598,
+      "sha256": "e1f77aec8c68779adf78df3c773eaf70ac9bdf7b49b3558768f284b6a6771ac9"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "c57bc75d960bc3949adc47a86dcce3b8a111e16ea1b3b60f4cbee19973dc69dc"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_02/rgb.png",
+      "bytes": 509825,
+      "sha256": "9a84240f161deb7d1c473ebdfeb41fd5acda3343571fc19f38344d4233b668bf"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_03/calibration_controls.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_03/camera_params.json",
+      "bytes": 1466,
+      "sha256": "303795482bd9ec9241ad0fb7e5123710ff690555f36b68bde7d7e167e0b554d9"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "b7a3462c4c59924dbd5e0651fa623fcd2a351fbde11b0043f5514cf2e13d0ba5"
+    },
+    {
+      "path": "raw_sensors/case_034/cam_03/rgb.png",
+      "bytes": 469149,
+      "sha256": "d8290b2c106e5899eb4b2d993280bcdf5cb4367b96c607a2da4838b59a6f4bd3"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_01/calibration_controls.json",
+      "bytes": 6214,
+      "sha256": "330fbea0539191645019dce1fd7b1cb15318aca4d4c1b82d658d598993302a5f"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_01/camera_params.json",
+      "bytes": 1458,
+      "sha256": "9db5d28dd7dbf25ef4d20e9dd5566adefbf03a0f650137c943068b90d29f7dec"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "69b32eb1b65b2b323484836cd9ac5f88e53da65aaf91ed3820257c628bc56757"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_01/rgb.png",
+      "bytes": 474932,
+      "sha256": "b9ca29b93f17126ab543a0e9d5f5fabee1099183841c53efedceb730eaa82673"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_02/calibration_controls.json",
+      "bytes": 3666,
+      "sha256": "28cb37afdce3ecad1dbb93ab0b339a16d2344067ea37b39943fdddc47144d175"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_02/camera_params.json",
+      "bytes": 1598,
+      "sha256": "e958bfd859250a3364fcf36e257cfb8fe604114dad3100d76ab609c4a9a2f08d"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "988f8a978f52f04ef944e163cfdfcb4df0a6e779fc1a2fc9dc599ab1783f7a2b"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_02/rgb.png",
+      "bytes": 513102,
+      "sha256": "bd6c98ca76223f753e263d726e5533f63f661b73cfe2ee5c511e6475fb47700d"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_03/calibration_controls.json",
+      "bytes": 6140,
+      "sha256": "f06a883d836aef00f8bf793b9ac9d0db45624d119e6b89dbf447c29fb3cc1e96"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_03/camera_params.json",
+      "bytes": 1603,
+      "sha256": "77644067a4c28fed7aacb723e2119e745ed3d8a6a528e976657504c10676da06"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "0ea47f44414baa78d21ceb696bad9acc84eccfe7ef5499091ae08c06165a8b80"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_03/rgb.png",
+      "bytes": 446017,
+      "sha256": "9e248cbaade34aeeb7f939aa3644ba9e47528f48304b8d3984818cba939b143f"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_04/calibration_controls.json",
+      "bytes": 6210,
+      "sha256": "ce1307cf675b2f6bdd2061c6e65dce86b880238e91e5c731698d5b3dd9a581ac"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_04/camera_params.json",
+      "bytes": 1599,
+      "sha256": "0f94f14a919ea7fd6754f420800e8f46badec0c33276f7f2ed9807955dda5945"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_04/depth.npy",
+      "bytes": 921728,
+      "sha256": "c53dc632dcaea708ad21d54d451c943f9ec08d7fe1d74ef3416526328954a53b"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_04/rgb.png",
+      "bytes": 450193,
+      "sha256": "c752ad2c24cbbcb2eb10e3785b2657f576512a2fd183cfb5f9d92a931319b40e"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_05/calibration_controls.json",
+      "bytes": 6247,
+      "sha256": "878802a5c45cbdcccc5945dd154752ada0766cd77db394f5852fdfa4b7c8ffdf"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_05/camera_params.json",
+      "bytes": 1594,
+      "sha256": "0b1fcaea81673073682822b6a7bc996f82156b75c9b8d69a98aeba543a3c1ef4"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_05/depth.npy",
+      "bytes": 921728,
+      "sha256": "7bf95d9f9e8da3427880d0583d9a31c3ec58cafc7bdd8be5751a5ab00f9ff0fb"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_05/rgb.png",
+      "bytes": 476753,
+      "sha256": "5acecff102842e7cc3a0bee3e91184e0d9e98daa0ca7d4bc2a8fcff239cfc59f"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_06/calibration_controls.json",
+      "bytes": 1206,
+      "sha256": "8a776d875da002cad2b17e8e0b1f2150ec249b1f5fda3291d59031836a35b57e"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_06/camera_params.json",
+      "bytes": 1593,
+      "sha256": "8252c20e54e6e05ff40fd2d97e370bb960f9f9bcc508ab8015add43afc7c7ffd"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_06/depth.npy",
+      "bytes": 921728,
+      "sha256": "52d68a4fd49fb5d30db65c5bd6264c4daefe9ffbc90ca2d4a969bec69a2e16e7"
+    },
+    {
+      "path": "raw_sensors/case_035/cam_06/rgb.png",
+      "bytes": 464678,
+      "sha256": "29211d1091b89a5a656c95e10700b9a19ec6aa6d403963353ce45cc30c13f614"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_01/calibration_controls.json",
+      "bytes": 6225,
+      "sha256": "b29b11a03300b74fd6943d370adbafa3936b7a9b77e3efd032f51e929b711dcd"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_01/camera_params.json",
+      "bytes": 1458,
+      "sha256": "953111db800f3005ec4236198bcf29af1602809bd9a6f83365f25a75635a8baf"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_01/depth.npy",
+      "bytes": 921728,
+      "sha256": "246a593890cf80f13a6856b128c19debafd771185dcebae118eb33ed6402066b"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_01/rgb.png",
+      "bytes": 477421,
+      "sha256": "88f4be420114f9a85f29b29a2954a0a5c78bab5ed6383c16d14dbe028ef68a8f"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_02/calibration_controls.json",
+      "bytes": 6247,
+      "sha256": "d3df1d7b166cdb542b313c91f844caeb959d190eb5d7c550584553c046842c9c"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_02/camera_params.json",
+      "bytes": 1594,
+      "sha256": "6e44558f261743edebb51cf68f4f7ea36fbe2bbbf6103144692a7f0a6150abe8"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_02/depth.npy",
+      "bytes": 921728,
+      "sha256": "16ebba262cb9f0124ca68c66a0d3ed1aad7d574f3039c23e65500039bfa8b626"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_02/rgb.png",
+      "bytes": 477301,
+      "sha256": "1d6f2ba8e7712dc60fc8e41d4d73ff0ceb1bd8554b2082d94d62e4cf983ab504"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_03/calibration_controls.json",
+      "bytes": 1206,
+      "sha256": "8a776d875da002cad2b17e8e0b1f2150ec249b1f5fda3291d59031836a35b57e"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_03/camera_params.json",
+      "bytes": 1593,
+      "sha256": "5f1862067fcf29568c7880c2e22ca096e6e9063b48b761d06c69eecea963c0bc"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_03/depth.npy",
+      "bytes": 921728,
+      "sha256": "1eb4645af8ee1bc9893010698ff5956f6cf25669c76cd7eb2e1890b606f44e64"
+    },
+    {
+      "path": "raw_sensors/case_036/cam_03/rgb.png",
+      "bytes": 464730,
+      "sha256": "7509eb8a9fa3107dacb81b2cb53a2c5c27c6f7dc5b0e355a9fdc19bcc5b77581"
+    }
+  ]
+}

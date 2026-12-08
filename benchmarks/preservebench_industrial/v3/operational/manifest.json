@@ -1,0 +1,1361 @@
+{
+  "version": 1,
+  "suite": "preservebench_industrial_v3_disclosed",
+  "episodes": [
+    {
+      "id": "case_012",
+      "config": {
+        "world_id": "world-case_012",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 44,
+          "height_cells": 28
+        },
+        "scene": {
+          "scene_version": "case_012",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_case_012",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "modular_ahu_unit",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.0,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 1.0,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 1.0,
+                "y_m": 0.5
+              },
+              {
+                "x_m": -1.0,
+                "y_m": 0.5
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.15,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-case_012",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver modular_ahu_unit",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_01",
+          "sha256": "4f51bb613cf995c3875a509f706daafd9691188ad75e1a6d6052940f0e2ceedb"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cam_02",
+          "sha256": "7b692d21186a1c6ceb251bc7db32ccfc54cd6b49ed475cd7b44fcc9c944d8f27"
+        },
+        {
+          "id": "cam_03",
+          "sha256": "a075dc56f688e2152c6bb387a686ddac25006d860bd6c976a7d6f03b81fa207f"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cam_02",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.0,
+              "y_m": 7.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 9.0,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.0859,
+            "rationale": "Static frustum coverage 0.086 at (5.0, 7.0, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.1,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                479.5711235627297,
+                -166.26790676457503,
+                -30.389960777652426,
+                -1183.836835178497
+              ],
+              [
+                120.1257197598653,
+                75.07857484991581,
+                -410.4753928578905,
+                -448.89422453321794
+              ],
+              [
+                0.8441655771570119,
+                0.5276034857231324,
+                -0.09496862743016384,
+                -7.7573540505872165
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_03",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.2
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.0
+            },
+            "visibility_score": 0.0078,
+            "rationale": "Static frustum coverage 0.008 at (2.0, 12.2, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.7,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                24.03952451318286,
+                486.8291748692295,
+                -144.83260975514057,
+                -5748.421176334984
+              ],
+              [
+                14.325112024522783,
+                -11.460089619618245,
+                -433.8438504837366,
+                827.0052226084625
+              ],
+              [
+                -0.6963106238227913,
+                0.5570484990582335,
+                -0.45260190548481427,
+                -4.656577296814922
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "case_017",
+      "config": {
+        "world_id": "world-case_017",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 48,
+          "height_cells": 32
+        },
+        "scene": {
+          "scene_version": "case_017",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_case_017",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "ups_battery_cabinet",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": 0.6
+              },
+              {
+                "x_m": -1.2,
+                "y_m": 0.6
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.2,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 20.0,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-case_017",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver ups_battery_cabinet",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_01",
+          "sha256": "0956dbb028b6dafbbb118cf951014533ea6fb8669ce2d9c2dba5abafb9633379"
+        },
+        {
+          "id": "cam_02",
+          "sha256": "f57444186dbe0f081487fd647a05a92a82acce4243b2d2780cde9057fd423f87"
+        },
+        {
+          "id": "cam_03",
+          "sha256": "54598d681abdcce82fcd88ef35a5bdeb72cd85387db668ffec796782ff9b0662"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cam_04",
+          "sha256": "9d85bba3db18ded48b664572f21e9c53ceddcaf71ef3bd34604019d9abe3f162"
+        },
+        {
+          "id": "cam_05",
+          "sha256": "55901791843ff475b382ff17f78618c36265559dc228638736b6f20fe4edd778"
+        },
+        {
+          "id": "cam_06",
+          "sha256": "fe8fbd9e7720609503e774731303f339b576d79b7e6f8e3e0d43d0766df196c3"
+        },
+        {
+          "id": "cam_07",
+          "sha256": "56819313d67cfd0f7eba91224384bebaafabff215d45e2ec2a7d9a1c1be76f90"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cam_04",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 14.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 14.5
+            },
+            "visibility_score": 0.0052,
+            "rationale": "Static frustum coverage 0.005 at (2.0, 14.0, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -6273.53676054887
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                905.2711836082798
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -3.0369184533137745
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_05",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.2,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 9.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.0807,
+            "rationale": "Static frustum coverage 0.081 at (5.2, 8.0, 1.7) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                473.3995193119157,
+                -181.8687103999911,
+                -37.06341031058733,
+                -944.461287900246
+              ],
+              [
+                114.99594467545317,
+                66.85810736944953,
+                -413.3557248645952,
+                -438.40615349543265
+              ],
+              [
+                0.8586889242215815,
+                0.4992377466404544,
+                -0.1158231572205854,
+                -8.264501474945275
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_06",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 17.5,
+              "y_m": 3.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 11.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.1875,
+            "rationale": "Static frustum coverage 0.188 at (17.5, 3.0, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 2.6,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -318.66396946020234,
+                395.1670900912165,
+                -29.210863867185207,
+                4439.316120660747
+              ],
+              [
+                -143.17607009184434,
+                0.0,
+                -409.94834070186806,
+                3181.9959887653586
+              ],
+              [
+                -0.9958249045631323,
+                0.0,
+                -0.09128394958495377,
+                17.57755434666999
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_07",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 6.2,
+              "y_m": 3.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 13.0,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.1901,
+            "rationale": "Static frustum coverage 0.190 at (6.2, 3.0, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.2,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                318.95839501989286,
+                -395.1670900912165,
+                -25.79810547955015,
+                -749.4739048084286
+              ],
+              [
+                147.55609009800193,
+                0.0,
+                -408.3922493952964,
+                -241.0005471053729
+              ],
+              [
+                0.9967449844371652,
+                0.0,
+                -0.08061907962359421,
+                -6.046797422131494
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "case_018",
+      "config": {
+        "world_id": "world-case_018",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 48,
+          "height_cells": 32
+        },
+        "scene": {
+          "scene_version": "case_018",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_case_018",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "ups_battery_cabinet",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": 0.6
+              },
+              {
+                "x_m": -1.2,
+                "y_m": 0.6
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.2,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 20.0,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-case_018",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver ups_battery_cabinet",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_01",
+          "sha256": "9f1dff8579f42cc688b381ad7df5e85e6456b042dcf9bd405f4ff5b7290193ec"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cam_02",
+          "sha256": "60c7c256b6f2de79911ac4873735ee1de32098828b3e84ba2485e41f9df066e5"
+        },
+        {
+          "id": "cam_03",
+          "sha256": "d31cabada492cc114f7f0d0d4c9d978bcac87415a0d08c1c404e82c5124078a9"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cam_02",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 14.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 14.5
+            },
+            "visibility_score": 0.0052,
+            "rationale": "Static frustum coverage 0.005 at (2.0, 14.0, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -6273.53676054887
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                905.2711836082798
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -3.0369184533137745
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_03",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.2,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 9.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.0807,
+            "rationale": "Static frustum coverage 0.081 at (5.2, 8.0, 1.7) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                473.3995193119157,
+                -181.8687103999911,
+                -37.06341031058733,
+                -944.461287900246
+              ],
+              [
+                114.99594467545317,
+                66.85810736944953,
+                -413.3557248645952,
+                -438.40615349543265
+              ],
+              [
+                0.8586889242215815,
+                0.4992377466404544,
+                -0.1158231572205854,
+                -8.264501474945275
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "case_029",
+      "config": {
+        "world_id": "world-case_029",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 40,
+          "height_cells": 30
+        },
+        "scene": {
+          "scene_version": "case_029",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_case_029",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "curtainwall_ahu_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": 0.5
+              },
+              {
+                "x_m": -0.9,
+                "y_m": 0.5
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.9,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 17.0,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-case_029",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver curtainwall_ahu_skid",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_01",
+          "sha256": "40c28a0775b534cadb5008064588b65c84bc29988b4fc7b2296df66e052edf22"
+        },
+        {
+          "id": "cam_02",
+          "sha256": "12a3f4331becf9fd7e727c4d53088e02263931408a201c256972a60a861da1a4"
+        },
+        {
+          "id": "cam_03",
+          "sha256": "e53fdf20f221a53972ad4d9ac5f00b12855620cd5576e77d961379d78696ffe2"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cam_04",
+          "sha256": "4a159c16932d8325cdf50fae5f2686da6eee9fe75c57ef98f17790e26714de59"
+        },
+        {
+          "id": "cam_05",
+          "sha256": "08510519686c08b353002d6b38e425fd367e2261b75346787ae68e7f536a1a88"
+        },
+        {
+          "id": "cam_06",
+          "sha256": "4641c176fda3e8da70888fe11e814664c1b89e026dccbc3a011dd4a441519645"
+        },
+        {
+          "id": "cam_07",
+          "sha256": "e18fdb6e1d856216860a7c8d128401df7e9c9a46a2fc9d618a4045f16b6856a8"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cam_04",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.5,
+              "y_m": 2.75
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 11.5,
+              "y_m": 2.75
+            },
+            "visibility_score": 0.2578,
+            "rationale": "Static frustum coverage 0.258 at (5.5, 2.8, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.2,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                313.2737343160336,
+                -395.1670900912165,
+                -65.26536131584034,
+                -528.608194816203
+              ],
+              [
+                95.62046644360493,
+                0.0,
+                -423.57260946414726,
+                172.982240176016
+              ],
+              [
+                0.9789804197376051,
+                0.0,
+                -0.20395425411200105,
+                -5.0478677892720265
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_05",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 7.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.0885,
+            "rationale": "Static frustum coverage 0.088 at (4.5, 7.5, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                491.5653691742008,
+                -125.2848357333701,
+                -34.98895332892723,
+                -1214.676120290898
+              ],
+              [
+                108.57042007387845,
+                81.42781505540884,
+                -412.4790951205204,
+                -418.6849962991607
+              ],
+              [
+                0.7952034847483463,
+                0.5964026135612598,
+                -0.10934047915289759,
+                -7.871023492474726
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_06",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 13.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.0078,
+            "rationale": "Static frustum coverage 0.008 at (2.0, 13.0, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -5796.369422498643
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                886.0400768034829
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -2.6502961168002446
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_07",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 15.0,
+              "y_m": 2.75
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 9.5,
+              "y_m": 2.75
+            },
+            "visibility_score": 0.2604,
+            "rationale": "Static frustum coverage 0.260 at (15.0, 2.8, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 2.3,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -312.0425138532671,
+                395.1670900912165,
+                -70.91875314846979,
+                3710.9441527431363
+              ],
+              [
+                -87.94654743440616,
+                0.0,
+                -425.2322117214633,
+                2020.8313608565068
+              ],
+              [
+                -0.9751328557914597,
+                0.0,
+                -0.2216211035889681,
+                14.992667657793692
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "case_030",
+      "config": {
+        "world_id": "world-case_030",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 40,
+          "height_cells": 30
+        },
+        "scene": {
+          "scene_version": "case_030",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_case_030",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "curtainwall_ahu_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": 0.5
+              },
+              {
+                "x_m": -0.9,
+                "y_m": 0.5
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.9,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 17.0,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-case_030",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver curtainwall_ahu_skid",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_01",
+          "sha256": "15c5673f4905e75c5ad0e03c2532e156d5377e7541d46690cf84ff11a1d1a275"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cam_02",
+          "sha256": "156e50edadea170f93c48b3b7da7b2aee37212dc4a4204328f8baf21da46910f"
+        },
+        {
+          "id": "cam_03",
+          "sha256": "3a3fcf81d8ff07c5cf181408f2101f671ea3d71ec8ad2bb37b807f2677f12fcd"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cam_02",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 7.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.0885,
+            "rationale": "Static frustum coverage 0.088 at (4.5, 7.5, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                491.5653691742008,
+                -125.2848357333701,
+                -34.98895332892723,
+                -1214.676120290898
+              ],
+              [
+                108.57042007387845,
+                81.42781505540884,
+                -412.4790951205204,
+                -418.6849962991607
+              ],
+              [
+                0.7952034847483463,
+                0.5964026135612598,
+                -0.10934047915289759,
+                -7.871023492474726
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_03",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 13.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.0078,
+            "rationale": "Static frustum coverage 0.008 at (2.0, 13.0, 1.6) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -5796.369422498643
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                886.0400768034829
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -2.6502961168002446
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "case_036",
+      "config": {
+        "world_id": "world-case_036",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "case_036",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_case_036",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-case_036",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver Equipment",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 0
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_01",
+          "sha256": "1c924ff866f096f0313184865e9a1de432a9903b4e65c1da163daa36f62bc3d6"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cam_02",
+          "sha256": "a6aaeb1a3ddefeac32904be1746f930fcf223cd31456178d91de349134232d16"
+        },
+        {
+          "id": "cam_03",
+          "sha256": "fc8a909bf8d46bc49ee9c47ced12642504b0aa3bf56c618e68db46d2516eab82"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cam_02",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 11.0
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.25,
+            "rationale": "Static frustum coverage 0.250 at (4.5, 11.0, 2.1) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.6,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                145.9733654367846,
+                -476.7786492594922,
+                -99.65402793922891,
+                4796.958456061265
+              ],
+              [
+                44.93127248934635,
+                -16.849227183504873,
+                -431.57190986782996,
+                889.451783538938
+              ],
+              [
+                0.8897681066002581,
+                -0.3336630399750968,
+                -0.31141883731009035,
+                0.3203165183760931
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cam_03",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.5
+            },
+            "camera_height_m": 1.7,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.0104,
+            "rationale": "Static frustum coverage 0.010 at (2.0, 12.5, 1.7) m"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                82.47894353832217,
+                476.37171467218695,
+                -157.55710845354588,
+                -5851.757236107954
+              ],
+              [
+                26.79717962642659,
+                -26.79717962642659,
+                -432.5746772746848,
+                1016.7473374444434
+              ],
+              [
+                -0.6154574548966637,
+                0.6154574548966637,
+                -0.4923659639173309,
+                -5.625281137755507
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    }
+  ],
+  "evaluator_sha256": "3281fece17da55c4bd1583b1bc357fee8806a41006becc9ca3158d969437327d"
+}

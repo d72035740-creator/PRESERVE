@@ -57,5 +57,13 @@
       "sha256": "d228356c5d58651b23fd086a7374bcd1b4cdf913b8adaae97151e9d3557442d3",
       "reproduce": "python -m examples.signature_demo --output /tmp/preserve-final-signature.json"
     }
-  ]
+  ],
+  "submission/evidence/competition_demo_bundle.json": {
+    "bytes": 2844,
+    "sha256": "1ea25b2b6c69c38e6e7dd46b2dd1f5c36a30d56dcb80b0cde58de58af8fb4138"
+  },
+  "benchmarks/preservebench_industrial/v3/results/p1_disclosed_evaluation.json": {
+    "bytes": 24796,
+    "sha256": "94de55e8cdcbc8e40b61b1565a4cff254d6c15f30d8cf5a1e6700e5057f00d3c"
+  }
 }

@@ -1,0 +1,98 @@
+{
+  "observation_id": "substation__05_partial_obs_resolvable__cam_north_insp",
+  "scenario_id": "substation__05_partial_obs_resolvable",
+  "env_id": "substation",
+  "camera_id": "cam_north_insp",
+  "is_candidate_offer": false,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      11.5
+    ],
+    [
+      -0.08431408849690947,
+      -0.0,
+      -0.9964392276907486,
+      2.107852212422737
+    ],
+    [
+      0.9964392276907484,
+      0.0,
+      -0.08431408849690945,
+      -5.341297506279216
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.0,
+      -0.08431408849690947,
+      0.9964392276907484,
+      5.5
+    ],
+    [
+      -1.0,
+      -0.0,
+      0.0,
+      11.5
+    ],
+    [
+      0.0,
+      -0.9964392276907486,
+      -0.08431408849690945,
+      1.65
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.005,
+    "dropout_rate": 0.03,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "d3e5fb95838afb1ece6cdce7dc42c67cf8ce28b89aaf3a5e20780e0a749e5453"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "e29546428a73dd128f9df33604dda46c519ff2ff06d057a374db8624dd2d2d23"
+    }
+  }
+}

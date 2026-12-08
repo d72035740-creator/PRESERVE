@@ -27,3 +27,17 @@ The optimizer proposes repairs for review. An external schedule update requires 
 ## Competition workflow
 
 The six-scene CLI and Streamlit share the same capture, fusion, and reference engineering code. The protocol client uses a local FastMCP stdio subprocess. [Competition architecture](../submission/ARCHITECTURE.md).
+
+```mermaid
+flowchart LR
+    OBS["Calibrated RGB-D + Floor Survey"] --> FUSE["ConservativeFusion (FREE / OCCUPIED / UNKNOWN)"]
+    SCHED["Project Schedule + Equipment Spec"] --> SIM["TemporalSimulator"]
+    FUSE --> SIM
+    SIM --> PLAN["LatticeMotionPlanner + SweptMotionVerifier"]
+    PLAN --> DEBT["BlockingSetDiscovery (Minimal Cut-Sets)"]
+    PLAN --> NBV["CounterfactualDVNBV (Active Perception)"]
+    DEBT --> OPT["CpSatScheduleOptimizer + ReplayScheduleVerifier"]
+    OPT --> TRANS["verify_transport (Surface / Grade / Headroom)"]
+    TRANS --> CERT["SealedCertificate (SHA-256) + Human Approval"]
+    CERT --> UI["Command Center (ui/app.py) & Auth Streamable HTTP MCP"]
+```

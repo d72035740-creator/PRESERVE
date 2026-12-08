@@ -27,3 +27,33 @@ The synthetic oracle study gave each policy at most three acquisitions. The deci
 ## Validation
 
 The editable environment passed 219 tests with the opt-in TUM bundle enabled. Ruff lint, Ruff formatting, and mypy passed. A separate non-editable package installation passed the integrated rendering and Streamlit smoke checks. The command-center screenshot comes from a live browser session after executing the resolving scene.
+
+## PreserveBench-Industrial v3 Disclosed Benchmark (36 Scenarios)
+
+Evaluated using actual P1 `external.py` loader, `ConservativeFusion`, `LatticeMotionPlanner`, `CounterfactualDVNBV`, `BlockingSetDiscovery`, `CpSatScheduleOptimizer`, and `ReplayScheduleVerifier` (`benchmarks/preservebench_industrial/v3/results/p1_disclosed_evaluation.json`):
+
+| Metric | Value |
+| --- | --- |
+| Total disclosed cases | 36 |
+| Verdict agreement vs. oracle | 0.1667 (6/36) |
+| Verdict agreement vs. post-acquisition | 0.2222 (8/36) |
+| False-feasible rate | **0.0000 (0/36)** |
+| Decision coverage | 0.1111 (4/36) |
+| Abstention rate (`UNKNOWN`) | 0.8889 (32/36) |
+| Correct blocking sets | 0/12 (abstained due to conservative `UNKNOWN` floor cells) |
+| Independently verified repairs | 0/0 |
+| Runtime | 116.148 s |
+| Neural inference | Not executed (no trained neural checkpoint in benchmark) |
+
+### P1 Active-Perception Policy Comparison (6 Calibrated P1 Episodes)
+
+| Policy | Attempts | Resolved | Total Cost | False-Feasible |
+| --- | --- | --- | --- | --- |
+| `random` | 6 | 0 | 5.5 | 0 |
+| `maximum_coverage` | 6 | 1 | 8.2 | 0 |
+| `uncertainty_reduction` | 6 | 1 | 7.1 | 0 |
+| `counterfactual_value` | 6 | 1 | **5.9** | 0 |
+
+### 12-Step Competition Demonstration Bundle
+
+`scripts/run_competition_demo.py` executed all 12 competition steps end-to-end (`submission/evidence/competition_demo_bundle.json`, `bundle_sha256: 541026e14255e91f0ce045face6f045ddcf12c0d5893d2974e45bb2b26ef127e`).

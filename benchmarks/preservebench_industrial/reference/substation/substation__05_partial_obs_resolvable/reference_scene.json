@@ -1,0 +1,416 @@
+{
+  "scenario_id": "substation__05_partial_obs_resolvable",
+  "env_id": "substation",
+  "split": "dev",
+  "expected_reference_verdict": "UNKNOWN",
+  "expected_schedule_repair_feasible": null,
+  "objects": [
+    {
+      "object_id": "floor_slab",
+      "category": "floor",
+      "label": "Concrete slab",
+      "center_m": [
+        10.0,
+        7.0,
+        -0.1
+      ],
+      "size_m": [
+        20.0,
+        14.0,
+        0.2
+      ],
+      "semantic_id": 1,
+      "is_obstacle": false,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          0.0
+        ],
+        [
+          20.0,
+          14.0
+        ],
+        [
+          0.0,
+          14.0
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_n",
+      "category": "perimeter_wall",
+      "label": "North wall",
+      "center_m": [
+        10.0,
+        13.875,
+        2.5
+      ],
+      "size_m": [
+        20.0,
+        0.25,
+        5.0
+      ],
+      "semantic_id": 3,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          13.75
+        ],
+        [
+          20.0,
+          13.75
+        ],
+        [
+          20.0,
+          14.0
+        ],
+        [
+          0.0,
+          14.0
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_s",
+      "category": "perimeter_wall",
+      "label": "South wall",
+      "center_m": [
+        10.0,
+        0.125,
+        2.5
+      ],
+      "size_m": [
+        20.0,
+        0.25,
+        5.0
+      ],
+      "semantic_id": 3,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          0.0
+        ],
+        [
+          20.0,
+          0.25
+        ],
+        [
+          0.0,
+          0.25
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_e",
+      "category": "perimeter_wall",
+      "label": "East wall",
+      "center_m": [
+        19.875,
+        7.0,
+        2.5
+      ],
+      "size_m": [
+        0.25,
+        14.0,
+        5.0
+      ],
+      "semantic_id": 3,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          19.75,
+          0.0
+        ],
+        [
+          20.0,
+          0.0
+        ],
+        [
+          20.0,
+          14.0
+        ],
+        [
+          19.75,
+          14.0
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_ws",
+      "category": "perimeter_wall",
+      "label": "West wall south",
+      "center_m": [
+        0.125,
+        2.5,
+        2.5
+      ],
+      "size_m": [
+        0.25,
+        5.0,
+        5.0
+      ],
+      "semantic_id": 3,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.25,
+          5.0
+        ],
+        [
+          0.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "object_id": "perim_wn",
+      "category": "perimeter_wall",
+      "label": "West wall north",
+      "center_m": [
+        0.125,
+        11.5,
+        2.5
+      ],
+      "size_m": [
+        0.25,
+        5.0,
+        5.0
+      ],
+      "semantic_id": 3,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          0.0,
+          9.0
+        ],
+        [
+          0.25,
+          9.0
+        ],
+        [
+          0.25,
+          14.0
+        ],
+        [
+          0.0,
+          14.0
+        ]
+      ]
+    },
+    {
+      "object_id": "sub_firewall",
+      "category": "core",
+      "label": "Central GIS Firewall",
+      "center_m": [
+        10.0,
+        7.0,
+        2.5
+      ],
+      "size_m": [
+        6.0,
+        4.0,
+        5.0
+      ],
+      "semantic_id": 2,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          7.0,
+          5.0
+        ],
+        [
+          13.0,
+          5.0
+        ],
+        [
+          13.0,
+          9.0
+        ],
+        [
+          7.0,
+          9.0
+        ]
+      ]
+    },
+    {
+      "object_id": "sub_rack_nw",
+      "category": "equipment_aux",
+      "label": "Relay Rack NW",
+      "center_m": [
+        3.0,
+        12.2,
+        1.1
+      ],
+      "size_m": [
+        1.6,
+        1.0,
+        2.2
+      ],
+      "semantic_id": 9,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          2.2,
+          11.7
+        ],
+        [
+          3.8,
+          11.7
+        ],
+        [
+          3.8,
+          12.7
+        ],
+        [
+          2.2,
+          12.7
+        ]
+      ]
+    },
+    {
+      "object_id": "sub_trench_pad",
+      "category": "goal_marker",
+      "label": "GIS Pad",
+      "center_m": [
+        17.0,
+        7.0,
+        0.03
+      ],
+      "size_m": [
+        2.4,
+        1.4,
+        0.06
+      ],
+      "semantic_id": 5,
+      "is_obstacle": false,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          15.8,
+          6.3
+        ],
+        [
+          18.2,
+          6.3
+        ],
+        [
+          18.2,
+          7.7
+        ],
+        [
+          15.8,
+          7.7
+        ]
+      ]
+    },
+    {
+      "object_id": "wall_a",
+      "category": "partition_wall",
+      "label": "Arc-Blast Barrier North",
+      "center_m": [
+        10.0,
+        11.5,
+        1.8
+      ],
+      "size_m": [
+        0.4,
+        5.0,
+        3.6
+      ],
+      "semantic_id": 6,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          9.8,
+          9.0
+        ],
+        [
+          10.2,
+          9.0
+        ],
+        [
+          10.2,
+          14.0
+        ],
+        [
+          9.8,
+          14.0
+        ]
+      ]
+    },
+    {
+      "object_id": "wall_b",
+      "category": "partition_wall",
+      "label": "Cable Firewall South",
+      "center_m": [
+        10.5,
+        2.5,
+        1.8
+      ],
+      "size_m": [
+        0.4,
+        5.0,
+        3.6
+      ],
+      "semantic_id": 7,
+      "is_obstacle": true,
+      "is_removable": false,
+      "overhead_clearance_z_m": null,
+      "footprint_polygon_m": [
+        [
+          10.3,
+          0.0
+        ],
+        [
+          10.7,
+          0.0
+        ],
+        [
+          10.7,
+          5.0
+        ],
+        [
+          10.3,
+          5.0
+        ]
+      ]
+    }
+  ]
+}

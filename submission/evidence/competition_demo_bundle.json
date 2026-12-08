@@ -1,0 +1,97 @@
+{
+  "generated_at_utc": "2026-12-08T11:16:43.536101+00:00",
+  "step_count": 12,
+  "steps": [
+    {
+      "step": 1,
+      "title": "Initial delivery accessible",
+      "verdict": "FEASIBLE_UNDER_MODEL"
+    },
+    {
+      "step": 2,
+      "title": "Individual activities preserve access",
+      "wall_a_only": "FEASIBLE_UNDER_MODEL",
+      "wall_b_only": "FEASIBLE_UNDER_MODEL"
+    },
+    {
+      "step": 3,
+      "title": "Combined effect removes access",
+      "verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+    },
+    {
+      "step": 4,
+      "title": "Collective causal obstruction discovered",
+      "minimal_cut_sets": [
+        [
+          "wall-A",
+          "wall-B"
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Missing physical evidence identified",
+      "unknown_cells": 50,
+      "transport_status": "UNRESOLVED"
+    },
+    {
+      "step": 6,
+      "title": "Counterfactual observation recommended",
+      "recommended_camera": "nbv-r9c15-to-r2c11",
+      "visibility_score": 16.09768236205455,
+      "rationale": "Verdict=MISSING_EVIDENCE; observes 39 UNKNOWN cell(s) (6 bottleneck; endpoint support=True) for operation move-switchgear; standpoint=FREE; target=(5.75,1.25); requests=nw-corner-occluded."
+    },
+    {
+      "step": 7,
+      "title": "New observation updates decision",
+      "updated_verdict": "FEASIBLE_UNDER_MODEL"
+    },
+    {
+      "step": 8,
+      "title": "Optimized schedule repair computed",
+      "repaired_activities": [
+        {
+          "activity_id": "wall-A",
+          "start_s": 5
+        },
+        {
+          "activity_id": "wall-B",
+          "start_s": 15
+        },
+        {
+          "activity_id": "delivery",
+          "start_s": 0
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "title": "Independent verification checks repair",
+      "verified": true,
+      "minimum_swept_clearance_m": 0.0375
+    },
+    {
+      "step": 10,
+      "title": "Physical transport limitations remain explicit",
+      "physical_verdict": "UNRESOLVED",
+      "planar_clearance_m": 0.03749999900000009
+    },
+    {
+      "step": 11,
+      "title": "Evidence-backed proposal generated",
+      "project_id": "preserve-demo-substation-108",
+      "certificate_sha256": "0c4cc99875dd6ab197449dc8df29100b0f78bfe09cfc885046ed6e1361a84ca5",
+      "approval": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Human reviews proposed change",
+      "certificate_sha256": "0c4cc99875dd6ab197449dc8df29100b0f78bfe09cfc885046ed6e1361a84ca5",
+      "reviewer": "lead_mep_engineer",
+      "decision": "approved_with_vertical_hold",
+      "reviewed_at_utc": "2026-12-08T11:16:43.536080+00:00",
+      "note": "Schedule deferral approved; physical dispatch held until vertical clearance check."
+    }
+  ],
+  "bundle_sha256": "541026e14255e91f0ce045face6f045ddcf12c0d5893d2974e45bb2b26ef127e"
+}

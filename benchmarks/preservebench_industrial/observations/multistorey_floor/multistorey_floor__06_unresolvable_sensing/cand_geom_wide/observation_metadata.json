@@ -1,0 +1,98 @@
+{
+  "observation_id": "multistorey_floor__06_unresolvable_sensing__cand_geom_wide",
+  "scenario_id": "multistorey_floor__06_unresolvable_sensing",
+  "env_id": "multistorey_floor",
+  "camera_id": "cand_geom_wide",
+  "is_candidate_offer": true,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.6000000000000001,
+      -0.8,
+      0.0,
+      3.3
+    ],
+    [
+      -0.08747238332231808,
+      -0.06560428749173856,
+      -0.994004355935433,
+      2.525765068431935
+    ],
+    [
+      0.7952034847483463,
+      0.5964026135612598,
+      -0.10934047915289759,
+      -7.871023492474726
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.6000000000000001,
+      -0.08747238332231808,
+      0.7952034847483463,
+      4.5
+    ],
+    [
+      -0.8,
+      -0.06560428749173856,
+      0.5964026135612598,
+      7.5
+    ],
+    [
+      0.0,
+      -0.994004355935433,
+      -0.10934047915289759,
+      1.65
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.004,
+    "dropout_rate": 0.02,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "250b55e4340e759e06dd9c0a47377afcdb21d49228616da56ac4a3c1beeef146"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "4ddcc3e76d85c18fbc362ac88f1bef02c18dd1ce8e93a9a98a809d1dcafc4314"
+    }
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "suite": "preservebench_industrial_sealed_final",
+  "episodes": [
+    {
+      "id": "offshore_skid_bay__05_partial_obs_resolvable",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__05_partial_obs_resolvable",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__05_partial_obs_resolvable",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__05_partial_obs_resolvable",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__05_partial_obs_resolvable",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver Equipment",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 0
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "8ccfe4eba7b887c765eecebf565b682183fa5fbdd7495a917ae147a9d2cdb133"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "388cf2b1bcb4ef1f41bf5309980de5fc646451368377870a6b15f51e9f6ce503"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "8d4261bf3715f2dd67518f11e433d71df77569a09457aa3eda8e6708c0eff365"
+        },
+        {
+          "id": "cand_generic_cov",
+          "sha256": "62f06ef0b3beeec3226fe4792923d0120c923ce440c0202b42f365846fe94e2b"
+        },
+        {
+          "id": "cand_decision_opt",
+          "sha256": "7b4cce2e806fcf8931aa874c2e1012759f1d8a7b3db24e898903dc9ff470d303"
+        },
+        {
+          "id": "cand_costly_redun",
+          "sha256": "a9347dcf6113c0c55519464324dddd07fb7c4530c6ed8ab435a8bb55d8cff966"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.5
+            },
+            "camera_height_m": 1.7,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                82.47894353832217,
+                476.37171467218695,
+                -157.55710845354588,
+                -5851.757236107954
+              ],
+              [
+                26.79717962642659,
+                -26.79717962642659,
+                -432.5746772746848,
+                1016.7473374444434
+              ],
+              [
+                -0.6154574548966637,
+                0.6154574548966637,
+                -0.4923659639173309,
+                -5.625281137755507
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_generic_cov",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 11.0
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_generic_cov for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.6,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                145.9733654367846,
+                -476.7786492594922,
+                -99.65402793922891,
+                4796.958456061265
+              ],
+              [
+                44.93127248934635,
+                -16.849227183504873,
+                -431.57190986782996,
+                889.451783538938
+              ],
+              [
+                0.8897681066002581,
+                -0.3336630399750968,
+                -0.31141883731009035,
+                0.3203165183760931
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_decision_opt",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 6.5,
+              "y_m": 2.5
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 12.5,
+              "y_m": 2.8
+            },
+            "visibility_score": 0.8,
+            "rationale": "Candidate camera cand_decision_opt for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                327.8792434768481,
+                -365.4435913267865,
+                -82.35599372515614,
+                -1044.6585174597185
+              ],
+              [
+                75.69407837831925,
+                3.78470391891596,
+                -414.84022100313575,
+                369.6911948502204
+              ],
+              [
+                0.9651093014666733,
+                0.048255465073333635,
+                -0.2573624803911129,
+                -5.853387913395373
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_costly_redun",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 17.5,
+              "y_m": 2.5
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 11.5,
+              "y_m": 2.8
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_costly_redun for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 3.4,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -289.7907094618228,
+                396.32708897372,
+                -82.35599372515614,
+                4253.467279970428
+              ],
+              [
+                -75.69407837831925,
+                3.78470391891596,
+                -414.84022100313575,
+                2186.3490759298825
+              ],
+              [
+                -0.9651093014666733,
+                0.048255465073333635,
+                -0.2573624803911129,
+                17.30923532180479
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "offshore_skid_bay__06_unresolvable_sensing",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__06_unresolvable_sensing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__06_unresolvable_sensing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__06_unresolvable_sensing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__06_unresolvable_sensing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver Equipment",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 0
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "65d1dde32783d4de89c6bbecd0176feeecd66de85ebbd840809164a37ef9dd88"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "7eb0238b200393e7453c440b2dc783c9a9425e6a4af422253204881359362a79"
+        },
+        {
+          "id": "cand_generic_cov",
+          "sha256": "59a57e3a3320fdd00c96e778edb94008e054a6bd326da3614ccb98b313656d63"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.5
+            },
+            "camera_height_m": 1.7,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for offshore_skid_bay__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                82.47894353832217,
+                476.37171467218695,
+                -157.55710845354588,
+                -5851.757236107954
+              ],
+              [
+                26.79717962642659,
+                -26.79717962642659,
+                -432.5746772746848,
+                1016.7473374444434
+              ],
+              [
+                -0.6154574548966637,
+                0.6154574548966637,
+                -0.4923659639173309,
+                -5.625281137755507
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_generic_cov",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 11.0
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_generic_cov for offshore_skid_bay__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.6,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                145.9733654367846,
+                -476.7786492594922,
+                -99.65402793922891,
+                4796.958456061265
+              ],
+              [
+                44.93127248934635,
+                -16.849227183504873,
+                -431.57190986782996,
+                889.451783538938
+              ],
+              [
+                0.8897681066002581,
+                -0.3336630399750968,
+                -0.31141883731009035,
+                0.3203165183760931
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    }
+  ],
+  "evaluator_sha256": "f2f8e32f7f0b2c682d2e5f4a52f05edbda25a8e322b6ef34467d18b2c1f16d74"
+}

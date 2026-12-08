@@ -417,13 +417,20 @@ def main() -> None:
         f"| UI Ready: {caps.ready} | Kaya AI Grand Challenge 2026 Track 02"
     )
 
-    views = ("Competition scenes", "Engineering workspace")
+    views: tuple[str, ...] = ("Competition scenes", "Engineering workspace", "Judge 90s Demo")
+    if os.getenv("PRESERVE_JUDGE_MODE") == "1":
+        views = ("Judge 90s Demo", "Competition scenes", "Engineering workspace")
     if os.getenv("PRESERVE_INDUSTRIAL_REPORT"):
-        views = ("Industrial evidence", *views)
+        views = (*views, "Industrial evidence")
     database = os.getenv("PRESERVE_INVESTIGATION_DB")
     if database:
-        views = ("Evidence investigations", *views)
+        views = (*views, "Evidence investigations")
     view = st.sidebar.radio("Workspace", views)
+    if view == "Judge 90s Demo":
+        from ui.judge_demo import render_judge_demo
+
+        render_judge_demo()
+        return
     if view == "Evidence investigations" and database:
         from ui.investigation import render_investigation
 

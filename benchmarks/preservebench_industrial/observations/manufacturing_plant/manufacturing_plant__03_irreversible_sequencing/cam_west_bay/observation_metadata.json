@@ -1,0 +1,98 @@
+{
+  "observation_id": "manufacturing_plant__03_irreversible_sequencing__cam_west_bay",
+  "scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+  "env_id": "manufacturing_plant",
+  "camera_id": "cam_west_bay",
+  "is_candidate_offer": false,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      8.0
+    ],
+    [
+      -0.2631174057921088,
+      -0.0,
+      -0.9647638212377322,
+      1.3769810903120359
+    ],
+    [
+      0.9647638212377322,
+      0.0,
+      -0.2631174057921088,
+      1.412063411084317
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.0,
+      -0.2631174057921088,
+      0.9647638212377322,
+      -1.0
+    ],
+    [
+      -1.0,
+      -0.0,
+      0.0,
+      8.0
+    ],
+    [
+      0.0,
+      -0.9647638212377322,
+      -0.2631174057921088,
+      1.7
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.007,
+    "dropout_rate": 0.05,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "e238ad608803c10d51950159e0b1e3bc402432dce9d2e30c16dcecd3f9d45de6"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "b2adc7703e384b22168348d70db3793947afdf079a22438a1ab0dda97319dd20"
+    }
+  }
+}

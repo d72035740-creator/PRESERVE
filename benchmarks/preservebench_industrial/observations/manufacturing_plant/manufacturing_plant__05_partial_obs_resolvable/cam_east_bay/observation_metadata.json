@@ -1,0 +1,98 @@
+{
+  "observation_id": "manufacturing_plant__05_partial_obs_resolvable__cam_east_bay",
+  "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+  "env_id": "manufacturing_plant",
+  "camera_id": "cam_east_bay",
+  "is_candidate_offer": false,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.0,
+      1.0,
+      -0.0,
+      -8.0
+    ],
+    [
+      0.2927142720941118,
+      -0.0,
+      -0.9561999555074318,
+      -5.809402586827806
+    ],
+    [
+      -0.9561999555074316,
+      0.0,
+      -0.29271427209411177,
+      24.78509313244875
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.0,
+      0.2927142720941118,
+      -0.9561999555074316,
+      25.4
+    ],
+    [
+      1.0,
+      -0.0,
+      0.0,
+      8.0
+    ],
+    [
+      -0.0,
+      -0.9561999555074318,
+      -0.29271427209411177,
+      1.7
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.007,
+    "dropout_rate": 0.05,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "cfaa4d898eff545daca0f6313e9947c90ff2317c2ac69ef5cf953c23ef056696"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "c9d99eae3acac902ff7dd8f5d224a26cb16ab8d4309181a5657335a335016778"
+    }
+  }
+}

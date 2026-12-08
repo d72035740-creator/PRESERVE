@@ -1,0 +1,98 @@
+{
+  "observation_id": "hospital_mech__01_feasible_baseline__cam_east_bay",
+  "scenario_id": "hospital_mech__01_feasible_baseline",
+  "env_id": "hospital_mech",
+  "camera_id": "cam_east_bay",
+  "is_candidate_offer": false,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for PreserveBench-Industrial.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      395.1670900912165,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      395.1670900912165,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.0,
+      1.0,
+      -0.0,
+      -7.0
+    ],
+    [
+      0.2837551651986741,
+      -0.0,
+      -0.9588967651541397,
+      -4.490180872747295
+    ],
+    [
+      -0.9588967651541396,
+      0.0,
+      -0.28375516519867405,
+      20.988586796876398
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.0,
+      0.2837551651986741,
+      -0.9588967651541396,
+      21.4
+    ],
+    [
+      1.0,
+      -0.0,
+      0.0,
+      7.0
+    ],
+    [
+      -0.0,
+      -0.9588967651541397,
+      -0.28375516519867405,
+      1.65
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.006,
+    "dropout_rate": 0.02,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 0.85
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "0696bb9862b295169b38d3f8995d94aacc090c2bf0dfd552ee9331cf5a3ab948"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "1196c8bbcfd82b6181e1db5c2393efa349f51cce5742a1016f17bc2df87e35be"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "suite": "preservebench_industrial_v3_blind_holdout",
+  "labels": [
+    {
+      "id": "blind_001",
+      "original_scenario_id": "tunnel_portal_bay__01_feasible",
+      "split": "blind_holdout",
+      "category": "feasible_delivery",
+      "initial_reference_verdict": "FEASIBLE",
+      "post_acquisition_reference_verdict": "FEASIBLE",
+      "full_oracle_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": [],
+      "repair_feasible": null,
+      "optimal_repair_penalty": null,
+      "transport_rating_status": "verified_from_structural_drawing",
+      "overhead_clearance_margin_m": 2.2
+    },
+    {
+      "id": "blind_002",
+      "original_scenario_id": "tunnel_portal_bay__02_collective",
+      "split": "blind_holdout",
+      "category": "collective_future_obstruction",
+      "initial_reference_verdict": "INFEASIBLE",
+      "post_acquisition_reference_verdict": "INFEASIBLE",
+      "full_oracle_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": [
+        [
+          "act_wall_a",
+          "act_wall_b"
+        ]
+      ],
+      "repair_feasible": true,
+      "optimal_repair_penalty": 18000.0,
+      "transport_rating_status": "verified_from_structural_drawing",
+      "overhead_clearance_margin_m": 2.2
+    },
+    {
+      "id": "blind_003",
+      "original_scenario_id": "tunnel_portal_bay__03_partial_resolvable",
+      "split": "blind_holdout",
+      "category": "partial_observability_resolvable",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "full_oracle_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": [],
+      "repair_feasible": null,
+      "optimal_repair_penalty": null,
+      "transport_rating_status": "verified_from_structural_drawing",
+      "overhead_clearance_margin_m": 2.2
+    },
+    {
+      "id": "blind_004",
+      "original_scenario_id": "tunnel_portal_bay__04_unresolvable",
+      "split": "blind_holdout",
+      "category": "unresolvable_sensing",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "full_oracle_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": [],
+      "repair_feasible": null,
+      "optimal_repair_penalty": null,
+      "transport_rating_status": "verified_from_structural_drawing",
+      "overhead_clearance_margin_m": 2.2
+    }
+  ]
+}

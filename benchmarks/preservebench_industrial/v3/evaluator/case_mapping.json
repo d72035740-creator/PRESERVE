@@ -1,0 +1,480 @@
+{
+  "suite": "preservebench_industrial_v3_disclosed",
+  "cases": [
+    {
+      "case_id": "case_001",
+      "original_scenario_id": "substation__01_feasible_baseline",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_002",
+      "original_scenario_id": "substation__02_collective_blocking",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_003",
+      "original_scenario_id": "substation__03_irreversible_sequencing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_004",
+      "original_scenario_id": "substation__04_temporary_obstruction",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "temporary_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_005",
+      "original_scenario_id": "substation__05_partial_obs_resolvable",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_high_cost_east",
+        "cam_05": "cand_useless_far",
+        "cam_06": "cand_decision_opt",
+        "cam_07": "cand_geom_wide"
+      }
+    },
+    {
+      "case_id": "case_006",
+      "original_scenario_id": "substation__06_unresolvable_sensing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cand_useless_far",
+        "cam_03": "cand_geom_wide"
+      }
+    },
+    {
+      "case_id": "case_007",
+      "original_scenario_id": "hospital_mech__01_feasible_baseline",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_008",
+      "original_scenario_id": "hospital_mech__02_collective_blocking",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_009",
+      "original_scenario_id": "hospital_mech__03_irreversible_sequencing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_010",
+      "original_scenario_id": "hospital_mech__04_overhead_clearance_limitation",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "overhead_clearance_limitation",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_011",
+      "original_scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_high_cost_east",
+        "cam_05": "cand_geom_wide",
+        "cam_06": "cand_useless_far",
+        "cam_07": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_012",
+      "original_scenario_id": "hospital_mech__06_unresolvable_sensing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cand_geom_wide",
+        "cam_03": "cand_useless_far"
+      }
+    },
+    {
+      "case_id": "case_013",
+      "original_scenario_id": "data_centre__01_feasible_baseline",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_014",
+      "original_scenario_id": "data_centre__02_collective_blocking",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_015",
+      "original_scenario_id": "data_centre__03_irreversible_sequencing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_016",
+      "original_scenario_id": "data_centre__04_raised_platform_and_curb",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "raised_platform_and_curb",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_017",
+      "original_scenario_id": "data_centre__05_partial_obs_resolvable",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_useless_far",
+        "cam_05": "cand_geom_wide",
+        "cam_06": "cand_high_cost_east",
+        "cam_07": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_018",
+      "original_scenario_id": "data_centre__06_unresolvable_sensing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cand_useless_far",
+        "cam_03": "cand_geom_wide"
+      }
+    },
+    {
+      "case_id": "case_019",
+      "original_scenario_id": "manufacturing_plant__01_feasible_baseline",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_020",
+      "original_scenario_id": "manufacturing_plant__02_collective_blocking",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_021",
+      "original_scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_022",
+      "original_scenario_id": "manufacturing_plant__04_low_floor_obstacle",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "low_floor_obstacle",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_023",
+      "original_scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_geom_wide",
+        "cam_05": "cand_high_cost_east",
+        "cam_06": "cand_useless_far",
+        "cam_07": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_024",
+      "original_scenario_id": "manufacturing_plant__06_unresolvable_sensing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cand_geom_wide",
+        "cam_03": "cand_useless_far"
+      }
+    },
+    {
+      "case_id": "case_025",
+      "original_scenario_id": "multistorey_floor__01_feasible_baseline",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_026",
+      "original_scenario_id": "multistorey_floor__02_collective_blocking",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_027",
+      "original_scenario_id": "multistorey_floor__03_irreversible_sequencing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_028",
+      "original_scenario_id": "multistorey_floor__04_ambiguous_support_surface",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "ambiguous_support_surface",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt"
+      }
+    },
+    {
+      "case_id": "case_029",
+      "original_scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay",
+        "cam_04": "cand_decision_opt",
+        "cam_05": "cand_geom_wide",
+        "cam_06": "cand_useless_far",
+        "cam_07": "cand_high_cost_east"
+      }
+    },
+    {
+      "case_id": "case_030",
+      "original_scenario_id": "multistorey_floor__06_unresolvable_sensing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cand_geom_wide",
+        "cam_03": "cand_useless_far"
+      }
+    },
+    {
+      "case_id": "case_031",
+      "original_scenario_id": "offshore_skid_bay__01_feasible_baseline",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "feasible_delivery",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay"
+      }
+    },
+    {
+      "case_id": "case_032",
+      "original_scenario_id": "offshore_skid_bay__02_collective_blocking",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "collective_future_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay"
+      }
+    },
+    {
+      "case_id": "case_033",
+      "original_scenario_id": "offshore_skid_bay__03_irreversible_sequencing",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "irreversible_sequencing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay"
+      }
+    },
+    {
+      "case_id": "case_034",
+      "original_scenario_id": "offshore_skid_bay__04_temporary_obstruction",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "temporary_obstruction",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cam_east_bay"
+      }
+    },
+    {
+      "case_id": "case_035",
+      "original_scenario_id": "offshore_skid_bay__05_partial_obs_resolvable",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "partial_observability_resolvable",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cam_north_insp",
+        "cam_03": "cand_costly_redun",
+        "cam_04": "cand_decision_opt",
+        "cam_05": "cand_generic_cov",
+        "cam_06": "cand_useless_far"
+      }
+    },
+    {
+      "case_id": "case_036",
+      "original_scenario_id": "offshore_skid_bay__06_unresolvable_sensing",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "unresolvable_sensing",
+      "camera_map": {
+        "cam_01": "cam_west_bay",
+        "cam_02": "cand_generic_cov",
+        "cam_03": "cand_useless_far"
+      }
+    }
+  ]
+}

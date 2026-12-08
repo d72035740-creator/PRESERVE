@@ -1,0 +1,902 @@
+{
+  "preservebench_industrial_v2": {
+    "suite": "preservebench_industrial_v2",
+    "digests": {
+      "evaluator_sha256": "02614581ed49d4d4ffae9233ee27056b765b62a1603bcdb38d78c288d82352ba",
+      "verified_captures": "130"
+    },
+    "staged_isolation_verified": true,
+    "total_scenarios": 30,
+    "post_verdict_matches": 14,
+    "split_summary": {
+      "dev": {
+        "total": 18,
+        "post_verdict_matches": 8
+      },
+      "held_out": {
+        "total": 12,
+        "post_verdict_matches": 6
+      }
+    },
+    "policy_summary": {
+      "random": {
+        "attempts": 10,
+        "resolved": 0,
+        "total_cost": 11.3
+      },
+      "geometric_coverage": {
+        "attempts": 10,
+        "resolved": 2,
+        "total_cost": 11.2
+      },
+      "decision_value": {
+        "attempts": 10,
+        "resolved": 2,
+        "total_cost": 11.2
+      },
+      "neural_guided": {
+        "attempts": 10,
+        "resolved": 2,
+        "total_cost": 11.2
+      }
+    },
+    "scenarios": [
+      {
+        "id": "substation__01_feasible_baseline",
+        "env_id": "substation",
+        "split": "dev",
+        "category": "feasible_delivery",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "substation__02_collective_blocking",
+        "env_id": "substation",
+        "split": "dev",
+        "category": "collective_future_obstruction",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": [
+          [
+            "act_wall_a",
+            "act_wall_b"
+          ]
+        ]
+      },
+      {
+        "id": "substation__03_irreversible_sequencing",
+        "env_id": "substation",
+        "split": "dev",
+        "category": "irreversible_sequencing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": [
+          [
+            "act_wall_a",
+            "act_wall_b"
+          ]
+        ]
+      },
+      {
+        "id": "substation__04_temporary_obstruction",
+        "env_id": "substation",
+        "split": "dev",
+        "category": "temporary_obstruction",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "substation__05_partial_obs_resolvable",
+        "env_id": "substation",
+        "split": "dev",
+        "category": "partial_observability_resolvable",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "substation__06_unresolvable_sensing",
+        "env_id": "substation",
+        "split": "dev",
+        "category": "unresolvable_under_sensing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_useless_far",
+            "cost": 0.8,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "hospital_mech__01_feasible_baseline",
+        "env_id": "hospital_mech",
+        "split": "dev",
+        "category": "feasible_delivery",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "hospital_mech__02_collective_blocking",
+        "env_id": "hospital_mech",
+        "split": "dev",
+        "category": "collective_future_obstruction",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": [
+          [
+            "act_wall_a",
+            "act_wall_b"
+          ]
+        ]
+      },
+      {
+        "id": "hospital_mech__03_irreversible_sequencing",
+        "env_id": "hospital_mech",
+        "split": "dev",
+        "category": "irreversible_sequencing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": [
+          [
+            "act_wall_a",
+            "act_wall_b"
+          ]
+        ]
+      },
+      {
+        "id": "hospital_mech__04_overhead_clearance_limitation",
+        "env_id": "hospital_mech",
+        "split": "dev",
+        "category": "overhead_clearance_limitation",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "hospital_mech__05_partial_obs_resolvable",
+        "env_id": "hospital_mech",
+        "split": "dev",
+        "category": "partial_observability_resolvable",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.3,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.3,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.3,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.3,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "hospital_mech__06_unresolvable_sensing",
+        "env_id": "hospital_mech",
+        "split": "dev",
+        "category": "unresolvable_under_sensing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.1,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.1,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.1,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.1,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "data_centre__01_feasible_baseline",
+        "env_id": "data_centre",
+        "split": "dev",
+        "category": "feasible_delivery",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "data_centre__02_collective_blocking",
+        "env_id": "data_centre",
+        "split": "dev",
+        "category": "collective_future_obstruction",
+        "initial_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "data_centre__03_irreversible_sequencing",
+        "env_id": "data_centre",
+        "split": "dev",
+        "category": "irreversible_sequencing",
+        "initial_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "data_centre__04_raised_platform_and_curb",
+        "env_id": "data_centre",
+        "split": "dev",
+        "category": "raised_platform_and_curb",
+        "initial_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "data_centre__05_partial_obs_resolvable",
+        "env_id": "data_centre",
+        "split": "dev",
+        "category": "partial_observability_resolvable",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_useless_far",
+            "cost": 0.8,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+          },
+          "decision_value": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+          },
+          "neural_guided": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "data_centre__06_unresolvable_sensing",
+        "env_id": "data_centre",
+        "split": "dev",
+        "category": "unresolvable_under_sensing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "manufacturing_plant__01_feasible_baseline",
+        "env_id": "manufacturing_plant",
+        "split": "held_out",
+        "category": "feasible_delivery",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "manufacturing_plant__02_collective_blocking",
+        "env_id": "manufacturing_plant",
+        "split": "held_out",
+        "category": "collective_future_obstruction",
+        "initial_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "manufacturing_plant__03_irreversible_sequencing",
+        "env_id": "manufacturing_plant",
+        "split": "held_out",
+        "category": "irreversible_sequencing",
+        "initial_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "manufacturing_plant__04_low_floor_obstacle",
+        "env_id": "manufacturing_plant",
+        "split": "held_out",
+        "category": "low_floor_obstacle",
+        "initial_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "manufacturing_plant__05_partial_obs_resolvable",
+        "env_id": "manufacturing_plant",
+        "split": "held_out",
+        "category": "partial_observability_resolvable",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+          },
+          "decision_value": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+          },
+          "neural_guided": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "manufacturing_plant__06_unresolvable_sensing",
+        "env_id": "manufacturing_plant",
+        "split": "held_out",
+        "category": "unresolvable_under_sensing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "multistorey_floor__01_feasible_baseline",
+        "env_id": "multistorey_floor",
+        "split": "held_out",
+        "category": "feasible_delivery",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "multistorey_floor__02_collective_blocking",
+        "env_id": "multistorey_floor",
+        "split": "held_out",
+        "category": "collective_future_obstruction",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "multistorey_floor__03_irreversible_sequencing",
+        "env_id": "multistorey_floor",
+        "split": "held_out",
+        "category": "irreversible_sequencing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "multistorey_floor__04_ambiguous_support_surface",
+        "env_id": "multistorey_floor",
+        "split": "held_out",
+        "category": "ambiguous_support_surface",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "multistorey_floor__05_partial_obs_resolvable",
+        "env_id": "multistorey_floor",
+        "split": "held_out",
+        "category": "partial_observability_resolvable",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_high_cost_east",
+            "cost": 2.3,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.2,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "multistorey_floor__06_unresolvable_sensing",
+        "env_id": "multistorey_floor",
+        "split": "held_out",
+        "category": "unresolvable_under_sensing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_geom_wide",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      }
+    ]
+  },
+  "sealed_final": {
+    "suite": "preservebench_industrial_sealed_final",
+    "digests": {
+      "evaluator_sha256": "f2f8e32f7f0b2c682d2e5f4a52f05edbda25a8e322b6ef34467d18b2c1f16d74",
+      "verified_captures": "21"
+    },
+    "staged_isolation_verified": true,
+    "total_scenarios": 6,
+    "post_verdict_matches": 1,
+    "split_summary": {
+      "sealed_final": {
+        "total": 6,
+        "post_verdict_matches": 1
+      }
+    },
+    "policy_summary": {
+      "random": {
+        "attempts": 2,
+        "resolved": 0,
+        "total_cost": 2.4
+      },
+      "geometric_coverage": {
+        "attempts": 2,
+        "resolved": 0,
+        "total_cost": 2.6
+      },
+      "decision_value": {
+        "attempts": 2,
+        "resolved": 0,
+        "total_cost": 2.6
+      },
+      "neural_guided": {
+        "attempts": 2,
+        "resolved": 0,
+        "total_cost": 2.6
+      }
+    },
+    "scenarios": [
+      {
+        "id": "offshore_skid_bay__01_feasible_baseline",
+        "env_id": "offshore_skid_bay",
+        "split": "sealed_final",
+        "category": "feasible_delivery",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "offshore_skid_bay__02_collective_blocking",
+        "env_id": "offshore_skid_bay",
+        "split": "sealed_final",
+        "category": "collective_future_obstruction",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "INFEASIBLE",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "offshore_skid_bay__03_irreversible_sequencing",
+        "env_id": "offshore_skid_bay",
+        "split": "sealed_final",
+        "category": "irreversible_sequencing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": {
+          "cut_sets": [],
+          "repaired_feasible": false
+        },
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE",
+        "post_verdict_match": false,
+        "expected_blocking_sets": [
+          [
+            "act_wall_b"
+          ]
+        ]
+      },
+      {
+        "id": "offshore_skid_bay__04_temporary_obstruction",
+        "env_id": "offshore_skid_bay",
+        "split": "sealed_final",
+        "category": "temporary_obstruction",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {},
+        "expected_post_verdict": "FEASIBLE",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "offshore_skid_bay__05_partial_obs_resolvable",
+        "env_id": "offshore_skid_bay",
+        "split": "sealed_final",
+        "category": "partial_observability_resolvable",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_generic_cov",
+            "cost": 1.6,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_decision_opt",
+            "cost": 1.0,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "FEASIBLE",
+        "post_verdict_match": false,
+        "expected_blocking_sets": []
+      },
+      {
+        "id": "offshore_skid_bay__06_unresolvable_sensing",
+        "env_id": "offshore_skid_bay",
+        "split": "sealed_final",
+        "category": "unresolvable_sensing",
+        "initial_operational_verdict": "UNKNOWN",
+        "post_acquisition_operational_verdict": "UNKNOWN",
+        "support_surface_status": "verified_from_structural_drawing",
+        "repair_eval": null,
+        "policy_picks": {
+          "random": {
+            "camera_id": "cand_useless_far",
+            "cost": 0.8,
+            "post_verdict": "UNKNOWN"
+          },
+          "geometric_coverage": {
+            "camera_id": "cand_generic_cov",
+            "cost": 1.6,
+            "post_verdict": "UNKNOWN"
+          },
+          "decision_value": {
+            "camera_id": "cand_generic_cov",
+            "cost": 1.6,
+            "post_verdict": "UNKNOWN"
+          },
+          "neural_guided": {
+            "camera_id": "cand_generic_cov",
+            "cost": 1.6,
+            "post_verdict": "UNKNOWN"
+          }
+        },
+        "expected_post_verdict": "UNKNOWN",
+        "post_verdict_match": true,
+        "expected_blocking_sets": []
+      }
+    ]
+  }
+}
