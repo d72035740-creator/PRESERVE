@@ -55,8 +55,12 @@ class TemporalSimulator:
         operation: EquipmentOperation,
         *,
         activity_ids: tuple[str, ...] | None = None,
+        at_s: int | None = None,
     ) -> ReplaySnapshot:
-        start = operation_entry(schedule, operation).start_s
+        dispatch = operation_entry(schedule, operation).start_s
+        start = dispatch if at_s is None else at_s
+        if start < 0:
+            raise ValueError("replay time must be nonnegative")
         if operation.frame_id != initial.occupancy.frame_id:
             raise ValueError("operation and world must share a frame")
         eligible = {

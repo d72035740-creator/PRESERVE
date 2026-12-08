@@ -56,17 +56,7 @@ def render_investigation(database: str) -> None:
     )
     events = sorted({0, dispatch, *(entry.finish_s for entry in schedule.activities)})
     at = st.select_slider("Completion time (seconds)", options=events)
-    projected = schedule.model_copy(
-        update={
-            "activities": tuple(
-                entry.model_copy(update={"start_s": at})
-                if entry.activity.activity_id == operation.activity_id
-                else entry
-                for entry in schedule.activities
-            )
-        }
-    )
-    simulated = TemporalSimulator().snapshot(run.world, projected, operation)
+    simulated = TemporalSimulator().snapshot(run.world, schedule, operation, at_s=at)
     grid = run.world.occupancy
     z = [[_STATES.index(cell.value) for cell in row] for row in grid.cells]
     discrete = []
