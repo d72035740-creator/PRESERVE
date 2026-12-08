@@ -420,7 +420,15 @@ def main() -> None:
     views = ("Competition scenes", "Engineering workspace")
     if os.getenv("PRESERVE_INDUSTRIAL_REPORT"):
         views = ("Industrial evidence", *views)
+    database = os.getenv("PRESERVE_INVESTIGATION_DB")
+    if database:
+        views = ("Evidence investigations", *views)
     view = st.sidebar.radio("Workspace", views)
+    if view == "Evidence investigations" and database:
+        from ui.investigation import render_investigation
+
+        render_investigation(database)
+        return
     if view == "Industrial evidence":
         from ui.industrial import render_industrial
 
