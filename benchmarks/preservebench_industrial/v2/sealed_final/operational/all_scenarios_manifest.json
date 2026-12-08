@@ -1,0 +1,1229 @@
+{
+  "version": 1,
+  "suite": "preservebench_industrial_sealed_final",
+  "frozen_benchmark_sha256": "c678fea84011c799ce200edf226e7a08fe1a164493b741cb706bbcddcee6c69b",
+  "split_manifest_sha256": "e6c8548a62cf13db44403189d9a897e398f8f0f5bf66adcc076e1bcea0c372a8",
+  "evaluator_sha256": "f2f8e32f7f0b2c682d2e5f4a52f05edbda25a8e322b6ef34467d18b2c1f16d74",
+  "episodes": [
+    {
+      "id": "offshore_skid_bay__01_feasible_baseline",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "feasible_delivery",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__01_feasible_baseline",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__01_feasible_baseline",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__01_feasible_baseline",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__01_feasible_baseline",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver Equipment",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 0
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "00a2f32f3c4f1c4a9039d7580a7fa255bf4250067abf74919763b36c955ac5ae"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "5fd9958a473cf7605680a0233db9fae3c8cbc7ffed7c034593765a3ee5cf226d"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "ebc8e33967f9bdfbe083461c4fc6a8056731b8ed0dc87c118273cb91d5a51306"
+        }
+      ],
+      "captures": [],
+      "offers": [],
+      "raw_observation_digests": {
+        "cam_west_bay": {
+          "rgb_sha256": "0b0e17e6a7cbc9f8ccd169a207c67123190bfb79c6c499d2da86a63caff22eaf",
+          "depth_npy_sha256": "06f7cc0d6aba48a3600180b2c9c2d5ff1862ea3ab2aa0f2120e11cac5d841e17"
+        },
+        "cam_north_insp": {
+          "rgb_sha256": "aecbaab0f3e07d1b9b112aa1faed10f9dafbf22cf8a1d54b7e1c9969b6b2118f",
+          "depth_npy_sha256": "2fd109abbad4ab44d994ee5b96c6e230f8ece2cdc0d95f87d32c91e4d5e65cfe"
+        },
+        "cam_east_bay": {
+          "rgb_sha256": "d614cec6575816643400c373c4fde2e677bfddf96cec7c2d4b4738af841815f0",
+          "depth_npy_sha256": "9b3123a574793262fb519aa9c2f8f1804d3b642f6cd453cae39ad548d5013d91"
+        }
+      },
+      "support_and_rating_record": {
+        "support_surface_id": "offshore_skid_bay_main_slab",
+        "surface_type": "reinforced_concrete_slab",
+        "certified_load_kpa": 35.0,
+        "required_equipment_pressure_kpa": 16.0,
+        "overhead_clearance_m": 4.2,
+        "equipment_height_m": 1.85,
+        "evidence_status": "verified_from_structural_drawing",
+        "notes": "Slab load rating and vertical clearance verified for equipment transport."
+      }
+    },
+    {
+      "id": "offshore_skid_bay__02_collective_blocking",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "collective_future_obstruction",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__02_collective_blocking",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__02_collective_blocking",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__02_collective_blocking",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__02_collective_blocking",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_wall_a",
+              "name": "Erect Blast Partition North (Wall A)",
+              "duration_s": 7200,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [
+                {
+                  "effect": "ADD",
+                  "frame_id": "site",
+                  "obstacle_id": "wall_a",
+                  "footprint": {
+                    "exterior": [
+                      {
+                        "x_m": 10.8,
+                        "y_m": 9.7
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 9.7
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 14.7
+                      },
+                      {
+                        "x_m": 10.8,
+                        "y_m": 14.7
+                      }
+                    ],
+                    "holes": []
+                  }
+                }
+              ],
+              "reschedule_penalty_per_s": 1
+            },
+            "start_s": 0
+          },
+          {
+            "activity": {
+              "activity_id": "act_wall_b",
+              "name": "Erect Blast Partition South (Wall B)",
+              "duration_s": 7200,
+              "predecessor_ids": [],
+              "earliest_start_s": 7200,
+              "latest_finish_s": 250000,
+              "completion_effects": [
+                {
+                  "effect": "ADD",
+                  "frame_id": "site",
+                  "obstacle_id": "wall_b",
+                  "footprint": {
+                    "exterior": [
+                      {
+                        "x_m": 10.8,
+                        "y_m": 0.2999999999999998
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 0.2999999999999998
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 5.3
+                      },
+                      {
+                        "x_m": 10.8,
+                        "y_m": 5.3
+                      }
+                    ],
+                    "holes": []
+                  }
+                }
+              ],
+              "reschedule_penalty_per_s": 2
+            },
+            "start_s": 7200
+          },
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Transport Compressor Skid",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 7200,
+              "latest_finish_s": 250000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 14400
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "b09d983c9dc844bdd0cec6dce1c3534a31193dc8768b685880d61f84b4f7291e"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "ced18358bc3128e1eb66113cb39dce00695a03a7ebae95c183e7b0b63006295a"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "4b46677560d9eab48e05ad4c3e1c65ab5e38570979725f9c120a12648fbcee93"
+        }
+      ],
+      "captures": [],
+      "offers": [],
+      "raw_observation_digests": {
+        "cam_west_bay": {
+          "rgb_sha256": "6fd897d275e67b9e87b8ac159cf52ab7d8dbd6041837dcc043da4b525d7c7a9c",
+          "depth_npy_sha256": "0d6e6fb615b5bf625ddf383ddb3fdf37cbe3ae4868288e6012c18975d00c6a08"
+        },
+        "cam_north_insp": {
+          "rgb_sha256": "c11e16b8911f5da9a189918c89bd9d06fe79a60a57e064d6cb75779125e2a5e1",
+          "depth_npy_sha256": "bf304f20cf02164d9e4c589a49eb115b501d67169cb8f12710aed1a029780b6c"
+        },
+        "cam_east_bay": {
+          "rgb_sha256": "0877fc1e6b73b524c2e84b981fc3e96822af4a46bab09ad4afdbe58d9156ccb5",
+          "depth_npy_sha256": "524ef443748ee269e714946e661f404d5d761c7cbb09b10de40d0d3f4de72f27"
+        }
+      },
+      "support_and_rating_record": {
+        "support_surface_id": "offshore_skid_bay_main_slab",
+        "surface_type": "reinforced_concrete_slab",
+        "certified_load_kpa": 35.0,
+        "required_equipment_pressure_kpa": 16.0,
+        "overhead_clearance_m": 4.2,
+        "equipment_height_m": 1.85,
+        "evidence_status": "verified_from_structural_drawing",
+        "notes": "Slab load rating and vertical clearance verified for equipment transport."
+      }
+    },
+    {
+      "id": "offshore_skid_bay__03_irreversible_sequencing",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "irreversible_sequencing",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__03_irreversible_sequencing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__03_irreversible_sequencing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__03_irreversible_sequencing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__03_irreversible_sequencing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_wall_a",
+              "name": "Erect Blast Partition North (Wall A)",
+              "duration_s": 7200,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [
+                {
+                  "effect": "ADD",
+                  "frame_id": "site",
+                  "obstacle_id": "wall_a",
+                  "footprint": {
+                    "exterior": [
+                      {
+                        "x_m": 10.8,
+                        "y_m": 9.7
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 9.7
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 14.7
+                      },
+                      {
+                        "x_m": 10.8,
+                        "y_m": 14.7
+                      }
+                    ],
+                    "holes": []
+                  }
+                }
+              ],
+              "reschedule_penalty_per_s": 1
+            },
+            "start_s": 0
+          },
+          {
+            "activity": {
+              "activity_id": "act_wall_b",
+              "name": "Erect Blast Partition South (Wall B)",
+              "duration_s": 7200,
+              "predecessor_ids": [],
+              "earliest_start_s": 7200,
+              "latest_finish_s": 250000,
+              "completion_effects": [
+                {
+                  "effect": "ADD",
+                  "frame_id": "site",
+                  "obstacle_id": "wall_b",
+                  "footprint": {
+                    "exterior": [
+                      {
+                        "x_m": 10.8,
+                        "y_m": 0.2999999999999998
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 0.2999999999999998
+                      },
+                      {
+                        "x_m": 11.2,
+                        "y_m": 5.3
+                      },
+                      {
+                        "x_m": 10.8,
+                        "y_m": 5.3
+                      }
+                    ],
+                    "holes": []
+                  }
+                }
+              ],
+              "reschedule_penalty_per_s": 2
+            },
+            "start_s": 7200
+          },
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Transport Compressor Skid",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 7200,
+              "latest_finish_s": 250000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 14400
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "ef234d75ea7e58ec3987adc364dee2352bcc810536d59a9b476c138a5df5e118"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "be37734501cc147c65136d52cd5b0bd58c1727bf64555a77488e225c7604b1d0"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "ffbf8f81a312807b0f8e4076e1b0bd28ab2034c46a2a946c473d21b80351ec35"
+        }
+      ],
+      "captures": [],
+      "offers": [],
+      "raw_observation_digests": {
+        "cam_west_bay": {
+          "rgb_sha256": "b9ca29b93f17126ab543a0e9d5f5fabee1099183841c53efedceb730eaa82673",
+          "depth_npy_sha256": "69b32eb1b65b2b323484836cd9ac5f88e53da65aaf91ed3820257c628bc56757"
+        },
+        "cam_north_insp": {
+          "rgb_sha256": "bd6c98ca76223f753e263d726e5533f63f661b73cfe2ee5c511e6475fb47700d",
+          "depth_npy_sha256": "988f8a978f52f04ef944e163cfdfcb4df0a6e779fc1a2fc9dc599ab1783f7a2b"
+        },
+        "cam_east_bay": {
+          "rgb_sha256": "875e4a781d1f5a4a5d423731e569e065d9e40421234412b23e489e20d1ab0caf",
+          "depth_npy_sha256": "1f44442cb672fd3d048793be3011c033de867deee5e098246a51e9d74becf46a"
+        }
+      },
+      "support_and_rating_record": {
+        "support_surface_id": "offshore_skid_bay_main_slab",
+        "surface_type": "reinforced_concrete_slab",
+        "certified_load_kpa": 35.0,
+        "required_equipment_pressure_kpa": 16.0,
+        "overhead_clearance_m": 4.2,
+        "equipment_height_m": 1.85,
+        "evidence_status": "verified_from_structural_drawing",
+        "notes": "Slab load rating and vertical clearance verified for equipment transport."
+      }
+    },
+    {
+      "id": "offshore_skid_bay__04_temporary_obstruction",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "temporary_obstruction",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__04_temporary_obstruction",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__04_temporary_obstruction",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__04_temporary_obstruction",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__04_temporary_obstruction",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver Equipment",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 0
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "6553aa769c4d73d658f1970b3a7831d3a18e1416b7ddeec266c8d50e33ace672"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "71955745513a613ed91a3ab3efe765bab9d69f22e83fecc07a04df09f151b1b9"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "7812c8a2e99eccba5c1cd690899be882dad35c43192c62a54fc533977f1c7540"
+        }
+      ],
+      "captures": [],
+      "offers": [],
+      "raw_observation_digests": {
+        "cam_west_bay": {
+          "rgb_sha256": "4edc781f1567f05d52438cade112595888d370ac42510690e4a56044291fd11d",
+          "depth_npy_sha256": "6cfea1b2b42f5e9b3ae1383035cea7ab63960caeb41196959502701011df7ae8"
+        },
+        "cam_north_insp": {
+          "rgb_sha256": "9a84240f161deb7d1c473ebdfeb41fd5acda3343571fc19f38344d4233b668bf",
+          "depth_npy_sha256": "c57bc75d960bc3949adc47a86dcce3b8a111e16ea1b3b60f4cbee19973dc69dc"
+        },
+        "cam_east_bay": {
+          "rgb_sha256": "d8290b2c106e5899eb4b2d993280bcdf5cb4367b96c607a2da4838b59a6f4bd3",
+          "depth_npy_sha256": "b7a3462c4c59924dbd5e0651fa623fcd2a351fbde11b0043f5514cf2e13d0ba5"
+        }
+      },
+      "support_and_rating_record": {
+        "support_surface_id": "offshore_skid_bay_main_slab",
+        "surface_type": "reinforced_concrete_slab",
+        "certified_load_kpa": 35.0,
+        "required_equipment_pressure_kpa": 16.0,
+        "overhead_clearance_m": 4.2,
+        "equipment_height_m": 1.85,
+        "evidence_status": "verified_from_structural_drawing",
+        "notes": "Slab load rating and vertical clearance verified for equipment transport."
+      }
+    },
+    {
+      "id": "offshore_skid_bay__05_partial_obs_resolvable",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "partial_observability_resolvable",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__05_partial_obs_resolvable",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__05_partial_obs_resolvable",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__05_partial_obs_resolvable",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__05_partial_obs_resolvable",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver Equipment",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 0
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "8ccfe4eba7b887c765eecebf565b682183fa5fbdd7495a917ae147a9d2cdb133"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "388cf2b1bcb4ef1f41bf5309980de5fc646451368377870a6b15f51e9f6ce503"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "8d4261bf3715f2dd67518f11e433d71df77569a09457aa3eda8e6708c0eff365"
+        },
+        {
+          "id": "cand_generic_cov",
+          "sha256": "62f06ef0b3beeec3226fe4792923d0120c923ce440c0202b42f365846fe94e2b"
+        },
+        {
+          "id": "cand_decision_opt",
+          "sha256": "7b4cce2e806fcf8931aa874c2e1012759f1d8a7b3db24e898903dc9ff470d303"
+        },
+        {
+          "id": "cand_costly_redun",
+          "sha256": "a9347dcf6113c0c55519464324dddd07fb7c4530c6ed8ab435a8bb55d8cff966"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.5
+            },
+            "camera_height_m": 1.7,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                82.47894353832217,
+                476.37171467218695,
+                -157.55710845354588,
+                -5851.757236107954
+              ],
+              [
+                26.79717962642659,
+                -26.79717962642659,
+                -432.5746772746848,
+                1016.7473374444434
+              ],
+              [
+                -0.6154574548966637,
+                0.6154574548966637,
+                -0.4923659639173309,
+                -5.625281137755507
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_generic_cov",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 11.0
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_generic_cov for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.6,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                145.9733654367846,
+                -476.7786492594922,
+                -99.65402793922891,
+                4796.958456061265
+              ],
+              [
+                44.93127248934635,
+                -16.849227183504873,
+                -431.57190986782996,
+                889.451783538938
+              ],
+              [
+                0.8897681066002581,
+                -0.3336630399750968,
+                -0.31141883731009035,
+                0.3203165183760931
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_decision_opt",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 6.5,
+              "y_m": 2.5
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 12.5,
+              "y_m": 2.8
+            },
+            "visibility_score": 0.8,
+            "rationale": "Candidate camera cand_decision_opt for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                327.8792434768481,
+                -365.4435913267865,
+                -82.35599372515614,
+                -1044.6585174597185
+              ],
+              [
+                75.69407837831925,
+                3.78470391891596,
+                -414.84022100313575,
+                369.6911948502204
+              ],
+              [
+                0.9651093014666733,
+                0.048255465073333635,
+                -0.2573624803911129,
+                -5.853387913395373
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_costly_redun",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 17.5,
+              "y_m": 2.5
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 11.5,
+              "y_m": 2.8
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_costly_redun for offshore_skid_bay__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 3.4,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -289.7907094618228,
+                396.32708897372,
+                -82.35599372515614,
+                4253.467279970428
+              ],
+              [
+                -75.69407837831925,
+                3.78470391891596,
+                -414.84022100313575,
+                2186.3490759298825
+              ],
+              [
+                -0.9651093014666733,
+                0.048255465073333635,
+                -0.2573624803911129,
+                17.30923532180479
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ],
+      "raw_observation_digests": {
+        "cam_west_bay": {
+          "rgb_sha256": "b9ca29b93f17126ab543a0e9d5f5fabee1099183841c53efedceb730eaa82673",
+          "depth_npy_sha256": "69b32eb1b65b2b323484836cd9ac5f88e53da65aaf91ed3820257c628bc56757"
+        },
+        "cam_north_insp": {
+          "rgb_sha256": "bd6c98ca76223f753e263d726e5533f63f661b73cfe2ee5c511e6475fb47700d",
+          "depth_npy_sha256": "988f8a978f52f04ef944e163cfdfcb4df0a6e779fc1a2fc9dc599ab1783f7a2b"
+        },
+        "cand_useless_far": {
+          "rgb_sha256": "29211d1091b89a5a656c95e10700b9a19ec6aa6d403963353ce45cc30c13f614",
+          "depth_npy_sha256": "52d68a4fd49fb5d30db65c5bd6264c4daefe9ffbc90ca2d4a969bec69a2e16e7"
+        },
+        "cand_generic_cov": {
+          "rgb_sha256": "5acecff102842e7cc3a0bee3e91184e0d9e98daa0ca7d4bc2a8fcff239cfc59f",
+          "depth_npy_sha256": "7bf95d9f9e8da3427880d0583d9a31c3ec58cafc7bdd8be5751a5ab00f9ff0fb"
+        },
+        "cand_decision_opt": {
+          "rgb_sha256": "c752ad2c24cbbcb2eb10e3785b2657f576512a2fd183cfb5f9d92a931319b40e",
+          "depth_npy_sha256": "c53dc632dcaea708ad21d54d451c943f9ec08d7fe1d74ef3416526328954a53b"
+        },
+        "cand_costly_redun": {
+          "rgb_sha256": "9e248cbaade34aeeb7f939aa3644ba9e47528f48304b8d3984818cba939b143f",
+          "depth_npy_sha256": "0ea47f44414baa78d21ceb696bad9acc84eccfe7ef5499091ae08c06165a8b80"
+        }
+      },
+      "support_and_rating_record": {
+        "support_surface_id": "offshore_skid_bay_main_slab",
+        "surface_type": "reinforced_concrete_slab",
+        "certified_load_kpa": 35.0,
+        "required_equipment_pressure_kpa": 16.0,
+        "overhead_clearance_m": 4.2,
+        "equipment_height_m": 1.85,
+        "evidence_status": "verified_from_structural_drawing",
+        "notes": "Slab load rating and vertical clearance verified for equipment transport."
+      }
+    },
+    {
+      "id": "offshore_skid_bay__06_unresolvable_sensing",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "unresolvable_sensing",
+      "config": {
+        "world_id": "bench-offshore_skid_bay__06_unresolvable_sensing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.25,
+          "width_cells": 88,
+          "height_cells": 60
+        },
+        "scene": {
+          "scene_version": "offshore_skid_bay__06_unresolvable_sensing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_offshore_skid_bay__06_unresolvable_sensing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "compressor_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 0.8,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -0.8,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.85,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 3.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-offshore_skid_bay__06_unresolvable_sensing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver Equipment",
+              "duration_s": 3600,
+              "predecessor_ids": [],
+              "earliest_start_s": 0,
+              "latest_finish_s": 100000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 5
+            },
+            "start_s": 0
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "65d1dde32783d4de89c6bbecd0176feeecd66de85ebbd840809164a37ef9dd88"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "7eb0238b200393e7453c440b2dc783c9a9425e6a4af422253204881359362a79"
+        },
+        {
+          "id": "cand_generic_cov",
+          "sha256": "59a57e3a3320fdd00c96e778edb94008e054a6bd326da3614ccb98b313656d63"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.5
+            },
+            "camera_height_m": 1.7,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for offshore_skid_bay__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                82.47894353832217,
+                476.37171467218695,
+                -157.55710845354588,
+                -5851.757236107954
+              ],
+              [
+                26.79717962642659,
+                -26.79717962642659,
+                -432.5746772746848,
+                1016.7473374444434
+              ],
+              [
+                -0.6154574548966637,
+                0.6154574548966637,
+                -0.4923659639173309,
+                -5.625281137755507
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_generic_cov",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 11.0
+            },
+            "camera_height_m": 2.1,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_generic_cov for offshore_skid_bay__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.6,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                145.9733654367846,
+                -476.7786492594922,
+                -99.65402793922891,
+                4796.958456061265
+              ],
+              [
+                44.93127248934635,
+                -16.849227183504873,
+                -431.57190986782996,
+                889.451783538938
+              ],
+              [
+                0.8897681066002581,
+                -0.3336630399750968,
+                -0.31141883731009035,
+                0.3203165183760931
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ],
+      "raw_observation_digests": {
+        "cam_west_bay": {
+          "rgb_sha256": "88f4be420114f9a85f29b29a2954a0a5c78bab5ed6383c16d14dbe028ef68a8f",
+          "depth_npy_sha256": "246a593890cf80f13a6856b128c19debafd771185dcebae118eb33ed6402066b"
+        },
+        "cand_useless_far": {
+          "rgb_sha256": "7509eb8a9fa3107dacb81b2cb53a2c5c27c6f7dc5b0e355a9fdc19bcc5b77581",
+          "depth_npy_sha256": "1eb4645af8ee1bc9893010698ff5956f6cf25669c76cd7eb2e1890b606f44e64"
+        },
+        "cand_generic_cov": {
+          "rgb_sha256": "1d6f2ba8e7712dc60fc8e41d4d73ff0ceb1bd8554b2082d94d62e4cf983ab504",
+          "depth_npy_sha256": "16ebba262cb9f0124ca68c66a0d3ed1aad7d574f3039c23e65500039bfa8b626"
+        }
+      },
+      "support_and_rating_record": {
+        "support_surface_id": "offshore_skid_bay_main_slab",
+        "surface_type": "reinforced_concrete_slab",
+        "certified_load_kpa": 35.0,
+        "required_equipment_pressure_kpa": 16.0,
+        "overhead_clearance_m": 4.2,
+        "equipment_height_m": 1.85,
+        "evidence_status": "verified_from_structural_drawing",
+        "notes": "Slab load rating and vertical clearance verified for equipment transport."
+      }
+    }
+  ]
+}

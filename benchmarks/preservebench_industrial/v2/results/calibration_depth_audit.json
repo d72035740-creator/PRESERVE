@@ -1,0 +1,1182 @@
+{
+  "audited_at_utc": "2026-12-08T10:24:15.795353+00:00",
+  "frozen_benchmark_sha256": "45a17ddc258b2c8fdaf071d00353325f29f72ed26413b71ca7aa24f413d7d54e",
+  "total_camera_views": 130,
+  "verified_views": 70,
+  "unverified_views": 15,
+  "mean_optical_z_rmse_m": 0.048818,
+  "mean_euclidean_ray_rmse_m": 0.826714,
+  "depth_convention_confirmed": "optical_axis_z_m",
+  "camera_audits": [
+    {
+      "scenario_id": "substation__01_feasible_baseline",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 89,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.126224,
+      "euclidean_ray_rmse_m": 1.175443,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "substation__01_feasible_baseline",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 43,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.116717,
+      "euclidean_ray_rmse_m": 0.291112,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "substation__01_feasible_baseline",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "substation__01_feasible_baseline",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 46,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.088932,
+      "euclidean_ray_rmse_m": 0.288088,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "substation__02_collective_blocking",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 57,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.038932,
+      "euclidean_ray_rmse_m": 0.997177,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__02_collective_blocking",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.004955,
+      "euclidean_ray_rmse_m": 0.399155,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__02_collective_blocking",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "substation__02_collective_blocking",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 5,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.010395,
+      "euclidean_ray_rmse_m": 0.389749,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__03_irreversible_sequencing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 57,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.038932,
+      "euclidean_ray_rmse_m": 0.997177,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__03_irreversible_sequencing",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.004955,
+      "euclidean_ray_rmse_m": 0.399155,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__03_irreversible_sequencing",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "substation__03_irreversible_sequencing",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 5,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.010395,
+      "euclidean_ray_rmse_m": 0.389749,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__04_temporary_obstruction",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 56,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.036735,
+      "euclidean_ray_rmse_m": 1.014084,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__04_temporary_obstruction",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.007247,
+      "euclidean_ray_rmse_m": 0.400672,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__04_temporary_obstruction",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "substation__04_temporary_obstruction",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 6,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.014056,
+      "euclidean_ray_rmse_m": 0.47228,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 57,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.038932,
+      "euclidean_ray_rmse_m": 0.997177,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.004955,
+      "euclidean_ray_rmse_m": 0.399155,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 13,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.028139,
+      "euclidean_ray_rmse_m": 0.552162,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 5,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.010395,
+      "euclidean_ray_rmse_m": 0.389749,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__05_partial_obs_resolvable",
+      "camera_id": "cand_high_cost_east",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.011232,
+      "euclidean_ray_rmse_m": 0.463602,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__06_unresolvable_sensing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 58,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.040881,
+      "euclidean_ray_rmse_m": 1.01691,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "substation__06_unresolvable_sensing",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "substation__06_unresolvable_sensing",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 13,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.026023,
+      "euclidean_ray_rmse_m": 0.55026,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__01_feasible_baseline",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 92,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.14088,
+      "euclidean_ray_rmse_m": 1.160696,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__01_feasible_baseline",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 47,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.150445,
+      "euclidean_ray_rmse_m": 0.317446,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__01_feasible_baseline",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 24,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.056715,
+      "euclidean_ray_rmse_m": 1.467938,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__01_feasible_baseline",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 49,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.108386,
+      "euclidean_ray_rmse_m": 0.294507,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__02_collective_blocking",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 60,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.056798,
+      "euclidean_ray_rmse_m": 1.030775,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__02_collective_blocking",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.013331,
+      "euclidean_ray_rmse_m": 0.410925,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__02_collective_blocking",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 21,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.045035,
+      "euclidean_ray_rmse_m": 1.420919,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__02_collective_blocking",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.015775,
+      "euclidean_ray_rmse_m": 0.443573,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__03_irreversible_sequencing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 60,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.056798,
+      "euclidean_ray_rmse_m": 1.030775,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__03_irreversible_sequencing",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.013331,
+      "euclidean_ray_rmse_m": 0.410925,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__03_irreversible_sequencing",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 21,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.045035,
+      "euclidean_ray_rmse_m": 1.420919,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__03_irreversible_sequencing",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.015775,
+      "euclidean_ray_rmse_m": 0.443573,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__04_overhead_clearance_limitation",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 72,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.117747,
+      "euclidean_ray_rmse_m": 1.105921,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__04_overhead_clearance_limitation",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.011495,
+      "euclidean_ray_rmse_m": 0.461714,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__04_overhead_clearance_limitation",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 22,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.051666,
+      "euclidean_ray_rmse_m": 1.435023,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__04_overhead_clearance_limitation",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 47,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.109056,
+      "euclidean_ray_rmse_m": 0.294954,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 60,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.056798,
+      "euclidean_ray_rmse_m": 1.030775,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.013331,
+      "euclidean_ray_rmse_m": 0.410925,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 21,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.045035,
+      "euclidean_ray_rmse_m": 1.420919,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 12,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.023268,
+      "euclidean_ray_rmse_m": 0.642517,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.015775,
+      "euclidean_ray_rmse_m": 0.443573,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__05_partial_obs_resolvable",
+      "camera_id": "cand_high_cost_east",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.006756,
+      "euclidean_ray_rmse_m": 0.427614,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "hospital_mech__06_unresolvable_sensing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 61,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.055422,
+      "euclidean_ray_rmse_m": 1.032822,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "hospital_mech__06_unresolvable_sensing",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 0,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "hospital_mech__06_unresolvable_sensing",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 12,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.021557,
+      "euclidean_ray_rmse_m": 0.642906,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "data_centre__01_feasible_baseline",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 89,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.131211,
+      "euclidean_ray_rmse_m": 1.346093,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__01_feasible_baseline",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 47,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.17949,
+      "euclidean_ray_rmse_m": 0.353721,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__01_feasible_baseline",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 16,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065626,
+      "euclidean_ray_rmse_m": 1.696071,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__01_feasible_baseline",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 45,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.152708,
+      "euclidean_ray_rmse_m": 0.333981,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__02_collective_blocking",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 60,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065447,
+      "euclidean_ray_rmse_m": 1.188437,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__02_collective_blocking",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.018035,
+      "euclidean_ray_rmse_m": 0.445324,
+      "status": "perturbed_calibration_verified_within_tolerance"
+    },
+    {
+      "scenario_id": "data_centre__02_collective_blocking",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 15,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065744,
+      "euclidean_ray_rmse_m": 1.654783,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__02_collective_blocking",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 7,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.013583,
+      "euclidean_ray_rmse_m": 0.404991,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "data_centre__03_irreversible_sequencing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 60,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065447,
+      "euclidean_ray_rmse_m": 1.188437,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__03_irreversible_sequencing",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.018035,
+      "euclidean_ray_rmse_m": 0.445324,
+      "status": "perturbed_calibration_verified_within_tolerance"
+    },
+    {
+      "scenario_id": "data_centre__03_irreversible_sequencing",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 15,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065744,
+      "euclidean_ray_rmse_m": 1.654783,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__03_irreversible_sequencing",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 7,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.013583,
+      "euclidean_ray_rmse_m": 0.404991,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "data_centre__04_raised_platform_and_curb",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 62,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065547,
+      "euclidean_ray_rmse_m": 1.179019,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__04_raised_platform_and_curb",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.015252,
+      "euclidean_ray_rmse_m": 0.444114,
+      "status": "perturbed_calibration_verified_within_tolerance"
+    },
+    {
+      "scenario_id": "data_centre__04_raised_platform_and_curb",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 16,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065406,
+      "euclidean_ray_rmse_m": 1.696531,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__04_raised_platform_and_curb",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.00999,
+      "euclidean_ray_rmse_m": 0.432841,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 60,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065447,
+      "euclidean_ray_rmse_m": 1.188437,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.018035,
+      "euclidean_ray_rmse_m": 0.445324,
+      "status": "perturbed_calibration_verified_within_tolerance"
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 15,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.065744,
+      "euclidean_ray_rmse_m": 1.654783,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 1,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 12,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.028199,
+      "euclidean_ray_rmse_m": 0.73957,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 7,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.013583,
+      "euclidean_ray_rmse_m": 0.404991,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "data_centre__05_partial_obs_resolvable",
+      "camera_id": "cand_high_cost_east",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.012216,
+      "euclidean_ray_rmse_m": 0.525315,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "data_centre__06_unresolvable_sensing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 61,
+      "calib_jitter_rad": 0.002,
+      "optical_z_rmse_m": 0.066024,
+      "euclidean_ray_rmse_m": 1.188555,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "data_centre__06_unresolvable_sensing",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 1,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "data_centre__06_unresolvable_sensing",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 13,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.026623,
+      "euclidean_ray_rmse_m": 0.754949,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__01_feasible_baseline",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 86,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.183094,
+      "euclidean_ray_rmse_m": 1.371104,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__01_feasible_baseline",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 47,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.136093,
+      "euclidean_ray_rmse_m": 0.301066,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__01_feasible_baseline",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 17,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.04346,
+      "euclidean_ray_rmse_m": 1.790823,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__01_feasible_baseline",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 46,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.129965,
+      "euclidean_ray_rmse_m": 0.283498,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__02_collective_blocking",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 58,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.091047,
+      "euclidean_ray_rmse_m": 1.237817,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__02_collective_blocking",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.036675,
+      "euclidean_ray_rmse_m": 0.420345,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__02_collective_blocking",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 16,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.041043,
+      "euclidean_ray_rmse_m": 1.778164,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__02_collective_blocking",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 6,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.017577,
+      "euclidean_ray_rmse_m": 0.314239,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 58,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.091047,
+      "euclidean_ray_rmse_m": 1.237817,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.036675,
+      "euclidean_ray_rmse_m": 0.420345,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 16,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.041043,
+      "euclidean_ray_rmse_m": 1.778164,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__03_irreversible_sequencing",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 6,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.017577,
+      "euclidean_ray_rmse_m": 0.314239,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__04_low_floor_obstacle",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 56,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.087408,
+      "euclidean_ray_rmse_m": 1.237483,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__04_low_floor_obstacle",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.037199,
+      "euclidean_ray_rmse_m": 0.418622,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__04_low_floor_obstacle",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 16,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.0367,
+      "euclidean_ray_rmse_m": 1.669576,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__04_low_floor_obstacle",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 7,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.017574,
+      "euclidean_ray_rmse_m": 0.387404,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 58,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.091047,
+      "euclidean_ray_rmse_m": 1.237817,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.036675,
+      "euclidean_ray_rmse_m": 0.420345,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 16,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.041043,
+      "euclidean_ray_rmse_m": 1.778164,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 1,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 11,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.027156,
+      "euclidean_ray_rmse_m": 0.769436,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 6,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.017577,
+      "euclidean_ray_rmse_m": 0.314239,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__05_partial_obs_resolvable",
+      "camera_id": "cand_high_cost_east",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.003007,
+      "euclidean_ray_rmse_m": 0.398115,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "manufacturing_plant__06_unresolvable_sensing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 59,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.089637,
+      "euclidean_ray_rmse_m": 1.212244,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "manufacturing_plant__06_unresolvable_sensing",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 1,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "manufacturing_plant__06_unresolvable_sensing",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 11,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.030654,
+      "euclidean_ray_rmse_m": 0.769155,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__01_feasible_baseline",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 85,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.131932,
+      "euclidean_ray_rmse_m": 1.312872,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__01_feasible_baseline",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 45,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.094156,
+      "euclidean_ray_rmse_m": 0.307626,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__01_feasible_baseline",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 9,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.057677,
+      "euclidean_ray_rmse_m": 1.503145,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__01_feasible_baseline",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 47,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.090667,
+      "euclidean_ray_rmse_m": 0.286615,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__02_collective_blocking",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 49,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.060767,
+      "euclidean_ray_rmse_m": 1.188571,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__02_collective_blocking",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 7,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.014065,
+      "euclidean_ray_rmse_m": 0.475647,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__02_collective_blocking",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 9,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.046067,
+      "euclidean_ray_rmse_m": 1.435707,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__02_collective_blocking",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.010809,
+      "euclidean_ray_rmse_m": 0.39583,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__03_irreversible_sequencing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 49,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.060767,
+      "euclidean_ray_rmse_m": 1.188571,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__03_irreversible_sequencing",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 7,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.014065,
+      "euclidean_ray_rmse_m": 0.475647,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__03_irreversible_sequencing",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 9,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.046067,
+      "euclidean_ray_rmse_m": 1.435707,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__03_irreversible_sequencing",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.010809,
+      "euclidean_ray_rmse_m": 0.39583,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__04_ambiguous_support_surface",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 51,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.053584,
+      "euclidean_ray_rmse_m": 1.127384,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__04_ambiguous_support_surface",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.014971,
+      "euclidean_ray_rmse_m": 0.449769,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__04_ambiguous_support_surface",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.054505,
+      "euclidean_ray_rmse_m": 1.516794,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__04_ambiguous_support_surface",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 4,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.01501,
+      "euclidean_ray_rmse_m": 0.464009,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 49,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.060767,
+      "euclidean_ray_rmse_m": 1.188571,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "camera_id": "cam_north_insp",
+      "fiducial_count": 7,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.014065,
+      "euclidean_ray_rmse_m": 0.475647,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "camera_id": "cam_east_bay",
+      "fiducial_count": 9,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.046067,
+      "euclidean_ray_rmse_m": 1.435707,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 1,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 10,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.020528,
+      "euclidean_ray_rmse_m": 0.795332,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "camera_id": "cand_decision_opt",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.010809,
+      "euclidean_ray_rmse_m": 0.39583,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__05_partial_obs_resolvable",
+      "camera_id": "cand_high_cost_east",
+      "fiducial_count": 8,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.009179,
+      "euclidean_ray_rmse_m": 0.46906,
+      "status": "verified_optical_axis_z"
+    },
+    {
+      "scenario_id": "multistorey_floor__06_unresolvable_sensing",
+      "camera_id": "cam_west_bay",
+      "fiducial_count": 52,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.062925,
+      "euclidean_ray_rmse_m": 1.139194,
+      "status": "calibration_unverified"
+    },
+    {
+      "scenario_id": "multistorey_floor__06_unresolvable_sensing",
+      "camera_id": "cand_useless_far",
+      "fiducial_count": 1,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": null,
+      "euclidean_ray_rmse_m": null,
+      "status": "unverified_insufficient_fiducials"
+    },
+    {
+      "scenario_id": "multistorey_floor__06_unresolvable_sensing",
+      "camera_id": "cand_geom_wide",
+      "fiducial_count": 10,
+      "calib_jitter_rad": 0.0,
+      "optical_z_rmse_m": 0.020872,
+      "euclidean_ray_rmse_m": 0.795976,
+      "status": "verified_optical_axis_z"
+    }
+  ]
+}

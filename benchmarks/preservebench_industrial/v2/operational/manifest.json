@@ -1,0 +1,2437 @@
+{
+  "version": 1,
+  "suite": "preservebench_industrial_v2",
+  "episodes": [
+    {
+      "id": "substation__05_partial_obs_resolvable",
+      "config": {
+        "world_id": "bench-substation__05_partial_obs_resolvable",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 40,
+          "height_cells": 28
+        },
+        "scene": {
+          "scene_version": "substation__05_partial_obs_resolvable",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_substation__05_partial_obs_resolvable",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "sf6_gis_breaker_bay",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.1,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 1.1,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 1.1,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -1.1,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.1,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 17.0,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-substation__05_partial_obs_resolvable",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver sf6_gis_breaker_bay",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "f662f574275678d8566a23df0d2b311ebf53b3bb1efdb3a0880be34eb70b383d"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "531e7b01f4ddcaa9510a98a4e6b7c2e2ac2bcae64a6c36281de2293ba63ccefa"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "62709d9d64c49141a2ca35d18aecda57c2db5f5dd099ba1aa944eb8f46558783"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "417db50b6c9e8d20d22345d45f9ea86c781b88b2452e15862f8ed8da629e548c"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "2789c4532ef12b7ddb5c41755edc01fcee85b9807ddf3f4eae26ac473bccbb24"
+        },
+        {
+          "id": "cand_decision_opt",
+          "sha256": "d92865421e9482541d26a815cd4eb20b3bd7da1f867ac6e32b1b0304b9986973"
+        },
+        {
+          "id": "cand_high_cost_east",
+          "sha256": "e0545d49662587b4499e723d37e438f7244af4bd03cdcb9cf58ff2c672434bb1"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for substation__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -5557.785753473529
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                876.4245234010843
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -2.45698494854348
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for substation__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                478.7692123592615,
+                -166.76910126674267,
+                -39.05300565558245,
+                -754.6995959813565
+              ],
+              [
+                110.602784726902,
+                69.12674045431375,
+                -414.18057276503947,
+                -354.9030926603026
+              ],
+              [
+                0.8416596046461737,
+                0.5260372529038586,
+                -0.12204064267369516,
+                -7.790737964446842
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_decision_opt",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.5,
+              "y_m": 2.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 11.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.8,
+            "rationale": "Candidate camera cand_decision_opt for substation__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.2,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                350.3891928350335,
+                -367.3377247437071,
+                -29.110798953133536,
+                -960.7634304607463
+              ],
+              [
+                142.8097812638397,
+                11.900815105319976,
+                -409.90336186272356,
+                -138.86528764092458
+              ],
+              [
+                0.9924136006750073,
+                0.08270113338958394,
+                -0.0909712467285423,
+                -5.514925080084406
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_high_cost_east",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 15.0,
+              "y_m": 2.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 9.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_high_cost_east for substation__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 2.5,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -281.3403698042577,
+                422.3730492702824,
+                -31.711711711711704,
+                3216.4972482124836
+              ],
+              [
+                -139.3785006769731,
+                12.670772788815736,
+                -411.0597452404368,
+                2737.2491578292775
+              ],
+              [
+                -0.990990990990991,
+                0.0900900900900901,
+                -0.09909909909909907,
+                14.803153153153152
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "substation__06_unresolvable_sensing",
+      "config": {
+        "world_id": "bench-substation__06_unresolvable_sensing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 40,
+          "height_cells": 28
+        },
+        "scene": {
+          "scene_version": "substation__06_unresolvable_sensing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_substation__06_unresolvable_sensing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "sf6_gis_breaker_bay",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.1,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 1.1,
+                "y_m": -0.55
+              },
+              {
+                "x_m": 1.1,
+                "y_m": 0.55
+              },
+              {
+                "x_m": -1.1,
+                "y_m": 0.55
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.1,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 17.0,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-substation__06_unresolvable_sensing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver sf6_gis_breaker_bay",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "1c060e2c3dace77f1fa5730a78ff2b62d0a45828a376b5ebe88980816bcfe4e0"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "7d78ce4d5be0008be58c7bfc28944197c1e8566b96fc194c9f69a6e97081a7ce"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "f848ed020f1dfc07c1a5fc7a421a08f28bf8c5968e25f30edf430eb5fa68bc93"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for substation__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -5557.785753473529
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                876.4245234010843
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -2.45698494854348
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for substation__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                478.7692123592615,
+                -166.76910126674267,
+                -39.05300565558245,
+                -754.6995959813565
+              ],
+              [
+                110.602784726902,
+                69.12674045431375,
+                -414.18057276503947,
+                -354.9030926603026
+              ],
+              [
+                0.8416596046461737,
+                0.5260372529038586,
+                -0.12204064267369516,
+                -7.790737964446842
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "hospital_mech__05_partial_obs_resolvable",
+      "config": {
+        "world_id": "bench-hospital_mech__05_partial_obs_resolvable",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 44,
+          "height_cells": 28
+        },
+        "scene": {
+          "scene_version": "hospital_mech__05_partial_obs_resolvable",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_hospital_mech__05_partial_obs_resolvable",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "modular_ahu_unit",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.0,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 1.0,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 1.0,
+                "y_m": 0.5
+              },
+              {
+                "x_m": -1.0,
+                "y_m": 0.5
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.15,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-hospital_mech__05_partial_obs_resolvable",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver modular_ahu_unit",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "6eb213e39f7ea9523276c6da1addf8119c6d3aae0c642cb21ff8c9fc288620c5"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "c4234dba945f7d2da74e24c7f91593f560899822e5ea250f5325d67cddfec1a8"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "f88ec31084065c23a14106b9d065404cfbddde18ec6cfcf92aa2456202c8fc26"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "9492ae086108639312ee294f229ce4830df4f5fdb4393ff315bd75f7052e2398"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "6d38e3ab1535b763a0b333850baab383c43749205ccba3290baf7ee9f516a5b5"
+        },
+        {
+          "id": "cand_decision_opt",
+          "sha256": "b6e44a10c1f830b57d7f6b10c2ec0ae2541445ec561fdee9cceaba4316133d8a"
+        },
+        {
+          "id": "cand_high_cost_east",
+          "sha256": "870d4bc890590f757b187c7f65826707107acae83eb5e68b417096cd576e2e0e"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.2
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for hospital_mech__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.7,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                24.03952451318286,
+                486.8291748692295,
+                -144.83260975514057,
+                -5748.421176334984
+              ],
+              [
+                14.325112024522783,
+                -11.460089619618245,
+                -433.8438504837366,
+                827.0052226084625
+              ],
+              [
+                -0.6963106238227913,
+                0.5570484990582335,
+                -0.45260190548481427,
+                -4.656577296814922
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.0,
+              "y_m": 7.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 9.0,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for hospital_mech__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.1,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                479.5711235627297,
+                -166.26790676457503,
+                -30.389960777652426,
+                -1183.836835178497
+              ],
+              [
+                120.1257197598653,
+                75.07857484991581,
+                -410.4753928578905,
+                -448.89422453321794
+              ],
+              [
+                0.8441655771570119,
+                0.5276034857231324,
+                -0.09496862743016384,
+                -7.7573540505872165
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_decision_opt",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 6.0,
+              "y_m": 2.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 12.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.8,
+            "rationale": "Candidate camera cand_decision_opt for hospital_mech__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.3,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                348.2359242081014,
+                -369.54712031931376,
+                -26.90159931661531,
+                -1121.1601055779088
+              ],
+              [
+                145.71163903325285,
+                11.208587617942525,
+                -408.9003728355032,
+                -227.60568806579317
+              ],
+              [
+                0.9935249747613613,
+                0.07642499805856624,
+                -0.08406749786442284,
+                -6.013500972238286
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_high_cost_east",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 16.5,
+              "y_m": 2.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 10.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_high_cost_east for hospital_mech__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 2.4,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -284.75551159697113,
+                420.26645011304083,
+                -29.110798953133536,
+                3695.832634340092
+              ],
+              [
+                -142.8097812638397,
+                11.900815105319976,
+                -409.90336186272356,
+                3002.949900163549
+              ],
+              [
+                -0.9924136006750073,
+                0.08270113338958394,
+                -0.0909712467285423,
+                16.318174134765755
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "hospital_mech__06_unresolvable_sensing",
+      "config": {
+        "world_id": "bench-hospital_mech__06_unresolvable_sensing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 44,
+          "height_cells": 28
+        },
+        "scene": {
+          "scene_version": "hospital_mech__06_unresolvable_sensing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_hospital_mech__06_unresolvable_sensing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "modular_ahu_unit",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.0,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 1.0,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 1.0,
+                "y_m": 0.5
+              },
+              {
+                "x_m": -1.0,
+                "y_m": 0.5
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.15,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 18.5,
+            "y_m": 7.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-hospital_mech__06_unresolvable_sensing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver modular_ahu_unit",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "e673e20bab040049f797a3c9de8356c578a50ce33b8af26907c95e655a7b1498"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "70d8cb4d9dac387fe0b570e17e8b9bba62b8111b330d90f8f238a245924b18a6"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "7e26d3659ba5e40fc39fc7545aa8609f1ef930c99b13992e0f78da0502ade451"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 12.2
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for hospital_mech__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.7,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                24.03952451318286,
+                486.8291748692295,
+                -144.83260975514057,
+                -5748.421176334984
+              ],
+              [
+                14.325112024522783,
+                -11.460089619618245,
+                -433.8438504837366,
+                827.0052226084625
+              ],
+              [
+                -0.6963106238227913,
+                0.5570484990582335,
+                -0.45260190548481427,
+                -4.656577296814922
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.0,
+              "y_m": 7.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 9.0,
+              "y_m": 9.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for hospital_mech__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.1,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                479.5711235627297,
+                -166.26790676457503,
+                -30.389960777652426,
+                -1183.836835178497
+              ],
+              [
+                120.1257197598653,
+                75.07857484991581,
+                -410.4753928578905,
+                -448.89422453321794
+              ],
+              [
+                0.8441655771570119,
+                0.5276034857231324,
+                -0.09496862743016384,
+                -7.7573540505872165
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "data_centre__05_partial_obs_resolvable",
+      "config": {
+        "world_id": "bench-data_centre__05_partial_obs_resolvable",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 48,
+          "height_cells": 32
+        },
+        "scene": {
+          "scene_version": "data_centre__05_partial_obs_resolvable",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_data_centre__05_partial_obs_resolvable",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "ups_battery_cabinet",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": 0.6
+              },
+              {
+                "x_m": -1.2,
+                "y_m": 0.6
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.2,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 20.0,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-data_centre__05_partial_obs_resolvable",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver ups_battery_cabinet",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "e21e9062b455d5a5ffb3bbbadb8033da0830e067a009300415efd5eb2d72d753"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "a9de5e8d31fb2763c763f9536e245af10e7ba8fd708f7e8fc9775b4972011ef4"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "344a56ccef6098100953143c438d781e4589290fb35bee9c9961af2f41aa55e9"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "2b32027ae17d12d81ae2f89aa86d0ae226b8297586c6fc3086b2f79c2d81d5a1"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "89ce6492d1a03db09e5e01017b1fef8c8e80e9b2fa193a41acb47a70067e59ff"
+        },
+        {
+          "id": "cand_decision_opt",
+          "sha256": "8c16a2839ce0e106cb4a4ed9c534dc9b07a4b090dbe9f58fb35422465d1b9b8d"
+        },
+        {
+          "id": "cand_high_cost_east",
+          "sha256": "f6773d269bff7c83607f7fd90762bcd976ec2a1917fc4197e46dfd31cc79b45c"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 14.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 14.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for data_centre__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -6273.53676054887
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                905.2711836082798
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -3.0369184533137745
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.2,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 9.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for data_centre__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                473.3995193119157,
+                -181.8687103999911,
+                -37.06341031058733,
+                -944.461287900246
+              ],
+              [
+                114.99594467545317,
+                66.85810736944953,
+                -413.3557248645952,
+                -438.40615349543265
+              ],
+              [
+                0.8586889242215815,
+                0.4992377466404544,
+                -0.1158231572205854,
+                -8.264501474945275
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_decision_opt",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 6.2,
+              "y_m": 3.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 13.0,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.8,
+            "rationale": "Candidate camera cand_decision_opt for data_centre__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.2,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                318.95839501989286,
+                -395.1670900912165,
+                -25.79810547955015,
+                -749.4739048084286
+              ],
+              [
+                147.55609009800193,
+                0.0,
+                -408.3922493952964,
+                -241.0005471053729
+              ],
+              [
+                0.9967449844371652,
+                0.0,
+                -0.08061907962359421,
+                -6.046797422131494
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_high_cost_east",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 17.5,
+              "y_m": 3.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 11.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_high_cost_east for data_centre__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 2.6,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -318.66396946020234,
+                395.1670900912165,
+                -29.210863867185207,
+                4439.316120660747
+              ],
+              [
+                -143.17607009184434,
+                0.0,
+                -409.94834070186806,
+                3181.9959887653586
+              ],
+              [
+                -0.9958249045631323,
+                0.0,
+                -0.09128394958495377,
+                17.57755434666999
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "data_centre__06_unresolvable_sensing",
+      "config": {
+        "world_id": "bench-data_centre__06_unresolvable_sensing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 48,
+          "height_cells": 32
+        },
+        "scene": {
+          "scene_version": "data_centre__06_unresolvable_sensing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_data_centre__06_unresolvable_sensing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "ups_battery_cabinet",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": -0.6
+              },
+              {
+                "x_m": 1.2,
+                "y_m": 0.6
+              },
+              {
+                "x_m": -1.2,
+                "y_m": 0.6
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.2,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 20.0,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-data_centre__06_unresolvable_sensing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver ups_battery_cabinet",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "8deda8a51aed257b39432645e1d25ca3528558ea14c9008682c6583a80304cfe"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "353eeb552f5b7ad0cbd35b8248c72e69d4ec1545bb9c20caa1059b3b74155469"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "1f1d579f5cf3d4bfd6827c54c873dc66595d3c0d0cdccbb4ef233b329912d6fd"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 14.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 14.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for data_centre__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -6273.53676054887
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                905.2711836082798
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -3.0369184533137745
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.2,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 9.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for data_centre__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                473.3995193119157,
+                -181.8687103999911,
+                -37.06341031058733,
+                -944.461287900246
+              ],
+              [
+                114.99594467545317,
+                66.85810736944953,
+                -413.3557248645952,
+                -438.40615349543265
+              ],
+              [
+                0.8586889242215815,
+                0.4992377466404544,
+                -0.1158231572205854,
+                -8.264501474945275
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "manufacturing_plant__05_partial_obs_resolvable",
+      "config": {
+        "world_id": "bench-manufacturing_plant__05_partial_obs_resolvable",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 52,
+          "height_cells": 32
+        },
+        "scene": {
+          "scene_version": "manufacturing_plant__05_partial_obs_resolvable",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_manufacturing_plant__05_partial_obs_resolvable",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "cnc_machining_center",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.25,
+                "y_m": -0.65
+              },
+              {
+                "x_m": 1.25,
+                "y_m": -0.65
+              },
+              {
+                "x_m": 1.25,
+                "y_m": 0.65
+              },
+              {
+                "x_m": -1.25,
+                "y_m": 0.65
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.0,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 22.0,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-manufacturing_plant__05_partial_obs_resolvable",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver cnc_machining_center",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "f6c6e3a0ab5d2f2bda68f50b441ad8a8cb40d260721361e447554ccba46e917a"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "feb4be2a3b0606cce47538c7279c6caaeae6b8eaaaf8945ca54b113ecfa363a9"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "321c0925f376aaee4033b9a9204479dd2a5fbe38ea325dfd68819f1e6a86e66a"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "512ee336c615983468ecb88d8625cc297b90214255599ad2d48e61d609b4a5ec"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "ebeff5eaa67ee42c4ec28c82b439f85de229e41786449ca9e22338317a430a8c"
+        },
+        {
+          "id": "cand_decision_opt",
+          "sha256": "9540decfc11e1adc8dc177b48239f71878b18a4346d1516cfea11b5a124bc371"
+        },
+        {
+          "id": "cand_high_cost_east",
+          "sha256": "187451f987cf2d343ca70b396f1a31dffe03c1126f6fe51cf2ef2009a5c83c8d"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 14.2
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 14.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for manufacturing_plant__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -146.6465732350405,
+                456.56052624916924,
+                -169.12805066180223,
+                -5910.805042676148
+              ],
+              [
+                53.68671299783081,
+                -16.106013899349275,
+                -430.5988414463306,
+                831.8200597615437
+              ],
+              [
+                -0.8131156281817417,
+                0.24393468845452307,
+                -0.528525158318132,
+                -0.9655748084658262
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 6.0,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 10.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for manufacturing_plant__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                469.8816636038342,
+                -191.00954282778696,
+                -35.827445468140226,
+                -1231.0235306142345
+              ],
+              [
+                117.68347790473689,
+                65.37970994707604,
+                -412.8354655872496,
+                -535.5749648184507
+              ],
+              [
+                0.8686611239581415,
+                0.4825895133100786,
+                -0.11196076708793821,
+                -8.884588761521742
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_decision_opt",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 7.0,
+              "y_m": 3.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 14.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.8,
+            "rationale": "Candidate camera cand_decision_opt for manufacturing_plant__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.2,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                316.90935893578563,
+                -395.1670900912165,
+                -44.36731025100998,
+                -959.6581803626835
+              ],
+              [
+                123.47244912929875,
+                0.0,
+                -416.30707824534085,
+                -177.40046480027897
+              ],
+              [
+                0.9903417466743302,
+                0.0,
+                -0.1386478445344062,
+                -6.7036232832385405
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_high_cost_east",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 19.0,
+              "y_m": 3.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 12.5,
+              "y_m": 3.0
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_high_cost_east for manufacturing_plant__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 2.5,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -315.90482668625407,
+                395.1670900912165,
+                -51.0307796954718,
+                4900.891223262706
+              ],
+              [
+                -114.67870026931313,
+                0.0,
+                -418.81478578925635,
+                2869.9397016692224
+              ],
+              [
+                -0.9872025833945439,
+                0.0,
+                -0.15947118654834938,
+                19.019976542301112
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "manufacturing_plant__06_unresolvable_sensing",
+      "config": {
+        "world_id": "bench-manufacturing_plant__06_unresolvable_sensing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 52,
+          "height_cells": 32
+        },
+        "scene": {
+          "scene_version": "manufacturing_plant__06_unresolvable_sensing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_manufacturing_plant__06_unresolvable_sensing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "cnc_machining_center",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -1.25,
+                "y_m": -0.65
+              },
+              {
+                "x_m": 1.25,
+                "y_m": -0.65
+              },
+              {
+                "x_m": 1.25,
+                "y_m": 0.65
+              },
+              {
+                "x_m": -1.25,
+                "y_m": 0.65
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 2.0,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 22.0,
+            "y_m": 8.0
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-manufacturing_plant__06_unresolvable_sensing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver cnc_machining_center",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "499c64828a37960ec3b6dfea616e69e98a8a5aa88ee6fea3630ed6978a5f6b52"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "a613f38b199ca9279763222af10b2dcd29827887b12eeba40f780914c6a7f47f"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "3f8ff4423e061986487cfa5c5c18adb06b5800d536db2cdc03dbbe4741d6b181"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 14.2
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 14.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for manufacturing_plant__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -146.6465732350405,
+                456.56052624916924,
+                -169.12805066180223,
+                -5910.805042676148
+              ],
+              [
+                53.68671299783081,
+                -16.106013899349275,
+                -430.5988414463306,
+                831.8200597615437
+              ],
+              [
+                -0.8131156281817417,
+                0.24393468845452307,
+                -0.528525158318132,
+                -0.9655748084658262
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 6.0,
+              "y_m": 8.0
+            },
+            "camera_height_m": 1.68,
+            "target_on_floor": {
+              "x_m": 10.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for manufacturing_plant__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                469.8816636038342,
+                -191.00954282778696,
+                -35.827445468140226,
+                -1231.0235306142345
+              ],
+              [
+                117.68347790473689,
+                65.37970994707604,
+                -412.8354655872496,
+                -535.5749648184507
+              ],
+              [
+                0.8686611239581415,
+                0.4825895133100786,
+                -0.11196076708793821,
+                -8.884588761521742
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "multistorey_floor__05_partial_obs_resolvable",
+      "config": {
+        "world_id": "bench-multistorey_floor__05_partial_obs_resolvable",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 40,
+          "height_cells": 30
+        },
+        "scene": {
+          "scene_version": "multistorey_floor__05_partial_obs_resolvable",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_multistorey_floor__05_partial_obs_resolvable",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "curtainwall_ahu_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": 0.5
+              },
+              {
+                "x_m": -0.9,
+                "y_m": 0.5
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.9,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 17.0,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-multistorey_floor__05_partial_obs_resolvable",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver curtainwall_ahu_skid",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "d90f577e7c556a236d3d4ce97ea1b8d6d3f905335c976b7dd1532ce53be51c7e"
+        },
+        {
+          "id": "cam_north_insp",
+          "sha256": "053ef2d2996c2ad496002508e61fba3c066abae30269334a84980dc399fe19bd"
+        },
+        {
+          "id": "cam_east_bay",
+          "sha256": "0e00aca3b5cfb685a797ba6afc284e847a48e6fae728123d6b3be65c1f5db310"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "e070cad06cc71346ef722696ddaf0c306472a45976285c1866ef64ac8d04b92b"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "58311532150b800b7cd9f16b3f70f48faee03d8cfa845bd0e567003ff47fbbb9"
+        },
+        {
+          "id": "cand_decision_opt",
+          "sha256": "15d5faad512f98b7c5efad5b3f7c964f774bf15035eacbfa7556e2cf50797c02"
+        },
+        {
+          "id": "cand_high_cost_east",
+          "sha256": "5e5d47b47621a26cba0f1a9aa88ea9863b8f0fecb35dd88daba901145d6c2b5d"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 13.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for multistorey_floor__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -5796.369422498643
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                886.0400768034829
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -2.6502961168002446
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 7.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for multistorey_floor__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                491.5653691742008,
+                -125.2848357333701,
+                -34.98895332892723,
+                -1214.676120290898
+              ],
+              [
+                108.57042007387845,
+                81.42781505540884,
+                -412.4790951205204,
+                -418.6849962991607
+              ],
+              [
+                0.7952034847483463,
+                0.5964026135612598,
+                -0.10934047915289759,
+                -7.871023492474726
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_decision_opt",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 5.5,
+              "y_m": 2.75
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 11.5,
+              "y_m": 2.75
+            },
+            "visibility_score": 0.8,
+            "rationale": "Candidate camera cand_decision_opt for multistorey_floor__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.2,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                313.2737343160336,
+                -395.1670900912165,
+                -65.26536131584034,
+                -528.608194816203
+              ],
+              [
+                95.62046644360493,
+                0.0,
+                -423.57260946414726,
+                172.982240176016
+              ],
+              [
+                0.9789804197376051,
+                0.0,
+                -0.20395425411200105,
+                -5.0478677892720265
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_high_cost_east",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 15.0,
+              "y_m": 2.75
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 9.5,
+              "y_m": 2.75
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_high_cost_east for multistorey_floor__05_partial_obs_resolvable"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 2.3,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -312.0425138532671,
+                395.1670900912165,
+                -70.91875314846979,
+                3710.9441527431363
+              ],
+              [
+                -87.94654743440616,
+                0.0,
+                -425.2322117214633,
+                2020.8313608565068
+              ],
+              [
+                -0.9751328557914597,
+                0.0,
+                -0.2216211035889681,
+                14.992667657793692
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "multistorey_floor__06_unresolvable_sensing",
+      "config": {
+        "world_id": "bench-multistorey_floor__06_unresolvable_sensing",
+        "floor_plane_id": "concrete-slab",
+        "grid": {
+          "frame_id": "site",
+          "origin": {
+            "x_m": 0.0,
+            "y_m": 0.0
+          },
+          "resolution_m": 0.5,
+          "width_cells": 40,
+          "height_cells": 30
+        },
+        "scene": {
+          "scene_version": "multistorey_floor__06_unresolvable_sensing",
+          "valid_from": "2026-12-01T07:00:00Z",
+          "valid_until": "2026-12-02T07:00:00Z"
+        }
+      },
+      "operation": {
+        "operation_id": "op_multistorey_floor__06_unresolvable_sensing",
+        "activity_id": "act_deliver",
+        "equipment": {
+          "equipment_id": "curtainwall_ahu_skid",
+          "footprint": {
+            "exterior": [
+              {
+                "x_m": -0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": -0.5
+              },
+              {
+                "x_m": 0.9,
+                "y_m": 0.5
+              },
+              {
+                "x_m": -0.9,
+                "y_m": 0.5
+              }
+            ],
+            "holes": []
+          },
+          "height_m": 1.9,
+          "min_turn_radius_m": null
+        },
+        "frame_id": "site",
+        "start": {
+          "position": {
+            "x_m": 2.5,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        },
+        "goal": {
+          "position": {
+            "x_m": 17.0,
+            "y_m": 7.5
+          },
+          "yaw_rad": 0.0
+        }
+      },
+      "schedule": {
+        "schedule_id": "sched-multistorey_floor__06_unresolvable_sensing",
+        "activities": [
+          {
+            "activity": {
+              "activity_id": "act_deliver",
+              "name": "Deliver curtainwall_ahu_skid",
+              "duration_s": 14400,
+              "predecessor_ids": [],
+              "earliest_start_s": 345600,
+              "latest_finish_s": 432000,
+              "completion_effects": [],
+              "reschedule_penalty_per_s": 100
+            },
+            "start_s": 345600
+          }
+        ]
+      },
+      "initial": [
+        {
+          "id": "cam_west_bay",
+          "sha256": "d49c05b33a78b31e8ca361cac0ddfabb16b11f72a3a66064ce4b212eefe26257"
+        }
+      ],
+      "captures": [
+        {
+          "id": "cand_useless_far",
+          "sha256": "e97cade3e76626e96d7285cdf45196e579375eee7d674fb8c365e7e10b005a34"
+        },
+        {
+          "id": "cand_geom_wide",
+          "sha256": "fd86c37e6e196f3431ce159cd3bc7a36966da603e73c17e25e1b05c2b335608f"
+        }
+      ],
+      "offers": [
+        {
+          "candidate": {
+            "candidate_id": "cand_useless_far",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 2.0,
+              "y_m": 13.0
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 1.0,
+              "y_m": 13.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_useless_far for multistorey_floor__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 0.8,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                -70.71420018571015,
+                477.16733805022693,
+                -160.83489198962826,
+                -5796.369422498643
+              ],
+              [
+                38.46221360959403,
+                -19.231106804797015,
+                -432.097039733521,
+                886.0400768034829
+              ],
+              [
+                -0.773244673027059,
+                0.3866223365135295,
+                -0.5026090374675883,
+                -2.6502961168002446
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        },
+        {
+          "candidate": {
+            "candidate_id": "cand_geom_wide",
+            "frame_id": "site",
+            "floor_position": {
+              "x_m": 4.5,
+              "y_m": 7.5
+            },
+            "camera_height_m": 1.65,
+            "target_on_floor": {
+              "x_m": 8.5,
+              "y_m": 10.5
+            },
+            "visibility_score": 0.5,
+            "rationale": "Candidate camera cand_geom_wide for multistorey_floor__06_unresolvable_sensing"
+          },
+          "usable_probability": 0.95,
+          "acquisition_cost": 1.0,
+          "human_declared_safe": true,
+          "calibration": {
+            "projection": [
+              [
+                491.5653691742008,
+                -125.2848357333701,
+                -34.98895332892723,
+                -1214.676120290898
+              ],
+              [
+                108.57042007387845,
+                81.42781505540884,
+                -412.4790951205204,
+                -418.6849962991607
+              ],
+              [
+                0.7952034847483463,
+                0.5964026135612598,
+                -0.10934047915289759,
+                -7.871023492474726
+              ]
+            ],
+            "width_px": 640,
+            "height_px": 360
+          }
+        }
+      ]
+    }
+  ],
+  "evaluator_sha256": "02614581ed49d4d4ffae9233ee27056b765b62a1603bcdb38d78c288d82352ba"
+}

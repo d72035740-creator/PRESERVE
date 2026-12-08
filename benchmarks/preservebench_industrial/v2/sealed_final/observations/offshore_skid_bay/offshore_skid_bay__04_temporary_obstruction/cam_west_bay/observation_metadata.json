@@ -1,0 +1,98 @@
+{
+  "observation_id": "offshore_skid_bay__04_temporary_obstruction__cam_west_bay",
+  "scenario_id": "offshore_skid_bay__04_temporary_obstruction",
+  "env_id": "offshore_skid_bay",
+  "camera_id": "cam_west_bay",
+  "is_candidate_offer": false,
+  "acquisition_cost": 0.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for sealed_final.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      381.3611496301472,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      381.3611496301472,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      7.5
+    ],
+    [
+      -0.21194078521367415,
+      -0.0,
+      -0.9772825095963865,
+      2.502078714328098
+    ],
+    [
+      0.9772825095963864,
+      0.0,
+      -0.21194078521367413,
+      -0.6852752055242133
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.0,
+      -0.21194078521367415,
+      0.9772825095963864,
+      1.2
+    ],
+    [
+      -1.0,
+      -0.0,
+      0.0,
+      7.5
+    ],
+    [
+      0.0,
+      -0.9772825095963865,
+      -0.21194078521367413,
+      2.3
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.004,
+    "dropout_rate": 0.02,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "4edc781f1567f05d52438cade112595888d370ac42510690e4a56044291fd11d"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "6cfea1b2b42f5e9b3ae1383035cea7ab63960caeb41196959502701011df7ae8"
+    }
+  }
+}

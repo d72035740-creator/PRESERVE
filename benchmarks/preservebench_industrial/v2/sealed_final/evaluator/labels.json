@@ -1,0 +1,97 @@
+{
+  "suite": "preservebench_industrial_sealed_final",
+  "frozen_benchmark_sha256": "c678fea84011c799ce200edf226e7a08fe1a164493b741cb706bbcddcee6c69b",
+  "split_manifest_sha256": "e6c8548a62cf13db44403189d9a897e398f8f0f5bf66adcc076e1bcea0c372a8",
+  "labels": [
+    {
+      "id": "offshore_skid_bay__01_feasible_baseline",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "feasible_delivery",
+      "initial_reference_verdict": "FEASIBLE",
+      "post_acquisition_reference_verdict": "FEASIBLE",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "offshore_skid_bay__02_collective_blocking",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "collective_future_obstruction",
+      "initial_reference_verdict": "INFEASIBLE",
+      "post_acquisition_reference_verdict": "INFEASIBLE",
+      "computed_reference_plan_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": true,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "offshore_skid_bay__03_irreversible_sequencing",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "irreversible_sequencing",
+      "initial_reference_verdict": "FEASIBLE",
+      "post_acquisition_reference_verdict": "FEASIBLE",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [
+        [
+          "act_wall_b"
+        ]
+      ],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": true,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "offshore_skid_bay__04_temporary_obstruction",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "temporary_obstruction",
+      "initial_reference_verdict": "FEASIBLE",
+      "post_acquisition_reference_verdict": "FEASIBLE",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "offshore_skid_bay__05_partial_obs_resolvable",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "partial_observability_resolvable",
+      "initial_reference_verdict": "FEASIBLE",
+      "post_acquisition_reference_verdict": "FEASIBLE",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "offshore_skid_bay__06_unresolvable_sensing",
+      "env_id": "offshore_skid_bay",
+      "split": "sealed_final",
+      "category": "unresolvable_sensing",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    }
+  ]
+}

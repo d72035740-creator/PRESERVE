@@ -1,0 +1,457 @@
+{
+  "suite": "preservebench_industrial_v2",
+  "frozen_benchmark_sha256": "45a17ddc258b2c8fdaf071d00353325f29f72ed26413b71ca7aa24f413d7d54e",
+  "split_manifest_sha256": "9210ce4028dbff5e7772270867645818a5f0a9f4d3881583a5ab1be1686968ba",
+  "labels": [
+    {
+      "id": "substation__01_feasible_baseline",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "initial_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "substation__02_collective_blocking",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [
+        [
+          "act_wall_a",
+          "act_wall_b"
+        ]
+      ],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": true,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "substation__03_irreversible_sequencing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [
+        [
+          "act_wall_a",
+          "act_wall_b"
+        ]
+      ],
+      "expected_schedule_repair_feasible": false,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": false,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "substation__04_temporary_obstruction",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "temporary_obstruction",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "substation__05_partial_obs_resolvable",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "substation__06_unresolvable_sensing",
+      "env_id": "substation",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "hospital_mech__01_feasible_baseline",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "initial_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "hospital_mech__02_collective_blocking",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [
+        [
+          "act_wall_a",
+          "act_wall_b"
+        ]
+      ],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": true,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "hospital_mech__03_irreversible_sequencing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [
+        [
+          "act_wall_a",
+          "act_wall_b"
+        ]
+      ],
+      "expected_schedule_repair_feasible": false,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": false,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "hospital_mech__04_overhead_clearance_limitation",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "overhead_clearance_limitation",
+      "initial_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "hospital_mech__05_partial_obs_resolvable",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "hospital_mech__06_unresolvable_sensing",
+      "env_id": "hospital_mech",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "data_centre__01_feasible_baseline",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "feasible_delivery",
+      "initial_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "data_centre__02_collective_blocking",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "collective_future_obstruction",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": true,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "data_centre__03_irreversible_sequencing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "irreversible_sequencing",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": false,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": false,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "data_centre__04_raised_platform_and_curb",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "raised_platform_and_curb",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "data_centre__05_partial_obs_resolvable",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "partial_observability_resolvable",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "data_centre__06_unresolvable_sensing",
+      "env_id": "data_centre",
+      "split": "dev",
+      "category": "unresolvable_under_sensing",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "manufacturing_plant__01_feasible_baseline",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "initial_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "manufacturing_plant__02_collective_blocking",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": true,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "manufacturing_plant__03_irreversible_sequencing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": false,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": false,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "manufacturing_plant__04_low_floor_obstacle",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "low_floor_obstacle",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "manufacturing_plant__05_partial_obs_resolvable",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "manufacturing_plant__06_unresolvable_sensing",
+      "env_id": "manufacturing_plant",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "multistorey_floor__01_feasible_baseline",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "feasible_delivery",
+      "initial_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "FEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "multistorey_floor__02_collective_blocking",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "collective_future_obstruction",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": true,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": true,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "multistorey_floor__03_irreversible_sequencing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "irreversible_sequencing",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": false,
+      "schedule_repair_objective": {
+        "objective": "preserve_at_least_one_delivery_corridor_and_minimize_delay_penalty",
+        "repair_feasible": false,
+        "required_corridor_preservation": "wall_a_or_wall_b_deferred_past_delivery"
+      },
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "multistorey_floor__04_ambiguous_support_surface",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "ambiguous_support_surface",
+      "initial_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "post_acquisition_reference_verdict": "CERTIFIED_INFEASIBLE_UNDER_MODEL",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "multistorey_floor__05_partial_obs_resolvable",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "partial_observability_resolvable",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    },
+    {
+      "id": "multistorey_floor__06_unresolvable_sensing",
+      "env_id": "multistorey_floor",
+      "split": "held_out",
+      "category": "unresolvable_under_sensing",
+      "initial_reference_verdict": "UNKNOWN",
+      "post_acquisition_reference_verdict": "UNKNOWN",
+      "computed_reference_plan_verdict": "FEASIBLE_UNDER_MODEL",
+      "expected_blocking_sets": [],
+      "expected_schedule_repair_feasible": null,
+      "schedule_repair_objective": null,
+      "support_surface_expected_status": "verified_from_structural_drawing"
+    }
+  ]
+}

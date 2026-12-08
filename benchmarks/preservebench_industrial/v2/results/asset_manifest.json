@@ -1,0 +1,1175 @@
+{
+  "file_count": 234,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2332,
+      "sha256": "f4e06ffa2de577d36854c4220f386b7077e1d5d1a02684ef2b881ffd08e957d2"
+    },
+    {
+      "path": "__init__.py",
+      "bytes": 95,
+      "sha256": "0471d772d595631478e8c7c40a5e869229ab5e7c72913fdb4fdb6cc978252e01"
+    },
+    {
+      "path": "audit_calibration_and_depth.py",
+      "bytes": 7351,
+      "sha256": "369f7399ac0514a7268bd3811812c84e9fe11f92fa97813ead8d14e51357fc64"
+    },
+    {
+      "path": "evaluate_v2.py",
+      "bytes": 14257,
+      "sha256": "7dea167e77462a0bedb6e19a9adb98c2fcacc1a41e7a797caa9f8e3296f0745e"
+    },
+    {
+      "path": "evaluator/labels.json",
+      "bytes": 19801,
+      "sha256": "02614581ed49d4d4ffae9233ee27056b765b62a1603bcdb38d78c288d82352ba"
+    },
+    {
+      "path": "export_p1.py",
+      "bytes": 23370,
+      "sha256": "fa64c27a0b96987c6fafb2785954efd53a5d62fff9624a91ebab403d8a95e505"
+    },
+    {
+      "path": "operational/all_scenarios_manifest.json",
+      "bytes": 199890,
+      "sha256": "720d346c1f7df87cca36d1e8139df0ac884cce7baaefeb9ce598fad42edaae33"
+    },
+    {
+      "path": "operational/captures/data_centre__01_feasible_baseline/cam_east_bay.json",
+      "bytes": 36504,
+      "sha256": "1d297963af13a649543ae528778d318a0efacd1318955715b62d60dd45ad51b0"
+    },
+    {
+      "path": "operational/captures/data_centre__01_feasible_baseline/cam_north_insp.json",
+      "bytes": 36156,
+      "sha256": "5c199cc0afefdb5e668a77fd137307fd54a566f08c5b52e3782b2a44f6cbc8ea"
+    },
+    {
+      "path": "operational/captures/data_centre__01_feasible_baseline/cam_west_bay.json",
+      "bytes": 36713,
+      "sha256": "b61c6c87aab651a2635c4487fa9144882357d0d49c93fa8d3b82af4d7f8ecd9c"
+    },
+    {
+      "path": "operational/captures/data_centre__01_feasible_baseline/cand_decision_opt.json",
+      "bytes": 36287,
+      "sha256": "1a854a12679e68835298a503507324eace561c563db7d1ef5b6a4bea06d16b23"
+    },
+    {
+      "path": "operational/captures/data_centre__02_collective_blocking/cam_east_bay.json",
+      "bytes": 36575,
+      "sha256": "7ed52e1a92fd375e1b571d942f398f95c25dda47e5942b8357867cb4f53aafe1"
+    },
+    {
+      "path": "operational/captures/data_centre__02_collective_blocking/cam_north_insp.json",
+      "bytes": 36036,
+      "sha256": "7c905fe39c8bae2303b5f96ee7750a847821f70376dc6b0544600d0e8b1dded9"
+    },
+    {
+      "path": "operational/captures/data_centre__02_collective_blocking/cam_west_bay.json",
+      "bytes": 36767,
+      "sha256": "d1e44242be818c4d855cbf0dc98e9005b6ea74650e75dadd6ef844c55be9de20"
+    },
+    {
+      "path": "operational/captures/data_centre__02_collective_blocking/cand_decision_opt.json",
+      "bytes": 36129,
+      "sha256": "5b98903d1ef6e0896f2dafa0ea9e922b8db25d82de71377df89963d24e11b02d"
+    },
+    {
+      "path": "operational/captures/data_centre__03_irreversible_sequencing/cam_east_bay.json",
+      "bytes": 36667,
+      "sha256": "79c9b2be6ee7b9e19c4bd1457c5c7a48f24453df705c70f17291dd1bcadabc68"
+    },
+    {
+      "path": "operational/captures/data_centre__03_irreversible_sequencing/cam_north_insp.json",
+      "bytes": 36128,
+      "sha256": "f33119bea7508f34e6006805a7240d02112a8327f64d05d6e0c5253faadd68a5"
+    },
+    {
+      "path": "operational/captures/data_centre__03_irreversible_sequencing/cam_west_bay.json",
+      "bytes": 36859,
+      "sha256": "675aa88951847250d27f41404c9208e6b6a1bb5c1ee49b0ceb2204c9274488af"
+    },
+    {
+      "path": "operational/captures/data_centre__03_irreversible_sequencing/cand_decision_opt.json",
+      "bytes": 36221,
+      "sha256": "3e561c4b3a09233699ebbc443b389e8dbe8b7a5a17f8db9c526bbdf21987d5ff"
+    },
+    {
+      "path": "operational/captures/data_centre__04_raised_platform_and_curb/cam_east_bay.json",
+      "bytes": 36800,
+      "sha256": "faa2b38b800271be366a46c14ccd4f4de869d05c4fda3025ca5a9977f66b172e"
+    },
+    {
+      "path": "operational/captures/data_centre__04_raised_platform_and_curb/cam_north_insp.json",
+      "bytes": 36153,
+      "sha256": "83c4fd9c054cc439279f28c410abfb2bbac0fccb5d62cc0167f029e7e7c53430"
+    },
+    {
+      "path": "operational/captures/data_centre__04_raised_platform_and_curb/cam_west_bay.json",
+      "bytes": 37037,
+      "sha256": "771d308faa661b52dadc7b43e5564449b47ccbdaccbcf5d7383836281e5d61bf"
+    },
+    {
+      "path": "operational/captures/data_centre__04_raised_platform_and_curb/cand_decision_opt.json",
+      "bytes": 36617,
+      "sha256": "b9ff47eeb117ba4b71c8c5335a180aa44cfa7293c0fec3617836fde01867c7ed"
+    },
+    {
+      "path": "operational/captures/data_centre__05_partial_obs_resolvable/cam_east_bay.json",
+      "bytes": 36644,
+      "sha256": "344a56ccef6098100953143c438d781e4589290fb35bee9c9961af2f41aa55e9"
+    },
+    {
+      "path": "operational/captures/data_centre__05_partial_obs_resolvable/cam_north_insp.json",
+      "bytes": 36105,
+      "sha256": "a9de5e8d31fb2763c763f9536e245af10e7ba8fd708f7e8fc9775b4972011ef4"
+    },
+    {
+      "path": "operational/captures/data_centre__05_partial_obs_resolvable/cam_west_bay.json",
+      "bytes": 36836,
+      "sha256": "e21e9062b455d5a5ffb3bbbadb8033da0830e067a009300415efd5eb2d72d753"
+    },
+    {
+      "path": "operational/captures/data_centre__05_partial_obs_resolvable/cand_decision_opt.json",
+      "bytes": 36198,
+      "sha256": "8c16a2839ce0e106cb4a4ed9c534dc9b07a4b090dbe9f58fb35422465d1b9b8d"
+    },
+    {
+      "path": "operational/captures/data_centre__05_partial_obs_resolvable/cand_geom_wide.json",
+      "bytes": 36170,
+      "sha256": "89ce6492d1a03db09e5e01017b1fef8c8e80e9b2fa193a41acb47a70067e59ff"
+    },
+    {
+      "path": "operational/captures/data_centre__05_partial_obs_resolvable/cand_high_cost_east.json",
+      "bytes": 36205,
+      "sha256": "f6773d269bff7c83607f7fd90762bcd976ec2a1917fc4197e46dfd31cc79b45c"
+    },
+    {
+      "path": "operational/captures/data_centre__05_partial_obs_resolvable/cand_useless_far.json",
+      "bytes": 35788,
+      "sha256": "2b32027ae17d12d81ae2f89aa86d0ae226b8297586c6fc3086b2f79c2d81d5a1"
+    },
+    {
+      "path": "operational/captures/data_centre__06_unresolvable_sensing/cam_west_bay.json",
+      "bytes": 36820,
+      "sha256": "8deda8a51aed257b39432645e1d25ca3528558ea14c9008682c6583a80304cfe"
+    },
+    {
+      "path": "operational/captures/data_centre__06_unresolvable_sensing/cand_geom_wide.json",
+      "bytes": 36124,
+      "sha256": "1f1d579f5cf3d4bfd6827c54c873dc66595d3c0d0cdccbb4ef233b329912d6fd"
+    },
+    {
+      "path": "operational/captures/data_centre__06_unresolvable_sensing/cand_useless_far.json",
+      "bytes": 35742,
+      "sha256": "353eeb552f5b7ad0cbd35b8248c72e69d4ec1545bb9c20caa1059b3b74155469"
+    },
+    {
+      "path": "operational/captures/hospital_mech__01_feasible_baseline/cam_east_bay.json",
+      "bytes": 30509,
+      "sha256": "b2a8879c60729455e510221ea6f787c1e5b2356dc1e7d458c628f424149bf7b5"
+    },
+    {
+      "path": "operational/captures/hospital_mech__01_feasible_baseline/cam_north_insp.json",
+      "bytes": 30063,
+      "sha256": "4a0d5573873cc89b18ff61a88007c6687feb2278f04635a09d4fecb6e3352eba"
+    },
+    {
+      "path": "operational/captures/hospital_mech__01_feasible_baseline/cam_west_bay.json",
+      "bytes": 30878,
+      "sha256": "e4d4d67b8e1ebcaa544b4f2de7af1c741f12d9ed55b21fb9522d7a474a4bc911"
+    },
+    {
+      "path": "operational/captures/hospital_mech__01_feasible_baseline/cand_decision_opt.json",
+      "bytes": 30115,
+      "sha256": "30d70ff0ceb5e606e0a29c201aca5d0a7ca5d4afa0a2b2de3ac9381e27a596b6"
+    },
+    {
+      "path": "operational/captures/hospital_mech__02_collective_blocking/cam_east_bay.json",
+      "bytes": 30596,
+      "sha256": "c066cead20b67bc8b9672bbb3ad3143540883d68c15fe503faf6bb15a9919072"
+    },
+    {
+      "path": "operational/captures/hospital_mech__02_collective_blocking/cam_north_insp.json",
+      "bytes": 30107,
+      "sha256": "dbad6a8c819e3aced6db7b519ca20bfd27d3eb151e8290181cf1baf5c95e992c"
+    },
+    {
+      "path": "operational/captures/hospital_mech__02_collective_blocking/cam_west_bay.json",
+      "bytes": 30605,
+      "sha256": "2c8ead120e0d4eefd816d1e9a60711146159b68df50eb63a66cf66e6a5ad2614"
+    },
+    {
+      "path": "operational/captures/hospital_mech__02_collective_blocking/cand_decision_opt.json",
+      "bytes": 30161,
+      "sha256": "f20482dd0d7493cc17db38ff895744f011b7b3a5e1640c0289c8850ac13e7b80"
+    },
+    {
+      "path": "operational/captures/hospital_mech__03_irreversible_sequencing/cam_east_bay.json",
+      "bytes": 30688,
+      "sha256": "bd190384fae2191aeec102e9c2909c516922b37661806f20d0a2eeef43c360fb"
+    },
+    {
+      "path": "operational/captures/hospital_mech__03_irreversible_sequencing/cam_north_insp.json",
+      "bytes": 30199,
+      "sha256": "a5d46a97ad50bb7d7c05762be39cc1dd942644bec9049f7b3603ac131fa6d5cd"
+    },
+    {
+      "path": "operational/captures/hospital_mech__03_irreversible_sequencing/cam_west_bay.json",
+      "bytes": 30697,
+      "sha256": "bb347fc744994d4f0f5664e73fc6f16ebe00ab68b77eb36847ca774f6b7d6c9c"
+    },
+    {
+      "path": "operational/captures/hospital_mech__03_irreversible_sequencing/cand_decision_opt.json",
+      "bytes": 30253,
+      "sha256": "5fd3dec4e8488a78c613c9153a862c12d546449a26e380b0e425009ee8d0d53c"
+    },
+    {
+      "path": "operational/captures/hospital_mech__04_overhead_clearance_limitation/cam_east_bay.json",
+      "bytes": 30902,
+      "sha256": "885590c4f7b2b8dbbc83f3d4fa9585814b8a12d9e624460a8103fa95c5bbbd52"
+    },
+    {
+      "path": "operational/captures/hospital_mech__04_overhead_clearance_limitation/cam_north_insp.json",
+      "bytes": 30655,
+      "sha256": "d01eafa2d1cb424b04a7d3412eb0dd174bc3eeb288419e36e848ae505115dcb3"
+    },
+    {
+      "path": "operational/captures/hospital_mech__04_overhead_clearance_limitation/cam_west_bay.json",
+      "bytes": 31102,
+      "sha256": "97c14eb5e703f73512eef2a82edb37538117ad2483c43ea1c32aa6ca1655c646"
+    },
+    {
+      "path": "operational/captures/hospital_mech__04_overhead_clearance_limitation/cand_decision_opt.json",
+      "bytes": 30428,
+      "sha256": "f1aee802a9655e7dae47a48ed5c3019d7c792cdc3aa9c64da1e10822792f6621"
+    },
+    {
+      "path": "operational/captures/hospital_mech__05_partial_obs_resolvable/cam_east_bay.json",
+      "bytes": 30665,
+      "sha256": "f88ec31084065c23a14106b9d065404cfbddde18ec6cfcf92aa2456202c8fc26"
+    },
+    {
+      "path": "operational/captures/hospital_mech__05_partial_obs_resolvable/cam_north_insp.json",
+      "bytes": 30176,
+      "sha256": "c4234dba945f7d2da74e24c7f91593f560899822e5ea250f5325d67cddfec1a8"
+    },
+    {
+      "path": "operational/captures/hospital_mech__05_partial_obs_resolvable/cam_west_bay.json",
+      "bytes": 30674,
+      "sha256": "6eb213e39f7ea9523276c6da1addf8119c6d3aae0c642cb21ff8c9fc288620c5"
+    },
+    {
+      "path": "operational/captures/hospital_mech__05_partial_obs_resolvable/cand_decision_opt.json",
+      "bytes": 30230,
+      "sha256": "b6e44a10c1f830b57d7f6b10c2ec0ae2541445ec561fdee9cceaba4316133d8a"
+    },
+    {
+      "path": "operational/captures/hospital_mech__05_partial_obs_resolvable/cand_geom_wide.json",
+      "bytes": 30196,
+      "sha256": "6d38e3ab1535b763a0b333850baab383c43749205ccba3290baf7ee9f516a5b5"
+    },
+    {
+      "path": "operational/captures/hospital_mech__05_partial_obs_resolvable/cand_high_cost_east.json",
+      "bytes": 30270,
+      "sha256": "870d4bc890590f757b187c7f65826707107acae83eb5e68b417096cd576e2e0e"
+    },
+    {
+      "path": "operational/captures/hospital_mech__05_partial_obs_resolvable/cand_useless_far.json",
+      "bytes": 29877,
+      "sha256": "9492ae086108639312ee294f229ce4830df4f5fdb4393ff315bd75f7052e2398"
+    },
+    {
+      "path": "operational/captures/hospital_mech__06_unresolvable_sensing/cam_west_bay.json",
+      "bytes": 30571,
+      "sha256": "e673e20bab040049f797a3c9de8356c578a50ce33b8af26907c95e655a7b1498"
+    },
+    {
+      "path": "operational/captures/hospital_mech__06_unresolvable_sensing/cand_geom_wide.json",
+      "bytes": 30148,
+      "sha256": "7e26d3659ba5e40fc39fc7545aa8609f1ef930c99b13992e0f78da0502ade451"
+    },
+    {
+      "path": "operational/captures/hospital_mech__06_unresolvable_sensing/cand_useless_far.json",
+      "bytes": 29833,
+      "sha256": "70d8cb4d9dac387fe0b570e17e8b9bba62b8111b330d90f8f238a245924b18a6"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__01_feasible_baseline/cam_east_bay.json",
+      "bytes": 38849,
+      "sha256": "551f8deca9594891f6062d67e94b0d5c76a6d1de87875f3e0d62a70e1b1e1998"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__01_feasible_baseline/cam_north_insp.json",
+      "bytes": 38562,
+      "sha256": "c4470ef1a4a08e893cae3afce6d79fc6adb34542d2e56c7672584b1307680102"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__01_feasible_baseline/cam_west_bay.json",
+      "bytes": 38797,
+      "sha256": "2dfbf2afcde24762d88c84b3811abef110b82b95d5cef811ac516b64756aaaa7"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__01_feasible_baseline/cand_decision_opt.json",
+      "bytes": 38870,
+      "sha256": "588eabed7af69473ff75108d757b5292516584eb9f5fb5fe2df116c98a60833f"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__02_collective_blocking/cam_east_bay.json",
+      "bytes": 39137,
+      "sha256": "8558905781f7a6d21322cc2c5e9f5e51b5f8a77893a940e0c8deacfd4481feb2"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__02_collective_blocking/cam_north_insp.json",
+      "bytes": 38661,
+      "sha256": "30f555b53743d83009f5ca7edee0d8a8d2c7e24ec07b2294d44184064005efae"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__02_collective_blocking/cam_west_bay.json",
+      "bytes": 39184,
+      "sha256": "bd384cfedf93a38d06c7d4d8dd6144aa53bd37f584c20cd18666eb228333bb52"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__02_collective_blocking/cand_decision_opt.json",
+      "bytes": 38746,
+      "sha256": "2fbd039514139dc47bc94aca45d0e1bc59894d7e80515b50cc54041904afd51f"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__03_irreversible_sequencing/cam_east_bay.json",
+      "bytes": 39229,
+      "sha256": "6a4412952a8d279d2e4af77a360c3d473daf4290297c03d27c2f3e5791568cda"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__03_irreversible_sequencing/cam_north_insp.json",
+      "bytes": 38753,
+      "sha256": "523a021af1b504420219ede7d736861972f37ba27f1ca480257bdc767ef9a2be"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__03_irreversible_sequencing/cam_west_bay.json",
+      "bytes": 39276,
+      "sha256": "8aee48929e811bfb1deab8b1d8d16fb79d1936b1d1616624f297fa7a4bbfad5b"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__03_irreversible_sequencing/cand_decision_opt.json",
+      "bytes": 38838,
+      "sha256": "94d077b6e14444a58a9a10292af9f55591eab9d0d9095a607b4ce7e38df0cc95"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__04_low_floor_obstacle/cam_east_bay.json",
+      "bytes": 39231,
+      "sha256": "93b18ab4d37177c6e30cde6ef173d693b22f59ca514f19648f37986fe77018ef"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__04_low_floor_obstacle/cam_north_insp.json",
+      "bytes": 38636,
+      "sha256": "2415b4fb5ee61e0cbe8a91961c19add1e685d73f49860d4a3868f80e6782f677"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__04_low_floor_obstacle/cam_west_bay.json",
+      "bytes": 39329,
+      "sha256": "72d9487203651924b21a975ad0b3997e11867ab2368f78f8df7b9de180e8a769"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__04_low_floor_obstacle/cand_decision_opt.json",
+      "bytes": 39145,
+      "sha256": "208c4925534b8d926f58e190882d5c7503bd79e83c771c726c103bd3c6d6bbca"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__05_partial_obs_resolvable/cam_east_bay.json",
+      "bytes": 39206,
+      "sha256": "321c0925f376aaee4033b9a9204479dd2a5fbe38ea325dfd68819f1e6a86e66a"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__05_partial_obs_resolvable/cam_north_insp.json",
+      "bytes": 38730,
+      "sha256": "feb4be2a3b0606cce47538c7279c6caaeae6b8eaaaf8945ca54b113ecfa363a9"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__05_partial_obs_resolvable/cam_west_bay.json",
+      "bytes": 39253,
+      "sha256": "f6c6e3a0ab5d2f2bda68f50b441ad8a8cb40d260721361e447554ccba46e917a"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__05_partial_obs_resolvable/cand_decision_opt.json",
+      "bytes": 38815,
+      "sha256": "9540decfc11e1adc8dc177b48239f71878b18a4346d1516cfea11b5a124bc371"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__05_partial_obs_resolvable/cand_geom_wide.json",
+      "bytes": 38776,
+      "sha256": "ebeff5eaa67ee42c4ec28c82b439f85de229e41786449ca9e22338317a430a8c"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__05_partial_obs_resolvable/cand_high_cost_east.json",
+      "bytes": 38828,
+      "sha256": "187451f987cf2d343ca70b396f1a31dffe03c1126f6fe51cf2ef2009a5c83c8d"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__05_partial_obs_resolvable/cand_useless_far.json",
+      "bytes": 38400,
+      "sha256": "512ee336c615983468ecb88d8625cc297b90214255599ad2d48e61d609b4a5ec"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__06_unresolvable_sensing/cam_west_bay.json",
+      "bytes": 39208,
+      "sha256": "499c64828a37960ec3b6dfea616e69e98a8a5aa88ee6fea3630ed6978a5f6b52"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__06_unresolvable_sensing/cand_geom_wide.json",
+      "bytes": 38734,
+      "sha256": "3f8ff4423e061986487cfa5c5c18adb06b5800d536db2cdc03dbbe4741d6b181"
+    },
+    {
+      "path": "operational/captures/manufacturing_plant__06_unresolvable_sensing/cand_useless_far.json",
+      "bytes": 38354,
+      "sha256": "a613f38b199ca9279763222af10b2dcd29827887b12eeba40f780914c6a7f47f"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__01_feasible_baseline/cam_east_bay.json",
+      "bytes": 29643,
+      "sha256": "4165c29e5b771931cbe848555eabe9fae3116cb5ad105af368449afc002f7e64"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__01_feasible_baseline/cam_north_insp.json",
+      "bytes": 29363,
+      "sha256": "1b4e88202ddc65e86483683bfc9a2a06d23761b22f1be6e573c378dd7e8744c5"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__01_feasible_baseline/cam_west_bay.json",
+      "bytes": 29581,
+      "sha256": "ea87a35409f7efa76ac3f65798d57e738fcd5d2a4c97ea6cc77f71600c2e5d54"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__01_feasible_baseline/cand_decision_opt.json",
+      "bytes": 29613,
+      "sha256": "776c4720038d814b194b0d51758325da2f315b0080968d17bf51e8d4fca09e43"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__02_collective_blocking/cam_east_bay.json",
+      "bytes": 30127,
+      "sha256": "386e3187c5696706304ba406a052d73fe8164728e0900d66487176e8c4ac3a94"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__02_collective_blocking/cam_north_insp.json",
+      "bytes": 29670,
+      "sha256": "790ee9c12833afc24ac169d2643739e2afd8c6504311c8d865c14c599fa7ae4d"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__02_collective_blocking/cam_west_bay.json",
+      "bytes": 30116,
+      "sha256": "0b414f8791dae8cce05eeccb37a15c9257d266e45dd99215e86201673ab9a3bc"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__02_collective_blocking/cand_decision_opt.json",
+      "bytes": 29704,
+      "sha256": "eb73b03ca244328caae6d9d66919e572ccdf09817740b233bd8b243e667e3c16"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__03_irreversible_sequencing/cam_east_bay.json",
+      "bytes": 30219,
+      "sha256": "6460b5b0fc7bf8a1b16a277a228c2ab1e5715b0354c3eeffbd1c6817c28c930d"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__03_irreversible_sequencing/cam_north_insp.json",
+      "bytes": 29762,
+      "sha256": "43a2518b49b0b1a5bdfb05b86d295e6c085ddf5b43d630a208fd2c44ad163fbb"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__03_irreversible_sequencing/cam_west_bay.json",
+      "bytes": 30208,
+      "sha256": "6d68c276c95b3855fe115945c54de396dcaddf86710d528e1cd89761362e3be0"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__03_irreversible_sequencing/cand_decision_opt.json",
+      "bytes": 29796,
+      "sha256": "51c212492e62653f06c38ba6abab769328563601cfc5f86cb2784f4a4b6bb682"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__04_ambiguous_support_surface/cam_east_bay.json",
+      "bytes": 30052,
+      "sha256": "091ac203bd34998c0c08cc3fde3142c2e7b4c62eae07ede875f6e2f773b78a7b"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__04_ambiguous_support_surface/cam_north_insp.json",
+      "bytes": 29810,
+      "sha256": "a946405bc2c111ef9f7754439fd7274ebb7fbb97f23bf8d3302a793d833bc31d"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__04_ambiguous_support_surface/cam_west_bay.json",
+      "bytes": 30014,
+      "sha256": "d88e1e3d83417ce3e240db3089ef72ad47f19589f4af47165a3b15300fe95d6e"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__04_ambiguous_support_surface/cand_decision_opt.json",
+      "bytes": 29878,
+      "sha256": "b51710529f4508cad23f4231bf1f9c8dd8fad6773112cac0940449b16067415b"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__05_partial_obs_resolvable/cam_east_bay.json",
+      "bytes": 30196,
+      "sha256": "0e00aca3b5cfb685a797ba6afc284e847a48e6fae728123d6b3be65c1f5db310"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__05_partial_obs_resolvable/cam_north_insp.json",
+      "bytes": 29739,
+      "sha256": "053ef2d2996c2ad496002508e61fba3c066abae30269334a84980dc399fe19bd"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__05_partial_obs_resolvable/cam_west_bay.json",
+      "bytes": 30185,
+      "sha256": "d90f577e7c556a236d3d4ce97ea1b8d6d3f905335c976b7dd1532ce53be51c7e"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__05_partial_obs_resolvable/cand_decision_opt.json",
+      "bytes": 29773,
+      "sha256": "15d5faad512f98b7c5efad5b3f7c964f774bf15035eacbfa7556e2cf50797c02"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__05_partial_obs_resolvable/cand_geom_wide.json",
+      "bytes": 29773,
+      "sha256": "58311532150b800b7cd9f16b3f70f48faee03d8cfa845bd0e567003ff47fbbb9"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__05_partial_obs_resolvable/cand_high_cost_east.json",
+      "bytes": 29817,
+      "sha256": "5e5d47b47621a26cba0f1a9aa88ea9863b8f0fecb35dd88daba901145d6c2b5d"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__05_partial_obs_resolvable/cand_useless_far.json",
+      "bytes": 29449,
+      "sha256": "e070cad06cc71346ef722696ddaf0c306472a45976285c1866ef64ac8d04b92b"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__06_unresolvable_sensing/cam_west_bay.json",
+      "bytes": 30137,
+      "sha256": "d49c05b33a78b31e8ca361cac0ddfabb16b11f72a3a66064ce4b212eefe26257"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__06_unresolvable_sensing/cand_geom_wide.json",
+      "bytes": 29725,
+      "sha256": "fd86c37e6e196f3431ce159cd3bc7a36966da603e73c17e25e1b05c2b335608f"
+    },
+    {
+      "path": "operational/captures/multistorey_floor__06_unresolvable_sensing/cand_useless_far.json",
+      "bytes": 29407,
+      "sha256": "e97cade3e76626e96d7285cdf45196e579375eee7d674fb8c365e7e10b005a34"
+    },
+    {
+      "path": "operational/captures/substation__01_feasible_baseline/cam_east_bay.json",
+      "bytes": 28258,
+      "sha256": "95a489cc9ea9b53271f46718e2f2d0f7bf3ad239ed1220b2e286fd2786388cea"
+    },
+    {
+      "path": "operational/captures/substation__01_feasible_baseline/cam_north_insp.json",
+      "bytes": 27704,
+      "sha256": "6cf6297c4b3409f9ed3d7492c265e373b7746dff3f8301ac4db62557142846f4"
+    },
+    {
+      "path": "operational/captures/substation__01_feasible_baseline/cam_west_bay.json",
+      "bytes": 28434,
+      "sha256": "6ade441e15ff757c95cb58668f5b9c50913d2ffdf4ce5e144c7be93c4644b3a7"
+    },
+    {
+      "path": "operational/captures/substation__01_feasible_baseline/cand_decision_opt.json",
+      "bytes": 27882,
+      "sha256": "d1145d79cf30e5a528c1d87560e73b142094f232ecc6d2b4369977a1726bb20c"
+    },
+    {
+      "path": "operational/captures/substation__02_collective_blocking/cam_east_bay.json",
+      "bytes": 28328,
+      "sha256": "071f2cfff23373ab7e4f94e6e80a8a7dea30ffa893d327081890670c8b1c23e4"
+    },
+    {
+      "path": "operational/captures/substation__02_collective_blocking/cam_north_insp.json",
+      "bytes": 27905,
+      "sha256": "ccc14199f7c325bd2625ea5f40b8139c8639b5d6bd7693dfd7e665972b2f65ee"
+    },
+    {
+      "path": "operational/captures/substation__02_collective_blocking/cam_west_bay.json",
+      "bytes": 28387,
+      "sha256": "e656ac7acbad45a84edb3eb1aa8af5a916114459eeaf8f602a3495cfdeb64719"
+    },
+    {
+      "path": "operational/captures/substation__02_collective_blocking/cand_decision_opt.json",
+      "bytes": 27962,
+      "sha256": "d97ce37bb14e759554e3f04613e93c5f8e3ac3e7775337149010e777c405996c"
+    },
+    {
+      "path": "operational/captures/substation__03_irreversible_sequencing/cam_east_bay.json",
+      "bytes": 28420,
+      "sha256": "93ec072bed49142f2b85f84228cf4ba92c1b4a4ca31ecf9bd40d91d0f68f44a3"
+    },
+    {
+      "path": "operational/captures/substation__03_irreversible_sequencing/cam_north_insp.json",
+      "bytes": 27997,
+      "sha256": "337b0d9aad4b169cc646c695b367b6dd0ac45c9dba2c79278798ef0af5e62712"
+    },
+    {
+      "path": "operational/captures/substation__03_irreversible_sequencing/cam_west_bay.json",
+      "bytes": 28479,
+      "sha256": "d1aac4df24d1efdc54ee9e2ba6c23172f49086a0f2aa5b37504a070666d10ee0"
+    },
+    {
+      "path": "operational/captures/substation__03_irreversible_sequencing/cand_decision_opt.json",
+      "bytes": 28054,
+      "sha256": "ad65e29ba286bbd15f2d45e1445be134200117278a9cd6c8b203e30f1f8b42ee"
+    },
+    {
+      "path": "operational/captures/substation__04_temporary_obstruction/cam_east_bay.json",
+      "bytes": 28276,
+      "sha256": "70b027ab76a455b7f09cb7416e2dd405f7669931cb4f81bf2b3a3db839463a40"
+    },
+    {
+      "path": "operational/captures/substation__04_temporary_obstruction/cam_north_insp.json",
+      "bytes": 27949,
+      "sha256": "935e67b3a0af9db3ebead804ac928af195bd48fb24b13f7d90f2b0fe9e3b0f59"
+    },
+    {
+      "path": "operational/captures/substation__04_temporary_obstruction/cam_west_bay.json",
+      "bytes": 28311,
+      "sha256": "1ab21a51c5aafc3bb1114c840739df6f2b3880372e207e92088ca3eb379c3bab"
+    },
+    {
+      "path": "operational/captures/substation__04_temporary_obstruction/cand_decision_opt.json",
+      "bytes": 27901,
+      "sha256": "2e940d01a186462685d398cca25a8d47f25bd2d8c80f0de0afbdecef1732448b"
+    },
+    {
+      "path": "operational/captures/substation__05_partial_obs_resolvable/cam_east_bay.json",
+      "bytes": 28397,
+      "sha256": "62709d9d64c49141a2ca35d18aecda57c2db5f5dd099ba1aa944eb8f46558783"
+    },
+    {
+      "path": "operational/captures/substation__05_partial_obs_resolvable/cam_north_insp.json",
+      "bytes": 27974,
+      "sha256": "531e7b01f4ddcaa9510a98a4e6b7c2e2ac2bcae64a6c36281de2293ba63ccefa"
+    },
+    {
+      "path": "operational/captures/substation__05_partial_obs_resolvable/cam_west_bay.json",
+      "bytes": 28456,
+      "sha256": "f662f574275678d8566a23df0d2b311ebf53b3bb1efdb3a0880be34eb70b383d"
+    },
+    {
+      "path": "operational/captures/substation__05_partial_obs_resolvable/cand_decision_opt.json",
+      "bytes": 28031,
+      "sha256": "d92865421e9482541d26a815cd4eb20b3bd7da1f867ac6e32b1b0304b9986973"
+    },
+    {
+      "path": "operational/captures/substation__05_partial_obs_resolvable/cand_geom_wide.json",
+      "bytes": 27999,
+      "sha256": "2789c4532ef12b7ddb5c41755edc01fcee85b9807ddf3f4eae26ac473bccbb24"
+    },
+    {
+      "path": "operational/captures/substation__05_partial_obs_resolvable/cand_high_cost_east.json",
+      "bytes": 28071,
+      "sha256": "e0545d49662587b4499e723d37e438f7244af4bd03cdcb9cf58ff2c672434bb1"
+    },
+    {
+      "path": "operational/captures/substation__05_partial_obs_resolvable/cand_useless_far.json",
+      "bytes": 27684,
+      "sha256": "417db50b6c9e8d20d22345d45f9ea86c781b88b2452e15862f8ed8da629e548c"
+    },
+    {
+      "path": "operational/captures/substation__06_unresolvable_sensing/cam_west_bay.json",
+      "bytes": 28367,
+      "sha256": "1c060e2c3dace77f1fa5730a78ff2b62d0a45828a376b5ebe88980816bcfe4e0"
+    },
+    {
+      "path": "operational/captures/substation__06_unresolvable_sensing/cand_geom_wide.json",
+      "bytes": 27953,
+      "sha256": "f848ed020f1dfc07c1a5fc7a421a08f28bf8c5968e25f30edf430eb5fa68bc93"
+    },
+    {
+      "path": "operational/captures/substation__06_unresolvable_sensing/cand_useless_far.json",
+      "bytes": 27636,
+      "sha256": "7d78ce4d5be0008be58c7bfc28944197c1e8566b96fc194c9f69a6e97081a7ce"
+    },
+    {
+      "path": "operational/manifest.json",
+      "bytes": 69417,
+      "sha256": "9e088eb255be7de2041ddcd3a557a65009a2bf57b0b78a61213ef173ac17a3e3"
+    },
+    {
+      "path": "results/calibration_depth_audit.json",
+      "bytes": 38382,
+      "sha256": "58b0f21e867eb3ddf57df458e44f7134fe358529b2c438b18a6096fe349be8f0"
+    },
+    {
+      "path": "results/evaluation_v2_report.json",
+      "bytes": 30849,
+      "sha256": "75eaf8f9abb1e33fc78b5cd76cceafd446f46132b16d8ec3f168143e15e0c7f6"
+    },
+    {
+      "path": "sealed_final/evaluator/labels.json",
+      "bytes": 4085,
+      "sha256": "f2f8e32f7f0b2c682d2e5f4a52f05edbda25a8e322b6ef34467d18b2c1f16d74"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_east_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "9b3123a574793262fb519aa9c2f8f1804d3b642f6cd453cae39ad548d5013d91"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_east_bay/observation_metadata.json",
+      "bytes": 1686,
+      "sha256": "caa5828e48dfb3041d5c761257dcc230e2debbb617a3c53f333fc237d50a8236"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_east_bay/rgb.png",
+      "bytes": 449898,
+      "sha256": "d614cec6575816643400c373c4fde2e677bfddf96cec7c2d4b4738af841815f0"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_north_insp/depth.npy",
+      "bytes": 921728,
+      "sha256": "2fd109abbad4ab44d994ee5b96c6e230f8ece2cdc0d95f87d32c91e4d5e65cfe"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_north_insp/observation_metadata.json",
+      "bytes": 1828,
+      "sha256": "b205b226c20e530f6d3cdc6d3bee976b56bacb1056d0c7525a48cf64bc1b8024"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_north_insp/rgb.png",
+      "bytes": 443365,
+      "sha256": "aecbaab0f3e07d1b9b112aa1faed10f9dafbf22cf8a1d54b7e1c9969b6b2118f"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_west_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "06f7cc0d6aba48a3600180b2c9c2d5ff1862ea3ab2aa0f2120e11cac5d841e17"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_west_bay/observation_metadata.json",
+      "bytes": 1684,
+      "sha256": "f918c6861b4bb41f0fabb478dca16e2b280d8bc2162fe6ab8a95b5d2c4f4563a"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/cam_west_bay/rgb.png",
+      "bytes": 448151,
+      "sha256": "0b0e17e6a7cbc9f8ccd169a207c67123190bfb79c6c499d2da86a63caff22eaf"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_east_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "524ef443748ee269e714946e661f404d5d761c7cbb09b10de40d0d3f4de72f27"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_east_bay/observation_metadata.json",
+      "bytes": 1690,
+      "sha256": "3bd4a98ff9d3355568edb1dbc95698d2e460931f903afbabb5367570cc5cbbd3"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_east_bay/rgb.png",
+      "bytes": 516363,
+      "sha256": "0877fc1e6b73b524c2e84b981fc3e96822af4a46bab09ad4afdbe58d9156ccb5"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_north_insp/depth.npy",
+      "bytes": 921728,
+      "sha256": "bf304f20cf02164d9e4c589a49eb115b501d67169cb8f12710aed1a029780b6c"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_north_insp/observation_metadata.json",
+      "bytes": 1832,
+      "sha256": "a967af0deefcac36f27b1d6da2dee47e3e1aae58b08101906b19825e7963c85d"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_north_insp/rgb.png",
+      "bytes": 512998,
+      "sha256": "c11e16b8911f5da9a189918c89bd9d06fe79a60a57e064d6cb75779125e2a5e1"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_west_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "0d6e6fb615b5bf625ddf383ddb3fdf37cbe3ae4868288e6012c18975d00c6a08"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_west_bay/observation_metadata.json",
+      "bytes": 1688,
+      "sha256": "ea603a9fe9c6c5a0cc919ec1bf99418f521a769bacf960a5b92683a72928da1e"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/cam_west_bay/rgb.png",
+      "bytes": 492423,
+      "sha256": "6fd897d275e67b9e87b8ac159cf52ab7d8dbd6041837dcc043da4b525d7c7a9c"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_east_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "1f44442cb672fd3d048793be3011c033de867deee5e098246a51e9d74becf46a"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_east_bay/observation_metadata.json",
+      "bytes": 1698,
+      "sha256": "1db596c84c704df9e3de272e32152624cab15d37b57c696bd638285adc02f1a8"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_east_bay/rgb.png",
+      "bytes": 491215,
+      "sha256": "875e4a781d1f5a4a5d423731e569e065d9e40421234412b23e489e20d1ab0caf"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_north_insp/depth.npy",
+      "bytes": 921728,
+      "sha256": "988f8a978f52f04ef944e163cfdfcb4df0a6e779fc1a2fc9dc599ab1783f7a2b"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_north_insp/observation_metadata.json",
+      "bytes": 1840,
+      "sha256": "dd8601bc3466e7699252694247221fb277cd8dbe6d5f71659b764a2eb0494606"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_north_insp/rgb.png",
+      "bytes": 513102,
+      "sha256": "bd6c98ca76223f753e263d726e5533f63f661b73cfe2ee5c511e6475fb47700d"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_west_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "69b32eb1b65b2b323484836cd9ac5f88e53da65aaf91ed3820257c628bc56757"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_west_bay/observation_metadata.json",
+      "bytes": 1696,
+      "sha256": "d772036246b84ba4c93803563d6745a6314b751e970a004b18fb60304690dab9"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/cam_west_bay/rgb.png",
+      "bytes": 474932,
+      "sha256": "b9ca29b93f17126ab543a0e9d5f5fabee1099183841c53efedceb730eaa82673"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_east_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "b7a3462c4c59924dbd5e0651fa623fcd2a351fbde11b0043f5514cf2e13d0ba5"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_east_bay/observation_metadata.json",
+      "bytes": 1694,
+      "sha256": "5de4ff7236b185839371ce685242a21f6891f195b0b0e23a21cfad23f127bce5"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_east_bay/rgb.png",
+      "bytes": 469149,
+      "sha256": "d8290b2c106e5899eb4b2d993280bcdf5cb4367b96c607a2da4838b59a6f4bd3"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_north_insp/depth.npy",
+      "bytes": 921728,
+      "sha256": "c57bc75d960bc3949adc47a86dcce3b8a111e16ea1b3b60f4cbee19973dc69dc"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_north_insp/observation_metadata.json",
+      "bytes": 1836,
+      "sha256": "0f0e854a23b20799073076814a4ec322155a08ff9d3f4966f7ad9e4baf3eddeb"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_north_insp/rgb.png",
+      "bytes": 509825,
+      "sha256": "9a84240f161deb7d1c473ebdfeb41fd5acda3343571fc19f38344d4233b668bf"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_west_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "6cfea1b2b42f5e9b3ae1383035cea7ab63960caeb41196959502701011df7ae8"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_west_bay/observation_metadata.json",
+      "bytes": 1692,
+      "sha256": "d507edb82804a366280b01164eadded0aca9c40b7e378a32ac9f90bda4e3b56e"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/cam_west_bay/rgb.png",
+      "bytes": 465563,
+      "sha256": "4edc781f1567f05d52438cade112595888d370ac42510690e4a56044291fd11d"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cam_north_insp/depth.npy",
+      "bytes": 921728,
+      "sha256": "988f8a978f52f04ef944e163cfdfcb4df0a6e779fc1a2fc9dc599ab1783f7a2b"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cam_north_insp/observation_metadata.json",
+      "bytes": 1838,
+      "sha256": "07953cbed33f51685377edd5b74f907eb025a981a17feadfcaec075f6cf62396"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cam_north_insp/rgb.png",
+      "bytes": 513102,
+      "sha256": "bd6c98ca76223f753e263d726e5533f63f661b73cfe2ee5c511e6475fb47700d"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cam_west_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "69b32eb1b65b2b323484836cd9ac5f88e53da65aaf91ed3820257c628bc56757"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cam_west_bay/observation_metadata.json",
+      "bytes": 1694,
+      "sha256": "4a361c2d1e1c0b2705489a7339013d90e154bb8d1a5d761f828d96b3c5c65498"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cam_west_bay/rgb.png",
+      "bytes": 474932,
+      "sha256": "b9ca29b93f17126ab543a0e9d5f5fabee1099183841c53efedceb730eaa82673"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_costly_redun/depth.npy",
+      "bytes": 921728,
+      "sha256": "0ea47f44414baa78d21ceb696bad9acc84eccfe7ef5499091ae08c06165a8b80"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_costly_redun/observation_metadata.json",
+      "bytes": 1848,
+      "sha256": "e7a4751f5b5155b34f4a265469053b95b5cef255e0a0566d1ff703f208c5aa7d"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_costly_redun/rgb.png",
+      "bytes": 446017,
+      "sha256": "9e248cbaade34aeeb7f939aa3644ba9e47528f48304b8d3984818cba939b143f"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_decision_opt/depth.npy",
+      "bytes": 921728,
+      "sha256": "c53dc632dcaea708ad21d54d451c943f9ec08d7fe1d74ef3416526328954a53b"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_decision_opt/observation_metadata.json",
+      "bytes": 1844,
+      "sha256": "b0a3145c6cad8a5ee9f793688777bc850fe0ad26c120a0fcc991abeb4fa91497"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_decision_opt/rgb.png",
+      "bytes": 450193,
+      "sha256": "c752ad2c24cbbcb2eb10e3785b2657f576512a2fd183cfb5f9d92a931319b40e"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_generic_cov/depth.npy",
+      "bytes": 921728,
+      "sha256": "7bf95d9f9e8da3427880d0583d9a31c3ec58cafc7bdd8be5751a5ab00f9ff0fb"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_generic_cov/observation_metadata.json",
+      "bytes": 1837,
+      "sha256": "0bd14ed0716734f85915f640281251fcc60ddfaf70ec65500da8e1fc53078869"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_generic_cov/rgb.png",
+      "bytes": 476753,
+      "sha256": "5acecff102842e7cc3a0bee3e91184e0d9e98daa0ca7d4bc2a8fcff239cfc59f"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_useless_far/depth.npy",
+      "bytes": 921728,
+      "sha256": "52d68a4fd49fb5d30db65c5bd6264c4daefe9ffbc90ca2d4a969bec69a2e16e7"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_useless_far/observation_metadata.json",
+      "bytes": 1836,
+      "sha256": "6898cab10ad9b130941753799bfb95ce795293de2020ae50ab9aa6ce74377a1c"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/cand_useless_far/rgb.png",
+      "bytes": 464678,
+      "sha256": "29211d1091b89a5a656c95e10700b9a19ec6aa6d403963353ce45cc30c13f614"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cam_west_bay/depth.npy",
+      "bytes": 921728,
+      "sha256": "246a593890cf80f13a6856b128c19debafd771185dcebae118eb33ed6402066b"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cam_west_bay/observation_metadata.json",
+      "bytes": 1690,
+      "sha256": "c50cc45e9a98c80c59e7b40cb95e8fafc96c4c7290709ddc3c0a528c7279477c"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cam_west_bay/rgb.png",
+      "bytes": 477421,
+      "sha256": "88f4be420114f9a85f29b29a2954a0a5c78bab5ed6383c16d14dbe028ef68a8f"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cand_generic_cov/depth.npy",
+      "bytes": 921728,
+      "sha256": "16ebba262cb9f0124ca68c66a0d3ed1aad7d574f3039c23e65500039bfa8b626"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cand_generic_cov/observation_metadata.json",
+      "bytes": 1833,
+      "sha256": "3bb51d6217fdb17b1006beb230483d8661bbcba233555918d3096dabb9d4e3d9"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cand_generic_cov/rgb.png",
+      "bytes": 477301,
+      "sha256": "1d6f2ba8e7712dc60fc8e41d4d73ff0ceb1bd8554b2082d94d62e4cf983ab504"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cand_useless_far/depth.npy",
+      "bytes": 921728,
+      "sha256": "1eb4645af8ee1bc9893010698ff5956f6cf25669c76cd7eb2e1890b606f44e64"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cand_useless_far/observation_metadata.json",
+      "bytes": 1832,
+      "sha256": "3c575ebb91088c36900a42958ea6fbc7a73ff81db7166630906f9779daa0b336"
+    },
+    {
+      "path": "sealed_final/observations/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/cand_useless_far/rgb.png",
+      "bytes": 464730,
+      "sha256": "7509eb8a9fa3107dacb81b2cb53a2c5c27c6f7dc5b0e355a9fdc19bcc5b77581"
+    },
+    {
+      "path": "sealed_final/operational/all_scenarios_manifest.json",
+      "bytes": 38584,
+      "sha256": "391bdd48975a5a5e9b770a7eb73241ab60ba8913391a7bec97280d6b700de65e"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__01_feasible_baseline/cam_east_bay.json",
+      "bytes": 112371,
+      "sha256": "ebc8e33967f9bdfbe083461c4fc6a8056731b8ed0dc87c118273cb91d5a51306"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__01_feasible_baseline/cam_north_insp.json",
+      "bytes": 111022,
+      "sha256": "5fd9958a473cf7605680a0233db9fae3c8cbc7ffed7c034593765a3ee5cf226d"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__01_feasible_baseline/cam_west_bay.json",
+      "bytes": 113657,
+      "sha256": "00a2f32f3c4f1c4a9039d7580a7fa255bf4250067abf74919763b36c955ac5ae"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__02_collective_blocking/cam_east_bay.json",
+      "bytes": 111146,
+      "sha256": "4b46677560d9eab48e05ad4c3e1c65ab5e38570979725f9c120a12648fbcee93"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__02_collective_blocking/cam_north_insp.json",
+      "bytes": 108987,
+      "sha256": "ced18358bc3128e1eb66113cb39dce00695a03a7ebae95c183e7b0b63006295a"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__02_collective_blocking/cam_west_bay.json",
+      "bytes": 110685,
+      "sha256": "b09d983c9dc844bdd0cec6dce1c3534a31193dc8768b685880d61f84b4f7291e"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__03_irreversible_sequencing/cam_east_bay.json",
+      "bytes": 112059,
+      "sha256": "ffbf8f81a312807b0f8e4076e1b0bd28ab2034c46a2a946c473d21b80351ec35"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__03_irreversible_sequencing/cam_north_insp.json",
+      "bytes": 109079,
+      "sha256": "be37734501cc147c65136d52cd5b0bd58c1727bf64555a77488e225c7604b1d0"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__03_irreversible_sequencing/cam_west_bay.json",
+      "bytes": 112079,
+      "sha256": "ef234d75ea7e58ec3987adc364dee2352bcc810536d59a9b476c138a5df5e118"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__04_temporary_obstruction/cam_east_bay.json",
+      "bytes": 112239,
+      "sha256": "7812c8a2e99eccba5c1cd690899be882dad35c43192c62a54fc533977f1c7540"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__04_temporary_obstruction/cam_north_insp.json",
+      "bytes": 110889,
+      "sha256": "71955745513a613ed91a3ab3efe765bab9d69f22e83fecc07a04df09f151b1b9"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__04_temporary_obstruction/cam_west_bay.json",
+      "bytes": 112579,
+      "sha256": "6553aa769c4d73d658f1970b3a7831d3a18e1416b7ddeec266c8d50e33ace672"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__05_partial_obs_resolvable/cam_north_insp.json",
+      "bytes": 109056,
+      "sha256": "388cf2b1bcb4ef1f41bf5309980de5fc646451368377870a6b15f51e9f6ce503"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__05_partial_obs_resolvable/cam_west_bay.json",
+      "bytes": 112056,
+      "sha256": "8ccfe4eba7b887c765eecebf565b682183fa5fbdd7495a917ae147a9d2cdb133"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__05_partial_obs_resolvable/cand_costly_redun.json",
+      "bytes": 110778,
+      "sha256": "a9347dcf6113c0c55519464324dddd07fb7c4530c6ed8ab435a8bb55d8cff966"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__05_partial_obs_resolvable/cand_decision_opt.json",
+      "bytes": 111054,
+      "sha256": "7b4cce2e806fcf8931aa874c2e1012759f1d8a7b3db24e898903dc9ff470d303"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__05_partial_obs_resolvable/cand_generic_cov.json",
+      "bytes": 109846,
+      "sha256": "62f06ef0b3beeec3226fe4792923d0120c923ce440c0202b42f365846fe94e2b"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__05_partial_obs_resolvable/cand_useless_far.json",
+      "bytes": 108303,
+      "sha256": "8d4261bf3715f2dd67518f11e433d71df77569a09457aa3eda8e6708c0eff365"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__06_unresolvable_sensing/cam_west_bay.json",
+      "bytes": 112104,
+      "sha256": "65d1dde32783d4de89c6bbecd0176feeecd66de85ebbd840809164a37ef9dd88"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__06_unresolvable_sensing/cand_generic_cov.json",
+      "bytes": 109726,
+      "sha256": "59a57e3a3320fdd00c96e778edb94008e054a6bd326da3614ccb98b313656d63"
+    },
+    {
+      "path": "sealed_final/operational/captures/offshore_skid_bay__06_unresolvable_sensing/cand_useless_far.json",
+      "bytes": 108255,
+      "sha256": "7eb0238b200393e7453c440b2dc783c9a9425e6a4af422253204881359362a79"
+    },
+    {
+      "path": "sealed_final/operational/manifest.json",
+      "bytes": 13918,
+      "sha256": "29ec987cfbed4b9aef8fb26e6c6c82510e8ce1d2a8e6ad3b7d4cb0064c33b668"
+    },
+    {
+      "path": "sealed_final/reference/offshore_skid_bay/offshore_skid_bay__01_feasible_baseline/reference_scene.json",
+      "bytes": 4557,
+      "sha256": "fe707171e9b4e8c4be89b002b63a2b219499485a615fb737c54378bc563dae4e"
+    },
+    {
+      "path": "sealed_final/reference/offshore_skid_bay/offshore_skid_bay__02_collective_blocking/reference_scene.json",
+      "bytes": 5670,
+      "sha256": "fa76846e2b588a8c8d2419281f043b9d64de3294f2d66d85afe626bc3d7b8b76"
+    },
+    {
+      "path": "sealed_final/reference/offshore_skid_bay/offshore_skid_bay__03_irreversible_sequencing/reference_scene.json",
+      "bytes": 5119,
+      "sha256": "d67950dc7ad557eaa793960ddc1d1c4078abe579b54cc29332c2e1ca6c6bc003"
+    },
+    {
+      "path": "sealed_final/reference/offshore_skid_bay/offshore_skid_bay__04_temporary_obstruction/reference_scene.json",
+      "bytes": 5124,
+      "sha256": "ec204623133d7ce40928314b2d2e864d4f8e7ad95e58ef0aeefd4237f73a7cb1"
+    },
+    {
+      "path": "sealed_final/reference/offshore_skid_bay/offshore_skid_bay__05_partial_obs_resolvable/reference_scene.json",
+      "bytes": 5118,
+      "sha256": "8436129c624a57d5fc7262ece7a91096072a0d0af9fcf226d797bc1a639fd269"
+    },
+    {
+      "path": "sealed_final/reference/offshore_skid_bay/offshore_skid_bay__06_unresolvable_sensing/reference_scene.json",
+      "bytes": 5670,
+      "sha256": "1677b38d0b65416f171404685f0df1dec07e6b403dad1557f5e5325c7b17daa1"
+    },
+    {
+      "path": "sealed_final_spec.py",
+      "bytes": 19918,
+      "sha256": "49a6cd267903a23ed20e39768eae3e8aef3ec5b131bad636d227a9484a8d5232"
+    }
+  ]
+}

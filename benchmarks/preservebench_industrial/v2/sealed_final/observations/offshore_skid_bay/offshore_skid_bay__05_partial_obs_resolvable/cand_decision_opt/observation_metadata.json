@@ -1,0 +1,98 @@
+{
+  "observation_id": "offshore_skid_bay__05_partial_obs_resolvable__cand_decision_opt",
+  "scenario_id": "offshore_skid_bay__05_partial_obs_resolvable",
+  "env_id": "offshore_skid_bay",
+  "camera_id": "cand_decision_opt",
+  "is_candidate_offer": true,
+  "acquisition_cost": 1.0,
+  "synthetic_notice": "Synthetic Blender Cycles observation for sealed_final.",
+  "resolution_px": {
+    "width": 640,
+    "height": 360
+  },
+  "intrinsics_matrix_K": [
+    [
+      381.3611496301472,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      381.3611496301472,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_to_camera": [
+    [
+      0.049937616943892205,
+      -0.9987523388778446,
+      0.0,
+      2.1722863370593126
+    ],
+    [
+      -0.2570413792300275,
+      -0.012852068961501368,
+      -0.9663149350428845,
+      3.73216050098899
+    ],
+    [
+      0.9651093014666733,
+      0.048255465073333635,
+      -0.2573624803911129,
+      -5.853387913395373
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_to_site": [
+    [
+      0.049937616943892205,
+      -0.2570413792300275,
+      0.9651093014666733,
+      6.5
+    ],
+    [
+      -0.9987523388778446,
+      -0.012852068961501368,
+      0.048255465073333635,
+      2.5
+    ],
+    [
+      0.0,
+      -0.9663149350428845,
+      -0.2573624803911129,
+      2.1
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "perturbations": {
+    "noise_sigma_m": 0.004,
+    "dropout_rate": 0.02,
+    "calib_jitter_rad": 0.0,
+    "light_scale": 1.0
+  },
+  "files": {
+    "rgb_png": {
+      "path": "rgb.png",
+      "sha256": "c752ad2c24cbbcb2eb10e3785b2657f576512a2fd183cfb5f9d92a931319b40e"
+    },
+    "depth_npy": {
+      "path": "depth.npy",
+      "sha256": "c53dc632dcaea708ad21d54d451c943f9ec08d7fe1d74ef3416526328954a53b"
+    }
+  }
+}
