@@ -126,15 +126,24 @@ class EvidenceHistory:
             return revision
 
     def snapshot(self, *, valid_at: datetime, known_at: datetime) -> Snapshot:
-        valid, known = _time(valid_at), _time(known_at)
-        selected: dict[str, Revision] = {}
         with closing(self._connect()) as db, db:
-            for _, revision in self._read(db):
-                if revision.recorded_at <= known and revision.valid_from <= valid:
-                    incumbent = selected.get(revision.logical_id)
-                    # An older effective observation arriving late cannot replace a newer one.
-                    if incumbent is None or incumbent.valid_from <= revision.valid_from:
-                        selected[revision.logical_id] = revision
+            return self.snapshot_in_transaction(db, valid_at=valid_at, known_at=known_at)
+
+    def snapshot_in_transaction(
+        self, db: sqlite3.Connection, *, valid_at: datetime, known_at: datetime | None = None
+    ) -> Snapshot:
+        valid = _time(valid_at)
+        entries = self._read(db)
+        known = _time(known_at or datetime.now(UTC))
+        if known_at is None and entries:
+            known = max(known, entries[-1][1].recorded_at)
+        selected: dict[str, Revision] = {}
+        for _, revision in entries:
+            if revision.recorded_at <= known and revision.valid_from <= valid:
+                incumbent = selected.get(revision.logical_id)
+                # A delayed older observation cannot replace a newer effective state.
+                if incumbent is None or incumbent.valid_from <= revision.valid_from:
+                    selected[revision.logical_id] = revision
         return Snapshot(
             valid_at=valid,
             known_at=known,

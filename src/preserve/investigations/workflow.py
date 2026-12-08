@@ -1,7 +1,11 @@
 """Persist evidence-bound investigations without rewriting historical decisions."""
 
+import sqlite3
 from contextlib import closing
 from datetime import datetime
+from typing import Any
+
+from pydantic import SerializerFunctionWrapHandler, model_serializer
 
 from preserve.mcp.server import certify_project_decision
 from preserve.project.certificate import SealedCertificate
@@ -10,7 +14,9 @@ from preserve.schemas import EvidenceReference, SpatialWorldState
 from preserve.schemas.base import Contract
 from preserve.temporal import TemporalSimulator
 
+from .audit import audit_numbers
 from .history import EvidenceHistory, Snapshot
+from .proof import InvestigationInputs, InvestigationProof, build_proof
 
 
 class Investigation(Contract):
@@ -19,6 +25,15 @@ class Investigation(Contract):
     world: SpatialWorldState
     scheduled_worlds: tuple[SpatialWorldState, ...]
     certificate: SealedCertificate
+    proof: InvestigationProof | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        # Preserve hashes of previously stored investigations.
+        data: dict[str, Any] = handler(self)
+        if self.proof is None:
+            data.pop("proof", None)
+        return data
 
 
 def audit_investigation(run: Investigation) -> tuple[str, ...]:
@@ -41,7 +56,17 @@ def audit_investigation(run: Investigation) -> tuple[str, ...]:
     for citation in certificate.citations:
         if citation.sha256 is None or source_by_id.get(citation.evidence_id) != citation:
             issues.append(f"Unsupported or unhashed certificate citation: {citation.evidence_id}")
-    return tuple(issues)
+    if run.proof is not None:
+        receipt = certificate.independent_verification
+        schedule = receipt.schedule if receipt else run.context.schedule
+        if (
+            run.proof.world_sha256 != canonical_sha(run.world)
+            or run.proof.snapshot_sha256 != run.snapshot.digest
+            or run.proof.certificate_sha256 != envelope.certificate_sha256
+            or run.proof.schedule_sha256 != canonical_sha(schedule)
+        ):
+            issues.append("Proof envelope does not bind the stored investigation inputs.")
+    return (*issues, *audit_numbers(run.context, certificate))
 
 
 class Investigations:
@@ -60,6 +85,7 @@ class Investigations:
         valid_at: datetime,
         known_at: datetime,
         timeout_s: float = 30,
+        inputs: InvestigationInputs | None = None,
     ) -> tuple[str, Investigation]:
         snapshot = self.history.snapshot(valid_at=valid_at, known_at=known_at)
         world = snapshot.fuse(context.fusion)
@@ -81,6 +107,7 @@ class Investigations:
             scheduled_worlds=scheduled,
             certificate=certificate,
         )
+        run = run.model_copy(update={"proof": build_proof(run, inputs or InvestigationInputs())})
         issues = audit_investigation(run)
         if issues:
             raise ValueError(" ".join(issues))
@@ -93,7 +120,11 @@ class Investigations:
 
     def read(self, digest: str) -> Investigation:
         with closing(self.history._connect()) as db:
-            row = db.execute("SELECT body FROM investigations WHERE digest=?", (digest,)).fetchone()
+            return self.read_in_transaction(db, digest)
+
+    @staticmethod
+    def read_in_transaction(db: sqlite3.Connection, digest: str) -> Investigation:
+        row = db.execute("SELECT body FROM investigations WHERE digest=?", (digest,)).fetchone()
         if row is None:
             raise KeyError(digest)
         run = Investigation.model_validate_json(row[0])
