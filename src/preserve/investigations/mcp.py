@@ -31,11 +31,16 @@ def build_server(database: Path) -> FastMCP:
         logical_id: str,
         action: Action,
         valid_from: datetime,
-        observation: SpatialObservation | None = None,
+        observation_json: str | None = None,
         valid_until: datetime | None = None,
         supersedes: str | None = None,
     ) -> Revision:
         """Record site evidence using the server's transaction clock."""
+        observation = (
+            SpatialObservation.model_validate_json(observation_json)
+            if observation_json is not None
+            else None
+        )
         return history.append(
             logical_id,
             action=action,
@@ -52,18 +57,20 @@ def build_server(database: Path) -> FastMCP:
 
     @server.tool
     def run_evidence_investigation(
-        context: ProjectContext, valid_at: datetime, known_at: datetime
+        context_json: str, valid_at: datetime, known_at: datetime
     ) -> InvestigationReceipt:
         """Run conservative fusion and the existing advisory decision pipeline."""
-        digest, investigation = investigations.run(context, valid_at=valid_at, known_at=known_at)
+        digest, investigation = investigations.run(
+            ProjectContext.model_validate_json(context_json), valid_at=valid_at, known_at=known_at
+        )
         return InvestigationReceipt(digest=digest, investigation=investigation)
 
     @server.tool
-    def check_investigation_staleness(
-        digest: str, context: ProjectContext, known_at: datetime
-    ) -> bool:
+    def check_investigation_staleness(digest: str, context_json: str, known_at: datetime) -> bool:
         """Check whether the evidence or project records have changed."""
-        return investigations.stale(digest, context=context, known_at=known_at)
+        return investigations.stale(
+            digest, context=ProjectContext.model_validate_json(context_json), known_at=known_at
+        )
 
     @server.tool
     def ask_evidence_investigation(digest: str, question: str) -> Answer:
