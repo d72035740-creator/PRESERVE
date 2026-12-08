@@ -417,19 +417,48 @@ def main() -> None:
         f"| UI Ready: {caps.ready} | Kaya AI Grand Challenge 2026 Track 02"
     )
 
-    views: tuple[str, ...] = ("Competition scenes", "Engineering workspace", "Judge 90s Demo")
-    if os.getenv("PRESERVE_JUDGE_MODE") == "1":
-        views = ("Judge 90s Demo", "Competition scenes", "Engineering workspace")
+    views: tuple[str, ...] = (
+        "Overview",
+        "Spatial Intelligence",
+        "Future Accessibility",
+        "Active Perception",
+        "Schedule Repair",
+        "Physical Verification",
+        "Evidence & Review",
+        "Scientific Results",
+        "Competition scenes",
+        "Engineering workspace",
+    )
     if os.getenv("PRESERVE_INDUSTRIAL_REPORT"):
         views = (*views, "Industrial evidence")
     database = os.getenv("PRESERVE_INVESTIGATION_DB")
     if database:
         views = (*views, "Evidence investigations")
-    view = st.sidebar.radio("Workspace", views)
-    if view == "Judge 90s Demo":
-        from ui.judge_demo import render_judge_demo
+    view = st.sidebar.radio("Navigation", views)
 
-        render_judge_demo()
+    from ui.command_center import (
+        render_active_perception,
+        render_evidence_and_review,
+        render_future_accessibility,
+        render_overview,
+        render_physical_verification,
+        render_schedule_repair,
+        render_scientific_results,
+        render_spatial_intelligence,
+    )
+
+    dispatch = {
+        "Overview": render_overview,
+        "Spatial Intelligence": render_spatial_intelligence,
+        "Future Accessibility": render_future_accessibility,
+        "Active Perception": render_active_perception,
+        "Schedule Repair": render_schedule_repair,
+        "Physical Verification": render_physical_verification,
+        "Evidence & Review": render_evidence_and_review,
+        "Scientific Results": render_scientific_results,
+    }
+    if view in dispatch:
+        dispatch[view]()
         return
     if view == "Evidence investigations" and database:
         from ui.investigation import render_investigation

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T13:32:47.204163+00:00",
+  "generated_at_utc": "2026-12-08T15:08:08.461120+00:00",
   "industrial_p0_demo": {
     "project_id": "preserve-industrial-p0",
     "evidence_origin": "industrial_testbed/observations (P0 Blender Cycles renders)",
@@ -22,8 +22,8 @@
     "project_id": "preserve-switchgear-p2-synthetic",
     "evidence_origin": "Synthetic 2-corridor switchgear fixture (self-contained, no P0 mixing)",
     "database_path": "submission/evidence/competition_demo.sqlite",
-    "investigation_sha256": "ca26a3aff76c424b91840449c1ae0c787e6a840f6d77761eb62aadb034fe8c6e",
-    "certificate_sha256": "3956c3850313e38b6f7f8f709e6c9973df967f963fc86219cfbf419a40091212",
+    "investigation_sha256": "218d7f8222e10ba5317e92ee50d03577ecb39574c3bfe1cbe908faba861fd599",
+    "certificate_sha256": "8ca17ec5fd6990199b2338f980a738be128f0714d5379fa840a96fc52510d8c5",
     "certificate_status": "pending_approval",
     "evidence_confidence_score": 80,
     "approval": "pending",
@@ -55,10 +55,10 @@
     "unresolved_obligations": [
       "A rated transport configuration and registered support survey are required."
     ],
-    "proposal_id": "15c092156260315852ad3bd3b57d36158b5146d68979ead4b352c8460efa5a19",
+    "proposal_id": "c4a31dc332b4f2a0e4d771aabf01863532f618a8da4bbaa2d090111b8ea724b4",
     "proposal_state": "pending_review",
     "approval_attempt_rejected": "transport must be independently verified before approval",
     "credentials_notice": "Local demonstration credentials only (non-production)."
   },
-  "bundle_sha256": "dbd7c914768aeb9748a3c5c8dcd5dcaf6889c67bcc419099ff4e538ba4a3fe8a"
+  "bundle_sha256": "59323adf202f6fccf9a73e85667ac19daa6d180b4a30395d9062a25903ebe92d"
 }

@@ -445,8 +445,37 @@ def _run_synthetic_p2_demo(db_file: Path) -> dict[str, Any]:
     }
 
 
-def run_demo(db_path: Path | None = None) -> dict[str, Any]:
-    db_file = db_path or Path("submission/evidence/competition_demo.sqlite")
+def validate_demo_bundle(bundle: dict[str, Any]) -> tuple[bool, str]:
+    """Verify bundle_sha256 and confirm the referenced investigation exists in SQLite."""
+    expected_sha = bundle.get("bundle_sha256")
+    if not isinstance(expected_sha, str) or len(expected_sha) != 64:
+        return False, "Missing or malformed bundle_sha256."
+    payload = {k: v for k, v in bundle.items() if k != "bundle_sha256"}
+    actual_sha = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    if actual_sha != expected_sha:
+        return False, "Bundle SHA-256 integrity check failed."
+    p2 = bundle.get("synthetic_p2_demo")
+    if not isinstance(p2, dict):
+        return False, "Missing synthetic_p2_demo section."
+    db_path = Path(str(p2.get("database_path", "")))
+    inv_sha = str(p2.get("investigation_sha256", ""))
+    if not db_path.is_file() or len(inv_sha) != 64:
+        return False, f"Missing investigation database ({db_path}) or digest."
+    try:
+        Investigations(EvidenceHistory(db_path)).read(inv_sha)
+    except (KeyError, ValueError, OSError) as exc:
+        return False, f"Investigation {inv_sha[:12]} unavailable in {db_path}: {exc}"
+    return True, "ok"
+
+
+def run_demo(db_path: Path | None = None, *, output_dir: Path | None = None) -> dict[str, Any]:
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        db_file = output_dir / "competition_demo.sqlite"
+    else:
+        db_file = db_path or Path("submission/evidence/competition_demo.sqlite")
     p0_demo = _run_industrial_p0_demo()
     p2_demo = _run_synthetic_p2_demo(db_file)
     payload: dict[str, Any] = {
@@ -457,6 +486,10 @@ def run_demo(db_path: Path | None = None) -> dict[str, Any]:
     payload["bundle_sha256"] = hashlib.sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
+    if output_dir is not None:
+        (output_dir / "competition_demo_bundle.json").write_text(
+            json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+        )
     return payload
 
 
