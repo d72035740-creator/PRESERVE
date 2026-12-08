@@ -40,8 +40,12 @@ class Snapshot(Contract):
         return tuple(canonical_sha(revision) for revision in self.revisions)
 
     def fuse(self, config: FusionConfig) -> SpatialWorldState:
-        observations = tuple(r.observation for r in self.revisions if r.observation is not None)
-        return ConservativeFusion(config).fuse(observations)
+        fusion = ConservativeFusion(config)
+        world = None
+        for revision in self.revisions:
+            if revision.observation is not None:
+                world = fusion.fuse((revision.observation,), prior=world)
+        return world if world is not None else fusion.fuse(())
 
 
 class EvidenceHistory:

@@ -6,7 +6,7 @@ from datetime import datetime
 from preserve.mcp.server import certify_project_decision
 from preserve.project.certificate import SealedCertificate
 from preserve.project.context import ProjectContext, canonical_sha, resolve_context
-from preserve.schemas import SpatialWorldState
+from preserve.schemas import EvidenceReference, SpatialWorldState
 from preserve.schemas.base import Contract
 from preserve.temporal import TemporalSimulator
 
@@ -19,6 +19,29 @@ class Investigation(Contract):
     world: SpatialWorldState
     scheduled_worlds: tuple[SpatialWorldState, ...]
     certificate: SealedCertificate
+
+
+def audit_investigation(run: Investigation) -> tuple[str, ...]:
+    """Check certificate identity, world linkage and declared source references."""
+    envelope = run.certificate
+    certificate = envelope.certificate
+    issues = []
+    if canonical_sha(certificate) != envelope.certificate_sha256:
+        issues.append("Certificate digest mismatch.")
+    if canonical_sha(run.context) != certificate.context_sha256:
+        issues.append("Certificate project context mismatch.")
+    if certificate.world_id is not None and (
+        certificate.world_id != run.world.world_id or certificate.world_version != run.world.version
+    ):
+        issues.append("Certificate fused world mismatch.")
+    source_by_id: dict[str, EvidenceReference] = {}
+    for source in (*resolve_context(run.context).citations, *run.world.evidence):
+        if source_by_id.setdefault(source.evidence_id, source) != source:
+            issues.append(f"Conflicting project or world evidence: {source.evidence_id}")
+    for citation in certificate.citations:
+        if citation.sha256 is None or source_by_id.get(citation.evidence_id) != citation:
+            issues.append(f"Unsupported or unhashed certificate citation: {citation.evidence_id}")
+    return tuple(issues)
 
 
 class Investigations:
@@ -58,6 +81,9 @@ class Investigations:
             scheduled_worlds=scheduled,
             certificate=certificate,
         )
+        issues = audit_investigation(run)
+        if issues:
+            raise ValueError(" ".join(issues))
         digest = canonical_sha(run)
         with closing(self.history._connect()) as db, db:
             db.execute(
