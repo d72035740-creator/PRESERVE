@@ -58,11 +58,13 @@ Evaluated using actual P1 `external.py` loader, `ConservativeFusion`, `LatticeMo
 
 Historical diagnostic preserved at `benchmarks/preservebench_industrial/v3/results/p1_disclosed_evaluation_historical.json`.
 
-### Missing-Depth Robustness (`max_cell_dropout_fraction=0.05`)
+### Conservative Verification & Negative Findings (No Dropout Relaxation)
 
-- `observe_registered_depth` preserves `max_cell_dropout_fraction=0.0` by default. With `0.05` enabled on `v3/`, isolated missing-depth pixels (`<=5%`, `>=9` floor-band pixels, `0` non-floor hits) are tolerated while thin valid obstacles and `>5%` dropouts remain rejected (`test_missing_depth_dropout_tolerance_preserves_safety_invariants`).
-- On the `36` industrial scenarios, overall `abstention_rate` remained `0.8889` (`false_feasible_rate = 0.0`) because 3 sparse cameras leave occluded corridor cells unobserved.
+- Certified `observe_registered_depth` preserves strict `0.0` missing-depth dropout tolerance: any unsupported or missing-depth pixel inside a cell's projected bounding box keeps that cell `UNKNOWN` (`test_missing_depth_always_preserves_unknown`).
+- On the `36` disclosed `v3` scenarios, conservative fusion with 3 sparse cameras yields `0.8889` abstention (`32/36` `UNKNOWN`), `0/12` blocking sets, and `0.0000` false-feasible rate.
+- In the P1 active-perception comparison (`6` calibrated episodes), `counterfactual_value` resolved `0/6` at lower cost (`4.7`), while `maximum_coverage` (`8.2`) and `uncertainty_reduction` (`7.6`) each resolved `1/6`. **We do not claim counterfactual acquisition outperformed competing policies in the disclosed `v3` evaluation**, nor do we claim industrial physical transport feasibility (`UNRESOLVED` without rated support survey & transport spec).
 
-### 12-Step Competition Demonstration Bundle
+### Separated Competition Demonstrations (`scripts/run_competition_demo.py`)
 
-`scripts/run_competition_demo.py` executed all 12 competition steps against P0 observations and P2 `Investigations` + `ProposalReview` (`submission/evidence/competition_demo_bundle.json`, `bundle_sha256: 1100b3665356c0ad7ba43b7f41e4b16685f2486849538b188d94f0c3a1671c70`), demonstrating backend rejection of approval when physical transport is `UNRESOLVED`.
+- **Demonstration 1 — P0 Industrial Observation Replay (`preserve-industrial-p0`)**: Executes actual P0 Blender observations (`industrial_testbed/observations/scene_01..scene_06`) under conditional 100mm planar projection (`scene_01..03`: `FEASIBLE_UNDER_MODEL`; `scene_04`, `scene_05`, `scene_06`: `UNKNOWN`; `CounterfactualDVNBV`: `cam_05_resolving_viewpoint`; physical transport: `UNRESOLVED`).
+- **Demonstration 2 — P2 Synthetic Switchgear Investigation (`preserve-switchgear-p2-synthetic`)**: Executes the self-contained synthetic 2-corridor investigation (`minimal_cut_sets: [['wall-A', 'wall-B']]`, independent schedule replay `minimum_clearance_m = 0.0375 m`, physical transport `UNRESOLVED`) and persists a live `pending_review` proposal in `ProposalReview` (`submission/evidence/competition_demo.sqlite`) demonstrating backend rejection of approval (`"transport must be independently verified before approval"`).

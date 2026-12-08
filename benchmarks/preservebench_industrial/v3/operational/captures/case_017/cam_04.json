@@ -1590,7 +1590,7 @@
       ],
       [
         "OCCUPIED",
-        "FREE",
+        "UNKNOWN",
         "UNKNOWN",
         "UNKNOWN",
         "UNKNOWN",
@@ -1729,7 +1729,7 @@
       "unobserved:27:1:48",
       "unobserved:28:1:48",
       "unobserved:29:1:48",
-      "unobserved:30:2:48",
+      "unobserved:30:1:48",
       "unobserved:31:4:48"
     ],
     "empirical_error_m": 0.0074719595161032845,

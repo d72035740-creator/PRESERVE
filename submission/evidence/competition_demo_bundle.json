@@ -1,102 +1,64 @@
 {
-  "generated_at_utc": "2026-12-08T13:09:16.494565+00:00",
-  "database_path": "submission/evidence/competition_demo.sqlite",
-  "step_count": 12,
-  "steps": [
-    {
-      "step": 1,
-      "title": "Initial delivery accessible",
-      "verdict": "FEASIBLE_UNDER_MODEL"
-    },
-    {
-      "step": 2,
-      "title": "Individual activities preserve access",
-      "wall_a_only": "FEASIBLE_UNDER_MODEL",
-      "wall_b_only": "FEASIBLE_UNDER_MODEL"
-    },
-    {
-      "step": 3,
-      "title": "Combined effect removes access",
-      "verdict": "UNKNOWN"
-    },
-    {
-      "step": 4,
-      "title": "Collective causal obstruction discovered",
-      "minimal_cut_sets": []
-    },
-    {
-      "step": 5,
-      "title": "Missing physical evidence identified",
-      "occluded_verdict": "UNKNOWN",
-      "unknown_cells": 3043,
-      "physical_transport_verdict": "UNRESOLVED"
-    },
-    {
-      "step": 6,
-      "title": "Counterfactual observation recommended",
-      "recommended_camera": "cam_05_resolving_viewpoint",
-      "ranked_count": 1,
-      "net_decision_value": 23.2188
-    },
-    {
-      "step": 7,
-      "title": "Selected rendered observation updates decision",
-      "selected_observation_id": "scene_06_resolving_observation__cam_05_resolving_viewpoint",
-      "rgb_sha256": "23a01be4657cf4d42d471cb7e05d263936b51609c6715ffd3c565232dc8537a8",
-      "depth_sha256": "c6bb7e280b8346b0a96c21b3769b77c853c213c0ca10cdec362e8741982b439b",
-      "updated_verdict": "UNKNOWN"
-    },
-    {
-      "step": 8,
-      "title": "Optimized schedule repair computed",
-      "repaired_activities": [
-        {
-          "activity_id": "wall-A",
-          "start_s": 5
-        },
-        {
-          "activity_id": "wall-B",
-          "start_s": 15
-        },
-        {
-          "activity_id": "delivery",
-          "start_s": 0
-        }
+  "generated_at_utc": "2026-12-08T13:32:47.204163+00:00",
+  "industrial_p0_demo": {
+    "project_id": "preserve-industrial-p0",
+    "evidence_origin": "industrial_testbed/observations (P0 Blender Cycles renders)",
+    "planar_mode": "conditional_planar_support (100mm floor band, excluding 80mm pad)",
+    "baseline_verdict": "FEASIBLE_UNDER_MODEL",
+    "wall_a_only_verdict": "FEASIBLE_UNDER_MODEL",
+    "wall_b_only_verdict": "FEASIBLE_UNDER_MODEL",
+    "collective_blocking_verdict": "UNKNOWN",
+    "occluded_verdict": "UNKNOWN",
+    "occluded_unknown_cells": 3043,
+    "recommended_camera": "cam_05_resolving_viewpoint",
+    "net_decision_value": 23.2188,
+    "selected_observation_id": "scene_06_resolving_observation__cam_05_resolving_viewpoint",
+    "selected_rgb_sha256": "23a01be4657cf4d42d471cb7e05d263936b51609c6715ffd3c565232dc8537a8",
+    "selected_depth_sha256": "c6bb7e280b8346b0a96c21b3769b77c853c213c0ca10cdec362e8741982b439b",
+    "post_acquisition_verdict": "UNKNOWN",
+    "physical_transport_verdict": "UNRESOLVED"
+  },
+  "synthetic_p2_demo": {
+    "project_id": "preserve-switchgear-p2-synthetic",
+    "evidence_origin": "Synthetic 2-corridor switchgear fixture (self-contained, no P0 mixing)",
+    "database_path": "submission/evidence/competition_demo.sqlite",
+    "investigation_sha256": "ca26a3aff76c424b91840449c1ae0c787e6a840f6d77761eb62aadb034fe8c6e",
+    "certificate_sha256": "3956c3850313e38b6f7f8f709e6c9973df967f963fc86219cfbf419a40091212",
+    "certificate_status": "pending_approval",
+    "evidence_confidence_score": 80,
+    "approval": "pending",
+    "project_sha256": "be8c37a387fa3c52f938841a67b62d12af8852b635c207d13b053a3ec5ff1a82",
+    "minimal_cut_sets": [
+      [
+        "wall-A",
+        "wall-B"
       ]
-    },
-    {
-      "step": 9,
-      "title": "Independent verification checks repair",
-      "verifier_id": "independent-schedule-replay",
-      "minimum_clearance_m": 0.03749999900000009
-    },
-    {
-      "step": 10,
-      "title": "Physical transport limitations remain explicit",
-      "physical_verdict": "UNRESOLVED",
-      "planar_clearance_m": 0.03749999900000009,
-      "unresolved_obligations": [
-        "A rated transport configuration and registered support survey are required."
-      ]
-    },
-    {
-      "step": 11,
-      "title": "Evidence-backed proposal generated",
-      "investigation_sha256": "7055212f451bd535637677bfbd8c6495471513bb99bcbdcac057c3f60bd4d468",
-      "certificate_sha256": "4965610371a5532221d5f7c3a229bad39c285212deae6fb78c68f135d501188c",
-      "evidence_confidence_score": 80,
-      "approval": "pending",
-      "project_sha256": "941e80f678f8b53a19340729b4934c0dd70152b6ce9f28756e588e266a79810d"
-    },
-    {
-      "step": 12,
-      "title": "Authorized ProposalReview enforces physical transport gate",
-      "proposal_id": "0f16af5fcccccb6055f00023d531d50b6a984641b14ca473935f32af0b5ce746",
-      "approval_attempt_rejected": "transport must be independently verified before approval",
-      "recorded_state": "revision_requested",
-      "reviewer_actor": "demo_reviewer",
-      "recorded_at": "2026-12-08T13:09:16.467934+00:00"
-    }
-  ],
-  "bundle_sha256": "1100b3665356c0ad7ba43b7f41e4b16685f2486849538b188d94f0c3a1671c70"
+    ],
+    "repaired_schedule": [
+      {
+        "activity_id": "wall-A",
+        "start_s": 5
+      },
+      {
+        "activity_id": "wall-B",
+        "start_s": 15
+      },
+      {
+        "activity_id": "delivery",
+        "start_s": 0
+      }
+    ],
+    "verifier_id": "independent-schedule-replay",
+    "minimum_clearance_m": 0.03749999900000009,
+    "physical_transport_verdict": "UNRESOLVED",
+    "planar_clearance_m": 0.03749999900000009,
+    "unresolved_obligations": [
+      "A rated transport configuration and registered support survey are required."
+    ],
+    "proposal_id": "15c092156260315852ad3bd3b57d36158b5146d68979ead4b352c8460efa5a19",
+    "proposal_state": "pending_review",
+    "approval_attempt_rejected": "transport must be independently verified before approval",
+    "credentials_notice": "Local demonstration credentials only (non-production)."
+  },
+  "bundle_sha256": "dbd7c914768aeb9748a3c5c8dcd5dcaf6889c67bcc419099ff4e538ba4a3fe8a"
 }

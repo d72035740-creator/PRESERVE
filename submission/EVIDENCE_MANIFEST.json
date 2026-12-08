@@ -59,16 +59,16 @@
     }
   ],
   "submission/evidence/competition_demo_bundle.json": {
-    "bytes": 3309,
-    "sha256": "fedb3763280761a8c344ddf63dccf99b4277abf87901211a8576b47d94382e1b"
+    "bytes": 2721,
+    "sha256": "64b47217f2d1272a6cfca634ea0194c3fb651d44a299bd5324e6eb53ad77875e"
   },
   "benchmarks/preservebench_industrial/v3/results/p1_disclosed_evaluation.json": {
     "bytes": 33195,
     "sha256": "32b3fb9094df12bab378a8a71e5f3200dbba3b83f58de5a36fc902487efac375"
   },
   "submission/evidence/competition_demo.sqlite": {
-    "bytes": 143360,
-    "sha256": "569628698f7220ab635dbfe1ae8b3c016e350d1cceaa519082d1b5c285221802"
+    "bytes": 106496,
+    "sha256": "00c5b7be4ab17924bbfc1fe2b5cb70307af7a40bdf5e5ce387b8960df9d7be1a"
   },
   "benchmarks/preservebench_industrial/v3/results/p1_disclosed_evaluation_historical.json": {
     "bytes": 24796,

@@ -1,4 +1,4 @@
-"""90-Second Judge Demonstration view for the PRESERVE Command Center."""
+"""90-Second Judge Demonstration view with separated P0 Industrial and P2 Synthetic tracks."""
 
 from __future__ import annotations
 
@@ -13,12 +13,12 @@ import streamlit as st
 from preserve.investigations.history import EvidenceHistory
 from preserve.investigations.review import ProposalReview
 from preserve.investigations.workflow import Investigations
+from preserve.project.context import resolve_context
 from preserve.ui.figures import (
     build_occupancy_map_figure,
     build_schedule_gantt_figure,
     build_trajectory_sweep_figure,
 )
-from preserve.ui.state import build_switchgear_scenario
 
 
 def _load_demo_bundle() -> dict[str, Any]:
@@ -45,13 +45,13 @@ def _load_review_events(db_path: Path, proposal_id: str) -> list[dict[str, Any]]
 
 
 def render_judge_demo() -> None:
-    st.header("PRESERVE — 90-Second Judge Demonstration")
+    st.header("PRESERVE — Judge Demonstration (Separated P0 & P2 Tracks)")
     st.caption(
-        "Uninterrupted 12-step backend execution on P0 industrial observations and P2 "
-        "Investigation + ProposalReview SQLite transactions. Single-project prototype."
+        "Single-project prototype. P0 industrial observations and P2 synthetic switchgear "
+        "investigations are executed and displayed with strictly separated provenance."
     )
 
-    if st.button("Re-run Live 12-Step Backend Pipeline"):
+    if st.button("Re-run Live Separated P0 + P2 Backend"):
         from scripts.run_competition_demo import run_demo
 
         st.session_state["judge_demo_bundle"] = run_demo()
@@ -59,73 +59,96 @@ def render_judge_demo() -> None:
     demo = st.session_state.setdefault("judge_demo_bundle", _load_demo_bundle())
     st.code(f"Evidence Bundle SHA-256: {demo['bundle_sha256']}", language="text")
 
-    bundle = build_switchgear_scenario()
-    steps = demo["steps"]
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("1. Initial Access", steps[0]["verdict"])
-    c2.metric("6. Recommended View", steps[5]["recommended_camera"])
-    c3.metric("10. Physical Transport", steps[9]["physical_verdict"])
-    c4.metric("12. Review State", steps[11]["recorded_state"])
+    tab_p0, tab_p2 = st.tabs(
+        [
+            "1. P0 Industrial Observation Replay",
+            "2. P2 Synthetic Switchgear Investigation & ProposalReview",
+        ]
+    )
 
-    col_left, col_right = st.columns(2)
-    with col_left:
-        st.subheader("Observed World & Swept Delivery Trajectory")
-        repaired_res = (
-            bundle.repair_outcome.plan.revalidation.results[0]
-            if bundle.repair_outcome and bundle.repair_outcome.plan
-            else None
-        )
-        if repaired_res is not None:
-            st.plotly_chart(
-                build_trajectory_sweep_figure(bundle.world, bundle.operation, repaired_res),
-                use_container_width=True,
+    with tab_p0:
+        p0 = demo["industrial_p0_demo"]
+        st.subheader(f"Project `{p0['project_id']}` — {p0['evidence_origin']}")
+        st.caption(f"Planar mode: {p0['planar_mode']}. Synthetic geometry is not mixed.")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Baseline (scene_01)", p0["baseline_verdict"])
+        c2.metric("Combined (scene_04, 8-cam)", p0["collective_blocking_verdict"])
+        c3.metric("Post-Acq (cam_05)", p0["post_acquisition_verdict"])
+        c4.metric("Physical Transport", p0["physical_transport_verdict"])
+        st.json(p0, expanded=True)
+
+    with tab_p2:
+        p2 = demo["synthetic_p2_demo"]
+        st.subheader(f"Project `{p2['project_id']}` — {p2['evidence_origin']}")
+        st.caption("Synthetic 2-corridor switchgear model (not observed site sensor geometry).")
+
+        db_path = Path(p2["database_path"])
+        if db_path.is_file():
+            run = Investigations(EvidenceHistory(db_path)).read(p2["investigation_sha256"])
+            cert = run.certificate.certificate
+            reval = cert.independent_verification
+            op = resolve_context(run.context).operations[0]
+
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("Certificate Status", cert.status)
+            m2.metric("Minimal Cut-Sets", str(p2["minimal_cut_sets"]))
+            m3.metric("Physical Transport", p2["physical_transport_verdict"])
+            m4.metric("Proposal State", p2["proposal_state"])
+
+            col_l, col_r = st.columns(2)
+            with col_l:
+                st.subheader("Synthetic World & Investigation-Bound Trajectory")
+                if reval is not None and reval.results:
+                    st.plotly_chart(
+                        build_trajectory_sweep_figure(run.world, op, reval.results[0]),
+                        use_container_width=True,
+                    )
+                else:
+                    st.plotly_chart(
+                        build_occupancy_map_figure(run.world, operation=op),
+                        use_container_width=True,
+                    )
+            with col_r:
+                st.subheader("Investigation-Bound Original vs. Repaired Schedule")
+                st.plotly_chart(
+                    build_schedule_gantt_figure(
+                        run.context.schedule,
+                        repaired=reval.schedule if reval is not None else run.context.schedule,
+                    ),
+                    use_container_width=True,
+                )
+
+            st.subheader("Authorized ProposalReview Transaction Log")
+            proposal_id = p2["proposal_id"]
+            events = _load_review_events(db_path, proposal_id)
+            if events:
+                st.table(events)
+            if p2.get("approval_attempt_rejected"):
+                st.warning(
+                    f"Initial backend approval check rejected: `{p2['approval_attempt_rejected']}`"
+                )
+
+            st.caption(
+                "Local demonstration credentials only (non-production). "
+                "Proposal remains `pending_review` so reviewers can verify live backend rejection."
             )
-        else:
-            st.plotly_chart(
-                build_occupancy_map_figure(bundle.world, operation=bundle.operation),
-                use_container_width=True,
-            )
-    with col_right:
-        st.subheader("Original vs. Repaired Schedule")
-        repaired = (
-            bundle.repair_outcome.plan.candidate
-            if bundle.repair_outcome and bundle.repair_outcome.plan
-            else bundle.baseline
-        )
-        st.plotly_chart(
-            build_schedule_gantt_figure(bundle.baseline, repaired=repaired),
-            use_container_width=True,
-        )
+            reviewer_token = st.text_input("Local Demo Reviewer Token", type="password")
+            if reviewer_token:
+                from scripts.run_competition_demo import demo_credentials
 
-    st.subheader("12-Step Verified Execution Trace")
-    st.json(steps, expanded=False)
-
-    st.subheader("Authorized ProposalReview Transaction Log (Step 12)")
-    db_path = Path(demo.get("database_path", "submission/evidence/competition_demo.sqlite"))
-    proposal_id = steps[11]["proposal_id"]
-    events = _load_review_events(db_path, proposal_id)
-    if events:
-        st.table(events)
-    if steps[11].get("approval_attempt_rejected"):
-        st.error(
-            f"Backend ProposalReview rejected approval: `{steps[11]['approval_attempt_rejected']}`"
-        )
-
-    reviewer_token = st.text_input("Reviewer Token (optional live transition)", type="password")
-    if reviewer_token and db_path.is_file():
-        from scripts.run_competition_demo import demo_credentials
-
-        review = ProposalReview(Investigations(EvidenceHistory(db_path)), demo_credentials())
-        col_a, col_b = st.columns(2)
-        if col_a.button("Attempt Backend Approval"):
-            try:
-                ev = review.transition(reviewer_token, proposal_id, "approved")
-                st.success(f"Approved: seq={ev.sequence}")
-            except (PermissionError, ValueError) as exc:
-                st.error(f"Rejected by backend ProposalReview: {exc}")
-        if col_b.button("Record Rejection"):
-            try:
-                ev = review.transition(reviewer_token, proposal_id, "rejected")
-                st.warning(f"Recorded rejection: seq={ev.sequence}")
-            except (PermissionError, ValueError) as exc:
-                st.error(f"Transition rejected: {exc}")
+                review = ProposalReview(
+                    Investigations(EvidenceHistory(db_path)), demo_credentials()
+                )
+                col_a, col_b = st.columns(2)
+                if col_a.button("Attempt Backend Approval"):
+                    try:
+                        ev = review.transition(reviewer_token, proposal_id, "approved")
+                        st.success(f"Approved: seq={ev.sequence}")
+                    except (PermissionError, ValueError) as exc:
+                        st.error(f"Rejected by backend ProposalReview: {exc}")
+                if col_b.button("Request Revision"):
+                    try:
+                        ev = review.transition(reviewer_token, proposal_id, "revision_requested")
+                        st.info(f"Recorded revision_requested: seq={ev.sequence}")
+                    except (PermissionError, ValueError) as exc:
+                        st.error(f"Transition rejected: {exc}")
