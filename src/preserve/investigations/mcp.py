@@ -1,0 +1,78 @@
+"""Opt-in local MCP server for evidence-bound project investigations."""
+
+import argparse
+from datetime import datetime
+from pathlib import Path
+
+from fastmcp import FastMCP
+
+from preserve.project.context import ProjectContext
+from preserve.schemas import SpatialObservation
+from preserve.schemas.base import Contract
+from preserve.transport.mcp import build_server as build_transport_server
+
+from .history import Action, EvidenceHistory, Revision, Snapshot
+from .workflow import Investigation, Investigations
+
+
+class InvestigationReceipt(Contract):
+    digest: str
+    investigation: Investigation
+
+
+def build_server(database: Path) -> FastMCP:
+    history = EvidenceHistory(database)
+    investigations = Investigations(history)
+    server = build_transport_server()
+
+    @server.tool
+    def record_physical_revision(
+        logical_id: str,
+        action: Action,
+        valid_from: datetime,
+        observation: SpatialObservation | None = None,
+        valid_until: datetime | None = None,
+        supersedes: str | None = None,
+    ) -> Revision:
+        """Record site evidence using the server's transaction clock."""
+        return history.append(
+            logical_id,
+            action=action,
+            valid_from=valid_from,
+            observation=observation,
+            valid_until=valid_until,
+            supersedes=supersedes,
+        )
+
+    @server.tool
+    def inspect_evidence_snapshot(valid_at: datetime, known_at: datetime) -> Snapshot:
+        """Retrieve evidence at a valid time and an independent knowledge cutoff."""
+        return history.snapshot(valid_at=valid_at, known_at=known_at)
+
+    @server.tool
+    def run_evidence_investigation(
+        context: ProjectContext, valid_at: datetime, known_at: datetime
+    ) -> InvestigationReceipt:
+        """Run conservative fusion and the existing advisory decision pipeline."""
+        digest, investigation = investigations.run(context, valid_at=valid_at, known_at=known_at)
+        return InvestigationReceipt(digest=digest, investigation=investigation)
+
+    @server.tool
+    def check_investigation_staleness(
+        digest: str, context: ProjectContext, known_at: datetime
+    ) -> bool:
+        """Check whether the evidence or project records have changed."""
+        return investigations.stale(digest, context=context, known_at=known_at)
+
+    return server
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--database", required=True, type=Path)
+    args = parser.parse_args()
+    build_server(args.database).run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()
