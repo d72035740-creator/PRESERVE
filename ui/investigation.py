@@ -7,6 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from preserve.investigations.history import EvidenceHistory
+from preserve.investigations.questions import answer
 from preserve.investigations.workflow import Investigations
 from preserve.project.context import resolve_context
 from preserve.temporal import TemporalSimulator
@@ -105,5 +106,11 @@ def render_investigation(database: str) -> None:
         [{"Activity": e.activity_id, "Completed (s)": e.finish_s} for e in simulated.events],
         hide_index=True,
     )
+    question = st.text_input("Ask about this decision", max_chars=1000)
+    if question:
+        grounded = answer(run, question)
+        st.write(grounded.status.replace("_", " ").capitalize())
+        if grounded.fields:
+            st.json(grounded.fields)
     with st.expander("Evidence and decision certificate"):
         st.json(run.certificate.model_dump(mode="json"))

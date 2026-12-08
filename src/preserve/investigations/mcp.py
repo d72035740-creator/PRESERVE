@@ -12,6 +12,7 @@ from preserve.schemas.base import Contract
 from preserve.transport.mcp import build_server as build_transport_server
 
 from .history import Action, EvidenceHistory, Revision, Snapshot
+from .questions import Answer, answer
 from .workflow import Investigation, Investigations
 
 
@@ -63,6 +64,13 @@ def build_server(database: Path) -> FastMCP:
     ) -> bool:
         """Check whether the evidence or project records have changed."""
         return investigations.stale(digest, context=context, known_at=known_at)
+
+    @server.tool
+    def ask_evidence_investigation(digest: str, question: str) -> Answer:
+        """Read a supported engineering answer from an immutable investigation."""
+        if not 0 < len(question) <= 1000:
+            raise ValueError("question length must be between 1 and 1000 characters")
+        return answer(investigations.read(digest), question)
 
     return server
 
