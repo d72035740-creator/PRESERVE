@@ -1,6 +1,7 @@
 """Opt-in local MCP server for evidence-bound project investigations."""
 
 import argparse
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 
@@ -12,7 +13,16 @@ from preserve.schemas.base import Contract
 from preserve.transport.mcp import build_server as build_transport_server
 
 from .history import Action, EvidenceHistory, Revision, Snapshot
+from .proof import InvestigationInputs
 from .questions import Answer, answer
+from .review import (
+    Credential,
+    ProjectAuthority,
+    Proposal,
+    ProposalReview,
+    ReviewEvent,
+    Transition,
+)
 from .workflow import Investigation, Investigations
 
 
@@ -21,9 +31,10 @@ class InvestigationReceipt(Contract):
     investigation: Investigation
 
 
-def build_server(database: Path) -> FastMCP:
+def build_server(database: Path, credentials: tuple[Credential, ...] = ()) -> FastMCP:
     history = EvidenceHistory(database)
     investigations = Investigations(history)
+    review = ProposalReview(investigations, credentials) if credentials else None
     server = build_transport_server()
 
     @server.tool
@@ -79,14 +90,100 @@ def build_server(database: Path) -> FastMCP:
             raise ValueError("question length must be between 1 and 1000 characters")
         return answer(investigations.read(digest), question)
 
+    @server.tool
+    def configure_project_authority(
+        admin_token: str,
+        context_json: str,
+        effective_at: datetime,
+        inputs_json: str = "{}",
+    ) -> str:
+        """Configure the single-project authority (administrator role required)."""
+        if review is None:
+            raise PermissionError("proposal review credentials are not configured")
+        authority = ProjectAuthority(
+            context=ProjectContext.model_validate_json(context_json),
+            effective_at=effective_at,
+            inputs=InvestigationInputs.model_validate_json(inputs_json),
+        )
+        return review.configure(admin_token, authority)
+
+    @server.tool
+    def create_review_proposal(author_token: str, investigation_sha256: str) -> Proposal:
+        """Create a draft proposal bound to a fresh investigation (author role required)."""
+        if review is None:
+            raise PermissionError("proposal review credentials are not configured")
+        return review.create(author_token, investigation_sha256)
+
+    @server.tool
+    def transition_review_proposal(
+        actor_token: str, proposal_id: str, target: Transition
+    ) -> ReviewEvent:
+        """Execute an authorized proposal review transition in SQLite."""
+        if review is None:
+            raise PermissionError("proposal review credentials are not configured")
+        return review.transition(actor_token, proposal_id, target)
+
+    @server.tool
+    def get_review_history(proposal_id: str) -> list[ReviewEvent]:
+        """Read recorded SQLite review events for a proposal."""
+        with closing(history._connect()) as db:
+            rows = db.execute(
+                "SELECT proposal_id, sequence, actor, recorded_at, state "
+                "FROM review_events WHERE proposal_id=? ORDER BY sequence ASC",
+                (proposal_id,),
+            ).fetchall()
+        return [
+            ReviewEvent(
+                proposal_id=r[0],
+                sequence=r[1],
+                actor=r[2],
+                recorded_at=datetime.fromisoformat(r[3]),
+                state=r[4],
+            )
+            for r in rows
+        ]
+
     return server
 
 
 def main() -> None:
+    import json
+    import os
+    from typing import Literal
+
+    import uvicorn
+
+    from preserve.mcp.http_auth import build_http_app
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True, type=Path)
+    parser.add_argument("--credentials-json", type=Path, default=None)
+    parser.add_argument(
+        "--transport",
+        choices=("stdio", "streamable-http", "sse"),
+        default="stdio",
+    )
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--require-auth", action="store_true")
     args = parser.parse_args()
-    build_server(args.database).run(transport="stdio")
+
+    creds: tuple[Credential, ...] = ()
+    if args.credentials_json is not None:
+        raw = json.loads(args.credentials_json.read_text(encoding="utf-8"))
+        creds = tuple(Credential.model_validate(item) for item in raw)
+
+    server = build_server(args.database, credentials=creds)
+    transport: Literal["stdio", "streamable-http", "sse"] = args.transport
+    if transport == "stdio":
+        server.run(transport="stdio")
+    else:
+        token = os.getenv("PRESERVE_MCP_TOKEN")
+        if args.require_auth and not token:
+            raise SystemExit("PRESERVE_MCP_TOKEN is required when --require-auth is set")
+        uvicorn.run(
+            build_http_app(server, transport=transport, token=token), host=args.host, port=args.port
+        )
 
 
 if __name__ == "__main__":

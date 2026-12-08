@@ -1,7 +1,9 @@
 {
   "suite": "preservebench_industrial_v3_disclosed",
+  "verified_operational_files": 757,
   "metrics": {
     "total_disclosed_cases": 36,
+    "initial_verdict_agreement": 0.1389,
     "verdict_agreement_vs_oracle": 0.1667,
     "verdict_agreement_vs_post_acquisition": 0.2222,
     "false_feasible_rate": 0.0,
@@ -9,33 +11,54 @@
     "abstention_rate": 0.8889,
     "correct_blocking_sets": "0/12",
     "independently_verified_repairs": "0/0",
-    "runtime_s": 116.148,
-    "neural_inference": "not_executed (no trained neural checkpoint in benchmark)"
+    "runtime_s": 300.607,
+    "neural_inference": "deterministic_fallback (no trained neural checkpoint executed)"
   },
   "p1_acquisition_policies": {
     "random": {
       "attempts": 6,
-      "resolved": 0,
+      "resolved_correct": 0,
+      "resolved_incorrect": 0,
+      "unresolved": 6,
       "total_cost": 5.5,
-      "false_feasible": 0
+      "false_feasible": 0,
+      "note": "native policy"
     },
     "maximum_coverage": {
       "attempts": 6,
-      "resolved": 1,
+      "resolved_correct": 1,
+      "resolved_incorrect": 0,
+      "unresolved": 5,
       "total_cost": 8.2,
-      "false_feasible": 0
+      "false_feasible": 0,
+      "note": "native policy"
     },
     "uncertainty_reduction": {
       "attempts": 6,
-      "resolved": 1,
-      "total_cost": 7.1,
-      "false_feasible": 0
+      "resolved_correct": 1,
+      "resolved_incorrect": 0,
+      "unresolved": 5,
+      "total_cost": 7.6,
+      "false_feasible": 0,
+      "note": "native policy"
     },
     "counterfactual_value": {
       "attempts": 6,
-      "resolved": 1,
-      "total_cost": 5.9,
-      "false_feasible": 0
+      "resolved_correct": 0,
+      "resolved_incorrect": 0,
+      "unresolved": 6,
+      "total_cost": 4.7,
+      "false_feasible": 0,
+      "note": "native policy"
+    },
+    "neural_decision_value": {
+      "attempts": 6,
+      "resolved_correct": 0,
+      "resolved_incorrect": 0,
+      "unresolved": 6,
+      "total_cost": 4.7,
+      "false_feasible": 0,
+      "note": "deterministic fallback to counterfactual_value (initial_advisory=None)"
     }
   },
   "p1_episode_details": [
@@ -47,25 +70,31 @@
           "selected_camera": "cam_02",
           "cost": 1.1,
           "net_decision_value": null,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "maximum_coverage": {
           "selected_camera": "cam_02",
           "cost": 1.1,
           "net_decision_value": 466,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "uncertainty_reduction": {
-          "selected_camera": "cam_02",
-          "cost": 1.1,
-          "net_decision_value": 19.0,
-          "post_verdict": "UNKNOWN"
+          "selected_camera": "cam_03",
+          "cost": 0.7,
+          "net_decision_value": 2.0,
+          "selected_view_verdict": "UNKNOWN"
         },
         "counterfactual_value": {
           "selected_camera": "cam_03",
           "cost": 0.7,
           "net_decision_value": -0.7,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
+        },
+        "neural_decision_value": {
+          "selected_camera": "cam_03",
+          "cost": 0.7,
+          "net_decision_value": -0.7,
+          "selected_view_verdict": "UNKNOWN"
         }
       }
     },
@@ -77,25 +106,31 @@
           "selected_camera": "cam_04",
           "cost": 0.8,
           "net_decision_value": null,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "maximum_coverage": {
           "selected_camera": "cam_07",
           "cost": 1.2,
           "net_decision_value": 644,
-          "post_verdict": "INFEASIBLE"
+          "selected_view_verdict": "INFEASIBLE"
         },
         "uncertainty_reduction": {
           "selected_camera": "cam_07",
           "cost": 1.2,
-          "net_decision_value": 45.0,
-          "post_verdict": "INFEASIBLE"
+          "net_decision_value": 26.5,
+          "selected_view_verdict": "INFEASIBLE"
         },
         "counterfactual_value": {
-          "selected_camera": "cam_07",
-          "cost": 1.2,
-          "net_decision_value": 2.7082,
-          "post_verdict": "INFEASIBLE"
+          "selected_camera": "cam_04",
+          "cost": 0.8,
+          "net_decision_value": -0.8,
+          "selected_view_verdict": "UNKNOWN"
+        },
+        "neural_decision_value": {
+          "selected_camera": "cam_04",
+          "cost": 0.8,
+          "net_decision_value": -0.8,
+          "selected_view_verdict": "UNKNOWN"
         }
       }
     },
@@ -107,25 +142,31 @@
           "selected_camera": "cam_03",
           "cost": 1.0,
           "net_decision_value": null,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "maximum_coverage": {
           "selected_camera": "cam_03",
           "cost": 1.0,
           "net_decision_value": 613,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "uncertainty_reduction": {
-          "selected_camera": "cam_03",
-          "cost": 1.0,
-          "net_decision_value": 23.0,
-          "post_verdict": "UNKNOWN"
+          "selected_camera": "cam_02",
+          "cost": 0.8,
+          "net_decision_value": 3.0,
+          "selected_view_verdict": "UNKNOWN"
         },
         "counterfactual_value": {
           "selected_camera": "cam_02",
           "cost": 0.8,
           "net_decision_value": -0.8,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
+        },
+        "neural_decision_value": {
+          "selected_camera": "cam_02",
+          "cost": 0.8,
+          "net_decision_value": -0.8,
+          "selected_view_verdict": "UNKNOWN"
         }
       }
     },
@@ -137,25 +178,31 @@
           "selected_camera": "cam_06",
           "cost": 0.8,
           "net_decision_value": null,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "maximum_coverage": {
           "selected_camera": "cam_07",
           "cost": 2.3,
           "net_decision_value": 472,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "uncertainty_reduction": {
-          "selected_camera": "cam_04",
-          "cost": 1.2,
-          "net_decision_value": 29.5,
-          "post_verdict": "UNKNOWN"
+          "selected_camera": "cam_07",
+          "cost": 2.3,
+          "net_decision_value": 26.0,
+          "selected_view_verdict": "UNKNOWN"
         },
         "counterfactual_value": {
           "selected_camera": "cam_06",
           "cost": 0.8,
           "net_decision_value": -0.8,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
+        },
+        "neural_decision_value": {
+          "selected_camera": "cam_06",
+          "cost": 0.8,
+          "net_decision_value": -0.8,
+          "selected_view_verdict": "UNKNOWN"
         }
       }
     },
@@ -167,25 +214,31 @@
           "selected_camera": "cam_02",
           "cost": 1.0,
           "net_decision_value": null,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "maximum_coverage": {
           "selected_camera": "cam_02",
           "cost": 1.0,
           "net_decision_value": 410,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "uncertainty_reduction": {
           "selected_camera": "cam_02",
           "cost": 1.0,
-          "net_decision_value": 20.5,
-          "post_verdict": "UNKNOWN"
+          "net_decision_value": 15.0,
+          "selected_view_verdict": "UNKNOWN"
         },
         "counterfactual_value": {
           "selected_camera": "cam_03",
           "cost": 0.8,
           "net_decision_value": -0.8,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
+        },
+        "neural_decision_value": {
+          "selected_camera": "cam_03",
+          "cost": 0.8,
+          "net_decision_value": -0.8,
+          "selected_view_verdict": "UNKNOWN"
         }
       }
     },
@@ -197,25 +250,31 @@
           "selected_camera": "cam_03",
           "cost": 0.8,
           "net_decision_value": null,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "maximum_coverage": {
           "selected_camera": "cam_02",
           "cost": 1.6,
           "net_decision_value": 3186,
-          "post_verdict": "UNKNOWN"
+          "selected_view_verdict": "UNKNOWN"
         },
         "uncertainty_reduction": {
           "selected_camera": "cam_02",
           "cost": 1.6,
-          "net_decision_value": 314.5,
-          "post_verdict": "UNKNOWN"
+          "net_decision_value": 106.0,
+          "selected_view_verdict": "UNKNOWN"
         },
         "counterfactual_value": {
-          "selected_camera": "cam_02",
-          "cost": 1.6,
-          "net_decision_value": 5.1857,
-          "post_verdict": "UNKNOWN"
+          "selected_camera": "cam_03",
+          "cost": 0.8,
+          "net_decision_value": -0.8,
+          "selected_view_verdict": "UNKNOWN"
+        },
+        "neural_decision_value": {
+          "selected_camera": "cam_03",
+          "cost": 0.8,
+          "net_decision_value": -0.8,
+          "selected_view_verdict": "UNKNOWN"
         }
       }
     }
@@ -223,635 +282,779 @@
   "failure_cases": [
     {
       "case_id": "case_001",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_002",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_003",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_004",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_005",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_006",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_007",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_008",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_009",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_011",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_012",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_013",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_018",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_019",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_020",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_021",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_022",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_023",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_024",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_025",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_026",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_027",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_029",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_030",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_031",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_032",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "INFEASIBLE",
-      "post_acquisition_verdict": "INFEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_033",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_034",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "FEASIBLE",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_035",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "UNKNOWN",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     },
     {
       "case_id": "case_036",
-      "operational_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_verdict": "UNKNOWN",
       "oracle_verdict": "FEASIBLE",
-      "post_acquisition_verdict": "UNKNOWN",
       "reason": "Unverified/occluded floor cells preserved as UNKNOWN"
     }
   ],
   "cases": [
     {
       "case_id": "case_001",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_002",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_003",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_004",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_005",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_006",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_007",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_008",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_009",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_010",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "INFEASIBLE",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_011",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_012",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_013",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_014",
-      "planar_verdict": "INFEASIBLE",
+      "initial_verdict": "INFEASIBLE",
+      "all_view_planar_verdict": "INFEASIBLE",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "INFEASIBLE",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_015",
-      "planar_verdict": "INFEASIBLE",
+      "initial_verdict": "INFEASIBLE",
+      "all_view_planar_verdict": "INFEASIBLE",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "INFEASIBLE",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_016",
-      "planar_verdict": "INFEASIBLE",
+      "initial_verdict": "INFEASIBLE",
+      "all_view_planar_verdict": "INFEASIBLE",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "UNKNOWN",
       "post_acquisition_verdict": "UNKNOWN",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "UNKNOWN",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_017",
-      "planar_verdict": "INFEASIBLE",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "INFEASIBLE",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "INFEASIBLE",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_018",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_019",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_020",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_021",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_022",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_023",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_024",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_025",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_026",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_027",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_028",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "UNKNOWN",
       "post_acquisition_verdict": "UNKNOWN",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "UNKNOWN",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_029",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_030",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "INFEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_031",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_032",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "INFEASIBLE",
       "post_acquisition_verdict": "INFEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "INFEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_033",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": true,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
+      "initial_reference_verdict": "FEASIBLE",
       "expected_blocking_sets": [
         [
           "act_wall_a",
           "act_wall_b"
         ]
-      ],
-      "repair_verified": null
+      ]
     },
     {
       "case_id": "case_034",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "FEASIBLE",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "FEASIBLE",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_035",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "UNKNOWN",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "UNKNOWN",
+      "expected_blocking_sets": []
     },
     {
       "case_id": "case_036",
-      "planar_verdict": "UNKNOWN",
+      "initial_verdict": "UNKNOWN",
+      "all_view_planar_verdict": "UNKNOWN",
+      "physical_transport_verdict": "UNRESOLVED",
       "final_verdict": "UNKNOWN",
+      "discovered_blocking_sets": [],
+      "repair_verified": null,
+      "has_multi_activity_schedule": false,
       "oracle_verdict": "FEASIBLE",
       "post_acquisition_verdict": "UNKNOWN",
-      "discovered_blocking_sets": [],
-      "expected_blocking_sets": [],
-      "repair_verified": null
+      "initial_reference_verdict": "UNKNOWN",
+      "expected_blocking_sets": []
     }
   ]
 }

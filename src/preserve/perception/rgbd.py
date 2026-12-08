@@ -46,6 +46,8 @@ class RegisteredDepthConfig(Contract):
     minimum_obstacle_height_m: Positive
     maximum_obstacle_height_m: Positive
     depth_sigma_m: Nonnegative | None = None
+    max_cell_dropout_fraction: Annotated[float, Field(ge=0.0, le=0.10)] = 0.0
+    min_cell_support_pixels: Annotated[int, Field(ge=1)] = 9
     calibration_source: EvidenceReference
 
 
@@ -140,8 +142,14 @@ def observe_registered_depth(
     valid = np.isfinite(depth) & (depth > 0)
     heights = np.where(valid, depth, 0) * site_rays[..., 2] + center[2]
     support = valid & (site_rays[..., 2] < 0) & (abs(heights) <= config.floor_band_m)
-    # Integral image permits a conservative outward rectangular bound for each projected cell.
-    unsupported = cv2.integral(np.asarray(~support, dtype=np.uint8), sdepth=cv2.CV_32S)
+    # Integral images permit a conservative outward rectangular bound for each projected cell.
+    non_floor_valid = valid & ~support
+    missing_depth = ~valid
+    rejected_non_floor = cv2.integral(
+        np.asarray(non_floor_valid, dtype=np.uint8), sdepth=cv2.CV_32S
+    )
+    missing_int = cv2.integral(np.asarray(missing_depth, dtype=np.uint8), sdepth=cv2.CV_32S)
+    support_int = cv2.integral(np.asarray(support, dtype=np.uint8), sdepth=cv2.CV_32S)
 
     grid = config.grid
     if grid.height_cells * grid.width_cells > 100_000:
@@ -173,13 +181,34 @@ def observe_registered_depth(
                 left, top = np.floor(image.min(axis=0)).astype(int)
                 right, bottom = np.ceil(image.max(axis=0)).astype(int) + 1
                 if 0 <= left < right <= width and 0 <= top < bottom <= height:
-                    rejected = (
-                        unsupported[bottom, right]
-                        - unsupported[top, right]
-                        - unsupported[bottom, left]
-                        + unsupported[top, left]
+                    non_floor_cnt = (
+                        rejected_non_floor[bottom, right]
+                        - rejected_non_floor[top, right]
+                        - rejected_non_floor[bottom, left]
+                        + rejected_non_floor[top, left]
                     )
-                    if not rejected:
+                    missing_cnt = (
+                        missing_int[bottom, right]
+                        - missing_int[top, right]
+                        - missing_int[bottom, left]
+                        + missing_int[top, left]
+                    )
+                    support_cnt = (
+                        support_int[bottom, right]
+                        - support_int[top, right]
+                        - support_int[bottom, left]
+                        + support_int[top, left]
+                    )
+                    area = (bottom - top) * (right - left)
+                    if non_floor_cnt == 0 and (
+                        missing_cnt == 0
+                        if config.max_cell_dropout_fraction == 0.0
+                        else (
+                            support_cnt >= config.min_cell_support_pixels
+                            and area > 0
+                            and (missing_cnt / area) <= config.max_cell_dropout_fraction
+                        )
+                    ):
                         state = OccupancyState.FREE
             states.append(state)
         cells.append(tuple(states))

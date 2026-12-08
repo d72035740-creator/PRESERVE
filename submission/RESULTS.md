@@ -35,6 +35,7 @@ Evaluated using actual P1 `external.py` loader, `ConservativeFusion`, `LatticeMo
 | Metric | Value |
 | --- | --- |
 | Total disclosed cases | 36 |
+| Initial verdict agreement | 0.1389 (5/36) |
 | Verdict agreement vs. oracle | 0.1667 (6/36) |
 | Verdict agreement vs. post-acquisition | 0.2222 (8/36) |
 | False-feasible rate | **0.0000 (0/36)** |
@@ -42,18 +43,26 @@ Evaluated using actual P1 `external.py` loader, `ConservativeFusion`, `LatticeMo
 | Abstention rate (`UNKNOWN`) | 0.8889 (32/36) |
 | Correct blocking sets | 0/12 (abstained due to conservative `UNKNOWN` floor cells) |
 | Independently verified repairs | 0/0 |
-| Runtime | 116.148 s |
-| Neural inference | Not executed (no trained neural checkpoint in benchmark) |
+| Runtime | 300.607 s |
+| Neural inference | Deterministic fallback (no trained neural checkpoint executed) |
 
 ### P1 Active-Perception Policy Comparison (6 Calibrated P1 Episodes)
 
-| Policy | Attempts | Resolved | Total Cost | False-Feasible |
-| --- | --- | --- | --- | --- |
-| `random` | 6 | 0 | 5.5 | 0 |
-| `maximum_coverage` | 6 | 1 | 8.2 | 0 |
-| `uncertainty_reduction` | 6 | 1 | 7.1 | 0 |
-| `counterfactual_value` | 6 | 1 | **5.9** | 0 |
+| Policy | Attempts | Resolved Correct | Resolved Incorrect | Unresolved | Total Cost | False-Feasible |
+| --- | --- | --- | --- | --- | --- | --- |
+| `random` | 6 | 0 | 0 | 6 | 5.5 | 0 |
+| `maximum_coverage` | 6 | 1 | 0 | 5 | 8.2 | 0 |
+| `uncertainty_reduction` | 6 | 1 | 0 | 5 | 7.6 | 0 |
+| `counterfactual_value` | 6 | 0 | 0 | 6 | **4.7** | 0 |
+| `neural_decision_value` (fallback) | 6 | 0 | 0 | 6 | **4.7** | 0 |
+
+Historical diagnostic preserved at `benchmarks/preservebench_industrial/v3/results/p1_disclosed_evaluation_historical.json`.
+
+### Missing-Depth Robustness (`max_cell_dropout_fraction=0.05`)
+
+- `observe_registered_depth` preserves `max_cell_dropout_fraction=0.0` by default. With `0.05` enabled on `v3/`, isolated missing-depth pixels (`<=5%`, `>=9` floor-band pixels, `0` non-floor hits) are tolerated while thin valid obstacles and `>5%` dropouts remain rejected (`test_missing_depth_dropout_tolerance_preserves_safety_invariants`).
+- On the `36` industrial scenarios, overall `abstention_rate` remained `0.8889` (`false_feasible_rate = 0.0`) because 3 sparse cameras leave occluded corridor cells unobserved.
 
 ### 12-Step Competition Demonstration Bundle
 
-`scripts/run_competition_demo.py` executed all 12 competition steps end-to-end (`submission/evidence/competition_demo_bundle.json`, `bundle_sha256: 541026e14255e91f0ce045face6f045ddcf12c0d5893d2974e45bb2b26ef127e`).
+`scripts/run_competition_demo.py` executed all 12 competition steps against P0 observations and P2 `Investigations` + `ProposalReview` (`submission/evidence/competition_demo_bundle.json`, `bundle_sha256: 1100b3665356c0ad7ba43b7f41e4b16685f2486849538b188d94f0c3a1671c70`), demonstrating backend rejection of approval when physical transport is `UNRESOLVED`.

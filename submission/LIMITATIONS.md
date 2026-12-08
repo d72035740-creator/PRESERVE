@@ -9,4 +9,5 @@
 - The decision-value priors and costs are illustrative. View visibility uses a planar model. `visibility_score` is a dimensionless geometric heuristic.
 - The competition trace uses OpenCV CPU execution. GPU checkpoint inference, live Gemini, and actual Amber runtime connectivity were outside the execution that generated this release evidence.
 - Local FastMCP stdio validates the MCP protocol. Human approval remains pending in the captured prospective repair.
-- On the 36 disclosed `PreserveBench-Industrial v3` scenarios, `ConservativeFusion` with 3 sparse cameras leaves occluded/unobserved corridor cells `UNKNOWN`, yielding `88.9%` abstention and `0.0%` false-feasible rate (`6/36` oracle agreement). No neural depth-completion checkpoint was executed, and no live Amber workspace credentials were supplied.
+- On the 36 disclosed `PreserveBench-Industrial v3` scenarios, `ConservativeFusion` with 3 sparse cameras leaves occluded/unobserved corridor cells `UNKNOWN`, yielding `88.9%` abstention and `0.0%` false-feasible rate (`6/36` oracle agreement). `neural_decision_value` ran as a deterministic fallback (`initial_advisory=None`), and no live Amber workspace credentials were supplied.
+- The authenticated Streamable HTTP MCP deployment (`PRESERVE_MCP_TOKEN` + `ProposalReview` SQLite lock) is a single-project prototype; multi-tenant isolation is not implemented.

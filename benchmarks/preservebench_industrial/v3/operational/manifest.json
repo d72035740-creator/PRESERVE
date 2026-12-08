@@ -89,13 +89,13 @@
       "initial": [
         {
           "id": "cam_01",
-          "sha256": "4f51bb613cf995c3875a509f706daafd9691188ad75e1a6d6052940f0e2ceedb"
+          "sha256": "fa47e66e8c3b8462e436bb23d44521b1ecbb035c7ae44fb67d1e07d0fec28c24"
         }
       ],
       "captures": [
         {
           "id": "cam_02",
-          "sha256": "7b692d21186a1c6ceb251bc7db32ccfc54cd6b49ed475cd7b44fcc9c944d8f27"
+          "sha256": "80a954dda2fff23015f3545cec47586b846d90a96bdca4f8f742e1c49be16615"
         },
         {
           "id": "cam_03",
@@ -280,33 +280,33 @@
       "initial": [
         {
           "id": "cam_01",
-          "sha256": "0956dbb028b6dafbbb118cf951014533ea6fb8669ce2d9c2dba5abafb9633379"
+          "sha256": "52495e605f253828e7119f6c9b6969a66287d3ea3eaa937ed71587a48ddd74dc"
         },
         {
           "id": "cam_02",
-          "sha256": "f57444186dbe0f081487fd647a05a92a82acce4243b2d2780cde9057fd423f87"
+          "sha256": "dad66e336a599adde16647f988425ddacdb7a0066feb8d75415a6bbae3aa48d3"
         },
         {
           "id": "cam_03",
-          "sha256": "54598d681abdcce82fcd88ef35a5bdeb72cd85387db668ffec796782ff9b0662"
+          "sha256": "e3e881bf216b36edf3f66f01e0a5bbdb9bfb9b29e402f05f1edb54e1644eb967"
         }
       ],
       "captures": [
         {
           "id": "cam_04",
-          "sha256": "9d85bba3db18ded48b664572f21e9c53ceddcaf71ef3bd34604019d9abe3f162"
+          "sha256": "79d65b1931e3e096bb977d8226f17d930ce1795d78f4ec71a75eb4de38c15d38"
         },
         {
           "id": "cam_05",
-          "sha256": "55901791843ff475b382ff17f78618c36265559dc228638736b6f20fe4edd778"
+          "sha256": "b626c9aac9832fa9ff3657a4e309fcca5828c3674b08da6c5a24b5384b6377ea"
         },
         {
           "id": "cam_06",
-          "sha256": "fe8fbd9e7720609503e774731303f339b576d79b7e6f8e3e0d43d0766df196c3"
+          "sha256": "f31a9d6a80dc9591cc80a3f45822e1b92a8524859f163087e6ff9307b6bd2ccf"
         },
         {
           "id": "cam_07",
-          "sha256": "56819313d67cfd0f7eba91224384bebaafabff215d45e2ec2a7d9a1c1be76f90"
+          "sha256": "69683aafd3f3f950ab63bdbf470e395d1a6e81321356adfd1521f4cc5bf8d222"
         }
       ],
       "offers": [
@@ -575,17 +575,17 @@
       "initial": [
         {
           "id": "cam_01",
-          "sha256": "9f1dff8579f42cc688b381ad7df5e85e6456b042dcf9bd405f4ff5b7290193ec"
+          "sha256": "e58bfcf80969b71c5f8e02c6927cb055a3fca999f8936f9179f92a8ebfc3b00c"
         }
       ],
       "captures": [
         {
           "id": "cam_02",
-          "sha256": "60c7c256b6f2de79911ac4873735ee1de32098828b3e84ba2485e41f9df066e5"
+          "sha256": "5f318cea7e36b0c58dc7615e57136502c047f19df0b1a8dc5e7f27b6af4bfee0"
         },
         {
           "id": "cam_03",
-          "sha256": "d31cabada492cc114f7f0d0d4c9d978bcac87415a0d08c1c404e82c5124078a9"
+          "sha256": "7e6b77087469b5825ddf83cbfefc2f1ee124227685bb9961feddb8a262a1125f"
         }
       ],
       "offers": [
@@ -766,33 +766,33 @@
       "initial": [
         {
           "id": "cam_01",
-          "sha256": "40c28a0775b534cadb5008064588b65c84bc29988b4fc7b2296df66e052edf22"
+          "sha256": "a2de315254cb005c71e86659e56822dd0bd76735ad5ebf353db1ca06204c9d20"
         },
         {
           "id": "cam_02",
-          "sha256": "12a3f4331becf9fd7e727c4d53088e02263931408a201c256972a60a861da1a4"
+          "sha256": "8f11dd2549657014d0a4831c99c6f81a908fd768830c615b76bc5959fbc5d2f2"
         },
         {
           "id": "cam_03",
-          "sha256": "e53fdf20f221a53972ad4d9ac5f00b12855620cd5576e77d961379d78696ffe2"
+          "sha256": "994317f69baf9ab2c58de9782bc2cf437b8501af7c7abf8bedd72271f0bb2dc1"
         }
       ],
       "captures": [
         {
           "id": "cam_04",
-          "sha256": "4a159c16932d8325cdf50fae5f2686da6eee9fe75c57ef98f17790e26714de59"
+          "sha256": "9e5f66985541f981aa7bcb2604978fe2fe6b9901aef8008083254f0fecf7a6ef"
         },
         {
           "id": "cam_05",
-          "sha256": "08510519686c08b353002d6b38e425fd367e2261b75346787ae68e7f536a1a88"
+          "sha256": "68b0a669acbd6c2cd2c6b35cfb1f81599cf04bd4cedcca811e5e7fd035905f53"
         },
         {
           "id": "cam_06",
-          "sha256": "4641c176fda3e8da70888fe11e814664c1b89e026dccbc3a011dd4a441519645"
+          "sha256": "2fdc36682981171a14e71dd87c94476cb409695df97f0659fb5c1252ed684ea9"
         },
         {
           "id": "cam_07",
-          "sha256": "e18fdb6e1d856216860a7c8d128401df7e9c9a46a2fc9d618a4045f16b6856a8"
+          "sha256": "e5267305a464f7db88059467d58f178e3c3b4a50a6492e7dfb64c52c9dfcc143"
         }
       ],
       "offers": [
@@ -1061,17 +1061,17 @@
       "initial": [
         {
           "id": "cam_01",
-          "sha256": "15c5673f4905e75c5ad0e03c2532e156d5377e7541d46690cf84ff11a1d1a275"
+          "sha256": "7bc6b840e80feab78773d849d499caac7a92201791b405a22fa7e2d2651bae13"
         }
       ],
       "captures": [
         {
           "id": "cam_02",
-          "sha256": "156e50edadea170f93c48b3b7da7b2aee37212dc4a4204328f8baf21da46910f"
+          "sha256": "ef2a9016e6761a440cba6ebf8fe11e8686fc22568cc7cba7ead836b545faa8df"
         },
         {
           "id": "cam_03",
-          "sha256": "3a3fcf81d8ff07c5cf181408f2101f671ea3d71ec8ad2bb37b807f2677f12fcd"
+          "sha256": "56ff0ad7ebe3c93db3a7e0eca1c7b22281b0d13ce4b271e95ca1d1b36f591115"
         }
       ],
       "offers": [
@@ -1252,17 +1252,17 @@
       "initial": [
         {
           "id": "cam_01",
-          "sha256": "1c924ff866f096f0313184865e9a1de432a9903b4e65c1da163daa36f62bc3d6"
+          "sha256": "46409f378aa7d0a9107985f205b2f8475ea2c3258d26c82f97bafdc5e4695c9f"
         }
       ],
       "captures": [
         {
           "id": "cam_02",
-          "sha256": "a6aaeb1a3ddefeac32904be1746f930fcf223cd31456178d91de349134232d16"
+          "sha256": "7c8e962bb6a5be6da807f13fd669e22898bf1eec781fb18c3ee8888bbed880b5"
         },
         {
           "id": "cam_03",
-          "sha256": "fc8a909bf8d46bc49ee9c47ced12642504b0aa3bf56c618e68db46d2516eab82"
+          "sha256": "c9d82c0a7df80d596541d59b1cb1d29a45b94c48d75790c47f30f1bcb9727b4f"
         }
       ],
       "offers": [

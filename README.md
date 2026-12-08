@@ -64,7 +64,8 @@ streamlit run ui/app.py
   ```sh
   ./scripts/run_judge_demo.sh
   ```
-  Generates the 12-step checksummed evidence bundle (`submission/evidence/competition_demo_bundle.json`), launches the authenticated Streamable HTTP MCP server (`GET /healthz`, Bearer auth on `/mcp`), and opens the **Judge 90s Demo** view in `ui/app.py`.
+  Generates the 12-step checksummed evidence bundle (`submission/evidence/competition_demo_bundle.json`) and SQLite `ProposalReview` database (`submission/evidence/competition_demo.sqlite`), launches the authenticated Streamable HTTP MCP server (`GET /healthz`, Bearer auth on `/mcp`), and opens the **Judge 90s Demo** view in `ui/app.py`.
+- **Single-Project Prototype Deployment Boundary**: The shared `PRESERVE_MCP_TOKEN` protects HTTP transport access, while `preserve.investigations.mcp` enforces role-separated `ProposalReview` credentials (`administrator`, `author`, `reviewer`) and single-project SQLite locking. Multi-tenant isolation is not implemented.
 - **Reproducible Container Deployment**:
   ```sh
   PRESERVE_MCP_TOKEN=your-secret-token docker compose up --build

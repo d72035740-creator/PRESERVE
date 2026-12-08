@@ -616,6 +616,7 @@ def export_handover_suite(
                         minimum_obstacle_height_m=0.15,
                         maximum_obstacle_height_m=2.30,
                         depth_sigma_m=meta["perturbations"]["noise_sigma_m"],
+                        max_cell_dropout_fraction=0.05,
                         calibration_source=EvidenceReference(
                             evidence_id=f"survey-{case_id}-{opaque_cid}",
                             source_uri=f"survey://{case_id}/{opaque_cid}/calibration_controls.json",

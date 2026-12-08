@@ -176,3 +176,32 @@ def test_wrong_neural_output_cannot_change_measured_cells(
     assert measured.observation == contaminated.observation
     assert contaminated.observation.floor_occupancy is not None
     assert contaminated.observation.floor_occupancy.cells[1][2] is OccupancyState.UNKNOWN
+
+
+def test_missing_depth_dropout_tolerance_preserves_safety_invariants() -> None:
+    # Default max_cell_dropout_fraction=0.0 rejects even a single dropout pixel
+    depth = solid_floor()
+    depth[50, 50] = 0.0
+    strict = observe(depth)
+    assert strict.floor_occupancy is not None
+    assert strict.floor_occupancy.cells[1][2] is OccupancyState.UNKNOWN
+
+    # With max_cell_dropout_fraction=0.05, a single dropout pixel (0.16% of cell) is tolerated
+    tolerant_cfg = config().model_copy(update={"max_cell_dropout_fraction": 0.05})
+    tolerant = observe(depth, tolerant_cfg)
+    assert tolerant.floor_occupancy is not None
+    assert tolerant.floor_occupancy.cells[1][2] is OccupancyState.FREE
+
+    # Adversarial 1: a single valid non-floor obstacle pixel MUST still reject FREE
+    obs_depth = solid_floor()
+    obs_depth[50, 50] = 0.8
+    obs_result = observe(obs_depth, tolerant_cfg)
+    assert obs_result.floor_occupancy is not None
+    assert obs_result.floor_occupancy.cells[1][2] is not OccupancyState.FREE
+
+    # Adversarial 2: >5% missing depth MUST still preserve UNKNOWN
+    sparse_depth = solid_floor()
+    sparse_depth[44:56, 44:56] = 0.0
+    sparse_result = observe(sparse_depth, tolerant_cfg)
+    assert sparse_result.floor_occupancy is not None
+    assert sparse_result.floor_occupancy.cells[1][2] is OccupancyState.UNKNOWN
